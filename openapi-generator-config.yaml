@@ -1,0 +1,11 @@
+# Configuration for Apple's swift-openapi-generator.
+# Used by scripts/swift-generate.sh (not by a build plugin).
+generate:
+  # "types" = the request/response data structures; "client" = the Client class with one method per API operation.
+  - types
+  - client
+# Make the generated API visible to code that imports this package.
+# (The default, "internal", would hide everything from SDK users.)
+accessModifier: public
+# "idiomatic" gives Swift-style names such as listBillCredits instead of raw OpenAPI identifiers.
+namingStrategy: idiomatic

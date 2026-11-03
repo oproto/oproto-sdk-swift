@@ -1,0 +1,9 @@
+# SwiftPM build output
+.build/
+.swiftpm/
+# Libraries do not commit the resolved dependency lock file
+Package.resolved
+# Locally generated DocC documentation (about 480 MB; CI uploads it to S3)
+docs/
+.DS_Store
+*.xcodeproj
