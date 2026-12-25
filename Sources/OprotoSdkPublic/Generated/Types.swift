@@ -24,6 +24,48 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /.well-known/jwks.json`.
     /// - Remark: Generated from `#/paths//.well-known/jwks.json/get(getJwks)`.
     func getJwks(_ input: Operations.GetJwks.Input) async throws -> Operations.GetJwks.Output
+    /// Create attachment
+    ///
+    /// Creates a new attachment record and returns a presigned upload URL.
+    ///
+    /// - Remark: HTTP `POST /attachments`.
+    /// - Remark: Generated from `#/paths//attachments/post(CreateAttachment)`.
+    func createAttachment(_ input: Operations.CreateAttachment.Input) async throws -> Operations.CreateAttachment.Output
+    /// Get attachment
+    ///
+    /// Retrieves attachment metadata by ID.
+    ///
+    /// - Remark: HTTP `GET /attachments/{attachmentId}`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/get(GetAttachment)`.
+    func getAttachment(_ input: Operations.GetAttachment.Input) async throws -> Operations.GetAttachment.Output
+    /// Update attachment
+    ///
+    /// Updates attachment metadata (display name and/or category).
+    ///
+    /// - Remark: HTTP `PATCH /attachments/{attachmentId}`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)`.
+    func updateAttachment(_ input: Operations.UpdateAttachment.Input) async throws -> Operations.UpdateAttachment.Output
+    /// Delete attachment
+    ///
+    /// Deletes an attachment (soft delete).
+    ///
+    /// - Remark: HTTP `DELETE /attachments/{attachmentId}`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)`.
+    func deleteAttachment(_ input: Operations.DeleteAttachment.Input) async throws -> Operations.DeleteAttachment.Output
+    /// Confirm upload
+    ///
+    /// Confirms that a file upload completed successfully and validates the checksum.
+    ///
+    /// - Remark: HTTP `POST /attachments/{attachmentId}/confirm`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)`.
+    func confirmUpload(_ input: Operations.ConfirmUpload.Input) async throws -> Operations.ConfirmUpload.Output
+    /// Get download URL
+    ///
+    /// Generates a presigned download URL for an attachment.
+    ///
+    /// - Remark: HTTP `GET /attachments/{attachmentId}/download`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)`.
+    func getDownloadUrl(_ input: Operations.GetDownloadUrl.Input) async throws -> Operations.GetDownloadUrl.Output
     /// Get tenant authorization settings
     ///
     /// Gets the authorization settings for the tenant. Returns default settings if none have been configured.
@@ -395,34 +437,90 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /companies/{companyId}/subsidiaries`.
     /// - Remark: Generated from `#/paths//companies/{companyId}/subsidiaries/get(GetSubsidiaries)`.
     func getSubsidiaries(_ input: Operations.GetSubsidiaries.Input) async throws -> Operations.GetSubsidiaries.Output
-    /// Get transaction
+    /// List vendors
     ///
-    /// Retrieves a single transaction by ID including lock status
+    /// Lists vendors for a company with optional filtering and pagination.
     ///
-    /// - Remark: HTTP `GET /companies/{companyId}/transactions/{id}`.
-    /// - Remark: Generated from `#/paths//companies/{companyId}/transactions/{id}/get(GetTransaction)`.
-    func getTransaction(_ input: Operations.GetTransaction.Input) async throws -> Operations.GetTransaction.Output
-    /// Delete draft transaction
+    /// - Remark: HTTP `GET /companies/{companyId}/vendors`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/get(ListVendors)`.
+    func listVendors(_ input: Operations.ListVendors.Input) async throws -> Operations.ListVendors.Output
+    /// Create vendor
     ///
-    /// Deletes a draft transaction. Only draft transactions can be deleted.
+    /// Creates a new vendor for a company.
     ///
-    /// - Remark: HTTP `DELETE /companies/{companyId}/transactions/{id}`.
-    /// - Remark: Generated from `#/paths//companies/{companyId}/transactions/{id}/delete(DeleteDraftTransaction)`.
-    func deleteDraftTransaction(_ input: Operations.DeleteDraftTransaction.Input) async throws -> Operations.DeleteDraftTransaction.Output
-    /// Delete transaction metadata
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/post(CreateVendor)`.
+    func createVendor(_ input: Operations.CreateVendor.Input) async throws -> Operations.CreateVendor.Output
+    /// Get vendor
     ///
-    /// Deletes a mutable metadata item from a transaction (for single-instance types like Tag)
+    /// Retrieves a vendor by ID.
     ///
-    /// - Remark: HTTP `DELETE /companies/{companyId}/transactions/{id}/metadata/{metaType}`.
-    /// - Remark: Generated from `#/paths//companies/{companyId}/transactions/{id}/metadata/{metaType}/delete(DeleteMetadata)`.
-    func deleteMetadata(_ input: Operations.DeleteMetadata.Input) async throws -> Operations.DeleteMetadata.Output
-    /// Delete transaction metadata with ID
+    /// - Remark: HTTP `GET /companies/{companyId}/vendors/{vendorId}`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/get(GetVendor)`.
+    func getVendor(_ input: Operations.GetVendor.Input) async throws -> Operations.GetVendor.Output
+    /// Update vendor
     ///
-    /// Deletes a mutable metadata item from a transaction by type and ID
+    /// Updates an existing vendor with partial update semantics.
     ///
-    /// - Remark: HTTP `DELETE /companies/{companyId}/transactions/{id}/metadata/{metaType}/{metaId}`.
-    /// - Remark: Generated from `#/paths//companies/{companyId}/transactions/{id}/metadata/{metaType}/{metaId}/delete(DeleteMetadataWithId)`.
-    func deleteMetadataWithId(_ input: Operations.DeleteMetadataWithId.Input) async throws -> Operations.DeleteMetadataWithId.Output
+    /// - Remark: HTTP `PUT /companies/{companyId}/vendors/{vendorId}`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/put(UpdateVendor)`.
+    func updateVendor(_ input: Operations.UpdateVendor.Input) async throws -> Operations.UpdateVendor.Output
+    /// Deactivate vendor
+    ///
+    /// Deactivates a vendor. Idempotent - returns success if already inactive.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/{vendorId}/deactivate`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/deactivate/post(DeactivateVendor)`.
+    func deactivateVendor(_ input: Operations.DeactivateVendor.Input) async throws -> Operations.DeactivateVendor.Output
+    /// Place vendor on hold
+    ///
+    /// Places a vendor on hold with a reason.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/{vendorId}/hold`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/hold/post(PlaceVendorOnHold)`.
+    func placeVendorOnHold(_ input: Operations.PlaceVendorOnHold.Input) async throws -> Operations.PlaceVendorOnHold.Output
+    /// Reactivate vendor
+    ///
+    /// Reactivates a previously deactivated vendor. Idempotent - returns success if already active.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/{vendorId}/reactivate`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/reactivate/post(ReactivateVendor)`.
+    func reactivateVendor(_ input: Operations.ReactivateVendor.Input) async throws -> Operations.ReactivateVendor.Output
+    /// List contractors
+    ///
+    /// Returns a paginated list of contractors for the requesting company.
+    ///
+    /// - Remark: HTTP `GET /contractors`.
+    /// - Remark: Generated from `#/paths//contractors/get(EmployeesListContractors)`.
+    func employeesListContractors(_ input: Operations.EmployeesListContractors.Input) async throws -> Operations.EmployeesListContractors.Output
+    /// Create contractor
+    ///
+    /// Creates a new contractor record scoped to the requesting tenant and company.
+    ///
+    /// - Remark: HTTP `POST /contractors`.
+    /// - Remark: Generated from `#/paths//contractors/post(EmployeesCreateContractor)`.
+    func employeesCreateContractor(_ input: Operations.EmployeesCreateContractor.Input) async throws -> Operations.EmployeesCreateContractor.Output
+    /// Get contractor
+    ///
+    /// Retrieves a single contractor by its unique identifier.
+    ///
+    /// - Remark: HTTP `GET /contractors/{id}`.
+    /// - Remark: Generated from `#/paths//contractors/{id}/get(EmployeesGetContractor)`.
+    func employeesGetContractor(_ input: Operations.EmployeesGetContractor.Input) async throws -> Operations.EmployeesGetContractor.Output
+    /// Update contractor
+    ///
+    /// Applies partial updates to an existing contractor record.
+    ///
+    /// - Remark: HTTP `PATCH /contractors/{id}`.
+    /// - Remark: Generated from `#/paths//contractors/{id}/patch(EmployeesUpdateContractor)`.
+    func employeesUpdateContractor(_ input: Operations.EmployeesUpdateContractor.Input) async throws -> Operations.EmployeesUpdateContractor.Output
+    /// Delete contractor
+    ///
+    /// Soft-deletes a contractor record, preserving it for legal compliance.
+    ///
+    /// - Remark: HTTP `DELETE /contractors/{id}`.
+    /// - Remark: Generated from `#/paths//contractors/{id}/delete(EmployeesDeleteContractor)`.
+    func employeesDeleteContractor(_ input: Operations.EmployeesDeleteContractor.Input) async throws -> Operations.EmployeesDeleteContractor.Output
     /// List credit memos
     ///
     /// Returns a paginated list of credit memos for the specified company.
@@ -465,6 +563,66 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /credit-memos/{id}/commit`.
     /// - Remark: Generated from `#/paths//credit-memos/{id}/commit/post(CommitCreditMemo)`.
     func commitCreditMemo(_ input: Operations.CommitCreditMemo.Input) async throws -> Operations.CommitCreditMemo.Output
+    /// List customers with pagination and filtering
+    ///
+    /// - Remark: HTTP `GET /customers`.
+    /// - Remark: Generated from `#/paths//customers/get(ListCustomers)`.
+    func listCustomers(_ input: Operations.ListCustomers.Input) async throws -> Operations.ListCustomers.Output
+    /// Create a new customer
+    ///
+    /// - Remark: HTTP `POST /customers`.
+    /// - Remark: Generated from `#/paths//customers/post(CreateCustomer)`.
+    func createCustomer(_ input: Operations.CreateCustomer.Input) async throws -> Operations.CreateCustomer.Output
+    /// Get a customer by ID
+    ///
+    /// - Remark: HTTP `GET /customers/{customerId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/get(GetCustomer)`.
+    func getCustomer(_ input: Operations.GetCustomer.Input) async throws -> Operations.GetCustomer.Output
+    /// Update a customer
+    ///
+    /// - Remark: HTTP `PATCH /customers/{customerId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/patch(UpdateCustomer)`.
+    func updateCustomer(_ input: Operations.UpdateCustomer.Input) async throws -> Operations.UpdateCustomer.Output
+    /// List child customers of a parent customer
+    ///
+    /// - Remark: HTTP `GET /customers/{customerId}/children`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/children/get(ListChildCustomers)`.
+    func listChildCustomers(_ input: Operations.ListChildCustomers.Input) async throws -> Operations.ListChildCustomers.Output
+    /// List all contacts for a customer
+    ///
+    /// - Remark: HTTP `GET /customers/{customerId}/contacts`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/get(ListContacts)`.
+    func listContacts(_ input: Operations.ListContacts.Input) async throws -> Operations.ListContacts.Output
+    /// Create a new contact for a customer
+    ///
+    /// - Remark: HTTP `POST /customers/{customerId}/contacts`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/post(CreateCustomerContact)`.
+    func createCustomerContact(_ input: Operations.CreateCustomerContact.Input) async throws -> Operations.CreateCustomerContact.Output
+    /// Get a contact by ID
+    ///
+    /// - Remark: HTTP `GET /customers/{customerId}/contacts/{contactId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/get(GetContact)`.
+    func getContact(_ input: Operations.GetContact.Input) async throws -> Operations.GetContact.Output
+    /// Update a contact
+    ///
+    /// - Remark: HTTP `PATCH /customers/{customerId}/contacts/{contactId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/patch(UpdateCustomerContact)`.
+    func updateCustomerContact(_ input: Operations.UpdateCustomerContact.Input) async throws -> Operations.UpdateCustomerContact.Output
+    /// Delete a contact
+    ///
+    /// - Remark: HTTP `DELETE /customers/{customerId}/contacts/{contactId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/delete(DeleteCustomerContact)`.
+    func deleteCustomerContact(_ input: Operations.DeleteCustomerContact.Input) async throws -> Operations.DeleteCustomerContact.Output
+    /// Deactivate a customer
+    ///
+    /// - Remark: HTTP `POST /customers/{customerId}/deactivate`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/deactivate/post(DeactivateCustomer)`.
+    func deactivateCustomer(_ input: Operations.DeactivateCustomer.Input) async throws -> Operations.DeactivateCustomer.Output
+    /// Reactivate a customer
+    ///
+    /// - Remark: HTTP `POST /customers/{customerId}/reactivate`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/reactivate/post(ReactivateCustomer)`.
+    func reactivateCustomer(_ input: Operations.ReactivateCustomer.Input) async throws -> Operations.ReactivateCustomer.Output
     /// List deposits
     ///
     /// Returns a paginated list of deposits for the specified company.
@@ -514,6 +672,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /deposits/{id}/commit`.
     /// - Remark: Generated from `#/paths//deposits/{id}/commit/post(CommitDeposit)`.
     func commitDeposit(_ input: Operations.CommitDeposit.Input) async throws -> Operations.CommitDeposit.Output
+    /// Get document chain
+    ///
+    /// Retrieves all documents in the conversion chain for a given document.
+    ///
+    /// - Remark: HTTP `GET /documents/{type}/{id}/chain`.
+    /// - Remark: Generated from `#/paths//documents/{type}/{id}/chain/get(GetDocumentChain)`.
+    func getDocumentChain(_ input: Operations.GetDocumentChain.Input) async throws -> Operations.GetDocumentChain.Output
     /// Get document audit history
     ///
     /// Retrieves the audit history for a document, showing all changes made over time.
@@ -521,6 +686,88 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /documents/{type}/{id}/history`.
     /// - Remark: Generated from `#/paths//documents/{type}/{id}/history/get(GetAuditHistory)`.
     func getAuditHistory(_ input: Operations.GetAuditHistory.Input) async throws -> Operations.GetAuditHistory.Output
+    /// List employees
+    ///
+    /// Returns a paginated list of employees for the authenticated user's company, ordered by last name then first name.
+    ///
+    /// - Remark: HTTP `GET /employees`.
+    /// - Remark: Generated from `#/paths//employees/get(EmployeesListEmployees)`.
+    func employeesListEmployees(_ input: Operations.EmployeesListEmployees.Input) async throws -> Operations.EmployeesListEmployees.Output
+    /// Create employee
+    ///
+    /// Creates a new employee record scoped to the authenticated user's tenant and company.
+    ///
+    /// - Remark: HTTP `POST /employees`.
+    /// - Remark: Generated from `#/paths//employees/post(EmployeesCreateEmployee)`.
+    func employeesCreateEmployee(_ input: Operations.EmployeesCreateEmployee.Input) async throws -> Operations.EmployeesCreateEmployee.Output
+    /// Get employee
+    ///
+    /// Retrieves a single employee by ID, including current pay rate, active deductions, and active garnishments.
+    ///
+    /// - Remark: HTTP `GET /employees/{id}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/get(EmployeesGetEmployee)`.
+    func employeesGetEmployee(_ input: Operations.EmployeesGetEmployee.Input) async throws -> Operations.EmployeesGetEmployee.Output
+    /// Update employee
+    ///
+    /// Applies partial updates to an existing employee record. Only provided fields are modified.
+    ///
+    /// - Remark: HTTP `PATCH /employees/{id}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/patch(EmployeesUpdateEmployee)`.
+    func employeesUpdateEmployee(_ input: Operations.EmployeesUpdateEmployee.Input) async throws -> Operations.EmployeesUpdateEmployee.Output
+    /// Delete employee
+    ///
+    /// Soft-deletes an employee record, preserving data for legal compliance.
+    ///
+    /// - Remark: HTTP `DELETE /employees/{id}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/delete(EmployeesDeleteEmployee)`.
+    func employeesDeleteEmployee(_ input: Operations.EmployeesDeleteEmployee.Input) async throws -> Operations.EmployeesDeleteEmployee.Output
+    /// GET EmployeesListActiveDeductions
+    ///
+    /// - Remark: HTTP `GET /employees/{id}/deductions`.
+    /// - Remark: Generated from `#/paths//employees/{id}/deductions/get(EmployeesListActiveDeductions)`.
+    func employeesListActiveDeductions(_ input: Operations.EmployeesListActiveDeductions.Input) async throws -> Operations.EmployeesListActiveDeductions.Output
+    /// POST EmployeesAddDeduction
+    ///
+    /// - Remark: HTTP `POST /employees/{id}/deductions`.
+    /// - Remark: Generated from `#/paths//employees/{id}/deductions/post(EmployeesAddDeduction)`.
+    func employeesAddDeduction(_ input: Operations.EmployeesAddDeduction.Input) async throws -> Operations.EmployeesAddDeduction.Output
+    /// PATCH EmployeesUpdateDeduction
+    ///
+    /// - Remark: HTTP `PATCH /employees/{id}/deductions/{deductionId}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/deductions/{deductionId}/patch(EmployeesUpdateDeduction)`.
+    func employeesUpdateDeduction(_ input: Operations.EmployeesUpdateDeduction.Input) async throws -> Operations.EmployeesUpdateDeduction.Output
+    /// GET EmployeesListActiveGarnishments
+    ///
+    /// - Remark: HTTP `GET /employees/{id}/garnishments`.
+    /// - Remark: Generated from `#/paths//employees/{id}/garnishments/get(EmployeesListActiveGarnishments)`.
+    func employeesListActiveGarnishments(_ input: Operations.EmployeesListActiveGarnishments.Input) async throws -> Operations.EmployeesListActiveGarnishments.Output
+    /// POST EmployeesAddGarnishment
+    ///
+    /// - Remark: HTTP `POST /employees/{id}/garnishments`.
+    /// - Remark: Generated from `#/paths//employees/{id}/garnishments/post(EmployeesAddGarnishment)`.
+    func employeesAddGarnishment(_ input: Operations.EmployeesAddGarnishment.Input) async throws -> Operations.EmployeesAddGarnishment.Output
+    /// PATCH EmployeesUpdateGarnishment
+    ///
+    /// - Remark: HTTP `PATCH /employees/{id}/garnishments/{garnishmentId}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/garnishments/{garnishmentId}/patch(EmployeesUpdateGarnishment)`.
+    func employeesUpdateGarnishment(_ input: Operations.EmployeesUpdateGarnishment.Input) async throws -> Operations.EmployeesUpdateGarnishment.Output
+    /// Link employee to tenant user
+    ///
+    /// Associates an employee record with a tenant user account, enabling platform access with appropriate permissions.
+    ///
+    /// - Remark: HTTP `POST /employees/{id}/link`.
+    /// - Remark: Generated from `#/paths//employees/{id}/link/post(EmployeesLinkToTenantUser)`.
+    func employeesLinkToTenantUser(_ input: Operations.EmployeesLinkToTenantUser.Input) async throws -> Operations.EmployeesLinkToTenantUser.Output
+    /// GET EmployeesListPayRateHistory
+    ///
+    /// - Remark: HTTP `GET /employees/{id}/pay-rates`.
+    /// - Remark: Generated from `#/paths//employees/{id}/pay-rates/get(EmployeesListPayRateHistory)`.
+    func employeesListPayRateHistory(_ input: Operations.EmployeesListPayRateHistory.Input) async throws -> Operations.EmployeesListPayRateHistory.Output
+    /// POST EmployeesAddPayRate
+    ///
+    /// - Remark: HTTP `POST /employees/{id}/pay-rates`.
+    /// - Remark: Generated from `#/paths//employees/{id}/pay-rates/post(EmployeesAddPayRate)`.
+    func employeesAddPayRate(_ input: Operations.EmployeesAddPayRate.Input) async throws -> Operations.EmployeesAddPayRate.Output
     /// List estimates
     ///
     /// Returns a paginated list of estimates for the specified company.
@@ -577,27 +824,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /estimates/{id}/send`.
     /// - Remark: Generated from `#/paths//estimates/{id}/send/post(SendEstimate)`.
     func sendEstimate(_ input: Operations.SendEstimate.Input) async throws -> Operations.SendEstimate.Output
-    /// List executions
-    ///
-    /// Lists workflow executions with optional filtering by workflow and status.
-    ///
-    /// - Remark: HTTP `GET /executions`.
-    /// - Remark: Generated from `#/paths//executions/get(ListExecutions)`.
-    func listExecutions(_ input: Operations.ListExecutions.Input) async throws -> Operations.ListExecutions.Output
-    /// Get execution
-    ///
-    /// Retrieves a workflow execution by its unique identifier including step results.
-    ///
-    /// - Remark: HTTP `GET /executions/{executionId}`.
-    /// - Remark: Generated from `#/paths//executions/{executionId}/get(GetExecution)`.
-    func getExecution(_ input: Operations.GetExecution.Input) async throws -> Operations.GetExecution.Output
-    /// Cancel execution
-    ///
-    /// Cancels a running workflow execution. Only running executions can be cancelled.
-    ///
-    /// - Remark: HTTP `POST /executions/{executionId}/cancel`.
-    /// - Remark: Generated from `#/paths//executions/{executionId}/cancel/post(CancelExecution)`.
-    func cancelExecution(_ input: Operations.CancelExecution.Input) async throws -> Operations.CancelExecution.Output
     /// List expenses
     ///
     /// Returns a paginated list of expenses for the specified company.
@@ -761,28 +987,28 @@ public protocol APIProtocol: Sendable {
     func commitJournalEntry(_ input: Operations.CommitJournalEntry.Input) async throws -> Operations.CommitJournalEntry.Output
     /// Create ledger
     ///
-    /// Creates a new ledger in the chart of accounts
+    /// Creates a new ledger in the chart of accounts. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /ledgers`.
     /// - Remark: Generated from `#/paths//ledgers/post(CreateLedger)`.
     func createLedger(_ input: Operations.CreateLedger.Input) async throws -> Operations.CreateLedger.Output
     /// Get ledger balance
     ///
-    /// Retrieves the balance of a ledger at a specific point in time
+    /// Retrieves the balance of a ledger at a specific point in time. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /ledgers/balance`.
     /// - Remark: Generated from `#/paths//ledgers/balance/post(GetLedgerBalance)`.
     func getLedgerBalance(_ input: Operations.GetLedgerBalance.Input) async throws -> Operations.GetLedgerBalance.Output
     /// List ledgers
     ///
-    /// Retrieves a paginated list of ledgers for the company
+    /// Retrieves a paginated list of ledgers for the company. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /ledgers/query`.
     /// - Remark: Generated from `#/paths//ledgers/query/post(LedgerList)`.
     func ledgerList(_ input: Operations.LedgerList.Input) async throws -> Operations.LedgerList.Output
     /// Update ledger
     ///
-    /// Updates an existing ledger's properties
+    /// Updates an existing ledger's properties. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `PUT /ledgers/{id}`.
     /// - Remark: Generated from `#/paths//ledgers/{id}/put(UpdateLedger)`.
@@ -1004,6 +1230,18 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /recurring-templates/{id}/generate`.
     /// - Remark: Generated from `#/paths//recurring-templates/{id}/generate/post(GenerateFromTemplate)`.
     func generateFromTemplate(_ input: Operations.GenerateFromTemplate.Input) async throws -> Operations.GenerateFromTemplate.Output
+    /// GET GetTagsForResource
+    ///
+    /// - Remark: HTTP `GET /resources/{resourceRef}/tags`.
+    /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)`.
+    func getTagsForResource(_ input: Operations.GetTagsForResource.Input) async throws -> Operations.GetTagsForResource.Output
+    /// List attachments
+    ///
+    /// Lists all attachments for a specific resource with optional filtering.
+    ///
+    /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/attachments`.
+    /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)`.
+    func listAttachments(_ input: Operations.ListAttachments.Input) async throws -> Operations.ListAttachments.Output
     /// List roles
     ///
     /// Lists all roles (system and custom) for the tenant.
@@ -1242,6 +1480,56 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /support-sessions/{sessionId}`.
     /// - Remark: Generated from `#/paths//support-sessions/{sessionId}/delete(revokeSupportSession)`.
     func revokeSupportSession(_ input: Operations.RevokeSupportSession.Input) async throws -> Operations.RevokeSupportSession.Output
+    /// GET ListTags
+    ///
+    /// - Remark: HTTP `GET /tags`.
+    /// - Remark: Generated from `#/paths//tags/get(ListTags)`.
+    func listTags(_ input: Operations.ListTags.Input) async throws -> Operations.ListTags.Output
+    /// POST CreateTag
+    ///
+    /// - Remark: HTTP `POST /tags`.
+    /// - Remark: Generated from `#/paths//tags/post(CreateTag)`.
+    func createTag(_ input: Operations.CreateTag.Input) async throws -> Operations.CreateTag.Output
+    /// POST BulkAttachTags
+    ///
+    /// - Remark: HTTP `POST /tags/bulk-attach`.
+    /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)`.
+    func bulkAttachTags(_ input: Operations.BulkAttachTags.Input) async throws -> Operations.BulkAttachTags.Output
+    /// POST BulkDetachTags
+    ///
+    /// - Remark: HTTP `POST /tags/bulk-detach`.
+    /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)`.
+    func bulkDetachTags(_ input: Operations.BulkDetachTags.Input) async throws -> Operations.BulkDetachTags.Output
+    /// GET GetTag
+    ///
+    /// - Remark: HTTP `GET /tags/{tagId}`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/get(GetTag)`.
+    func getTag(_ input: Operations.GetTag.Input) async throws -> Operations.GetTag.Output
+    /// PUT UpdateTag
+    ///
+    /// - Remark: HTTP `PUT /tags/{tagId}`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)`.
+    func updateTag(_ input: Operations.UpdateTag.Input) async throws -> Operations.UpdateTag.Output
+    /// DELETE DeleteTag
+    ///
+    /// - Remark: HTTP `DELETE /tags/{tagId}`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/delete(DeleteTag)`.
+    func deleteTag(_ input: Operations.DeleteTag.Input) async throws -> Operations.DeleteTag.Output
+    /// POST AttachTag
+    ///
+    /// - Remark: HTTP `POST /tags/{tagId}/attach`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)`.
+    func attachTag(_ input: Operations.AttachTag.Input) async throws -> Operations.AttachTag.Output
+    /// POST DetachTag
+    ///
+    /// - Remark: HTTP `POST /tags/{tagId}/detach`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)`.
+    func detachTag(_ input: Operations.DetachTag.Input) async throws -> Operations.DetachTag.Output
+    /// GET GetResourcesForTag
+    ///
+    /// - Remark: HTTP `GET /tags/{tagId}/resources`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)`.
+    func getResourcesForTag(_ input: Operations.GetResourcesForTag.Input) async throws -> Operations.GetResourcesForTag.Output
     /// Get current tenant
     ///
     /// Retrieves the tenant for the authenticated user.
@@ -1277,90 +1565,167 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /tenants/current/schedule-deletion`.
     /// - Remark: Generated from `#/paths//tenants/current/schedule-deletion/delete(TenantsCancelDeletion)`.
     func tenantsCancelDeletion(_ input: Operations.TenantsCancelDeletion.Input) async throws -> Operations.TenantsCancelDeletion.Output
+    /// List time entries of a company
+    ///
+    /// Returns a page of the time entries of the company, newest first.
+    ///
+    /// - Remark: HTTP `GET /time-entries`.
+    /// - Remark: Generated from `#/paths//time-entries/get(ListTimeEntriesByCompany)`.
+    func listTimeEntriesByCompany(_ input: Operations.ListTimeEntriesByCompany.Input) async throws -> Operations.ListTimeEntriesByCompany.Output
+    /// Create time entry
+    ///
+    /// Creates a time entry for an employee or a contractor of the company given in the companyId query parameter.
+    ///
+    /// - Remark: HTTP `POST /time-entries`.
+    /// - Remark: Generated from `#/paths//time-entries/post(CreateTimeEntry)`.
+    func createTimeEntry(_ input: Operations.CreateTimeEntry.Input) async throws -> Operations.CreateTimeEntry.Output
+    /// List time entries of a project
+    ///
+    /// Returns a page of the time entries booked on one project of the company, newest first.
+    ///
+    /// - Remark: HTTP `GET /time-entries/by-project/{projectId}`.
+    /// - Remark: Generated from `#/paths//time-entries/by-project/{projectId}/get(ListTimeEntriesByProject)`.
+    func listTimeEntriesByProject(_ input: Operations.ListTimeEntriesByProject.Input) async throws -> Operations.ListTimeEntriesByProject.Output
+    /// List time entries of a worker
+    ///
+    /// Returns a page of the time entries of one employee or one contractor of the company, newest first.
+    ///
+    /// - Remark: HTTP `GET /time-entries/by-worker`.
+    /// - Remark: Generated from `#/paths//time-entries/by-worker/get(ListTimeEntriesByWorker)`.
+    func listTimeEntriesByWorker(_ input: Operations.ListTimeEntriesByWorker.Input) async throws -> Operations.ListTimeEntriesByWorker.Output
+    /// Get time entry
+    ///
+    /// Returns one time entry of the company given in the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /time-entries/{timeEntryId}`.
+    /// - Remark: Generated from `#/paths//time-entries/{timeEntryId}/get(GetTimeEntry)`.
+    func getTimeEntry(_ input: Operations.GetTimeEntry.Input) async throws -> Operations.GetTimeEntry.Output
+    /// Update time entry
+    ///
+    /// Partially updates a time entry. Omitted fields stay unchanged, an explicit null clears an optional field.
+    ///
+    /// - Remark: HTTP `PUT /time-entries/{timeEntryId}`.
+    /// - Remark: Generated from `#/paths//time-entries/{timeEntryId}/put(UpdateTimeEntry)`.
+    func updateTimeEntry(_ input: Operations.UpdateTimeEntry.Input) async throws -> Operations.UpdateTimeEntry.Output
+    /// Delete time entry
+    ///
+    /// Deletes a time entry of the company given in the companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /time-entries/{timeEntryId}`.
+    /// - Remark: Generated from `#/paths//time-entries/{timeEntryId}/delete(DeleteTimeEntry)`.
+    func deleteTimeEntry(_ input: Operations.DeleteTimeEntry.Input) async throws -> Operations.DeleteTimeEntry.Output
     /// Create transaction
     ///
-    /// Creates a new transaction, optionally as a draft
+    /// Creates a new transaction, optionally as a draft. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions`.
     /// - Remark: Generated from `#/paths//transactions/post(CreateTransaction)`.
     func createTransaction(_ input: Operations.CreateTransaction.Input) async throws -> Operations.CreateTransaction.Output
     /// Update draft transaction
     ///
-    /// Updates an existing draft transaction's ledger entries
+    /// Updates an existing draft transaction's ledger entries. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `PUT /transactions`.
     /// - Remark: Generated from `#/paths//transactions/put(UpdateDraftTransaction)`.
     func updateDraftTransaction(_ input: Operations.UpdateDraftTransaction.Input) async throws -> Operations.UpdateDraftTransaction.Output
     /// Create batch reservation
     ///
-    /// Creates a batch reservation for high-volume transaction processing
+    /// Creates a batch reservation for high-volume transaction processing. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/batch`.
     /// - Remark: Generated from `#/paths//transactions/batch/post(CreateBatchReservation)`.
     func createBatchReservation(_ input: Operations.CreateBatchReservation.Input) async throws -> Operations.CreateBatchReservation.Output
     /// Commit draft transaction
     ///
-    /// Commits a draft transaction, making it permanent and updating ledger balances
+    /// Commits a draft transaction, making it permanent and updating ledger balances. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/commit`.
     /// - Remark: Generated from `#/paths//transactions/commit/post(CommitDraftTransaction)`.
     func commitDraftTransaction(_ input: Operations.CommitDraftTransaction.Input) async throws -> Operations.CommitDraftTransaction.Output
     /// Create correction transaction
     ///
-    /// Creates a correction transaction that adjusts a previously committed transaction
+    /// Creates a correction transaction that adjusts a previously committed transaction. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/correct`.
     /// - Remark: Generated from `#/paths//transactions/correct/post(CreateCorrectionTransaction)`.
     func createCorrectionTransaction(_ input: Operations.CreateCorrectionTransaction.Input) async throws -> Operations.CreateCorrectionTransaction.Output
     /// Query transactions
     ///
-    /// Retrieves a paginated list of transactions for a ledger within a date range
+    /// Retrieves a paginated list of transactions for a ledger within a date range. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/query`.
     /// - Remark: Generated from `#/paths//transactions/query/post(QueryTransactions)`.
     func queryTransactions(_ input: Operations.QueryTransactions.Input) async throws -> Operations.QueryTransactions.Output
     /// Create reversal transaction
     ///
-    /// Creates a reversal transaction that completely reverses a previously committed transaction
+    /// Creates a reversal transaction that completely reverses a previously committed transaction. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/reverse`.
     /// - Remark: Generated from `#/paths//transactions/reverse/post(CreateReversalTransaction)`.
     func createReversalTransaction(_ input: Operations.CreateReversalTransaction.Input) async throws -> Operations.CreateReversalTransaction.Output
+    /// Get transaction
+    ///
+    /// Retrieves a single transaction by ID including lock status. The company is given by the required companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /transactions/{id}`.
+    /// - Remark: Generated from `#/paths//transactions/{id}/get(GetTransaction)`.
+    func getTransaction(_ input: Operations.GetTransaction.Input) async throws -> Operations.GetTransaction.Output
+    /// Delete draft transaction
+    ///
+    /// Deletes a draft transaction. Only draft transactions can be deleted. The company is given by the required companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /transactions/{id}`.
+    /// - Remark: Generated from `#/paths//transactions/{id}/delete(DeleteDraftTransaction)`.
+    func deleteDraftTransaction(_ input: Operations.DeleteDraftTransaction.Input) async throws -> Operations.DeleteDraftTransaction.Output
     /// List transaction metadata
     ///
-    /// Lists all metadata items for a transaction, with optional type filter
+    /// Lists all metadata items for a transaction, with optional type filter. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `GET /transactions/{id}/metadata`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/get(GetMetadata)`.
     func getMetadata(_ input: Operations.GetMetadata.Input) async throws -> Operations.GetMetadata.Output
     /// Create transaction metadata
     ///
-    /// Creates a new metadata item on a transaction
+    /// Creates a new metadata item on a transaction. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/{id}/metadata`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/post(CreateMetadata)`.
     func createMetadata(_ input: Operations.CreateMetadata.Input) async throws -> Operations.CreateMetadata.Output
     /// Update transaction metadata
     ///
-    /// Updates an existing mutable metadata item on a transaction
+    /// Updates an existing mutable metadata item on a transaction. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `PUT /transactions/{id}/metadata`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/put(UpdateMetadata)`.
     func updateMetadata(_ input: Operations.UpdateMetadata.Input) async throws -> Operations.UpdateMetadata.Output
     /// Get transaction metadata item
     ///
-    /// Gets a specific metadata item by type (for single-instance types like Tag)
+    /// Gets a specific metadata item by type (for single-instance types like Tag). The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `GET /transactions/{id}/metadata/{metaType}`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/{metaType}/get(GetMetadataItem)`.
     func getMetadataItem(_ input: Operations.GetMetadataItem.Input) async throws -> Operations.GetMetadataItem.Output
+    /// Delete transaction metadata
+    ///
+    /// Deletes a mutable metadata item from a transaction (for single-instance types like Tag). The company is given by the required companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /transactions/{id}/metadata/{metaType}`.
+    /// - Remark: Generated from `#/paths//transactions/{id}/metadata/{metaType}/delete(DeleteMetadata)`.
+    func deleteMetadata(_ input: Operations.DeleteMetadata.Input) async throws -> Operations.DeleteMetadata.Output
     /// Get transaction metadata item with ID
     ///
-    /// Gets a specific metadata item by type and ID
+    /// Gets a specific metadata item by type and ID. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `GET /transactions/{id}/metadata/{metaType}/{metaId}`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/{metaType}/{metaId}/get(GetMetadataItemWithId)`.
     func getMetadataItemWithId(_ input: Operations.GetMetadataItemWithId.Input) async throws -> Operations.GetMetadataItemWithId.Output
+    /// Delete transaction metadata with ID
+    ///
+    /// Deletes a mutable metadata item from a transaction by type and ID. The company is given by the required companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /transactions/{id}/metadata/{metaType}/{metaId}`.
+    /// - Remark: Generated from `#/paths//transactions/{id}/metadata/{metaType}/{metaId}/delete(DeleteMetadataWithId)`.
+    func deleteMetadataWithId(_ input: Operations.DeleteMetadataWithId.Input) async throws -> Operations.DeleteMetadataWithId.Output
     /// List transfers
     ///
     /// Returns a paginated list of transfers for the specified company.
@@ -1480,6 +1845,111 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /users/{userId}/unsuspend`.
     /// - Remark: Generated from `#/paths//users/{userId}/unsuspend/post(UsersUnsuspend)`.
     func usersUnsuspend(_ input: Operations.UsersUnsuspend.Input) async throws -> Operations.UsersUnsuspend.Output
+    /// List vehicles
+    ///
+    /// Returns a page of vehicles of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles`.
+    /// - Remark: Generated from `#/paths//vehicles/get(ListVehicles)`.
+    func listVehicles(_ input: Operations.ListVehicles.Input) async throws -> Operations.ListVehicles.Output
+    /// Create vehicle
+    ///
+    /// Creates a vehicle in the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `POST /vehicles`.
+    /// - Remark: Generated from `#/paths//vehicles/post(CreateVehicle)`.
+    func createVehicle(_ input: Operations.CreateVehicle.Input) async throws -> Operations.CreateVehicle.Output
+    /// Get vehicle
+    ///
+    /// Returns a single vehicle of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/get(GetVehicle)`.
+    func getVehicle(_ input: Operations.GetVehicle.Input) async throws -> Operations.GetVehicle.Output
+    /// Update vehicle
+    ///
+    /// Updates a vehicle of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `PUT /vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/put(UpdateVehicle)`.
+    func updateVehicle(_ input: Operations.UpdateVehicle.Input) async throws -> Operations.UpdateVehicle.Output
+    /// Delete vehicle
+    ///
+    /// Deletes a vehicle of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/delete(DeleteVehicle)`.
+    func deleteVehicle(_ input: Operations.DeleteVehicle.Input) async throws -> Operations.DeleteVehicle.Output
+    /// List mileage entries
+    ///
+    /// Returns a page of mileage entries of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}/mileage`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/get(ListMileageEntries)`.
+    func listMileageEntries(_ input: Operations.ListMileageEntries.Input) async throws -> Operations.ListMileageEntries.Output
+    /// Create mileage entry
+    ///
+    /// Creates a mileage entry in the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `POST /vehicles/{vehicleId}/mileage`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/post(CreateMileageEntry)`.
+    func createMileageEntry(_ input: Operations.CreateMileageEntry.Input) async throws -> Operations.CreateMileageEntry.Output
+    /// Get mileage entry
+    ///
+    /// Returns a single mileage entry of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}/mileage/{entryId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/get(GetMileageEntry)`.
+    func getMileageEntry(_ input: Operations.GetMileageEntry.Input) async throws -> Operations.GetMileageEntry.Output
+    /// Update mileage entry
+    ///
+    /// Updates a mileage entry of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `PUT /vehicles/{vehicleId}/mileage/{entryId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/put(UpdateMileageEntry)`.
+    func updateMileageEntry(_ input: Operations.UpdateMileageEntry.Input) async throws -> Operations.UpdateMileageEntry.Output
+    /// Delete mileage entry
+    ///
+    /// Deletes a mileage entry of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/mileage/{entryId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/delete(DeleteMileageEntry)`.
+    func deleteMileageEntry(_ input: Operations.DeleteMileageEntry.Input) async throws -> Operations.DeleteMileageEntry.Output
+    /// List trips
+    ///
+    /// Returns a page of trips of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}/trips`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/get(ListTrips)`.
+    func listTrips(_ input: Operations.ListTrips.Input) async throws -> Operations.ListTrips.Output
+    /// Create trip
+    ///
+    /// Creates a trip in the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `POST /vehicles/{vehicleId}/trips`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/post(CreateTrip)`.
+    func createTrip(_ input: Operations.CreateTrip.Input) async throws -> Operations.CreateTrip.Output
+    /// Get trip
+    ///
+    /// Returns a single trip of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/get(GetTrip)`.
+    func getTrip(_ input: Operations.GetTrip.Input) async throws -> Operations.GetTrip.Output
+    /// Update trip
+    ///
+    /// Updates a trip of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `PUT /vehicles/{vehicleId}/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/put(UpdateTrip)`.
+    func updateTrip(_ input: Operations.UpdateTrip.Input) async throws -> Operations.UpdateTrip.Output
+    /// Delete trip
+    ///
+    /// Deletes a trip of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/delete(DeleteTrip)`.
+    func deleteTrip(_ input: Operations.DeleteTrip.Input) async throws -> Operations.DeleteTrip.Output
     /// List webhook subscriptions
     ///
     /// Retrieves all webhook subscriptions for the authenticated tenant with pagination. Secrets are masked in list operations.
@@ -1536,76 +2006,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /webhooks/{subscriptionId}/rotate-secret`.
     /// - Remark: Generated from `#/paths//webhooks/{subscriptionId}/rotate-secret/post(RotateWebhookSecret)`.
     func rotateWebhookSecret(_ input: Operations.RotateWebhookSecret.Input) async throws -> Operations.RotateWebhookSecret.Output
-    /// List workflow actions
-    ///
-    /// Lists available workflow actions with optional filtering by category, action category, and search term.
-    ///
-    /// - Remark: HTTP `GET /workflow-actions`.
-    /// - Remark: Generated from `#/paths//workflow-actions/get(ListWorkflowActions)`.
-    func listWorkflowActions(_ input: Operations.ListWorkflowActions.Input) async throws -> Operations.ListWorkflowActions.Output
-    /// List workflows
-    ///
-    /// Lists workflows with optional status filtering and pagination.
-    ///
-    /// - Remark: HTTP `GET /workflows`.
-    /// - Remark: Generated from `#/paths//workflows/get(ListWorkflows)`.
-    func listWorkflows(_ input: Operations.ListWorkflows.Input) async throws -> Operations.ListWorkflows.Output
-    /// Create workflow
-    ///
-    /// Creates a new workflow definition with its initial version.
-    ///
-    /// - Remark: HTTP `POST /workflows`.
-    /// - Remark: Generated from `#/paths//workflows/post(CreateWorkflow)`.
-    func createWorkflow(_ input: Operations.CreateWorkflow.Input) async throws -> Operations.CreateWorkflow.Output
-    /// Process workflow callback
-    ///
-    /// Processes an external callback to resume a paused workflow execution. Uses anonymous authentication — the task token serves as the credential.
-    ///
-    /// - Remark: HTTP `POST /workflows/callback`.
-    /// - Remark: Generated from `#/paths//workflows/callback/post(ProcessCallback)`.
-    func processCallback(_ input: Operations.ProcessCallback.Input) async throws -> Operations.ProcessCallback.Output
-    /// Get workflow
-    ///
-    /// Retrieves a workflow definition by its unique identifier.
-    ///
-    /// - Remark: HTTP `GET /workflows/{workflowId}`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/get(GetWorkflow)`.
-    func getWorkflow(_ input: Operations.GetWorkflow.Input) async throws -> Operations.GetWorkflow.Output
-    /// Update workflow
-    ///
-    /// Updates a workflow definition and creates a new version.
-    ///
-    /// - Remark: HTTP `PUT /workflows/{workflowId}`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/put(UpdateWorkflow)`.
-    func updateWorkflow(_ input: Operations.UpdateWorkflow.Input) async throws -> Operations.UpdateWorkflow.Output
-    /// Delete workflow
-    ///
-    /// Deletes a workflow and all its versions.
-    ///
-    /// - Remark: HTTP `DELETE /workflows/{workflowId}`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/delete(DeleteWorkflow)`.
-    func deleteWorkflow(_ input: Operations.DeleteWorkflow.Input) async throws -> Operations.DeleteWorkflow.Output
-    /// Archive workflow
-    ///
-    /// Archives a workflow by changing its status to 'archived'.
-    ///
-    /// - Remark: HTTP `POST /workflows/{workflowId}/archive`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/archive/post(ArchiveWorkflow)`.
-    func archiveWorkflow(_ input: Operations.ArchiveWorkflow.Input) async throws -> Operations.ArchiveWorkflow.Output
-    /// List workflow executions
-    ///
-    /// Lists executions for a specific workflow with optional status filtering.
-    ///
-    /// - Remark: HTTP `GET /workflows/{workflowId}/executions`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/executions/get(ListWorkflowExecutions)`.
-    func listWorkflowExecutions(_ input: Operations.ListWorkflowExecutions.Input) async throws -> Operations.ListWorkflowExecutions.Output
-    /// Get workflow version
-    ///
-    /// Retrieves a specific version of a workflow definition.
-    ///
-    /// - Remark: HTTP `GET /workflows/{workflowId}/versions/{version}`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/{version}/get(GetWorkflowVersion)`.
-    func getWorkflowVersion(_ input: Operations.GetWorkflowVersion.Input) async throws -> Operations.GetWorkflowVersion.Output
 }
 
 /// Convenience overloads for operation inputs.
@@ -1618,6 +2018,60 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//.well-known/jwks.json/get(getJwks)`.
     public func getJwks(headers: Operations.GetJwks.Input.Headers = .init()) async throws -> Operations.GetJwks.Output {
         try await getJwks(Operations.GetJwks.Input(headers: headers))
+    }
+    /// Create attachment
+    ///
+    /// Creates a new attachment record and returns a presigned upload URL.
+    ///
+    /// - Remark: HTTP `POST /attachments`.
+    /// - Remark: Generated from `#/paths//attachments/post(CreateAttachment)`.
+    public func createAttachment(body: Operations.CreateAttachment.Input.Body) async throws -> Operations.CreateAttachment.Output {
+        try await createAttachment(Operations.CreateAttachment.Input(body: body))
+    }
+    /// Get attachment
+    ///
+    /// Retrieves attachment metadata by ID.
+    ///
+    /// - Remark: HTTP `GET /attachments/{attachmentId}`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/get(GetAttachment)`.
+    public func getAttachment(path: Operations.GetAttachment.Input.Path) async throws -> Operations.GetAttachment.Output {
+        try await getAttachment(Operations.GetAttachment.Input(path: path))
+    }
+    /// Update attachment
+    ///
+    /// Updates attachment metadata (display name and/or category).
+    ///
+    /// - Remark: HTTP `PATCH /attachments/{attachmentId}`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)`.
+    public func updateAttachment(path: Operations.UpdateAttachment.Input.Path) async throws -> Operations.UpdateAttachment.Output {
+        try await updateAttachment(Operations.UpdateAttachment.Input(path: path))
+    }
+    /// Delete attachment
+    ///
+    /// Deletes an attachment (soft delete).
+    ///
+    /// - Remark: HTTP `DELETE /attachments/{attachmentId}`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)`.
+    public func deleteAttachment(path: Operations.DeleteAttachment.Input.Path) async throws -> Operations.DeleteAttachment.Output {
+        try await deleteAttachment(Operations.DeleteAttachment.Input(path: path))
+    }
+    /// Confirm upload
+    ///
+    /// Confirms that a file upload completed successfully and validates the checksum.
+    ///
+    /// - Remark: HTTP `POST /attachments/{attachmentId}/confirm`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)`.
+    public func confirmUpload(path: Operations.ConfirmUpload.Input.Path) async throws -> Operations.ConfirmUpload.Output {
+        try await confirmUpload(Operations.ConfirmUpload.Input(path: path))
+    }
+    /// Get download URL
+    ///
+    /// Generates a presigned download URL for an attachment.
+    ///
+    /// - Remark: HTTP `GET /attachments/{attachmentId}/download`.
+    /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)`.
+    public func getDownloadUrl(path: Operations.GetDownloadUrl.Input.Path) async throws -> Operations.GetDownloadUrl.Output {
+        try await getDownloadUrl(Operations.GetDownloadUrl.Input(path: path))
     }
     /// Get tenant authorization settings
     ///
@@ -2470,63 +2924,199 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Get transaction
+    /// List vendors
     ///
-    /// Retrieves a single transaction by ID including lock status
+    /// Lists vendors for a company with optional filtering and pagination.
     ///
-    /// - Remark: HTTP `GET /companies/{companyId}/transactions/{id}`.
-    /// - Remark: Generated from `#/paths//companies/{companyId}/transactions/{id}/get(GetTransaction)`.
-    public func getTransaction(
-        path: Operations.GetTransaction.Input.Path,
-        headers: Operations.GetTransaction.Input.Headers = .init()
-    ) async throws -> Operations.GetTransaction.Output {
-        try await getTransaction(Operations.GetTransaction.Input(
+    /// - Remark: HTTP `GET /companies/{companyId}/vendors`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/get(ListVendors)`.
+    public func listVendors(
+        path: Operations.ListVendors.Input.Path,
+        query: Operations.ListVendors.Input.Query = .init(),
+        headers: Operations.ListVendors.Input.Headers = .init()
+    ) async throws -> Operations.ListVendors.Output {
+        try await listVendors(Operations.ListVendors.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create vendor
+    ///
+    /// Creates a new vendor for a company.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/post(CreateVendor)`.
+    public func createVendor(
+        path: Operations.CreateVendor.Input.Path,
+        headers: Operations.CreateVendor.Input.Headers = .init(),
+        body: Operations.CreateVendor.Input.Body
+    ) async throws -> Operations.CreateVendor.Output {
+        try await createVendor(Operations.CreateVendor.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get vendor
+    ///
+    /// Retrieves a vendor by ID.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/vendors/{vendorId}`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/get(GetVendor)`.
+    public func getVendor(
+        path: Operations.GetVendor.Input.Path,
+        headers: Operations.GetVendor.Input.Headers = .init()
+    ) async throws -> Operations.GetVendor.Output {
+        try await getVendor(Operations.GetVendor.Input(
             path: path,
             headers: headers
         ))
     }
-    /// Delete draft transaction
+    /// Update vendor
     ///
-    /// Deletes a draft transaction. Only draft transactions can be deleted.
+    /// Updates an existing vendor with partial update semantics.
     ///
-    /// - Remark: HTTP `DELETE /companies/{companyId}/transactions/{id}`.
-    /// - Remark: Generated from `#/paths//companies/{companyId}/transactions/{id}/delete(DeleteDraftTransaction)`.
-    public func deleteDraftTransaction(
-        path: Operations.DeleteDraftTransaction.Input.Path,
-        headers: Operations.DeleteDraftTransaction.Input.Headers = .init()
-    ) async throws -> Operations.DeleteDraftTransaction.Output {
-        try await deleteDraftTransaction(Operations.DeleteDraftTransaction.Input(
+    /// - Remark: HTTP `PUT /companies/{companyId}/vendors/{vendorId}`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/put(UpdateVendor)`.
+    public func updateVendor(
+        path: Operations.UpdateVendor.Input.Path,
+        headers: Operations.UpdateVendor.Input.Headers = .init(),
+        body: Operations.UpdateVendor.Input.Body
+    ) async throws -> Operations.UpdateVendor.Output {
+        try await updateVendor(Operations.UpdateVendor.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Deactivate vendor
+    ///
+    /// Deactivates a vendor. Idempotent - returns success if already inactive.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/{vendorId}/deactivate`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/deactivate/post(DeactivateVendor)`.
+    public func deactivateVendor(
+        path: Operations.DeactivateVendor.Input.Path,
+        headers: Operations.DeactivateVendor.Input.Headers = .init()
+    ) async throws -> Operations.DeactivateVendor.Output {
+        try await deactivateVendor(Operations.DeactivateVendor.Input(
             path: path,
             headers: headers
         ))
     }
-    /// Delete transaction metadata
+    /// Place vendor on hold
     ///
-    /// Deletes a mutable metadata item from a transaction (for single-instance types like Tag)
+    /// Places a vendor on hold with a reason.
     ///
-    /// - Remark: HTTP `DELETE /companies/{companyId}/transactions/{id}/metadata/{metaType}`.
-    /// - Remark: Generated from `#/paths//companies/{companyId}/transactions/{id}/metadata/{metaType}/delete(DeleteMetadata)`.
-    public func deleteMetadata(
-        path: Operations.DeleteMetadata.Input.Path,
-        headers: Operations.DeleteMetadata.Input.Headers = .init()
-    ) async throws -> Operations.DeleteMetadata.Output {
-        try await deleteMetadata(Operations.DeleteMetadata.Input(
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/{vendorId}/hold`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/hold/post(PlaceVendorOnHold)`.
+    public func placeVendorOnHold(
+        path: Operations.PlaceVendorOnHold.Input.Path,
+        headers: Operations.PlaceVendorOnHold.Input.Headers = .init(),
+        body: Operations.PlaceVendorOnHold.Input.Body
+    ) async throws -> Operations.PlaceVendorOnHold.Output {
+        try await placeVendorOnHold(Operations.PlaceVendorOnHold.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Reactivate vendor
+    ///
+    /// Reactivates a previously deactivated vendor. Idempotent - returns success if already active.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/{vendorId}/reactivate`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/reactivate/post(ReactivateVendor)`.
+    public func reactivateVendor(
+        path: Operations.ReactivateVendor.Input.Path,
+        headers: Operations.ReactivateVendor.Input.Headers = .init()
+    ) async throws -> Operations.ReactivateVendor.Output {
+        try await reactivateVendor(Operations.ReactivateVendor.Input(
             path: path,
             headers: headers
         ))
     }
-    /// Delete transaction metadata with ID
+    /// List contractors
     ///
-    /// Deletes a mutable metadata item from a transaction by type and ID
+    /// Returns a paginated list of contractors for the requesting company.
     ///
-    /// - Remark: HTTP `DELETE /companies/{companyId}/transactions/{id}/metadata/{metaType}/{metaId}`.
-    /// - Remark: Generated from `#/paths//companies/{companyId}/transactions/{id}/metadata/{metaType}/{metaId}/delete(DeleteMetadataWithId)`.
-    public func deleteMetadataWithId(
-        path: Operations.DeleteMetadataWithId.Input.Path,
-        headers: Operations.DeleteMetadataWithId.Input.Headers = .init()
-    ) async throws -> Operations.DeleteMetadataWithId.Output {
-        try await deleteMetadataWithId(Operations.DeleteMetadataWithId.Input(
+    /// - Remark: HTTP `GET /contractors`.
+    /// - Remark: Generated from `#/paths//contractors/get(EmployeesListContractors)`.
+    public func employeesListContractors(
+        query: Operations.EmployeesListContractors.Input.Query = .init(),
+        headers: Operations.EmployeesListContractors.Input.Headers = .init()
+    ) async throws -> Operations.EmployeesListContractors.Output {
+        try await employeesListContractors(Operations.EmployeesListContractors.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create contractor
+    ///
+    /// Creates a new contractor record scoped to the requesting tenant and company.
+    ///
+    /// - Remark: HTTP `POST /contractors`.
+    /// - Remark: Generated from `#/paths//contractors/post(EmployeesCreateContractor)`.
+    public func employeesCreateContractor(
+        query: Operations.EmployeesCreateContractor.Input.Query = .init(),
+        headers: Operations.EmployeesCreateContractor.Input.Headers = .init(),
+        body: Operations.EmployeesCreateContractor.Input.Body
+    ) async throws -> Operations.EmployeesCreateContractor.Output {
+        try await employeesCreateContractor(Operations.EmployeesCreateContractor.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get contractor
+    ///
+    /// Retrieves a single contractor by its unique identifier.
+    ///
+    /// - Remark: HTTP `GET /contractors/{id}`.
+    /// - Remark: Generated from `#/paths//contractors/{id}/get(EmployeesGetContractor)`.
+    public func employeesGetContractor(
+        path: Operations.EmployeesGetContractor.Input.Path,
+        query: Operations.EmployeesGetContractor.Input.Query = .init(),
+        headers: Operations.EmployeesGetContractor.Input.Headers = .init()
+    ) async throws -> Operations.EmployeesGetContractor.Output {
+        try await employeesGetContractor(Operations.EmployeesGetContractor.Input(
             path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Update contractor
+    ///
+    /// Applies partial updates to an existing contractor record.
+    ///
+    /// - Remark: HTTP `PATCH /contractors/{id}`.
+    /// - Remark: Generated from `#/paths//contractors/{id}/patch(EmployeesUpdateContractor)`.
+    public func employeesUpdateContractor(
+        path: Operations.EmployeesUpdateContractor.Input.Path,
+        query: Operations.EmployeesUpdateContractor.Input.Query = .init(),
+        headers: Operations.EmployeesUpdateContractor.Input.Headers = .init()
+    ) async throws -> Operations.EmployeesUpdateContractor.Output {
+        try await employeesUpdateContractor(Operations.EmployeesUpdateContractor.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Delete contractor
+    ///
+    /// Soft-deletes a contractor record, preserving it for legal compliance.
+    ///
+    /// - Remark: HTTP `DELETE /contractors/{id}`.
+    /// - Remark: Generated from `#/paths//contractors/{id}/delete(EmployeesDeleteContractor)`.
+    public func employeesDeleteContractor(
+        path: Operations.EmployeesDeleteContractor.Input.Path,
+        query: Operations.EmployeesDeleteContractor.Input.Query = .init(),
+        headers: Operations.EmployeesDeleteContractor.Input.Headers = .init()
+    ) async throws -> Operations.EmployeesDeleteContractor.Output {
+        try await employeesDeleteContractor(Operations.EmployeesDeleteContractor.Input(
+            path: path,
+            query: query,
             headers: headers
         ))
     }
@@ -2626,6 +3216,138 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// List customers with pagination and filtering
+    ///
+    /// - Remark: HTTP `GET /customers`.
+    /// - Remark: Generated from `#/paths//customers/get(ListCustomers)`.
+    public func listCustomers(query: Operations.ListCustomers.Input.Query = .init()) async throws -> Operations.ListCustomers.Output {
+        try await listCustomers(Operations.ListCustomers.Input(query: query))
+    }
+    /// Create a new customer
+    ///
+    /// - Remark: HTTP `POST /customers`.
+    /// - Remark: Generated from `#/paths//customers/post(CreateCustomer)`.
+    public func createCustomer(body: Operations.CreateCustomer.Input.Body) async throws -> Operations.CreateCustomer.Output {
+        try await createCustomer(Operations.CreateCustomer.Input(body: body))
+    }
+    /// Get a customer by ID
+    ///
+    /// - Remark: HTTP `GET /customers/{customerId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/get(GetCustomer)`.
+    public func getCustomer(
+        path: Operations.GetCustomer.Input.Path,
+        query: Operations.GetCustomer.Input.Query = .init()
+    ) async throws -> Operations.GetCustomer.Output {
+        try await getCustomer(Operations.GetCustomer.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// Update a customer
+    ///
+    /// - Remark: HTTP `PATCH /customers/{customerId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/patch(UpdateCustomer)`.
+    public func updateCustomer(path: Operations.UpdateCustomer.Input.Path) async throws -> Operations.UpdateCustomer.Output {
+        try await updateCustomer(Operations.UpdateCustomer.Input(path: path))
+    }
+    /// List child customers of a parent customer
+    ///
+    /// - Remark: HTTP `GET /customers/{customerId}/children`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/children/get(ListChildCustomers)`.
+    public func listChildCustomers(
+        path: Operations.ListChildCustomers.Input.Path,
+        query: Operations.ListChildCustomers.Input.Query = .init()
+    ) async throws -> Operations.ListChildCustomers.Output {
+        try await listChildCustomers(Operations.ListChildCustomers.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// List all contacts for a customer
+    ///
+    /// - Remark: HTTP `GET /customers/{customerId}/contacts`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/get(ListContacts)`.
+    public func listContacts(
+        path: Operations.ListContacts.Input.Path,
+        query: Operations.ListContacts.Input.Query = .init()
+    ) async throws -> Operations.ListContacts.Output {
+        try await listContacts(Operations.ListContacts.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// Create a new contact for a customer
+    ///
+    /// - Remark: HTTP `POST /customers/{customerId}/contacts`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/post(CreateCustomerContact)`.
+    public func createCustomerContact(
+        path: Operations.CreateCustomerContact.Input.Path,
+        body: Operations.CreateCustomerContact.Input.Body
+    ) async throws -> Operations.CreateCustomerContact.Output {
+        try await createCustomerContact(Operations.CreateCustomerContact.Input(
+            path: path,
+            body: body
+        ))
+    }
+    /// Get a contact by ID
+    ///
+    /// - Remark: HTTP `GET /customers/{customerId}/contacts/{contactId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/get(GetContact)`.
+    public func getContact(
+        path: Operations.GetContact.Input.Path,
+        query: Operations.GetContact.Input.Query = .init()
+    ) async throws -> Operations.GetContact.Output {
+        try await getContact(Operations.GetContact.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// Update a contact
+    ///
+    /// - Remark: HTTP `PATCH /customers/{customerId}/contacts/{contactId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/patch(UpdateCustomerContact)`.
+    public func updateCustomerContact(path: Operations.UpdateCustomerContact.Input.Path) async throws -> Operations.UpdateCustomerContact.Output {
+        try await updateCustomerContact(Operations.UpdateCustomerContact.Input(path: path))
+    }
+    /// Delete a contact
+    ///
+    /// - Remark: HTTP `DELETE /customers/{customerId}/contacts/{contactId}`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/delete(DeleteCustomerContact)`.
+    public func deleteCustomerContact(
+        path: Operations.DeleteCustomerContact.Input.Path,
+        query: Operations.DeleteCustomerContact.Input.Query = .init()
+    ) async throws -> Operations.DeleteCustomerContact.Output {
+        try await deleteCustomerContact(Operations.DeleteCustomerContact.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// Deactivate a customer
+    ///
+    /// - Remark: HTTP `POST /customers/{customerId}/deactivate`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/deactivate/post(DeactivateCustomer)`.
+    public func deactivateCustomer(
+        path: Operations.DeactivateCustomer.Input.Path,
+        query: Operations.DeactivateCustomer.Input.Query = .init()
+    ) async throws -> Operations.DeactivateCustomer.Output {
+        try await deactivateCustomer(Operations.DeactivateCustomer.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// Reactivate a customer
+    ///
+    /// - Remark: HTTP `POST /customers/{customerId}/reactivate`.
+    /// - Remark: Generated from `#/paths//customers/{customerId}/reactivate/post(ReactivateCustomer)`.
+    public func reactivateCustomer(
+        path: Operations.ReactivateCustomer.Input.Path,
+        query: Operations.ReactivateCustomer.Input.Query = .init()
+    ) async throws -> Operations.ReactivateCustomer.Output {
+        try await reactivateCustomer(Operations.ReactivateCustomer.Input(
+            path: path,
+            query: query
         ))
     }
     /// List deposits
@@ -2741,6 +3463,23 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// Get document chain
+    ///
+    /// Retrieves all documents in the conversion chain for a given document.
+    ///
+    /// - Remark: HTTP `GET /documents/{type}/{id}/chain`.
+    /// - Remark: Generated from `#/paths//documents/{type}/{id}/chain/get(GetDocumentChain)`.
+    public func getDocumentChain(
+        path: Operations.GetDocumentChain.Input.Path,
+        query: Operations.GetDocumentChain.Input.Query = .init(),
+        headers: Operations.GetDocumentChain.Input.Headers = .init()
+    ) async throws -> Operations.GetDocumentChain.Output {
+        try await getDocumentChain(Operations.GetDocumentChain.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
     /// Get document audit history
     ///
     /// Retrieves the audit history for a document, showing all changes made over time.
@@ -2756,6 +3495,218 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// List employees
+    ///
+    /// Returns a paginated list of employees for the authenticated user's company, ordered by last name then first name.
+    ///
+    /// - Remark: HTTP `GET /employees`.
+    /// - Remark: Generated from `#/paths//employees/get(EmployeesListEmployees)`.
+    public func employeesListEmployees(
+        query: Operations.EmployeesListEmployees.Input.Query = .init(),
+        headers: Operations.EmployeesListEmployees.Input.Headers = .init()
+    ) async throws -> Operations.EmployeesListEmployees.Output {
+        try await employeesListEmployees(Operations.EmployeesListEmployees.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create employee
+    ///
+    /// Creates a new employee record scoped to the authenticated user's tenant and company.
+    ///
+    /// - Remark: HTTP `POST /employees`.
+    /// - Remark: Generated from `#/paths//employees/post(EmployeesCreateEmployee)`.
+    public func employeesCreateEmployee(
+        query: Operations.EmployeesCreateEmployee.Input.Query = .init(),
+        headers: Operations.EmployeesCreateEmployee.Input.Headers = .init(),
+        body: Operations.EmployeesCreateEmployee.Input.Body
+    ) async throws -> Operations.EmployeesCreateEmployee.Output {
+        try await employeesCreateEmployee(Operations.EmployeesCreateEmployee.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get employee
+    ///
+    /// Retrieves a single employee by ID, including current pay rate, active deductions, and active garnishments.
+    ///
+    /// - Remark: HTTP `GET /employees/{id}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/get(EmployeesGetEmployee)`.
+    public func employeesGetEmployee(
+        path: Operations.EmployeesGetEmployee.Input.Path,
+        query: Operations.EmployeesGetEmployee.Input.Query = .init(),
+        headers: Operations.EmployeesGetEmployee.Input.Headers = .init()
+    ) async throws -> Operations.EmployeesGetEmployee.Output {
+        try await employeesGetEmployee(Operations.EmployeesGetEmployee.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Update employee
+    ///
+    /// Applies partial updates to an existing employee record. Only provided fields are modified.
+    ///
+    /// - Remark: HTTP `PATCH /employees/{id}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/patch(EmployeesUpdateEmployee)`.
+    public func employeesUpdateEmployee(
+        path: Operations.EmployeesUpdateEmployee.Input.Path,
+        query: Operations.EmployeesUpdateEmployee.Input.Query = .init(),
+        headers: Operations.EmployeesUpdateEmployee.Input.Headers = .init()
+    ) async throws -> Operations.EmployeesUpdateEmployee.Output {
+        try await employeesUpdateEmployee(Operations.EmployeesUpdateEmployee.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Delete employee
+    ///
+    /// Soft-deletes an employee record, preserving data for legal compliance.
+    ///
+    /// - Remark: HTTP `DELETE /employees/{id}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/delete(EmployeesDeleteEmployee)`.
+    public func employeesDeleteEmployee(
+        path: Operations.EmployeesDeleteEmployee.Input.Path,
+        query: Operations.EmployeesDeleteEmployee.Input.Query = .init(),
+        headers: Operations.EmployeesDeleteEmployee.Input.Headers = .init()
+    ) async throws -> Operations.EmployeesDeleteEmployee.Output {
+        try await employeesDeleteEmployee(Operations.EmployeesDeleteEmployee.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// GET EmployeesListActiveDeductions
+    ///
+    /// - Remark: HTTP `GET /employees/{id}/deductions`.
+    /// - Remark: Generated from `#/paths//employees/{id}/deductions/get(EmployeesListActiveDeductions)`.
+    public func employeesListActiveDeductions(
+        path: Operations.EmployeesListActiveDeductions.Input.Path,
+        query: Operations.EmployeesListActiveDeductions.Input.Query = .init()
+    ) async throws -> Operations.EmployeesListActiveDeductions.Output {
+        try await employeesListActiveDeductions(Operations.EmployeesListActiveDeductions.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// POST EmployeesAddDeduction
+    ///
+    /// - Remark: HTTP `POST /employees/{id}/deductions`.
+    /// - Remark: Generated from `#/paths//employees/{id}/deductions/post(EmployeesAddDeduction)`.
+    public func employeesAddDeduction(
+        path: Operations.EmployeesAddDeduction.Input.Path,
+        query: Operations.EmployeesAddDeduction.Input.Query = .init(),
+        body: Operations.EmployeesAddDeduction.Input.Body
+    ) async throws -> Operations.EmployeesAddDeduction.Output {
+        try await employeesAddDeduction(Operations.EmployeesAddDeduction.Input(
+            path: path,
+            query: query,
+            body: body
+        ))
+    }
+    /// PATCH EmployeesUpdateDeduction
+    ///
+    /// - Remark: HTTP `PATCH /employees/{id}/deductions/{deductionId}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/deductions/{deductionId}/patch(EmployeesUpdateDeduction)`.
+    public func employeesUpdateDeduction(
+        path: Operations.EmployeesUpdateDeduction.Input.Path,
+        query: Operations.EmployeesUpdateDeduction.Input.Query = .init()
+    ) async throws -> Operations.EmployeesUpdateDeduction.Output {
+        try await employeesUpdateDeduction(Operations.EmployeesUpdateDeduction.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// GET EmployeesListActiveGarnishments
+    ///
+    /// - Remark: HTTP `GET /employees/{id}/garnishments`.
+    /// - Remark: Generated from `#/paths//employees/{id}/garnishments/get(EmployeesListActiveGarnishments)`.
+    public func employeesListActiveGarnishments(
+        path: Operations.EmployeesListActiveGarnishments.Input.Path,
+        query: Operations.EmployeesListActiveGarnishments.Input.Query = .init()
+    ) async throws -> Operations.EmployeesListActiveGarnishments.Output {
+        try await employeesListActiveGarnishments(Operations.EmployeesListActiveGarnishments.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// POST EmployeesAddGarnishment
+    ///
+    /// - Remark: HTTP `POST /employees/{id}/garnishments`.
+    /// - Remark: Generated from `#/paths//employees/{id}/garnishments/post(EmployeesAddGarnishment)`.
+    public func employeesAddGarnishment(
+        path: Operations.EmployeesAddGarnishment.Input.Path,
+        query: Operations.EmployeesAddGarnishment.Input.Query = .init(),
+        body: Operations.EmployeesAddGarnishment.Input.Body
+    ) async throws -> Operations.EmployeesAddGarnishment.Output {
+        try await employeesAddGarnishment(Operations.EmployeesAddGarnishment.Input(
+            path: path,
+            query: query,
+            body: body
+        ))
+    }
+    /// PATCH EmployeesUpdateGarnishment
+    ///
+    /// - Remark: HTTP `PATCH /employees/{id}/garnishments/{garnishmentId}`.
+    /// - Remark: Generated from `#/paths//employees/{id}/garnishments/{garnishmentId}/patch(EmployeesUpdateGarnishment)`.
+    public func employeesUpdateGarnishment(
+        path: Operations.EmployeesUpdateGarnishment.Input.Path,
+        query: Operations.EmployeesUpdateGarnishment.Input.Query = .init()
+    ) async throws -> Operations.EmployeesUpdateGarnishment.Output {
+        try await employeesUpdateGarnishment(Operations.EmployeesUpdateGarnishment.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// Link employee to tenant user
+    ///
+    /// Associates an employee record with a tenant user account, enabling platform access with appropriate permissions.
+    ///
+    /// - Remark: HTTP `POST /employees/{id}/link`.
+    /// - Remark: Generated from `#/paths//employees/{id}/link/post(EmployeesLinkToTenantUser)`.
+    public func employeesLinkToTenantUser(
+        path: Operations.EmployeesLinkToTenantUser.Input.Path,
+        query: Operations.EmployeesLinkToTenantUser.Input.Query = .init(),
+        headers: Operations.EmployeesLinkToTenantUser.Input.Headers = .init(),
+        body: Operations.EmployeesLinkToTenantUser.Input.Body
+    ) async throws -> Operations.EmployeesLinkToTenantUser.Output {
+        try await employeesLinkToTenantUser(Operations.EmployeesLinkToTenantUser.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// GET EmployeesListPayRateHistory
+    ///
+    /// - Remark: HTTP `GET /employees/{id}/pay-rates`.
+    /// - Remark: Generated from `#/paths//employees/{id}/pay-rates/get(EmployeesListPayRateHistory)`.
+    public func employeesListPayRateHistory(
+        path: Operations.EmployeesListPayRateHistory.Input.Path,
+        query: Operations.EmployeesListPayRateHistory.Input.Query = .init()
+    ) async throws -> Operations.EmployeesListPayRateHistory.Output {
+        try await employeesListPayRateHistory(Operations.EmployeesListPayRateHistory.Input(
+            path: path,
+            query: query
+        ))
+    }
+    /// POST EmployeesAddPayRate
+    ///
+    /// - Remark: HTTP `POST /employees/{id}/pay-rates`.
+    /// - Remark: Generated from `#/paths//employees/{id}/pay-rates/post(EmployeesAddPayRate)`.
+    public func employeesAddPayRate(
+        path: Operations.EmployeesAddPayRate.Input.Path,
+        query: Operations.EmployeesAddPayRate.Input.Query = .init(),
+        body: Operations.EmployeesAddPayRate.Input.Body
+    ) async throws -> Operations.EmployeesAddPayRate.Output {
+        try await employeesAddPayRate(Operations.EmployeesAddPayRate.Input(
+            path: path,
+            query: query,
+            body: body
         ))
     }
     /// List estimates
@@ -2890,55 +3841,6 @@ extension APIProtocol {
             query: query,
             headers: headers,
             body: body
-        ))
-    }
-    /// List executions
-    ///
-    /// Lists workflow executions with optional filtering by workflow and status.
-    ///
-    /// - Remark: HTTP `GET /executions`.
-    /// - Remark: Generated from `#/paths//executions/get(ListExecutions)`.
-    public func listExecutions(
-        query: Operations.ListExecutions.Input.Query = .init(),
-        headers: Operations.ListExecutions.Input.Headers = .init()
-    ) async throws -> Operations.ListExecutions.Output {
-        try await listExecutions(Operations.ListExecutions.Input(
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Get execution
-    ///
-    /// Retrieves a workflow execution by its unique identifier including step results.
-    ///
-    /// - Remark: HTTP `GET /executions/{executionId}`.
-    /// - Remark: Generated from `#/paths//executions/{executionId}/get(GetExecution)`.
-    public func getExecution(
-        path: Operations.GetExecution.Input.Path,
-        query: Operations.GetExecution.Input.Query = .init(),
-        headers: Operations.GetExecution.Input.Headers = .init()
-    ) async throws -> Operations.GetExecution.Output {
-        try await getExecution(Operations.GetExecution.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Cancel execution
-    ///
-    /// Cancels a running workflow execution. Only running executions can be cancelled.
-    ///
-    /// - Remark: HTTP `POST /executions/{executionId}/cancel`.
-    /// - Remark: Generated from `#/paths//executions/{executionId}/cancel/post(CancelExecution)`.
-    public func cancelExecution(
-        path: Operations.CancelExecution.Input.Path,
-        query: Operations.CancelExecution.Input.Query = .init(),
-        headers: Operations.CancelExecution.Input.Headers = .init()
-    ) async throws -> Operations.CancelExecution.Output {
-        try await cancelExecution(Operations.CancelExecution.Input(
-            path: path,
-            query: query,
-            headers: headers
         ))
     }
     /// List expenses
@@ -3316,62 +4218,70 @@ extension APIProtocol {
     }
     /// Create ledger
     ///
-    /// Creates a new ledger in the chart of accounts
+    /// Creates a new ledger in the chart of accounts. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /ledgers`.
     /// - Remark: Generated from `#/paths//ledgers/post(CreateLedger)`.
     public func createLedger(
+        query: Operations.CreateLedger.Input.Query,
         headers: Operations.CreateLedger.Input.Headers = .init(),
         body: Operations.CreateLedger.Input.Body
     ) async throws -> Operations.CreateLedger.Output {
         try await createLedger(Operations.CreateLedger.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Get ledger balance
     ///
-    /// Retrieves the balance of a ledger at a specific point in time
+    /// Retrieves the balance of a ledger at a specific point in time. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /ledgers/balance`.
     /// - Remark: Generated from `#/paths//ledgers/balance/post(GetLedgerBalance)`.
     public func getLedgerBalance(
+        query: Operations.GetLedgerBalance.Input.Query,
         headers: Operations.GetLedgerBalance.Input.Headers = .init(),
         body: Operations.GetLedgerBalance.Input.Body
     ) async throws -> Operations.GetLedgerBalance.Output {
         try await getLedgerBalance(Operations.GetLedgerBalance.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// List ledgers
     ///
-    /// Retrieves a paginated list of ledgers for the company
+    /// Retrieves a paginated list of ledgers for the company. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /ledgers/query`.
     /// - Remark: Generated from `#/paths//ledgers/query/post(LedgerList)`.
     public func ledgerList(
+        query: Operations.LedgerList.Input.Query,
         headers: Operations.LedgerList.Input.Headers = .init(),
         body: Operations.LedgerList.Input.Body
     ) async throws -> Operations.LedgerList.Output {
         try await ledgerList(Operations.LedgerList.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Update ledger
     ///
-    /// Updates an existing ledger's properties
+    /// Updates an existing ledger's properties. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `PUT /ledgers/{id}`.
     /// - Remark: Generated from `#/paths//ledgers/{id}/put(UpdateLedger)`.
     public func updateLedger(
         path: Operations.UpdateLedger.Input.Path,
+        query: Operations.UpdateLedger.Input.Query,
         headers: Operations.UpdateLedger.Input.Headers = .init(),
         body: Operations.UpdateLedger.Input.Body
     ) async throws -> Operations.UpdateLedger.Output {
         try await updateLedger(Operations.UpdateLedger.Input(
             path: path,
+            query: query,
             headers: headers,
             body: body
         ))
@@ -3897,6 +4807,28 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// GET GetTagsForResource
+    ///
+    /// - Remark: HTTP `GET /resources/{resourceRef}/tags`.
+    /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)`.
+    public func getTagsForResource(path: Operations.GetTagsForResource.Input.Path) async throws -> Operations.GetTagsForResource.Output {
+        try await getTagsForResource(Operations.GetTagsForResource.Input(path: path))
+    }
+    /// List attachments
+    ///
+    /// Lists all attachments for a specific resource with optional filtering.
+    ///
+    /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/attachments`.
+    /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)`.
+    public func listAttachments(
+        path: Operations.ListAttachments.Input.Path,
+        query: Operations.ListAttachments.Input.Query = .init()
+    ) async throws -> Operations.ListAttachments.Output {
+        try await listAttachments(Operations.ListAttachments.Input(
+            path: path,
+            query: query
+        ))
+    }
     /// List roles
     ///
     /// Lists all roles (system and custom) for the tenant.
@@ -4407,6 +5339,100 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// GET ListTags
+    ///
+    /// - Remark: HTTP `GET /tags`.
+    /// - Remark: Generated from `#/paths//tags/get(ListTags)`.
+    public func listTags(query: Operations.ListTags.Input.Query = .init()) async throws -> Operations.ListTags.Output {
+        try await listTags(Operations.ListTags.Input(query: query))
+    }
+    /// POST CreateTag
+    ///
+    /// - Remark: HTTP `POST /tags`.
+    /// - Remark: Generated from `#/paths//tags/post(CreateTag)`.
+    public func createTag(body: Operations.CreateTag.Input.Body) async throws -> Operations.CreateTag.Output {
+        try await createTag(Operations.CreateTag.Input(body: body))
+    }
+    /// POST BulkAttachTags
+    ///
+    /// - Remark: HTTP `POST /tags/bulk-attach`.
+    /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)`.
+    public func bulkAttachTags(body: Operations.BulkAttachTags.Input.Body) async throws -> Operations.BulkAttachTags.Output {
+        try await bulkAttachTags(Operations.BulkAttachTags.Input(body: body))
+    }
+    /// POST BulkDetachTags
+    ///
+    /// - Remark: HTTP `POST /tags/bulk-detach`.
+    /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)`.
+    public func bulkDetachTags(body: Operations.BulkDetachTags.Input.Body) async throws -> Operations.BulkDetachTags.Output {
+        try await bulkDetachTags(Operations.BulkDetachTags.Input(body: body))
+    }
+    /// GET GetTag
+    ///
+    /// - Remark: HTTP `GET /tags/{tagId}`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/get(GetTag)`.
+    public func getTag(path: Operations.GetTag.Input.Path) async throws -> Operations.GetTag.Output {
+        try await getTag(Operations.GetTag.Input(path: path))
+    }
+    /// PUT UpdateTag
+    ///
+    /// - Remark: HTTP `PUT /tags/{tagId}`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)`.
+    public func updateTag(
+        path: Operations.UpdateTag.Input.Path,
+        body: Operations.UpdateTag.Input.Body
+    ) async throws -> Operations.UpdateTag.Output {
+        try await updateTag(Operations.UpdateTag.Input(
+            path: path,
+            body: body
+        ))
+    }
+    /// DELETE DeleteTag
+    ///
+    /// - Remark: HTTP `DELETE /tags/{tagId}`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/delete(DeleteTag)`.
+    public func deleteTag(path: Operations.DeleteTag.Input.Path) async throws -> Operations.DeleteTag.Output {
+        try await deleteTag(Operations.DeleteTag.Input(path: path))
+    }
+    /// POST AttachTag
+    ///
+    /// - Remark: HTTP `POST /tags/{tagId}/attach`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)`.
+    public func attachTag(
+        path: Operations.AttachTag.Input.Path,
+        body: Operations.AttachTag.Input.Body
+    ) async throws -> Operations.AttachTag.Output {
+        try await attachTag(Operations.AttachTag.Input(
+            path: path,
+            body: body
+        ))
+    }
+    /// POST DetachTag
+    ///
+    /// - Remark: HTTP `POST /tags/{tagId}/detach`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)`.
+    public func detachTag(
+        path: Operations.DetachTag.Input.Path,
+        body: Operations.DetachTag.Input.Body
+    ) async throws -> Operations.DetachTag.Output {
+        try await detachTag(Operations.DetachTag.Input(
+            path: path,
+            body: body
+        ))
+    }
+    /// GET GetResourcesForTag
+    ///
+    /// - Remark: HTTP `GET /tags/{tagId}/resources`.
+    /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)`.
+    public func getResourcesForTag(
+        path: Operations.GetResourcesForTag.Input.Path,
+        query: Operations.GetResourcesForTag.Input.Query = .init()
+    ) async throws -> Operations.GetResourcesForTag.Output {
+        try await getResourcesForTag(Operations.GetResourcesForTag.Input(
+            path: path,
+            query: query
+        ))
+    }
     /// Get current tenant
     ///
     /// Retrieves the tenant for the authenticated user.
@@ -4470,120 +5496,285 @@ extension APIProtocol {
     public func tenantsCancelDeletion(headers: Operations.TenantsCancelDeletion.Input.Headers = .init()) async throws -> Operations.TenantsCancelDeletion.Output {
         try await tenantsCancelDeletion(Operations.TenantsCancelDeletion.Input(headers: headers))
     }
+    /// List time entries of a company
+    ///
+    /// Returns a page of the time entries of the company, newest first.
+    ///
+    /// - Remark: HTTP `GET /time-entries`.
+    /// - Remark: Generated from `#/paths//time-entries/get(ListTimeEntriesByCompany)`.
+    public func listTimeEntriesByCompany(
+        query: Operations.ListTimeEntriesByCompany.Input.Query,
+        headers: Operations.ListTimeEntriesByCompany.Input.Headers = .init()
+    ) async throws -> Operations.ListTimeEntriesByCompany.Output {
+        try await listTimeEntriesByCompany(Operations.ListTimeEntriesByCompany.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create time entry
+    ///
+    /// Creates a time entry for an employee or a contractor of the company given in the companyId query parameter.
+    ///
+    /// - Remark: HTTP `POST /time-entries`.
+    /// - Remark: Generated from `#/paths//time-entries/post(CreateTimeEntry)`.
+    public func createTimeEntry(
+        query: Operations.CreateTimeEntry.Input.Query,
+        headers: Operations.CreateTimeEntry.Input.Headers = .init(),
+        body: Operations.CreateTimeEntry.Input.Body
+    ) async throws -> Operations.CreateTimeEntry.Output {
+        try await createTimeEntry(Operations.CreateTimeEntry.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List time entries of a project
+    ///
+    /// Returns a page of the time entries booked on one project of the company, newest first.
+    ///
+    /// - Remark: HTTP `GET /time-entries/by-project/{projectId}`.
+    /// - Remark: Generated from `#/paths//time-entries/by-project/{projectId}/get(ListTimeEntriesByProject)`.
+    public func listTimeEntriesByProject(
+        path: Operations.ListTimeEntriesByProject.Input.Path,
+        query: Operations.ListTimeEntriesByProject.Input.Query,
+        headers: Operations.ListTimeEntriesByProject.Input.Headers = .init()
+    ) async throws -> Operations.ListTimeEntriesByProject.Output {
+        try await listTimeEntriesByProject(Operations.ListTimeEntriesByProject.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List time entries of a worker
+    ///
+    /// Returns a page of the time entries of one employee or one contractor of the company, newest first.
+    ///
+    /// - Remark: HTTP `GET /time-entries/by-worker`.
+    /// - Remark: Generated from `#/paths//time-entries/by-worker/get(ListTimeEntriesByWorker)`.
+    public func listTimeEntriesByWorker(
+        query: Operations.ListTimeEntriesByWorker.Input.Query,
+        headers: Operations.ListTimeEntriesByWorker.Input.Headers = .init()
+    ) async throws -> Operations.ListTimeEntriesByWorker.Output {
+        try await listTimeEntriesByWorker(Operations.ListTimeEntriesByWorker.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Get time entry
+    ///
+    /// Returns one time entry of the company given in the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /time-entries/{timeEntryId}`.
+    /// - Remark: Generated from `#/paths//time-entries/{timeEntryId}/get(GetTimeEntry)`.
+    public func getTimeEntry(
+        path: Operations.GetTimeEntry.Input.Path,
+        query: Operations.GetTimeEntry.Input.Query,
+        headers: Operations.GetTimeEntry.Input.Headers = .init()
+    ) async throws -> Operations.GetTimeEntry.Output {
+        try await getTimeEntry(Operations.GetTimeEntry.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Update time entry
+    ///
+    /// Partially updates a time entry. Omitted fields stay unchanged, an explicit null clears an optional field.
+    ///
+    /// - Remark: HTTP `PUT /time-entries/{timeEntryId}`.
+    /// - Remark: Generated from `#/paths//time-entries/{timeEntryId}/put(UpdateTimeEntry)`.
+    public func updateTimeEntry(
+        path: Operations.UpdateTimeEntry.Input.Path,
+        query: Operations.UpdateTimeEntry.Input.Query,
+        headers: Operations.UpdateTimeEntry.Input.Headers = .init(),
+        body: Operations.UpdateTimeEntry.Input.Body
+    ) async throws -> Operations.UpdateTimeEntry.Output {
+        try await updateTimeEntry(Operations.UpdateTimeEntry.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete time entry
+    ///
+    /// Deletes a time entry of the company given in the companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /time-entries/{timeEntryId}`.
+    /// - Remark: Generated from `#/paths//time-entries/{timeEntryId}/delete(DeleteTimeEntry)`.
+    public func deleteTimeEntry(
+        path: Operations.DeleteTimeEntry.Input.Path,
+        query: Operations.DeleteTimeEntry.Input.Query,
+        headers: Operations.DeleteTimeEntry.Input.Headers = .init()
+    ) async throws -> Operations.DeleteTimeEntry.Output {
+        try await deleteTimeEntry(Operations.DeleteTimeEntry.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
     /// Create transaction
     ///
-    /// Creates a new transaction, optionally as a draft
+    /// Creates a new transaction, optionally as a draft. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions`.
     /// - Remark: Generated from `#/paths//transactions/post(CreateTransaction)`.
     public func createTransaction(
+        query: Operations.CreateTransaction.Input.Query,
         headers: Operations.CreateTransaction.Input.Headers = .init(),
         body: Operations.CreateTransaction.Input.Body
     ) async throws -> Operations.CreateTransaction.Output {
         try await createTransaction(Operations.CreateTransaction.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Update draft transaction
     ///
-    /// Updates an existing draft transaction's ledger entries
+    /// Updates an existing draft transaction's ledger entries. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `PUT /transactions`.
     /// - Remark: Generated from `#/paths//transactions/put(UpdateDraftTransaction)`.
     public func updateDraftTransaction(
+        query: Operations.UpdateDraftTransaction.Input.Query,
         headers: Operations.UpdateDraftTransaction.Input.Headers = .init(),
         body: Operations.UpdateDraftTransaction.Input.Body
     ) async throws -> Operations.UpdateDraftTransaction.Output {
         try await updateDraftTransaction(Operations.UpdateDraftTransaction.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Create batch reservation
     ///
-    /// Creates a batch reservation for high-volume transaction processing
+    /// Creates a batch reservation for high-volume transaction processing. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/batch`.
     /// - Remark: Generated from `#/paths//transactions/batch/post(CreateBatchReservation)`.
     public func createBatchReservation(
+        query: Operations.CreateBatchReservation.Input.Query,
         headers: Operations.CreateBatchReservation.Input.Headers = .init(),
         body: Operations.CreateBatchReservation.Input.Body
     ) async throws -> Operations.CreateBatchReservation.Output {
         try await createBatchReservation(Operations.CreateBatchReservation.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Commit draft transaction
     ///
-    /// Commits a draft transaction, making it permanent and updating ledger balances
+    /// Commits a draft transaction, making it permanent and updating ledger balances. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/commit`.
     /// - Remark: Generated from `#/paths//transactions/commit/post(CommitDraftTransaction)`.
     public func commitDraftTransaction(
+        query: Operations.CommitDraftTransaction.Input.Query,
         headers: Operations.CommitDraftTransaction.Input.Headers = .init(),
         body: Operations.CommitDraftTransaction.Input.Body
     ) async throws -> Operations.CommitDraftTransaction.Output {
         try await commitDraftTransaction(Operations.CommitDraftTransaction.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Create correction transaction
     ///
-    /// Creates a correction transaction that adjusts a previously committed transaction
+    /// Creates a correction transaction that adjusts a previously committed transaction. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/correct`.
     /// - Remark: Generated from `#/paths//transactions/correct/post(CreateCorrectionTransaction)`.
     public func createCorrectionTransaction(
+        query: Operations.CreateCorrectionTransaction.Input.Query,
         headers: Operations.CreateCorrectionTransaction.Input.Headers = .init(),
         body: Operations.CreateCorrectionTransaction.Input.Body
     ) async throws -> Operations.CreateCorrectionTransaction.Output {
         try await createCorrectionTransaction(Operations.CreateCorrectionTransaction.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Query transactions
     ///
-    /// Retrieves a paginated list of transactions for a ledger within a date range
+    /// Retrieves a paginated list of transactions for a ledger within a date range. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/query`.
     /// - Remark: Generated from `#/paths//transactions/query/post(QueryTransactions)`.
     public func queryTransactions(
+        query: Operations.QueryTransactions.Input.Query,
         headers: Operations.QueryTransactions.Input.Headers = .init(),
         body: Operations.QueryTransactions.Input.Body
     ) async throws -> Operations.QueryTransactions.Output {
         try await queryTransactions(Operations.QueryTransactions.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Create reversal transaction
     ///
-    /// Creates a reversal transaction that completely reverses a previously committed transaction
+    /// Creates a reversal transaction that completely reverses a previously committed transaction. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/reverse`.
     /// - Remark: Generated from `#/paths//transactions/reverse/post(CreateReversalTransaction)`.
     public func createReversalTransaction(
+        query: Operations.CreateReversalTransaction.Input.Query,
         headers: Operations.CreateReversalTransaction.Input.Headers = .init(),
         body: Operations.CreateReversalTransaction.Input.Body
     ) async throws -> Operations.CreateReversalTransaction.Output {
         try await createReversalTransaction(Operations.CreateReversalTransaction.Input(
+            query: query,
             headers: headers,
             body: body
         ))
     }
+    /// Get transaction
+    ///
+    /// Retrieves a single transaction by ID including lock status. The company is given by the required companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /transactions/{id}`.
+    /// - Remark: Generated from `#/paths//transactions/{id}/get(GetTransaction)`.
+    public func getTransaction(
+        path: Operations.GetTransaction.Input.Path,
+        query: Operations.GetTransaction.Input.Query,
+        headers: Operations.GetTransaction.Input.Headers = .init()
+    ) async throws -> Operations.GetTransaction.Output {
+        try await getTransaction(Operations.GetTransaction.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Delete draft transaction
+    ///
+    /// Deletes a draft transaction. Only draft transactions can be deleted. The company is given by the required companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /transactions/{id}`.
+    /// - Remark: Generated from `#/paths//transactions/{id}/delete(DeleteDraftTransaction)`.
+    public func deleteDraftTransaction(
+        path: Operations.DeleteDraftTransaction.Input.Path,
+        query: Operations.DeleteDraftTransaction.Input.Query,
+        headers: Operations.DeleteDraftTransaction.Input.Headers = .init()
+    ) async throws -> Operations.DeleteDraftTransaction.Output {
+        try await deleteDraftTransaction(Operations.DeleteDraftTransaction.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
     /// List transaction metadata
     ///
-    /// Lists all metadata items for a transaction, with optional type filter
+    /// Lists all metadata items for a transaction, with optional type filter. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `GET /transactions/{id}/metadata`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/get(GetMetadata)`.
     public func getMetadata(
         path: Operations.GetMetadata.Input.Path,
-        query: Operations.GetMetadata.Input.Query = .init(),
+        query: Operations.GetMetadata.Input.Query,
         headers: Operations.GetMetadata.Input.Headers = .init()
     ) async throws -> Operations.GetMetadata.Output {
         try await getMetadata(Operations.GetMetadata.Input(
@@ -4594,65 +5785,107 @@ extension APIProtocol {
     }
     /// Create transaction metadata
     ///
-    /// Creates a new metadata item on a transaction
+    /// Creates a new metadata item on a transaction. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `POST /transactions/{id}/metadata`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/post(CreateMetadata)`.
     public func createMetadata(
         path: Operations.CreateMetadata.Input.Path,
+        query: Operations.CreateMetadata.Input.Query,
         headers: Operations.CreateMetadata.Input.Headers = .init(),
         body: Operations.CreateMetadata.Input.Body
     ) async throws -> Operations.CreateMetadata.Output {
         try await createMetadata(Operations.CreateMetadata.Input(
             path: path,
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Update transaction metadata
     ///
-    /// Updates an existing mutable metadata item on a transaction
+    /// Updates an existing mutable metadata item on a transaction. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `PUT /transactions/{id}/metadata`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/put(UpdateMetadata)`.
     public func updateMetadata(
         path: Operations.UpdateMetadata.Input.Path,
+        query: Operations.UpdateMetadata.Input.Query,
         headers: Operations.UpdateMetadata.Input.Headers = .init(),
         body: Operations.UpdateMetadata.Input.Body
     ) async throws -> Operations.UpdateMetadata.Output {
         try await updateMetadata(Operations.UpdateMetadata.Input(
             path: path,
+            query: query,
             headers: headers,
             body: body
         ))
     }
     /// Get transaction metadata item
     ///
-    /// Gets a specific metadata item by type (for single-instance types like Tag)
+    /// Gets a specific metadata item by type (for single-instance types like Tag). The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `GET /transactions/{id}/metadata/{metaType}`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/{metaType}/get(GetMetadataItem)`.
     public func getMetadataItem(
         path: Operations.GetMetadataItem.Input.Path,
+        query: Operations.GetMetadataItem.Input.Query,
         headers: Operations.GetMetadataItem.Input.Headers = .init()
     ) async throws -> Operations.GetMetadataItem.Output {
         try await getMetadataItem(Operations.GetMetadataItem.Input(
             path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Delete transaction metadata
+    ///
+    /// Deletes a mutable metadata item from a transaction (for single-instance types like Tag). The company is given by the required companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /transactions/{id}/metadata/{metaType}`.
+    /// - Remark: Generated from `#/paths//transactions/{id}/metadata/{metaType}/delete(DeleteMetadata)`.
+    public func deleteMetadata(
+        path: Operations.DeleteMetadata.Input.Path,
+        query: Operations.DeleteMetadata.Input.Query,
+        headers: Operations.DeleteMetadata.Input.Headers = .init()
+    ) async throws -> Operations.DeleteMetadata.Output {
+        try await deleteMetadata(Operations.DeleteMetadata.Input(
+            path: path,
+            query: query,
             headers: headers
         ))
     }
     /// Get transaction metadata item with ID
     ///
-    /// Gets a specific metadata item by type and ID
+    /// Gets a specific metadata item by type and ID. The company is given by the required companyId query parameter.
     ///
     /// - Remark: HTTP `GET /transactions/{id}/metadata/{metaType}/{metaId}`.
     /// - Remark: Generated from `#/paths//transactions/{id}/metadata/{metaType}/{metaId}/get(GetMetadataItemWithId)`.
     public func getMetadataItemWithId(
         path: Operations.GetMetadataItemWithId.Input.Path,
+        query: Operations.GetMetadataItemWithId.Input.Query,
         headers: Operations.GetMetadataItemWithId.Input.Headers = .init()
     ) async throws -> Operations.GetMetadataItemWithId.Output {
         try await getMetadataItemWithId(Operations.GetMetadataItemWithId.Input(
             path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Delete transaction metadata with ID
+    ///
+    /// Deletes a mutable metadata item from a transaction by type and ID. The company is given by the required companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /transactions/{id}/metadata/{metaType}/{metaId}`.
+    /// - Remark: Generated from `#/paths//transactions/{id}/metadata/{metaType}/{metaId}/delete(DeleteMetadataWithId)`.
+    public func deleteMetadataWithId(
+        path: Operations.DeleteMetadataWithId.Input.Path,
+        query: Operations.DeleteMetadataWithId.Input.Query,
+        headers: Operations.DeleteMetadataWithId.Input.Headers = .init()
+    ) async throws -> Operations.DeleteMetadataWithId.Output {
+        try await deleteMetadataWithId(Operations.DeleteMetadataWithId.Input(
+            path: path,
+            query: query,
             headers: headers
         ))
     }
@@ -4929,6 +6162,269 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// List vehicles
+    ///
+    /// Returns a page of vehicles of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles`.
+    /// - Remark: Generated from `#/paths//vehicles/get(ListVehicles)`.
+    public func listVehicles(
+        query: Operations.ListVehicles.Input.Query,
+        headers: Operations.ListVehicles.Input.Headers = .init()
+    ) async throws -> Operations.ListVehicles.Output {
+        try await listVehicles(Operations.ListVehicles.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create vehicle
+    ///
+    /// Creates a vehicle in the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `POST /vehicles`.
+    /// - Remark: Generated from `#/paths//vehicles/post(CreateVehicle)`.
+    public func createVehicle(
+        query: Operations.CreateVehicle.Input.Query,
+        headers: Operations.CreateVehicle.Input.Headers = .init(),
+        body: Operations.CreateVehicle.Input.Body
+    ) async throws -> Operations.CreateVehicle.Output {
+        try await createVehicle(Operations.CreateVehicle.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get vehicle
+    ///
+    /// Returns a single vehicle of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/get(GetVehicle)`.
+    public func getVehicle(
+        path: Operations.GetVehicle.Input.Path,
+        query: Operations.GetVehicle.Input.Query,
+        headers: Operations.GetVehicle.Input.Headers = .init()
+    ) async throws -> Operations.GetVehicle.Output {
+        try await getVehicle(Operations.GetVehicle.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Update vehicle
+    ///
+    /// Updates a vehicle of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `PUT /vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/put(UpdateVehicle)`.
+    public func updateVehicle(
+        path: Operations.UpdateVehicle.Input.Path,
+        query: Operations.UpdateVehicle.Input.Query,
+        headers: Operations.UpdateVehicle.Input.Headers = .init(),
+        body: Operations.UpdateVehicle.Input.Body
+    ) async throws -> Operations.UpdateVehicle.Output {
+        try await updateVehicle(Operations.UpdateVehicle.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete vehicle
+    ///
+    /// Deletes a vehicle of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/delete(DeleteVehicle)`.
+    public func deleteVehicle(
+        path: Operations.DeleteVehicle.Input.Path,
+        query: Operations.DeleteVehicle.Input.Query,
+        headers: Operations.DeleteVehicle.Input.Headers = .init()
+    ) async throws -> Operations.DeleteVehicle.Output {
+        try await deleteVehicle(Operations.DeleteVehicle.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List mileage entries
+    ///
+    /// Returns a page of mileage entries of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}/mileage`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/get(ListMileageEntries)`.
+    public func listMileageEntries(
+        path: Operations.ListMileageEntries.Input.Path,
+        query: Operations.ListMileageEntries.Input.Query,
+        headers: Operations.ListMileageEntries.Input.Headers = .init()
+    ) async throws -> Operations.ListMileageEntries.Output {
+        try await listMileageEntries(Operations.ListMileageEntries.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create mileage entry
+    ///
+    /// Creates a mileage entry in the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `POST /vehicles/{vehicleId}/mileage`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/post(CreateMileageEntry)`.
+    public func createMileageEntry(
+        path: Operations.CreateMileageEntry.Input.Path,
+        query: Operations.CreateMileageEntry.Input.Query,
+        headers: Operations.CreateMileageEntry.Input.Headers = .init(),
+        body: Operations.CreateMileageEntry.Input.Body
+    ) async throws -> Operations.CreateMileageEntry.Output {
+        try await createMileageEntry(Operations.CreateMileageEntry.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get mileage entry
+    ///
+    /// Returns a single mileage entry of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}/mileage/{entryId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/get(GetMileageEntry)`.
+    public func getMileageEntry(
+        path: Operations.GetMileageEntry.Input.Path,
+        query: Operations.GetMileageEntry.Input.Query,
+        headers: Operations.GetMileageEntry.Input.Headers = .init()
+    ) async throws -> Operations.GetMileageEntry.Output {
+        try await getMileageEntry(Operations.GetMileageEntry.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Update mileage entry
+    ///
+    /// Updates a mileage entry of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `PUT /vehicles/{vehicleId}/mileage/{entryId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/put(UpdateMileageEntry)`.
+    public func updateMileageEntry(
+        path: Operations.UpdateMileageEntry.Input.Path,
+        query: Operations.UpdateMileageEntry.Input.Query,
+        headers: Operations.UpdateMileageEntry.Input.Headers = .init(),
+        body: Operations.UpdateMileageEntry.Input.Body
+    ) async throws -> Operations.UpdateMileageEntry.Output {
+        try await updateMileageEntry(Operations.UpdateMileageEntry.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete mileage entry
+    ///
+    /// Deletes a mileage entry of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/mileage/{entryId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/delete(DeleteMileageEntry)`.
+    public func deleteMileageEntry(
+        path: Operations.DeleteMileageEntry.Input.Path,
+        query: Operations.DeleteMileageEntry.Input.Query,
+        headers: Operations.DeleteMileageEntry.Input.Headers = .init()
+    ) async throws -> Operations.DeleteMileageEntry.Output {
+        try await deleteMileageEntry(Operations.DeleteMileageEntry.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List trips
+    ///
+    /// Returns a page of trips of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}/trips`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/get(ListTrips)`.
+    public func listTrips(
+        path: Operations.ListTrips.Input.Path,
+        query: Operations.ListTrips.Input.Query,
+        headers: Operations.ListTrips.Input.Headers = .init()
+    ) async throws -> Operations.ListTrips.Output {
+        try await listTrips(Operations.ListTrips.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create trip
+    ///
+    /// Creates a trip in the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `POST /vehicles/{vehicleId}/trips`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/post(CreateTrip)`.
+    public func createTrip(
+        path: Operations.CreateTrip.Input.Path,
+        query: Operations.CreateTrip.Input.Query,
+        headers: Operations.CreateTrip.Input.Headers = .init(),
+        body: Operations.CreateTrip.Input.Body
+    ) async throws -> Operations.CreateTrip.Output {
+        try await createTrip(Operations.CreateTrip.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get trip
+    ///
+    /// Returns a single trip of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `GET /vehicles/{vehicleId}/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/get(GetTrip)`.
+    public func getTrip(
+        path: Operations.GetTrip.Input.Path,
+        query: Operations.GetTrip.Input.Query,
+        headers: Operations.GetTrip.Input.Headers = .init()
+    ) async throws -> Operations.GetTrip.Output {
+        try await getTrip(Operations.GetTrip.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Update trip
+    ///
+    /// Updates a trip of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `PUT /vehicles/{vehicleId}/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/put(UpdateTrip)`.
+    public func updateTrip(
+        path: Operations.UpdateTrip.Input.Path,
+        query: Operations.UpdateTrip.Input.Query,
+        headers: Operations.UpdateTrip.Input.Headers = .init(),
+        body: Operations.UpdateTrip.Input.Body
+    ) async throws -> Operations.UpdateTrip.Output {
+        try await updateTrip(Operations.UpdateTrip.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete trip
+    ///
+    /// Deletes a trip of the company given by the companyId query parameter.
+    ///
+    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/delete(DeleteTrip)`.
+    public func deleteTrip(
+        path: Operations.DeleteTrip.Input.Path,
+        query: Operations.DeleteTrip.Input.Query,
+        headers: Operations.DeleteTrip.Input.Headers = .init()
+    ) async throws -> Operations.DeleteTrip.Output {
+        try await deleteTrip(Operations.DeleteTrip.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
     /// List webhook subscriptions
     ///
     /// Retrieves all webhook subscriptions for the authenticated tenant with pagination. Secrets are masked in list operations.
@@ -5048,168 +6544,6 @@ extension APIProtocol {
     ) async throws -> Operations.RotateWebhookSecret.Output {
         try await rotateWebhookSecret(Operations.RotateWebhookSecret.Input(
             path: path,
-            headers: headers
-        ))
-    }
-    /// List workflow actions
-    ///
-    /// Lists available workflow actions with optional filtering by category, action category, and search term.
-    ///
-    /// - Remark: HTTP `GET /workflow-actions`.
-    /// - Remark: Generated from `#/paths//workflow-actions/get(ListWorkflowActions)`.
-    public func listWorkflowActions(
-        query: Operations.ListWorkflowActions.Input.Query = .init(),
-        headers: Operations.ListWorkflowActions.Input.Headers = .init()
-    ) async throws -> Operations.ListWorkflowActions.Output {
-        try await listWorkflowActions(Operations.ListWorkflowActions.Input(
-            query: query,
-            headers: headers
-        ))
-    }
-    /// List workflows
-    ///
-    /// Lists workflows with optional status filtering and pagination.
-    ///
-    /// - Remark: HTTP `GET /workflows`.
-    /// - Remark: Generated from `#/paths//workflows/get(ListWorkflows)`.
-    public func listWorkflows(
-        query: Operations.ListWorkflows.Input.Query = .init(),
-        headers: Operations.ListWorkflows.Input.Headers = .init()
-    ) async throws -> Operations.ListWorkflows.Output {
-        try await listWorkflows(Operations.ListWorkflows.Input(
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Create workflow
-    ///
-    /// Creates a new workflow definition with its initial version.
-    ///
-    /// - Remark: HTTP `POST /workflows`.
-    /// - Remark: Generated from `#/paths//workflows/post(CreateWorkflow)`.
-    public func createWorkflow(
-        headers: Operations.CreateWorkflow.Input.Headers = .init(),
-        body: Operations.CreateWorkflow.Input.Body
-    ) async throws -> Operations.CreateWorkflow.Output {
-        try await createWorkflow(Operations.CreateWorkflow.Input(
-            headers: headers,
-            body: body
-        ))
-    }
-    /// Process workflow callback
-    ///
-    /// Processes an external callback to resume a paused workflow execution. Uses anonymous authentication — the task token serves as the credential.
-    ///
-    /// - Remark: HTTP `POST /workflows/callback`.
-    /// - Remark: Generated from `#/paths//workflows/callback/post(ProcessCallback)`.
-    public func processCallback(
-        headers: Operations.ProcessCallback.Input.Headers = .init(),
-        body: Operations.ProcessCallback.Input.Body
-    ) async throws -> Operations.ProcessCallback.Output {
-        try await processCallback(Operations.ProcessCallback.Input(
-            headers: headers,
-            body: body
-        ))
-    }
-    /// Get workflow
-    ///
-    /// Retrieves a workflow definition by its unique identifier.
-    ///
-    /// - Remark: HTTP `GET /workflows/{workflowId}`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/get(GetWorkflow)`.
-    public func getWorkflow(
-        path: Operations.GetWorkflow.Input.Path,
-        query: Operations.GetWorkflow.Input.Query = .init(),
-        headers: Operations.GetWorkflow.Input.Headers = .init()
-    ) async throws -> Operations.GetWorkflow.Output {
-        try await getWorkflow(Operations.GetWorkflow.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Update workflow
-    ///
-    /// Updates a workflow definition and creates a new version.
-    ///
-    /// - Remark: HTTP `PUT /workflows/{workflowId}`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/put(UpdateWorkflow)`.
-    public func updateWorkflow(
-        path: Operations.UpdateWorkflow.Input.Path,
-        headers: Operations.UpdateWorkflow.Input.Headers = .init(),
-        body: Operations.UpdateWorkflow.Input.Body
-    ) async throws -> Operations.UpdateWorkflow.Output {
-        try await updateWorkflow(Operations.UpdateWorkflow.Input(
-            path: path,
-            headers: headers,
-            body: body
-        ))
-    }
-    /// Delete workflow
-    ///
-    /// Deletes a workflow and all its versions.
-    ///
-    /// - Remark: HTTP `DELETE /workflows/{workflowId}`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/delete(DeleteWorkflow)`.
-    public func deleteWorkflow(
-        path: Operations.DeleteWorkflow.Input.Path,
-        query: Operations.DeleteWorkflow.Input.Query = .init(),
-        headers: Operations.DeleteWorkflow.Input.Headers = .init()
-    ) async throws -> Operations.DeleteWorkflow.Output {
-        try await deleteWorkflow(Operations.DeleteWorkflow.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Archive workflow
-    ///
-    /// Archives a workflow by changing its status to 'archived'.
-    ///
-    /// - Remark: HTTP `POST /workflows/{workflowId}/archive`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/archive/post(ArchiveWorkflow)`.
-    public func archiveWorkflow(
-        path: Operations.ArchiveWorkflow.Input.Path,
-        query: Operations.ArchiveWorkflow.Input.Query = .init(),
-        headers: Operations.ArchiveWorkflow.Input.Headers = .init()
-    ) async throws -> Operations.ArchiveWorkflow.Output {
-        try await archiveWorkflow(Operations.ArchiveWorkflow.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// List workflow executions
-    ///
-    /// Lists executions for a specific workflow with optional status filtering.
-    ///
-    /// - Remark: HTTP `GET /workflows/{workflowId}/executions`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/executions/get(ListWorkflowExecutions)`.
-    public func listWorkflowExecutions(
-        path: Operations.ListWorkflowExecutions.Input.Path,
-        query: Operations.ListWorkflowExecutions.Input.Query = .init(),
-        headers: Operations.ListWorkflowExecutions.Input.Headers = .init()
-    ) async throws -> Operations.ListWorkflowExecutions.Output {
-        try await listWorkflowExecutions(Operations.ListWorkflowExecutions.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Get workflow version
-    ///
-    /// Retrieves a specific version of a workflow definition.
-    ///
-    /// - Remark: HTTP `GET /workflows/{workflowId}/versions/{version}`.
-    /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/{version}/get(GetWorkflowVersion)`.
-    public func getWorkflowVersion(
-        path: Operations.GetWorkflowVersion.Input.Path,
-        query: Operations.GetWorkflowVersion.Input.Query = .init(),
-        headers: Operations.GetWorkflowVersion.Input.Headers = .init()
-    ) async throws -> Operations.GetWorkflowVersion.Output {
-        try await getWorkflowVersion(Operations.GetWorkflowVersion.Input(
-            path: path,
-            query: query,
             headers: headers
         ))
     }

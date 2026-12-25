@@ -47,6 +47,165 @@ extension Components {
                 case requireMfa = "RequireMfa"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/AddDeductionCommand`.
+        public struct AddDeductionCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AddDeductionCommand/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/AddDeductionCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddDeductionCommand/EffectiveDate`.
+            public var effectiveDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddDeductionCommand/EmployeeId`.
+            public var employeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddDeductionCommand/EndDate`.
+            public var endDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddDeductionCommand/Frequency`.
+            public var frequency: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddDeductionCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddDeductionCommand/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `AddDeductionCommand`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - companyId:
+            ///   - effectiveDate:
+            ///   - employeeId:
+            ///   - endDate:
+            ///   - frequency:
+            ///   - name:
+            ///   - _type:
+            public init(
+                amount: Swift.Double? = nil,
+                companyId: Swift.String? = nil,
+                effectiveDate: Swift.String? = nil,
+                employeeId: Swift.String? = nil,
+                endDate: Swift.String? = nil,
+                frequency: Swift.String? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.companyId = companyId
+                self.effectiveDate = effectiveDate
+                self.employeeId = employeeId
+                self.endDate = endDate
+                self.frequency = frequency
+                self.name = name
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case companyId = "CompanyId"
+                case effectiveDate = "EffectiveDate"
+                case employeeId = "EmployeeId"
+                case endDate = "EndDate"
+                case frequency = "Frequency"
+                case name = "Name"
+                case _type = "Type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand`.
+        public struct AddGarnishmentCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand/CaseNumber`.
+            public var caseNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand/EffectiveDate`.
+            public var effectiveDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand/EmployeeId`.
+            public var employeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand/EndDate`.
+            public var endDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddGarnishmentCommand/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `AddGarnishmentCommand`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - caseNumber:
+            ///   - companyId:
+            ///   - effectiveDate:
+            ///   - employeeId:
+            ///   - endDate:
+            ///   - name:
+            ///   - _type:
+            public init(
+                amount: Swift.Double? = nil,
+                caseNumber: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                effectiveDate: Swift.String? = nil,
+                employeeId: Swift.String? = nil,
+                endDate: Swift.String? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.caseNumber = caseNumber
+                self.companyId = companyId
+                self.effectiveDate = effectiveDate
+                self.employeeId = employeeId
+                self.endDate = endDate
+                self.name = name
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case caseNumber = "CaseNumber"
+                case companyId = "CompanyId"
+                case effectiveDate = "EffectiveDate"
+                case employeeId = "EmployeeId"
+                case endDate = "EndDate"
+                case name = "Name"
+                case _type = "Type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AddPayRateCommand`.
+        public struct AddPayRateCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AddPayRateCommand/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/AddPayRateCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddPayRateCommand/EffectiveDate`.
+            public var effectiveDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddPayRateCommand/EmployeeId`.
+            public var employeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddPayRateCommand/PayType`.
+            public var payType: Swift.String?
+            /// Creates a new `AddPayRateCommand`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - companyId:
+            ///   - effectiveDate:
+            ///   - employeeId:
+            ///   - payType:
+            public init(
+                amount: Swift.Double? = nil,
+                companyId: Swift.String? = nil,
+                effectiveDate: Swift.String? = nil,
+                employeeId: Swift.String? = nil,
+                payType: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.companyId = companyId
+                self.effectiveDate = effectiveDate
+                self.employeeId = employeeId
+                self.payType = payType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case companyId = "CompanyId"
+                case effectiveDate = "EffectiveDate"
+                case employeeId = "EmployeeId"
+                case payType = "PayType"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/Address`.
         public struct Address: Codable, Hashable, Sendable {
             /// City name
@@ -232,6 +391,100 @@ extension Components {
                 case line2 = "Line2"
                 case postalCode = "PostalCode"
                 case state = "State"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AddressInput`.
+        public struct AddressInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AddressInput/City`.
+            public var city: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressInput/Country`.
+            public var country: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressInput/Line1`.
+            public var line1: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressInput/Line2`.
+            public var line2: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressInput/PostalCode`.
+            public var postalCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressInput/State`.
+            public var state: Swift.String?
+            /// Creates a new `AddressInput`.
+            ///
+            /// - Parameters:
+            ///   - city:
+            ///   - country:
+            ///   - line1:
+            ///   - line2:
+            ///   - postalCode:
+            ///   - state:
+            public init(
+                city: Swift.String? = nil,
+                country: Swift.String? = nil,
+                line1: Swift.String? = nil,
+                line2: Swift.String? = nil,
+                postalCode: Swift.String? = nil,
+                state: Swift.String? = nil
+            ) {
+                self.city = city
+                self.country = country
+                self.line1 = line1
+                self.line2 = line2
+                self.postalCode = postalCode
+                self.state = state
+            }
+            public enum CodingKeys: String, CodingKey {
+                case city = "City"
+                case country = "Country"
+                case line1 = "Line1"
+                case line2 = "Line2"
+                case postalCode = "PostalCode"
+                case state = "State"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AddressModel`.
+        public struct AddressModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AddressModel/City`.
+            public var city: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressModel/Country`.
+            public var country: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressModel/PostalCode`.
+            public var postalCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressModel/RequiresWriteTransaction`.
+            public var requiresWriteTransaction: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/AddressModel/State`.
+            public var state: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AddressModel/Street`.
+            public var street: Swift.String?
+            /// Creates a new `AddressModel`.
+            ///
+            /// - Parameters:
+            ///   - city:
+            ///   - country:
+            ///   - postalCode:
+            ///   - requiresWriteTransaction:
+            ///   - state:
+            ///   - street:
+            public init(
+                city: Swift.String? = nil,
+                country: Swift.String? = nil,
+                postalCode: Swift.String? = nil,
+                requiresWriteTransaction: Swift.Bool? = nil,
+                state: Swift.String? = nil,
+                street: Swift.String? = nil
+            ) {
+                self.city = city
+                self.country = country
+                self.postalCode = postalCode
+                self.requiresWriteTransaction = requiresWriteTransaction
+                self.state = state
+                self.street = street
+            }
+            public enum CodingKeys: String, CodingKey {
+                case city = "City"
+                case country = "Country"
+                case postalCode = "PostalCode"
+                case requiresWriteTransaction = "RequiresWriteTransaction"
+                case state = "State"
+                case street = "Street"
             }
         }
         /// - Remark: Generated from `#/components/schemas/AllCapabilitiesResponse`.
@@ -496,6 +749,35 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case companyId = "CompanyId"
                 case locationId = "LocationId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AttachTagRequest`.
+        public struct AttachTagRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AttachTagRequest/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AttachTagRequest/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AttachTagRequest/TagId`.
+            public var tagId: Swift.String?
+            /// Creates a new `AttachTagRequest`.
+            ///
+            /// - Parameters:
+            ///   - companyId:
+            ///   - resourceRef:
+            ///   - tagId:
+            public init(
+                companyId: Swift.String? = nil,
+                resourceRef: Swift.String? = nil,
+                tagId: Swift.String? = nil
+            ) {
+                self.companyId = companyId
+                self.resourceRef = resourceRef
+                self.tagId = tagId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case resourceRef = "ResourceRef"
+                case tagId = "TagId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/AvailablePlatformRoleResponse`.
@@ -1142,109 +1424,56 @@ extension Components {
                 case nextToken = "NextToken"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/CallbackRequest`.
-        public struct CallbackRequest: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CallbackRequest/Error`.
-            public var error: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CallbackRequest/Result`.
-            public struct ResultPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CallbackRequest/Result/value1`.
-                public var value1: Components.Schemas.JsonElement
-                /// Creates a new `ResultPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.JsonElement) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/CallbackRequest/Result`.
-            public var result: Components.Schemas.CallbackRequest.ResultPayload?
-            /// - Remark: Generated from `#/components/schemas/CallbackRequest/Status`.
-            public var status: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CallbackRequest/TaskToken`.
-            public var taskToken: Swift.String?
-            /// Creates a new `CallbackRequest`.
+        /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest`.
+        public struct BulkAttachTagsRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest/TagIds`.
+            public var tagIds: [Swift.String]?
+            /// Creates a new `BulkAttachTagsRequest`.
             ///
             /// - Parameters:
-            ///   - error:
-            ///   - result:
-            ///   - status:
-            ///   - taskToken:
+            ///   - companyId:
+            ///   - resourceRef:
+            ///   - tagIds:
             public init(
-                error: Swift.String? = nil,
-                result: Components.Schemas.CallbackRequest.ResultPayload? = nil,
-                status: Swift.String? = nil,
-                taskToken: Swift.String? = nil
+                companyId: Swift.String? = nil,
+                resourceRef: Swift.String? = nil,
+                tagIds: [Swift.String]? = nil
             ) {
-                self.error = error
-                self.result = result
-                self.status = status
-                self.taskToken = taskToken
+                self.companyId = companyId
+                self.resourceRef = resourceRef
+                self.tagIds = tagIds
             }
             public enum CodingKeys: String, CodingKey {
-                case error = "Error"
-                case result = "Result"
-                case status = "Status"
-                case taskToken = "TaskToken"
+                case companyId = "CompanyId"
+                case resourceRef = "ResourceRef"
+                case tagIds = "TagIds"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/CallbackResponse`.
-        public struct CallbackResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CallbackResponse/ExecutionId`.
-            public var executionId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CallbackResponse/Status`.
-            public var status: Swift.String?
-            /// Creates a new `CallbackResponse`.
+        /// - Remark: Generated from `#/components/schemas/BulkDetachTagsRequest`.
+        public struct BulkDetachTagsRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BulkDetachTagsRequest/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BulkDetachTagsRequest/TagIds`.
+            public var tagIds: [Swift.String]?
+            /// Creates a new `BulkDetachTagsRequest`.
             ///
             /// - Parameters:
-            ///   - executionId:
-            ///   - status:
+            ///   - resourceRef:
+            ///   - tagIds:
             public init(
-                executionId: Swift.String? = nil,
-                status: Swift.String? = nil
+                resourceRef: Swift.String? = nil,
+                tagIds: [Swift.String]? = nil
             ) {
-                self.executionId = executionId
-                self.status = status
+                self.resourceRef = resourceRef
+                self.tagIds = tagIds
             }
             public enum CodingKeys: String, CodingKey {
-                case executionId = "ExecutionId"
-                case status = "Status"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/CancelExecutionResponse`.
-        public struct CancelExecutionResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CancelExecutionResponse/CancelledAt`.
-            public var cancelledAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/CancelExecutionResponse/ExecutionId`.
-            public var executionId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CancelExecutionResponse/Status`.
-            public var status: Swift.String?
-            /// Creates a new `CancelExecutionResponse`.
-            ///
-            /// - Parameters:
-            ///   - cancelledAt:
-            ///   - executionId:
-            ///   - status:
-            public init(
-                cancelledAt: Foundation.Date? = nil,
-                executionId: Swift.String? = nil,
-                status: Swift.String? = nil
-            ) {
-                self.cancelledAt = cancelledAt
-                self.executionId = executionId
-                self.status = status
-            }
-            public enum CodingKeys: String, CodingKey {
-                case cancelledAt = "CancelledAt"
-                case executionId = "ExecutionId"
-                case status = "Status"
+                case resourceRef = "ResourceRef"
+                case tagIds = "TagIds"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CapabilityCategory`.
@@ -2167,14 +2396,30 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CommitDraftTransactionCommand`.
         public struct CommitDraftTransactionCommand: Codable, Hashable, Sendable {
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/CommitDraftTransactionCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// Optional client-specific metadata to add on commit
             ///
             /// - Remark: Generated from `#/components/schemas/CommitDraftTransactionCommand/Metadata`.
-            public var metadata: [Swift.String]?
+            public struct MetadataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `MetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Optional client-specific metadata to add on commit
+            ///
+            /// - Remark: Generated from `#/components/schemas/CommitDraftTransactionCommand/Metadata`.
+            public var metadata: Components.Schemas.CommitDraftTransactionCommand.MetadataPayload?
             /// The ID of the draft transaction to commit
             ///
             /// - Remark: Generated from `#/components/schemas/CommitDraftTransactionCommand/TransactionId`.
@@ -2182,20 +2427,16 @@ extension Components {
             /// Creates a new `CommitDraftTransactionCommand`.
             ///
             /// - Parameters:
-            ///   - companyId: Required company identifier for authorization scope
             ///   - metadata: Optional client-specific metadata to add on commit
             ///   - transactionId: The ID of the draft transaction to commit
             public init(
-                companyId: Swift.String? = nil,
-                metadata: [Swift.String]? = nil,
+                metadata: Components.Schemas.CommitDraftTransactionCommand.MetadataPayload? = nil,
                 transactionId: Swift.String? = nil
             ) {
-                self.companyId = companyId
                 self.metadata = metadata
                 self.transactionId = transactionId
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case metadata = "Metadata"
                 case transactionId = "TransactionId"
             }
@@ -2450,12 +2691,150 @@ extension Components {
                 case sortOrder = "SortOrder"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ContractorResponseModel`.
+        public struct ContractorResponseModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/Address`.
+            public var address: Components.Schemas.AddressModel?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/ContractorId`.
+            public var contractorId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/ContractorType`.
+            public var contractorType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/Email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/Rate`.
+            public var rate: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ContractorResponseModel/TaxId`.
+            public var taxId: Swift.String?
+            /// Creates a new `ContractorResponseModel`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - contractorId:
+            ///   - contractorType:
+            ///   - createDate:
+            ///   - createdBy:
+            ///   - email:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - name:
+            ///   - phone:
+            ///   - rate:
+            ///   - status:
+            ///   - taxId:
+            public init(
+                address: Components.Schemas.AddressModel? = nil,
+                contractorId: Swift.String? = nil,
+                contractorType: Swift.String? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                email: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                name: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                rate: Swift.Double? = nil,
+                status: Swift.String? = nil,
+                taxId: Swift.String? = nil
+            ) {
+                self.address = address
+                self.contractorId = contractorId
+                self.contractorType = contractorType
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.email = email
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.name = name
+                self.phone = phone
+                self.rate = rate
+                self.status = status
+                self.taxId = taxId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case contractorId = "ContractorId"
+                case contractorType = "ContractorType"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case email = "Email"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case name = "Name"
+                case phone = "Phone"
+                case rate = "Rate"
+                case status = "Status"
+                case taxId = "TaxId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand`.
+        public struct CreateAttachmentCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/Category`.
+            public var category: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/Checksum`.
+            public var checksum: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/ContentType`.
+            public var contentType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/DisplayName`.
+            public var displayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/FileSize`.
+            public var fileSize: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/ResourceId`.
+            public var resourceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/ResourceType`.
+            public var resourceType: Swift.String?
+            /// Creates a new `CreateAttachmentCommand`.
+            ///
+            /// - Parameters:
+            ///   - category:
+            ///   - checksum:
+            ///   - contentType:
+            ///   - displayName:
+            ///   - fileSize:
+            ///   - resourceId:
+            ///   - resourceType:
+            public init(
+                category: Swift.String? = nil,
+                checksum: Swift.String? = nil,
+                contentType: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                fileSize: Swift.Int64? = nil,
+                resourceId: Swift.String? = nil,
+                resourceType: Swift.String? = nil
+            ) {
+                self.category = category
+                self.checksum = checksum
+                self.contentType = contentType
+                self.displayName = displayName
+                self.fileSize = fileSize
+                self.resourceId = resourceId
+                self.resourceType = resourceType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case category = "Category"
+                case checksum = "Checksum"
+                case contentType = "ContentType"
+                case displayName = "DisplayName"
+                case fileSize = "FileSize"
+                case resourceId = "ResourceId"
+                case resourceType = "ResourceType"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CreateBatchReservationCommand`.
         public struct CreateBatchReservationCommand: Codable, Hashable, Sendable {
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateBatchReservationCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// The estimated number of transactions that will be inserted in this batch
             ///
             /// - Remark: Generated from `#/components/schemas/CreateBatchReservationCommand/EstimatedTransactionCount`.
@@ -2475,26 +2854,22 @@ extension Components {
             /// Creates a new `CreateBatchReservationCommand`.
             ///
             /// - Parameters:
-            ///   - companyId: Required company identifier for authorization scope
             ///   - estimatedTransactionCount: The estimated number of transactions that will be inserted in this batch
             ///   - ledgerIds: The list of ledger IDs to reserve capacity for
             ///   - targetTimeEnd: The end of the target time range for transactions in this batch
             ///   - targetTimeStart: The start of the target time range for transactions in this batch
             public init(
-                companyId: Swift.String? = nil,
                 estimatedTransactionCount: Swift.Int? = nil,
                 ledgerIds: [Swift.String]? = nil,
                 targetTimeEnd: Foundation.Date? = nil,
                 targetTimeStart: Foundation.Date? = nil
             ) {
-                self.companyId = companyId
                 self.estimatedTransactionCount = estimatedTransactionCount
                 self.ledgerIds = ledgerIds
                 self.targetTimeEnd = targetTimeEnd
                 self.targetTimeStart = targetTimeStart
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case estimatedTransactionCount = "EstimatedTransactionCount"
                 case ledgerIds = "LedgerIds"
                 case targetTimeEnd = "TargetTimeEnd"
@@ -3397,12 +3772,173 @@ extension Components {
                 case contactId = "ContactId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CreateContactCommand`.
+        public struct CreateContactCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/ContactType`.
+            public var contactType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/CustomerId`.
+            public var customerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/Email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/Mobile`.
+            public var mobile: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `CreateContactCommand`.
+            ///
+            /// - Parameters:
+            ///   - companyId:
+            ///   - contactType:
+            ///   - customerId:
+            ///   - email:
+            ///   - mobile:
+            ///   - name:
+            ///   - phone:
+            ///   - title:
+            public init(
+                companyId: Swift.String? = nil,
+                contactType: Swift.String? = nil,
+                customerId: Swift.String? = nil,
+                email: Swift.String? = nil,
+                mobile: Swift.String? = nil,
+                name: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.companyId = companyId
+                self.contactType = contactType
+                self.customerId = customerId
+                self.email = email
+                self.mobile = mobile
+                self.name = name
+                self.phone = phone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case contactType = "ContactType"
+                case customerId = "CustomerId"
+                case email = "Email"
+                case mobile = "Mobile"
+                case name = "Name"
+                case phone = "Phone"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateContractorCommand`.
+        public struct CreateContractorCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Address`.
+            public struct AddressPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Address/City`.
+                public var city: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Address/Country`.
+                public var country: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Address/PostalCode`.
+                public var postalCode: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Address/RequiresWriteTransaction`.
+                public var requiresWriteTransaction: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Address/State`.
+                public var state: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Address/Street`.
+                public var street: Swift.String?
+                /// Creates a new `AddressPayload`.
+                ///
+                /// - Parameters:
+                ///   - city:
+                ///   - country:
+                ///   - postalCode:
+                ///   - requiresWriteTransaction:
+                ///   - state:
+                ///   - street:
+                public init(
+                    city: Swift.String? = nil,
+                    country: Swift.String? = nil,
+                    postalCode: Swift.String? = nil,
+                    requiresWriteTransaction: Swift.Bool? = nil,
+                    state: Swift.String? = nil,
+                    street: Swift.String? = nil
+                ) {
+                    self.city = city
+                    self.country = country
+                    self.postalCode = postalCode
+                    self.requiresWriteTransaction = requiresWriteTransaction
+                    self.state = state
+                    self.street = street
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case city = "City"
+                    case country = "Country"
+                    case postalCode = "PostalCode"
+                    case requiresWriteTransaction = "RequiresWriteTransaction"
+                    case state = "State"
+                    case street = "Street"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Address`.
+            public var address: Components.Schemas.CreateContractorCommand.AddressPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/ContractorType`.
+            public var contractorType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/Rate`.
+            public var rate: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateContractorCommand/TaxId`.
+            public var taxId: Swift.String?
+            /// Creates a new `CreateContractorCommand`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - companyId:
+            ///   - contractorType:
+            ///   - email:
+            ///   - name:
+            ///   - phone:
+            ///   - rate:
+            ///   - taxId:
+            public init(
+                address: Components.Schemas.CreateContractorCommand.AddressPayload? = nil,
+                companyId: Swift.String? = nil,
+                contractorType: Swift.String? = nil,
+                email: Swift.String? = nil,
+                name: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                rate: Swift.Double? = nil,
+                taxId: Swift.String? = nil
+            ) {
+                self.address = address
+                self.companyId = companyId
+                self.contractorType = contractorType
+                self.email = email
+                self.name = name
+                self.phone = phone
+                self.rate = rate
+                self.taxId = taxId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case companyId = "CompanyId"
+                case contractorType = "ContractorType"
+                case email = "Email"
+                case name = "Name"
+                case phone = "Phone"
+                case rate = "Rate"
+                case taxId = "TaxId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CreateCorrectionTransactionCommand`.
         public struct CreateCorrectionTransactionCommand: Codable, Hashable, Sendable {
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateCorrectionTransactionCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// New ledger entries that represent the corrected values
             ///
             /// - Remark: Generated from `#/components/schemas/CreateCorrectionTransactionCommand/LedgerEntries`.
@@ -3410,7 +3946,27 @@ extension Components {
             /// Optional client-specific metadata
             ///
             /// - Remark: Generated from `#/components/schemas/CreateCorrectionTransactionCommand/Metadata`.
-            public var metadata: [Swift.String]?
+            public struct MetadataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `MetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Optional client-specific metadata
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCorrectionTransactionCommand/Metadata`.
+            public var metadata: Components.Schemas.CreateCorrectionTransactionCommand.MetadataPayload?
             /// Optional reason for the correction
             ///
             /// - Remark: Generated from `#/components/schemas/CreateCorrectionTransactionCommand/Reason`.
@@ -3422,26 +3978,22 @@ extension Components {
             /// Creates a new `CreateCorrectionTransactionCommand`.
             ///
             /// - Parameters:
-            ///   - companyId: Required company identifier for authorization scope
             ///   - ledgerEntries: New ledger entries that represent the corrected values
             ///   - metadata: Optional client-specific metadata
             ///   - reason: Optional reason for the correction
             ///   - transactionToCorrectId: The ID of the transaction to correct
             public init(
-                companyId: Swift.String? = nil,
                 ledgerEntries: [Components.Schemas.TransactionLedgerEntryInput]? = nil,
-                metadata: [Swift.String]? = nil,
+                metadata: Components.Schemas.CreateCorrectionTransactionCommand.MetadataPayload? = nil,
                 reason: Swift.String? = nil,
                 transactionToCorrectId: Swift.String? = nil
             ) {
-                self.companyId = companyId
                 self.ledgerEntries = ledgerEntries
                 self.metadata = metadata
                 self.reason = reason
                 self.transactionToCorrectId = transactionToCorrectId
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case ledgerEntries = "LedgerEntries"
                 case metadata = "Metadata"
                 case reason = "Reason"
@@ -3529,6 +4081,310 @@ extension Components {
                 case linkedInvoiceId = "LinkedInvoiceId"
                 case locationId = "LocationId"
                 case reasonCode = "ReasonCode"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand`.
+        public struct CreateCustomerCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/AccountStatus`.
+            public var accountStatus: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BccEmails`.
+            public var bccEmails: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BillingAddress`.
+            public struct BillingAddressPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BillingAddress/City`.
+                public var city: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BillingAddress/Country`.
+                public var country: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BillingAddress/Line1`.
+                public var line1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BillingAddress/Line2`.
+                public var line2: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BillingAddress/PostalCode`.
+                public var postalCode: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BillingAddress/State`.
+                public var state: Swift.String?
+                /// Creates a new `BillingAddressPayload`.
+                ///
+                /// - Parameters:
+                ///   - city:
+                ///   - country:
+                ///   - line1:
+                ///   - line2:
+                ///   - postalCode:
+                ///   - state:
+                public init(
+                    city: Swift.String? = nil,
+                    country: Swift.String? = nil,
+                    line1: Swift.String? = nil,
+                    line2: Swift.String? = nil,
+                    postalCode: Swift.String? = nil,
+                    state: Swift.String? = nil
+                ) {
+                    self.city = city
+                    self.country = country
+                    self.line1 = line1
+                    self.line2 = line2
+                    self.postalCode = postalCode
+                    self.state = state
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case city = "City"
+                    case country = "Country"
+                    case line1 = "Line1"
+                    case line2 = "Line2"
+                    case postalCode = "PostalCode"
+                    case state = "State"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/BillingAddress`.
+            public var billingAddress: Components.Schemas.CreateCustomerCommand.BillingAddressPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/CcEmails`.
+            public var ccEmails: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/CompanyName`.
+            public var companyName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/CreditLimit`.
+            public var creditLimit: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/CurrencyPreference`.
+            public var currencyPreference: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/CustomerNumber`.
+            public var customerNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/CustomerSinceDate`.
+            public var customerSinceDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/CustomerType`.
+            public var customerType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/DefaultLocationId`.
+            public var defaultLocationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/DefaultPaymentMethod`.
+            public var defaultPaymentMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/DisplayName`.
+            public var displayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/DocumentDeliveryMethod`.
+            public var documentDeliveryMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/EmailMarketingConsent`.
+            public var emailMarketingConsent: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/Fax`.
+            public var fax: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/LanguagePreference`.
+            public var languagePreference: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/LegalName`.
+            public var legalName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/Mobile`.
+            public var mobile: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/NameOnChecks`.
+            public var nameOnChecks: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/OpeningBalance`.
+            public var openingBalance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/OpeningBalanceDate`.
+            public var openingBalanceDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/ParentCustomerId`.
+            public var parentCustomerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/PaymentTerms`.
+            public var paymentTerms: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/PreferredCommunicationMethod`.
+            public var preferredCommunicationMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/PriceLevelId`.
+            public var priceLevelId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/PriceLevelName`.
+            public var priceLevelName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/PrimaryEmail`.
+            public var primaryEmail: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/SalesRepUserId`.
+            public var salesRepUserId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/ShippingAddress`.
+            public struct ShippingAddressPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/ShippingAddress/value1`.
+                public var value1: Components.Schemas.AddressInput
+                /// Creates a new `ShippingAddressPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AddressInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/ShippingAddress`.
+            public var shippingAddress: Components.Schemas.CreateCustomerCommand.ShippingAddressPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/TaxExempt`.
+            public var taxExempt: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/TaxExemptionNotes`.
+            public var taxExemptionNotes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/TaxExemptionReason`.
+            public var taxExemptionReason: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/TaxId`.
+            public var taxId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCustomerCommand/Website`.
+            public var website: Swift.String?
+            /// Creates a new `CreateCustomerCommand`.
+            ///
+            /// - Parameters:
+            ///   - accountStatus:
+            ///   - bccEmails:
+            ///   - billingAddress:
+            ///   - ccEmails:
+            ///   - companyId:
+            ///   - companyName:
+            ///   - creditLimit:
+            ///   - currencyPreference:
+            ///   - customerNumber:
+            ///   - customerSinceDate:
+            ///   - customerType:
+            ///   - defaultLocationId:
+            ///   - defaultPaymentMethod:
+            ///   - displayName:
+            ///   - documentDeliveryMethod:
+            ///   - emailMarketingConsent:
+            ///   - fax:
+            ///   - languagePreference:
+            ///   - legalName:
+            ///   - mobile:
+            ///   - nameOnChecks:
+            ///   - notes:
+            ///   - openingBalance:
+            ///   - openingBalanceDate:
+            ///   - parentCustomerId:
+            ///   - paymentTerms:
+            ///   - phone:
+            ///   - preferredCommunicationMethod:
+            ///   - priceLevelId:
+            ///   - priceLevelName:
+            ///   - primaryEmail:
+            ///   - salesRepUserId:
+            ///   - shippingAddress:
+            ///   - taxExempt:
+            ///   - taxExemptionNotes:
+            ///   - taxExemptionReason:
+            ///   - taxId:
+            ///   - website:
+            public init(
+                accountStatus: Swift.String? = nil,
+                bccEmails: [Swift.String]? = nil,
+                billingAddress: Components.Schemas.CreateCustomerCommand.BillingAddressPayload? = nil,
+                ccEmails: [Swift.String]? = nil,
+                companyId: Swift.String? = nil,
+                companyName: Swift.String? = nil,
+                creditLimit: Swift.Double? = nil,
+                currencyPreference: Swift.String? = nil,
+                customerNumber: Swift.String? = nil,
+                customerSinceDate: Swift.String? = nil,
+                customerType: Swift.String? = nil,
+                defaultLocationId: Swift.String? = nil,
+                defaultPaymentMethod: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                documentDeliveryMethod: Swift.String? = nil,
+                emailMarketingConsent: Swift.Bool? = nil,
+                fax: Swift.String? = nil,
+                languagePreference: Swift.String? = nil,
+                legalName: Swift.String? = nil,
+                mobile: Swift.String? = nil,
+                nameOnChecks: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                openingBalance: Swift.Double? = nil,
+                openingBalanceDate: Swift.String? = nil,
+                parentCustomerId: Swift.String? = nil,
+                paymentTerms: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                preferredCommunicationMethod: Swift.String? = nil,
+                priceLevelId: Swift.String? = nil,
+                priceLevelName: Swift.String? = nil,
+                primaryEmail: Swift.String? = nil,
+                salesRepUserId: Swift.String? = nil,
+                shippingAddress: Components.Schemas.CreateCustomerCommand.ShippingAddressPayload? = nil,
+                taxExempt: Swift.Bool? = nil,
+                taxExemptionNotes: Swift.String? = nil,
+                taxExemptionReason: Swift.String? = nil,
+                taxId: Swift.String? = nil,
+                website: Swift.String? = nil
+            ) {
+                self.accountStatus = accountStatus
+                self.bccEmails = bccEmails
+                self.billingAddress = billingAddress
+                self.ccEmails = ccEmails
+                self.companyId = companyId
+                self.companyName = companyName
+                self.creditLimit = creditLimit
+                self.currencyPreference = currencyPreference
+                self.customerNumber = customerNumber
+                self.customerSinceDate = customerSinceDate
+                self.customerType = customerType
+                self.defaultLocationId = defaultLocationId
+                self.defaultPaymentMethod = defaultPaymentMethod
+                self.displayName = displayName
+                self.documentDeliveryMethod = documentDeliveryMethod
+                self.emailMarketingConsent = emailMarketingConsent
+                self.fax = fax
+                self.languagePreference = languagePreference
+                self.legalName = legalName
+                self.mobile = mobile
+                self.nameOnChecks = nameOnChecks
+                self.notes = notes
+                self.openingBalance = openingBalance
+                self.openingBalanceDate = openingBalanceDate
+                self.parentCustomerId = parentCustomerId
+                self.paymentTerms = paymentTerms
+                self.phone = phone
+                self.preferredCommunicationMethod = preferredCommunicationMethod
+                self.priceLevelId = priceLevelId
+                self.priceLevelName = priceLevelName
+                self.primaryEmail = primaryEmail
+                self.salesRepUserId = salesRepUserId
+                self.shippingAddress = shippingAddress
+                self.taxExempt = taxExempt
+                self.taxExemptionNotes = taxExemptionNotes
+                self.taxExemptionReason = taxExemptionReason
+                self.taxId = taxId
+                self.website = website
+            }
+            public enum CodingKeys: String, CodingKey {
+                case accountStatus = "AccountStatus"
+                case bccEmails = "BccEmails"
+                case billingAddress = "BillingAddress"
+                case ccEmails = "CcEmails"
+                case companyId = "CompanyId"
+                case companyName = "CompanyName"
+                case creditLimit = "CreditLimit"
+                case currencyPreference = "CurrencyPreference"
+                case customerNumber = "CustomerNumber"
+                case customerSinceDate = "CustomerSinceDate"
+                case customerType = "CustomerType"
+                case defaultLocationId = "DefaultLocationId"
+                case defaultPaymentMethod = "DefaultPaymentMethod"
+                case displayName = "DisplayName"
+                case documentDeliveryMethod = "DocumentDeliveryMethod"
+                case emailMarketingConsent = "EmailMarketingConsent"
+                case fax = "Fax"
+                case languagePreference = "LanguagePreference"
+                case legalName = "LegalName"
+                case mobile = "Mobile"
+                case nameOnChecks = "NameOnChecks"
+                case notes = "Notes"
+                case openingBalance = "OpeningBalance"
+                case openingBalanceDate = "OpeningBalanceDate"
+                case parentCustomerId = "ParentCustomerId"
+                case paymentTerms = "PaymentTerms"
+                case phone = "Phone"
+                case preferredCommunicationMethod = "PreferredCommunicationMethod"
+                case priceLevelId = "PriceLevelId"
+                case priceLevelName = "PriceLevelName"
+                case primaryEmail = "PrimaryEmail"
+                case salesRepUserId = "SalesRepUserId"
+                case shippingAddress = "ShippingAddress"
+                case taxExempt = "TaxExempt"
+                case taxExemptionNotes = "TaxExemptionNotes"
+                case taxExemptionReason = "TaxExemptionReason"
+                case taxId = "TaxId"
+                case website = "Website"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateDepositCommand`.
@@ -3675,6 +4531,288 @@ extension Components {
                 case depositSlipNumber = "DepositSlipNumber"
                 case lines = "Lines"
                 case memo = "Memo"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand`.
+        public struct CreateEmployeeCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Allowances`.
+            public var allowances: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Birthdate`.
+            public var birthdate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/CompanyEmployeeId`.
+            public var companyEmployeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Department`.
+            public var department: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmailsPayload`.
+            public struct EmailsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmailsPayload/Email`.
+                public var email: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmailsPayload/Label`.
+                public var label: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmailsPayload/RequiresWriteTransaction`.
+                public var requiresWriteTransaction: Swift.Bool?
+                /// Creates a new `EmailsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - email:
+                ///   - label:
+                ///   - requiresWriteTransaction:
+                public init(
+                    email: Swift.String? = nil,
+                    label: Swift.String? = nil,
+                    requiresWriteTransaction: Swift.Bool? = nil
+                ) {
+                    self.email = email
+                    self.label = label
+                    self.requiresWriteTransaction = requiresWriteTransaction
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case email = "Email"
+                    case label = "Label"
+                    case requiresWriteTransaction = "RequiresWriteTransaction"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Emails`.
+            public typealias EmailsPayload = [Components.Schemas.CreateEmployeeCommand.EmailsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Emails`.
+            public var emails: Components.Schemas.CreateEmployeeCommand.EmailsPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmergencyContact`.
+            public struct EmergencyContactPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmergencyContact/Email`.
+                public var email: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmergencyContact/Name`.
+                public var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmergencyContact/Phone`.
+                public var phone: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmergencyContact/Relationship`.
+                public var relationship: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmergencyContact/RequiresWriteTransaction`.
+                public var requiresWriteTransaction: Swift.Bool?
+                /// Creates a new `EmergencyContactPayload`.
+                ///
+                /// - Parameters:
+                ///   - email:
+                ///   - name:
+                ///   - phone:
+                ///   - relationship:
+                ///   - requiresWriteTransaction:
+                public init(
+                    email: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    phone: Swift.String? = nil,
+                    relationship: Swift.String? = nil,
+                    requiresWriteTransaction: Swift.Bool? = nil
+                ) {
+                    self.email = email
+                    self.name = name
+                    self.phone = phone
+                    self.relationship = relationship
+                    self.requiresWriteTransaction = requiresWriteTransaction
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case email = "Email"
+                    case name = "Name"
+                    case phone = "Phone"
+                    case relationship = "Relationship"
+                    case requiresWriteTransaction = "RequiresWriteTransaction"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/EmergencyContact`.
+            public var emergencyContact: Components.Schemas.CreateEmployeeCommand.EmergencyContactPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/ExtraWithholding`.
+            public var extraWithholding: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/FilingStatus`.
+            public var filingStatus: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/FirstName`.
+            public var firstName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Gender`.
+            public var gender: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/HireDate`.
+            public var hireDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/HomeAddress`.
+            public var homeAddress: Components.Schemas.AddressModel?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/JobTitle`.
+            public var jobTitle: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/LastName`.
+            public var lastName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/MailingAddress`.
+            public var mailingAddress: Components.Schemas.AddressModel?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/ManagerId`.
+            public var managerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/PaySchedule`.
+            public var paySchedule: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/PayType`.
+            public var payType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/PaymentMethod`.
+            public var paymentMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/PhonesPayload`.
+            public struct PhonesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/PhonesPayload/Label`.
+                public var label: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/PhonesPayload/Phone`.
+                public var phone: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/PhonesPayload/RequiresWriteTransaction`.
+                public var requiresWriteTransaction: Swift.Bool?
+                /// Creates a new `PhonesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - label:
+                ///   - phone:
+                ///   - requiresWriteTransaction:
+                public init(
+                    label: Swift.String? = nil,
+                    phone: Swift.String? = nil,
+                    requiresWriteTransaction: Swift.Bool? = nil
+                ) {
+                    self.label = label
+                    self.phone = phone
+                    self.requiresWriteTransaction = requiresWriteTransaction
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case label = "Label"
+                    case phone = "Phone"
+                    case requiresWriteTransaction = "RequiresWriteTransaction"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Phones`.
+            public typealias PhonesPayload = [Components.Schemas.CreateEmployeeCommand.PhonesPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Phones`.
+            public var phones: Components.Schemas.CreateEmployeeCommand.PhonesPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/PreferredFirstName`.
+            public var preferredFirstName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Ssn`.
+            public var ssn: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/WcBillingRate`.
+            public var wcBillingRate: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/WcClassCode`.
+            public var wcClassCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/WorkLocationId`.
+            public var workLocationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/WorkLocationType`.
+            public var workLocationType: Swift.String?
+            /// Creates a new `CreateEmployeeCommand`.
+            ///
+            /// - Parameters:
+            ///   - allowances:
+            ///   - birthdate:
+            ///   - companyEmployeeId:
+            ///   - companyId:
+            ///   - department:
+            ///   - emails:
+            ///   - emergencyContact:
+            ///   - extraWithholding:
+            ///   - filingStatus:
+            ///   - firstName:
+            ///   - gender:
+            ///   - hireDate:
+            ///   - homeAddress:
+            ///   - jobTitle:
+            ///   - lastName:
+            ///   - mailingAddress:
+            ///   - managerId:
+            ///   - paySchedule:
+            ///   - payType:
+            ///   - paymentMethod:
+            ///   - phones:
+            ///   - preferredFirstName:
+            ///   - ssn:
+            ///   - status:
+            ///   - wcBillingRate:
+            ///   - wcClassCode:
+            ///   - workLocationId:
+            ///   - workLocationType:
+            public init(
+                allowances: Swift.Int? = nil,
+                birthdate: Swift.String? = nil,
+                companyEmployeeId: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                department: Swift.String? = nil,
+                emails: Components.Schemas.CreateEmployeeCommand.EmailsPayload? = nil,
+                emergencyContact: Components.Schemas.CreateEmployeeCommand.EmergencyContactPayload? = nil,
+                extraWithholding: Swift.Double? = nil,
+                filingStatus: Swift.String? = nil,
+                firstName: Swift.String? = nil,
+                gender: Swift.String? = nil,
+                hireDate: Swift.String? = nil,
+                homeAddress: Components.Schemas.AddressModel? = nil,
+                jobTitle: Swift.String? = nil,
+                lastName: Swift.String? = nil,
+                mailingAddress: Components.Schemas.AddressModel? = nil,
+                managerId: Swift.String? = nil,
+                paySchedule: Swift.String? = nil,
+                payType: Swift.String? = nil,
+                paymentMethod: Swift.String? = nil,
+                phones: Components.Schemas.CreateEmployeeCommand.PhonesPayload? = nil,
+                preferredFirstName: Swift.String? = nil,
+                ssn: Swift.String? = nil,
+                status: Swift.String? = nil,
+                wcBillingRate: Swift.Double? = nil,
+                wcClassCode: Swift.String? = nil,
+                workLocationId: Swift.String? = nil,
+                workLocationType: Swift.String? = nil
+            ) {
+                self.allowances = allowances
+                self.birthdate = birthdate
+                self.companyEmployeeId = companyEmployeeId
+                self.companyId = companyId
+                self.department = department
+                self.emails = emails
+                self.emergencyContact = emergencyContact
+                self.extraWithholding = extraWithholding
+                self.filingStatus = filingStatus
+                self.firstName = firstName
+                self.gender = gender
+                self.hireDate = hireDate
+                self.homeAddress = homeAddress
+                self.jobTitle = jobTitle
+                self.lastName = lastName
+                self.mailingAddress = mailingAddress
+                self.managerId = managerId
+                self.paySchedule = paySchedule
+                self.payType = payType
+                self.paymentMethod = paymentMethod
+                self.phones = phones
+                self.preferredFirstName = preferredFirstName
+                self.ssn = ssn
+                self.status = status
+                self.wcBillingRate = wcBillingRate
+                self.wcClassCode = wcClassCode
+                self.workLocationId = workLocationId
+                self.workLocationType = workLocationType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case allowances = "Allowances"
+                case birthdate = "Birthdate"
+                case companyEmployeeId = "CompanyEmployeeId"
+                case companyId = "CompanyId"
+                case department = "Department"
+                case emails = "Emails"
+                case emergencyContact = "EmergencyContact"
+                case extraWithholding = "ExtraWithholding"
+                case filingStatus = "FilingStatus"
+                case firstName = "FirstName"
+                case gender = "Gender"
+                case hireDate = "HireDate"
+                case homeAddress = "HomeAddress"
+                case jobTitle = "JobTitle"
+                case lastName = "LastName"
+                case mailingAddress = "MailingAddress"
+                case managerId = "ManagerId"
+                case paySchedule = "PaySchedule"
+                case payType = "PayType"
+                case paymentMethod = "PaymentMethod"
+                case phones = "Phones"
+                case preferredFirstName = "PreferredFirstName"
+                case ssn = "Ssn"
+                case status = "Status"
+                case wcBillingRate = "WcBillingRate"
+                case wcClassCode = "WcClassCode"
+                case workLocationId = "WorkLocationId"
+                case workLocationType = "WorkLocationType"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateEstimateCommand`.
@@ -4213,10 +5351,6 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CreateLedgerCommand`.
         public struct CreateLedgerCommand: Codable, Hashable, Sendable {
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateLedgerCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// The ledger to create
             ///
             /// - Remark: Generated from `#/components/schemas/CreateLedgerCommand/Ledger`.
@@ -4329,7 +5463,27 @@ extension Components {
                 /// Custom tags for categorization and reporting
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateLedgerCommand/Ledger/Tags`.
-                public var tags: [Swift.String]?
+                public struct TagsPayload: Codable, Hashable, Sendable {
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Swift.String]
+                    /// Creates a new `TagsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Swift.String] = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+                /// Custom tags for categorization and reporting
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateLedgerCommand/Ledger/Tags`.
+                public var tags: Components.Schemas.CreateLedgerCommand.LedgerPayload.TagsPayload?
                 /// User ID who last updated the ledger
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateLedgerCommand/Ledger/UpdatedBy`.
@@ -4379,7 +5533,7 @@ extension Components {
                     sumFrom: Swift.Double? = nil,
                     sumTo: Swift.Double? = nil,
                     sumUpdated: Foundation.Date? = nil,
-                    tags: [Swift.String]? = nil,
+                    tags: Components.Schemas.CreateLedgerCommand.LedgerPayload.TagsPayload? = nil,
                     updatedBy: Swift.String? = nil,
                     updatedDate: Foundation.Date? = nil
                 ) {
@@ -4434,17 +5588,11 @@ extension Components {
             /// Creates a new `CreateLedgerCommand`.
             ///
             /// - Parameters:
-            ///   - companyId: Required company identifier for authorization scope
             ///   - ledger: The ledger to create
-            public init(
-                companyId: Swift.String? = nil,
-                ledger: Components.Schemas.CreateLedgerCommand.LedgerPayload? = nil
-            ) {
-                self.companyId = companyId
+            public init(ledger: Components.Schemas.CreateLedgerCommand.LedgerPayload? = nil) {
                 self.ledger = ledger
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case ledger = "Ledger"
             }
         }
@@ -4496,6 +5644,76 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case locationId = "LocationId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest`.
+        public struct CreateMileageEntryRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/ActorType`.
+            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case user = "User"
+                case serviceAccount = "ServiceAccount"
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/ActorType`.
+            public var actorType: Components.Schemas.CreateMileageEntryRequest.ActorTypePayload?
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/Distance`.
+            public var distance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/EntryDate`.
+            public var entryDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/OdometerReading`.
+            public var odometerReading: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/TenantId`.
+            public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/UserId`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// Creates a new `CreateMileageEntryRequest`.
+            ///
+            /// - Parameters:
+            ///   - actorType:
+            ///   - distance:
+            ///   - entryDate:
+            ///   - notes:
+            ///   - odometerReading:
+            ///   - projectId:
+            ///   - tenantId:
+            ///   - userId:
+            ///   - vehicleId:
+            public init(
+                actorType: Components.Schemas.CreateMileageEntryRequest.ActorTypePayload? = nil,
+                distance: Swift.Double? = nil,
+                entryDate: Foundation.Date? = nil,
+                notes: Swift.String? = nil,
+                odometerReading: Swift.Double? = nil,
+                projectId: Swift.String? = nil,
+                tenantId: Swift.String? = nil,
+                userId: Swift.String? = nil,
+                vehicleId: Swift.String? = nil
+            ) {
+                self.actorType = actorType
+                self.distance = distance
+                self.entryDate = entryDate
+                self.notes = notes
+                self.odometerReading = odometerReading
+                self.projectId = projectId
+                self.tenantId = tenantId
+                self.userId = userId
+                self.vehicleId = vehicleId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case actorType = "ActorType"
+                case distance = "Distance"
+                case entryDate = "EntryDate"
+                case notes = "Notes"
+                case odometerReading = "OdometerReading"
+                case projectId = "ProjectId"
+                case tenantId = "TenantId"
+                case userId = "UserId"
+                case vehicleId = "VehicleId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreatePackingSlipCommand`.
@@ -5271,14 +6489,30 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CreateReversalTransactionCommand`.
         public struct CreateReversalTransactionCommand: Codable, Hashable, Sendable {
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateReversalTransactionCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// Optional client-specific metadata
             ///
             /// - Remark: Generated from `#/components/schemas/CreateReversalTransactionCommand/Metadata`.
-            public var metadata: [Swift.String]?
+            public struct MetadataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `MetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Optional client-specific metadata
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateReversalTransactionCommand/Metadata`.
+            public var metadata: Components.Schemas.CreateReversalTransactionCommand.MetadataPayload?
             /// Optional reason for the reversal
             ///
             /// - Remark: Generated from `#/components/schemas/CreateReversalTransactionCommand/Reason`.
@@ -5290,23 +6524,19 @@ extension Components {
             /// Creates a new `CreateReversalTransactionCommand`.
             ///
             /// - Parameters:
-            ///   - companyId: Required company identifier for authorization scope
             ///   - metadata: Optional client-specific metadata
             ///   - reason: Optional reason for the reversal
             ///   - transactionToReverseId: The ID of the transaction to reverse
             public init(
-                companyId: Swift.String? = nil,
-                metadata: [Swift.String]? = nil,
+                metadata: Components.Schemas.CreateReversalTransactionCommand.MetadataPayload? = nil,
                 reason: Swift.String? = nil,
                 transactionToReverseId: Swift.String? = nil
             ) {
-                self.companyId = companyId
                 self.metadata = metadata
                 self.reason = reason
                 self.transactionToReverseId = transactionToReverseId
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case metadata = "Metadata"
                 case reason = "Reason"
                 case transactionToReverseId = "TransactionToReverseId"
@@ -5914,16 +7144,123 @@ extension Components {
                 case supportAgentId = "SupportAgentId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CreateTagRequest`.
+        public struct CreateTagRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateTagRequest/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTagRequest/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTagRequest/Description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTagRequest/Name`.
+            public var name: Swift.String?
+            /// Creates a new `CreateTagRequest`.
+            ///
+            /// - Parameters:
+            ///   - color:
+            ///   - companyId:
+            ///   - description:
+            ///   - name:
+            public init(
+                color: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                description: Swift.String? = nil,
+                name: Swift.String? = nil
+            ) {
+                self.color = color
+                self.companyId = companyId
+                self.description = description
+                self.name = name
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case companyId = "CompanyId"
+                case description = "Description"
+                case name = "Name"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand`.
+        public struct CreateTimeEntryCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/ActorType`.
+            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case user = "User"
+                case serviceAccount = "ServiceAccount"
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/ActorType`.
+            public var actorType: Components.Schemas.CreateTimeEntryCommand.ActorTypePayload?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/ContractorId`.
+            public var contractorId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/EmployeeId`.
+            public var employeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/EndTime`.
+            public var endTime: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/StartTime`.
+            public var startTime: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/TenantId`.
+            public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/UserId`.
+            public var userId: Swift.String?
+            /// Creates a new `CreateTimeEntryCommand`.
+            ///
+            /// - Parameters:
+            ///   - actorType:
+            ///   - companyId:
+            ///   - contractorId:
+            ///   - employeeId:
+            ///   - endTime:
+            ///   - notes:
+            ///   - projectId:
+            ///   - startTime:
+            ///   - tenantId:
+            ///   - userId:
+            public init(
+                actorType: Components.Schemas.CreateTimeEntryCommand.ActorTypePayload? = nil,
+                companyId: Swift.String? = nil,
+                contractorId: Swift.String? = nil,
+                employeeId: Swift.String? = nil,
+                endTime: Foundation.Date? = nil,
+                notes: Swift.String? = nil,
+                projectId: Swift.String? = nil,
+                startTime: Foundation.Date? = nil,
+                tenantId: Swift.String? = nil,
+                userId: Swift.String? = nil
+            ) {
+                self.actorType = actorType
+                self.companyId = companyId
+                self.contractorId = contractorId
+                self.employeeId = employeeId
+                self.endTime = endTime
+                self.notes = notes
+                self.projectId = projectId
+                self.startTime = startTime
+                self.tenantId = tenantId
+                self.userId = userId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case actorType = "ActorType"
+                case companyId = "CompanyId"
+                case contractorId = "ContractorId"
+                case employeeId = "EmployeeId"
+                case endTime = "EndTime"
+                case notes = "Notes"
+                case projectId = "ProjectId"
+                case startTime = "StartTime"
+                case tenantId = "TenantId"
+                case userId = "UserId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CreateTransactionCommand`.
         public struct CreateTransactionCommand: Codable, Hashable, Sendable {
             /// Optional batch ID for grouped write optimization. Only applies to committed transactions.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTransactionCommand/BatchId`.
             public var batchId: Swift.String?
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateTransactionCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// Whether to create the transaction as a draft. Drafts don't affect balances until committed.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTransactionCommand/CreateAsDraft`.
@@ -5990,7 +7327,27 @@ extension Components {
             /// Optional client-specific metadata
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTransactionCommand/Metadata`.
-            public var metadata: [Swift.String]?
+            public struct MetadataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `MetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Optional client-specific metadata
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateTransactionCommand/Metadata`.
+            public var metadata: Components.Schemas.CreateTransactionCommand.MetadataPayload?
             /// Optional source document ID for audit trail
             ///
             /// - Remark: Generated from `#/components/schemas/CreateTransactionCommand/SourceDocumentId`.
@@ -6007,7 +7364,6 @@ extension Components {
             ///
             /// - Parameters:
             ///   - batchId: Optional batch ID for grouped write optimization. Only applies to committed transactions.
-            ///   - companyId: Required company identifier for authorization scope
             ///   - createAsDraft: Whether to create the transaction as a draft. Drafts don't affect balances until committed.
             ///   - ledgerEntries: List of ledger entries. Must balance (sum of To equals sum of From).
             ///   - metadata: Optional client-specific metadata
@@ -6016,16 +7372,14 @@ extension Components {
             ///   - transactionDate: The date of the transaction
             public init(
                 batchId: Swift.String? = nil,
-                companyId: Swift.String? = nil,
                 createAsDraft: Swift.Bool? = nil,
                 ledgerEntries: Components.Schemas.CreateTransactionCommand.LedgerEntriesPayload? = nil,
-                metadata: [Swift.String]? = nil,
+                metadata: Components.Schemas.CreateTransactionCommand.MetadataPayload? = nil,
                 sourceDocumentId: Swift.String? = nil,
                 sourceDocumentType: Swift.String? = nil,
                 transactionDate: Foundation.Date? = nil
             ) {
                 self.batchId = batchId
-                self.companyId = companyId
                 self.createAsDraft = createAsDraft
                 self.ledgerEntries = ledgerEntries
                 self.metadata = metadata
@@ -6035,7 +7389,6 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case batchId = "BatchId"
-                case companyId = "CompanyId"
                 case createAsDraft = "CreateAsDraft"
                 case ledgerEntries = "LedgerEntries"
                 case metadata = "Metadata"
@@ -6046,37 +7399,43 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CreateTransactionMetadataCommand`.
         public struct CreateTransactionMetadataCommand: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CreateTransactionMetadataCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateTransactionMetadataCommand/Data`.
-            public var data: [Swift.String]?
+            public struct DataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `DataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateTransactionMetadataCommand/Data`.
+            public var data: Components.Schemas.CreateTransactionMetadataCommand.DataPayload?
             /// - Remark: Generated from `#/components/schemas/CreateTransactionMetadataCommand/MetaType`.
             public var metaType: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateTransactionMetadataCommand/TransactionId`.
-            public var transactionId: Swift.String?
             /// Creates a new `CreateTransactionMetadataCommand`.
             ///
             /// - Parameters:
-            ///   - companyId:
             ///   - data:
             ///   - metaType:
-            ///   - transactionId:
             public init(
-                companyId: Swift.String? = nil,
-                data: [Swift.String]? = nil,
-                metaType: Swift.String? = nil,
-                transactionId: Swift.String? = nil
+                data: Components.Schemas.CreateTransactionMetadataCommand.DataPayload? = nil,
+                metaType: Swift.String? = nil
             ) {
-                self.companyId = companyId
                 self.data = data
                 self.metaType = metaType
-                self.transactionId = transactionId
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case data = "Data"
                 case metaType = "MetaType"
-                case transactionId = "TransactionId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateTransferCommand`.
@@ -6160,6 +7519,94 @@ extension Components {
                 case sourceAccountId = "SourceAccountId"
                 case sourceAccountName = "SourceAccountName"
                 case transferDate = "TransferDate"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateTripRequest`.
+        public struct CreateTripRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/ActorType`.
+            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case user = "User"
+                case serviceAccount = "ServiceAccount"
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/ActorType`.
+            public var actorType: Components.Schemas.CreateTripRequest.ActorTypePayload?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/Distance`.
+            public var distance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/EndDate`.
+            public var endDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/EndLocation`.
+            public var endLocation: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/Purpose`.
+            public var purpose: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/StartDate`.
+            public var startDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/StartLocation`.
+            public var startLocation: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/TenantId`.
+            public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/UserId`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// Creates a new `CreateTripRequest`.
+            ///
+            /// - Parameters:
+            ///   - actorType:
+            ///   - distance:
+            ///   - endDate:
+            ///   - endLocation:
+            ///   - notes:
+            ///   - projectId:
+            ///   - purpose:
+            ///   - startDate:
+            ///   - startLocation:
+            ///   - tenantId:
+            ///   - userId:
+            ///   - vehicleId:
+            public init(
+                actorType: Components.Schemas.CreateTripRequest.ActorTypePayload? = nil,
+                distance: Swift.Double? = nil,
+                endDate: Foundation.Date? = nil,
+                endLocation: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                projectId: Swift.String? = nil,
+                purpose: Swift.String? = nil,
+                startDate: Foundation.Date? = nil,
+                startLocation: Swift.String? = nil,
+                tenantId: Swift.String? = nil,
+                userId: Swift.String? = nil,
+                vehicleId: Swift.String? = nil
+            ) {
+                self.actorType = actorType
+                self.distance = distance
+                self.endDate = endDate
+                self.endLocation = endLocation
+                self.notes = notes
+                self.projectId = projectId
+                self.purpose = purpose
+                self.startDate = startDate
+                self.startLocation = startLocation
+                self.tenantId = tenantId
+                self.userId = userId
+                self.vehicleId = vehicleId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case actorType = "ActorType"
+                case distance = "Distance"
+                case endDate = "EndDate"
+                case endLocation = "EndLocation"
+                case notes = "Notes"
+                case projectId = "ProjectId"
+                case purpose = "Purpose"
+                case startDate = "StartDate"
+                case startLocation = "StartLocation"
+                case tenantId = "TenantId"
+                case userId = "UserId"
+                case vehicleId = "VehicleId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateUserApiRequest`.
@@ -6285,6 +7732,356 @@ extension Components {
                 case firstName = "FirstName"
                 case lastName = "LastName"
                 case oAuthUserId = "OAuthUserId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest`.
+        public struct CreateVehicleRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/ActorType`.
+            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case user = "User"
+                case serviceAccount = "ServiceAccount"
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/ActorType`.
+            public var actorType: Components.Schemas.CreateVehicleRequest.ActorTypePayload?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/LicensePlate`.
+            public var licensePlate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Make`.
+            public var make: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Model`.
+            public var model: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/TenantId`.
+            public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/UserId`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Vin`.
+            public var vin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Year`.
+            public var year: Swift.Int?
+            /// Creates a new `CreateVehicleRequest`.
+            ///
+            /// - Parameters:
+            ///   - actorType:
+            ///   - color:
+            ///   - licensePlate:
+            ///   - make:
+            ///   - model:
+            ///   - name:
+            ///   - tenantId:
+            ///   - userId:
+            ///   - vin:
+            ///   - year:
+            public init(
+                actorType: Components.Schemas.CreateVehicleRequest.ActorTypePayload? = nil,
+                color: Swift.String? = nil,
+                licensePlate: Swift.String? = nil,
+                make: Swift.String? = nil,
+                model: Swift.String? = nil,
+                name: Swift.String? = nil,
+                tenantId: Swift.String? = nil,
+                userId: Swift.String? = nil,
+                vin: Swift.String? = nil,
+                year: Swift.Int? = nil
+            ) {
+                self.actorType = actorType
+                self.color = color
+                self.licensePlate = licensePlate
+                self.make = make
+                self.model = model
+                self.name = name
+                self.tenantId = tenantId
+                self.userId = userId
+                self.vin = vin
+                self.year = year
+            }
+            public enum CodingKeys: String, CodingKey {
+                case actorType = "ActorType"
+                case color = "Color"
+                case licensePlate = "LicensePlate"
+                case make = "Make"
+                case model = "Model"
+                case name = "Name"
+                case tenantId = "TenantId"
+                case userId = "UserId"
+                case vin = "Vin"
+                case year = "Year"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest`.
+        public struct CreateVendorApiRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AccountNumber`.
+            public var accountNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload`.
+            public struct AddressesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/AddressId`.
+                public var addressId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/AddressLine1`.
+                public var addressLine1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/AddressLine2`.
+                public var addressLine2: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/AddressType`.
+                @frozen public enum AddressTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case billing = "Billing"
+                    case remittance = "Remittance"
+                    case physical = "Physical"
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/AddressType`.
+                public var addressType: Components.Schemas.CreateVendorApiRequest.AddressesPayloadPayload.AddressTypePayload?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/City`.
+                public var city: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/Country`.
+                public var country: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/PostalCode`.
+                public var postalCode: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/AddressesPayload/State`.
+                public var state: Swift.String?
+                /// Creates a new `AddressesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - addressId:
+                ///   - addressLine1:
+                ///   - addressLine2:
+                ///   - addressType:
+                ///   - city:
+                ///   - country:
+                ///   - postalCode:
+                ///   - state:
+                public init(
+                    addressId: Swift.String? = nil,
+                    addressLine1: Swift.String? = nil,
+                    addressLine2: Swift.String? = nil,
+                    addressType: Components.Schemas.CreateVendorApiRequest.AddressesPayloadPayload.AddressTypePayload? = nil,
+                    city: Swift.String? = nil,
+                    country: Swift.String? = nil,
+                    postalCode: Swift.String? = nil,
+                    state: Swift.String? = nil
+                ) {
+                    self.addressId = addressId
+                    self.addressLine1 = addressLine1
+                    self.addressLine2 = addressLine2
+                    self.addressType = addressType
+                    self.city = city
+                    self.country = country
+                    self.postalCode = postalCode
+                    self.state = state
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case addressId = "AddressId"
+                    case addressLine1 = "AddressLine1"
+                    case addressLine2 = "AddressLine2"
+                    case addressType = "AddressType"
+                    case city = "City"
+                    case country = "Country"
+                    case postalCode = "PostalCode"
+                    case state = "State"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/Addresses`.
+            public typealias AddressesPayload = [Components.Schemas.CreateVendorApiRequest.AddressesPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/Addresses`.
+            public var addresses: Components.Schemas.CreateVendorApiRequest.AddressesPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/CheckName`.
+            public var checkName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/CompanyName`.
+            public var companyName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/ContactsPayload`.
+            public struct ContactsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/ContactsPayload/ContactId`.
+                public var contactId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/ContactsPayload/Email`.
+                public var email: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/ContactsPayload/IsPrimary`.
+                public var isPrimary: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/ContactsPayload/Name`.
+                public var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/ContactsPayload/Phone`.
+                public var phone: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/ContactsPayload/Title`.
+                public var title: Swift.String?
+                /// Creates a new `ContactsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - contactId:
+                ///   - email:
+                ///   - isPrimary:
+                ///   - name:
+                ///   - phone:
+                ///   - title:
+                public init(
+                    contactId: Swift.String? = nil,
+                    email: Swift.String? = nil,
+                    isPrimary: Swift.Bool? = nil,
+                    name: Swift.String? = nil,
+                    phone: Swift.String? = nil,
+                    title: Swift.String? = nil
+                ) {
+                    self.contactId = contactId
+                    self.email = email
+                    self.isPrimary = isPrimary
+                    self.name = name
+                    self.phone = phone
+                    self.title = title
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case contactId = "ContactId"
+                    case email = "Email"
+                    case isPrimary = "IsPrimary"
+                    case name = "Name"
+                    case phone = "Phone"
+                    case title = "Title"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/Contacts`.
+            public typealias ContactsPayload = [Components.Schemas.CreateVendorApiRequest.ContactsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/Contacts`.
+            public var contacts: Components.Schemas.CreateVendorApiRequest.ContactsPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/CreditLimit`.
+            public var creditLimit: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/CurrencyCode`.
+            public var currencyCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/DefaultExpenseAccount`.
+            public var defaultExpenseAccount: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/DisplayName`.
+            public var displayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/OpeningBalance`.
+            public var openingBalance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/OpeningBalanceDate`.
+            public var openingBalanceDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/PaymentMethod`.
+            @frozen public enum PaymentMethodPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case check = "Check"
+                case ach = "ACH"
+                case wire = "Wire"
+                case creditCard = "CreditCard"
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/PaymentMethod`.
+            public var paymentMethod: Components.Schemas.CreateVendorApiRequest.PaymentMethodPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/PaymentTerms`.
+            public var paymentTerms: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/TaxId`.
+            public var taxId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/TaxIdType`.
+            @frozen public enum TaxIdTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case ein = "EIN"
+                case ssn = "SSN"
+                case bn = "BN"
+                case abn = "ABN"
+                case vat = "VAT"
+                case utr = "UTR"
+                case other = "Other"
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/TaxIdType`.
+            public var taxIdType: Components.Schemas.CreateVendorApiRequest.TaxIdTypePayload?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/TaxReportingEnabled`.
+            public var taxReportingEnabled: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/VendorType`.
+            @frozen public enum VendorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case supplier = "Supplier"
+                case contractor = "Contractor"
+                case serviceProvider = "ServiceProvider"
+                case other = "Other"
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest/VendorType`.
+            public var vendorType: Components.Schemas.CreateVendorApiRequest.VendorTypePayload?
+            /// Creates a new `CreateVendorApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - accountNumber:
+            ///   - addresses:
+            ///   - checkName:
+            ///   - companyName:
+            ///   - contacts:
+            ///   - creditLimit:
+            ///   - currencyCode:
+            ///   - defaultExpenseAccount:
+            ///   - displayName:
+            ///   - notes:
+            ///   - openingBalance:
+            ///   - openingBalanceDate:
+            ///   - paymentMethod:
+            ///   - paymentTerms:
+            ///   - taxId:
+            ///   - taxIdType:
+            ///   - taxReportingEnabled:
+            ///   - vendorType:
+            public init(
+                accountNumber: Swift.String? = nil,
+                addresses: Components.Schemas.CreateVendorApiRequest.AddressesPayload? = nil,
+                checkName: Swift.String? = nil,
+                companyName: Swift.String? = nil,
+                contacts: Components.Schemas.CreateVendorApiRequest.ContactsPayload? = nil,
+                creditLimit: Swift.Double? = nil,
+                currencyCode: Swift.String? = nil,
+                defaultExpenseAccount: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                openingBalance: Swift.Double? = nil,
+                openingBalanceDate: Swift.String? = nil,
+                paymentMethod: Components.Schemas.CreateVendorApiRequest.PaymentMethodPayload? = nil,
+                paymentTerms: Swift.String? = nil,
+                taxId: Swift.String? = nil,
+                taxIdType: Components.Schemas.CreateVendorApiRequest.TaxIdTypePayload? = nil,
+                taxReportingEnabled: Swift.Bool? = nil,
+                vendorType: Components.Schemas.CreateVendorApiRequest.VendorTypePayload? = nil
+            ) {
+                self.accountNumber = accountNumber
+                self.addresses = addresses
+                self.checkName = checkName
+                self.companyName = companyName
+                self.contacts = contacts
+                self.creditLimit = creditLimit
+                self.currencyCode = currencyCode
+                self.defaultExpenseAccount = defaultExpenseAccount
+                self.displayName = displayName
+                self.notes = notes
+                self.openingBalance = openingBalance
+                self.openingBalanceDate = openingBalanceDate
+                self.paymentMethod = paymentMethod
+                self.paymentTerms = paymentTerms
+                self.taxId = taxId
+                self.taxIdType = taxIdType
+                self.taxReportingEnabled = taxReportingEnabled
+                self.vendorType = vendorType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case accountNumber = "AccountNumber"
+                case addresses = "Addresses"
+                case checkName = "CheckName"
+                case companyName = "CompanyName"
+                case contacts = "Contacts"
+                case creditLimit = "CreditLimit"
+                case currencyCode = "CurrencyCode"
+                case defaultExpenseAccount = "DefaultExpenseAccount"
+                case displayName = "DisplayName"
+                case notes = "Notes"
+                case openingBalance = "OpeningBalance"
+                case openingBalanceDate = "OpeningBalanceDate"
+                case paymentMethod = "PaymentMethod"
+                case paymentTerms = "PaymentTerms"
+                case taxId = "TaxId"
+                case taxIdType = "TaxIdType"
+                case taxReportingEnabled = "TaxReportingEnabled"
+                case vendorType = "VendorType"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateVendorResponse`.
+        public struct CreateVendorResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateVendorResponse/VendorId`.
+            public var vendorId: Swift.String?
+            /// Creates a new `CreateVendorResponse`.
+            ///
+            /// - Parameters:
+            ///   - vendorId:
+            public init(vendorId: Swift.String? = nil) {
+                self.vendorId = vendorId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case vendorId = "VendorId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateWebhookSubscriptionApiRequest`.
@@ -6476,70 +8273,6 @@ extension Components {
                 case status = "Status"
                 case subscriptionId = "SubscriptionId"
                 case warning = "Warning"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest`.
-        public struct CreateWorkflowRequest: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/ActorType`.
-            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case user = "User"
-                case serviceAccount = "ServiceAccount"
-            }
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/ActorType`.
-            public var actorType: Components.Schemas.CreateWorkflowRequest.ActorTypePayload?
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/CompanyId`.
-            public var companyId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/Definition`.
-            public var definition: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/Description`.
-            public var description: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/Name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/RunAsActor`.
-            public var runAsActor: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/UserId`.
-            public var userId: Swift.String?
-            /// Creates a new `CreateWorkflowRequest`.
-            ///
-            /// - Parameters:
-            ///   - actorType:
-            ///   - companyId:
-            ///   - definition:
-            ///   - description:
-            ///   - name:
-            ///   - runAsActor:
-            ///   - tenantId:
-            ///   - userId:
-            public init(
-                actorType: Components.Schemas.CreateWorkflowRequest.ActorTypePayload? = nil,
-                companyId: Swift.String? = nil,
-                definition: Swift.String? = nil,
-                description: Swift.String? = nil,
-                name: Swift.String? = nil,
-                runAsActor: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                userId: Swift.String? = nil
-            ) {
-                self.actorType = actorType
-                self.companyId = companyId
-                self.definition = definition
-                self.description = description
-                self.name = name
-                self.runAsActor = runAsActor
-                self.tenantId = tenantId
-                self.userId = userId
-            }
-            public enum CodingKeys: String, CodingKey {
-                case actorType = "ActorType"
-                case companyId = "CompanyId"
-                case definition = "Definition"
-                case description = "Description"
-                case name = "Name"
-                case runAsActor = "RunAsActor"
-                case tenantId = "TenantId"
-                case userId = "UserId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/DateOverrideModel`.
@@ -6979,6 +8712,83 @@ extension Components {
                 case is24Hours = "Is24Hours"
                 case isClosed = "IsClosed"
                 case periods = "Periods"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel`.
+        public struct DeductionEntryResponseModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/EffectiveDate`.
+            public var effectiveDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/EndDate`.
+            public var endDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/EntryId`.
+            public var entryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/Frequency`.
+            public var frequency: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `DeductionEntryResponseModel`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - createDate:
+            ///   - createdBy:
+            ///   - effectiveDate:
+            ///   - endDate:
+            ///   - entryId:
+            ///   - frequency:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - name:
+            ///   - _type:
+            public init(
+                amount: Swift.Double? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                effectiveDate: Swift.String? = nil,
+                endDate: Swift.String? = nil,
+                entryId: Swift.String? = nil,
+                frequency: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.effectiveDate = effectiveDate
+                self.endDate = endDate
+                self.entryId = entryId
+                self.frequency = frequency
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.name = name
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case effectiveDate = "EffectiveDate"
+                case endDate = "EndDate"
+                case entryId = "EntryId"
+                case frequency = "Frequency"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case name = "Name"
+                case _type = "Type"
             }
         }
         /// - Remark: Generated from `#/components/schemas/DepositApiModel`.
@@ -7429,6 +9239,29 @@ extension Components {
                 case nextToken = "NextToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/DetachTagRequest`.
+        public struct DetachTagRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DetachTagRequest/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DetachTagRequest/TagId`.
+            public var tagId: Swift.String?
+            /// Creates a new `DetachTagRequest`.
+            ///
+            /// - Parameters:
+            ///   - resourceRef:
+            ///   - tagId:
+            public init(
+                resourceRef: Swift.String? = nil,
+                tagId: Swift.String? = nil
+            ) {
+                self.resourceRef = resourceRef
+                self.tagId = tagId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case resourceRef = "ResourceRef"
+                case tagId = "TagId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/DocumentApiModel`.
         public struct DocumentApiModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/DocumentApiModel/BillingAddress`.
@@ -7517,12 +9350,20 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/DocumentApiModel/MessageToRecipient`.
             public var messageToRecipient: Swift.String?
+            /// Root document ID of the conversion chain
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentApiModel/OriginDocumentId`.
+            public var originDocumentId: Swift.String?
             /// Ship date (for invoices and sales orders)
             ///
             /// - Remark: Generated from `#/components/schemas/DocumentApiModel/ShipDate`.
             public var shipDate: Swift.String?
             /// - Remark: Generated from `#/components/schemas/DocumentApiModel/ShippingAddress`.
             public var shippingAddress: Components.Schemas.AddressApiModel?
+            /// Immediate parent document ID in the conversion chain
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentApiModel/SourceDocumentId`.
+            public var sourceDocumentId: Swift.String?
             /// Document status (Pending, Committed, Voided)
             ///
             /// - Remark: Generated from `#/components/schemas/DocumentApiModel/Status`.
@@ -7609,8 +9450,10 @@ extension Components {
             ///   - lineItems: Document line items
             ///   - locationId: Location identifier
             ///   - messageToRecipient: Message to display to the recipient
+            ///   - originDocumentId: Root document ID of the conversion chain
             ///   - shipDate: Ship date (for invoices and sales orders)
             ///   - shippingAddress:
+            ///   - sourceDocumentId: Immediate parent document ID in the conversion chain
             ///   - status: Document status (Pending, Committed, Voided)
             ///   - termsId: Payment terms identifier
             ///   - termsName: Payment terms name
@@ -7641,8 +9484,10 @@ extension Components {
                 lineItems: Components.Schemas.DocumentApiModel.LineItemsPayload? = nil,
                 locationId: Swift.String? = nil,
                 messageToRecipient: Swift.String? = nil,
+                originDocumentId: Swift.String? = nil,
                 shipDate: Swift.String? = nil,
                 shippingAddress: Components.Schemas.AddressApiModel? = nil,
+                sourceDocumentId: Swift.String? = nil,
                 status: Swift.String? = nil,
                 termsId: Swift.String? = nil,
                 termsName: Swift.String? = nil,
@@ -7673,8 +9518,10 @@ extension Components {
                 self.lineItems = lineItems
                 self.locationId = locationId
                 self.messageToRecipient = messageToRecipient
+                self.originDocumentId = originDocumentId
                 self.shipDate = shipDate
                 self.shippingAddress = shippingAddress
+                self.sourceDocumentId = sourceDocumentId
                 self.status = status
                 self.termsId = termsId
                 self.termsName = termsName
@@ -7706,8 +9553,10 @@ extension Components {
                 case lineItems = "LineItems"
                 case locationId = "LocationId"
                 case messageToRecipient = "MessageToRecipient"
+                case originDocumentId = "OriginDocumentId"
                 case shipDate = "ShipDate"
                 case shippingAddress = "ShippingAddress"
+                case sourceDocumentId = "SourceDocumentId"
                 case status = "Status"
                 case termsId = "TermsId"
                 case termsName = "TermsName"
@@ -7985,6 +9834,203 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse`.
+        public struct DocumentChainApiResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// Creation timestamp
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/CreatedAt`.
+                public var createdAt: Foundation.Date?
+                /// Document date
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/DocumentDate`.
+                public var documentDate: Swift.String?
+                /// Document identifier
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/DocumentId`.
+                public var documentId: Swift.String?
+                /// Document number
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/DocumentNumber`.
+                public var documentNumber: Swift.String?
+                /// Document type
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/DocumentType`.
+                public var documentType: Swift.String?
+                /// Root document ID of the chain
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/OriginDocumentId`.
+                public var originDocumentId: Swift.String?
+                /// Immediate parent document ID
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/SourceDocumentId`.
+                public var sourceDocumentId: Swift.String?
+                /// Document status
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/Status`.
+                public var status: Swift.String?
+                /// Total document amount
+                ///
+                /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/ItemsPayload/TotalAmount`.
+                public var totalAmount: Swift.Double?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - createdAt: Creation timestamp
+                ///   - documentDate: Document date
+                ///   - documentId: Document identifier
+                ///   - documentNumber: Document number
+                ///   - documentType: Document type
+                ///   - originDocumentId: Root document ID of the chain
+                ///   - sourceDocumentId: Immediate parent document ID
+                ///   - status: Document status
+                ///   - totalAmount: Total document amount
+                public init(
+                    createdAt: Foundation.Date? = nil,
+                    documentDate: Swift.String? = nil,
+                    documentId: Swift.String? = nil,
+                    documentNumber: Swift.String? = nil,
+                    documentType: Swift.String? = nil,
+                    originDocumentId: Swift.String? = nil,
+                    sourceDocumentId: Swift.String? = nil,
+                    status: Swift.String? = nil,
+                    totalAmount: Swift.Double? = nil
+                ) {
+                    self.createdAt = createdAt
+                    self.documentDate = documentDate
+                    self.documentId = documentId
+                    self.documentNumber = documentNumber
+                    self.documentType = documentType
+                    self.originDocumentId = originDocumentId
+                    self.sourceDocumentId = sourceDocumentId
+                    self.status = status
+                    self.totalAmount = totalAmount
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case createdAt = "CreatedAt"
+                    case documentDate = "DocumentDate"
+                    case documentId = "DocumentId"
+                    case documentNumber = "DocumentNumber"
+                    case documentType = "DocumentType"
+                    case originDocumentId = "OriginDocumentId"
+                    case sourceDocumentId = "SourceDocumentId"
+                    case status = "Status"
+                    case totalAmount = "TotalAmount"
+                }
+            }
+            /// All documents in the chain
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.DocumentChainApiResponse.ItemsPayloadPayload]
+            /// All documents in the chain
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/Items`.
+            public var items: Components.Schemas.DocumentChainApiResponse.ItemsPayload?
+            /// Root document ID of the chain
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainApiResponse/OriginDocumentId`.
+            public var originDocumentId: Swift.String?
+            /// Creates a new `DocumentChainApiResponse`.
+            ///
+            /// - Parameters:
+            ///   - items: All documents in the chain
+            ///   - originDocumentId: Root document ID of the chain
+            public init(
+                items: Components.Schemas.DocumentChainApiResponse.ItemsPayload? = nil,
+                originDocumentId: Swift.String? = nil
+            ) {
+                self.items = items
+                self.originDocumentId = originDocumentId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case originDocumentId = "OriginDocumentId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel`.
+        public struct DocumentChainItemApiModel: Codable, Hashable, Sendable {
+            /// Creation timestamp
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/CreatedAt`.
+            public var createdAt: Foundation.Date?
+            /// Document date
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/DocumentDate`.
+            public var documentDate: Swift.String?
+            /// Document identifier
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/DocumentId`.
+            public var documentId: Swift.String?
+            /// Document number
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/DocumentNumber`.
+            public var documentNumber: Swift.String?
+            /// Document type
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/DocumentType`.
+            public var documentType: Swift.String?
+            /// Root document ID of the chain
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/OriginDocumentId`.
+            public var originDocumentId: Swift.String?
+            /// Immediate parent document ID
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/SourceDocumentId`.
+            public var sourceDocumentId: Swift.String?
+            /// Document status
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/Status`.
+            public var status: Swift.String?
+            /// Total document amount
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentChainItemApiModel/TotalAmount`.
+            public var totalAmount: Swift.Double?
+            /// Creates a new `DocumentChainItemApiModel`.
+            ///
+            /// - Parameters:
+            ///   - createdAt: Creation timestamp
+            ///   - documentDate: Document date
+            ///   - documentId: Document identifier
+            ///   - documentNumber: Document number
+            ///   - documentType: Document type
+            ///   - originDocumentId: Root document ID of the chain
+            ///   - sourceDocumentId: Immediate parent document ID
+            ///   - status: Document status
+            ///   - totalAmount: Total document amount
+            public init(
+                createdAt: Foundation.Date? = nil,
+                documentDate: Swift.String? = nil,
+                documentId: Swift.String? = nil,
+                documentNumber: Swift.String? = nil,
+                documentType: Swift.String? = nil,
+                originDocumentId: Swift.String? = nil,
+                sourceDocumentId: Swift.String? = nil,
+                status: Swift.String? = nil,
+                totalAmount: Swift.Double? = nil
+            ) {
+                self.createdAt = createdAt
+                self.documentDate = documentDate
+                self.documentId = documentId
+                self.documentNumber = documentNumber
+                self.documentType = documentType
+                self.originDocumentId = originDocumentId
+                self.sourceDocumentId = sourceDocumentId
+                self.status = status
+                self.totalAmount = totalAmount
+            }
+            public enum CodingKeys: String, CodingKey {
+                case createdAt = "CreatedAt"
+                case documentDate = "DocumentDate"
+                case documentId = "DocumentId"
+                case documentNumber = "DocumentNumber"
+                case documentType = "DocumentType"
+                case originDocumentId = "OriginDocumentId"
+                case sourceDocumentId = "SourceDocumentId"
+                case status = "Status"
+                case totalAmount = "TotalAmount"
             }
         }
         /// - Remark: Generated from `#/components/schemas/DocumentListApiResponse`.
@@ -8274,6 +10320,332 @@ extension Components {
                 case shipToAddress = "ShipToAddress"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/EmergencyContactModel`.
+        public struct EmergencyContactModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/EmergencyContactModel/Email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmergencyContactModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmergencyContactModel/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmergencyContactModel/Relationship`.
+            public var relationship: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmergencyContactModel/RequiresWriteTransaction`.
+            public var requiresWriteTransaction: Swift.Bool?
+            /// Creates a new `EmergencyContactModel`.
+            ///
+            /// - Parameters:
+            ///   - email:
+            ///   - name:
+            ///   - phone:
+            ///   - relationship:
+            ///   - requiresWriteTransaction:
+            public init(
+                email: Swift.String? = nil,
+                name: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                relationship: Swift.String? = nil,
+                requiresWriteTransaction: Swift.Bool? = nil
+            ) {
+                self.email = email
+                self.name = name
+                self.phone = phone
+                self.relationship = relationship
+                self.requiresWriteTransaction = requiresWriteTransaction
+            }
+            public enum CodingKeys: String, CodingKey {
+                case email = "Email"
+                case name = "Name"
+                case phone = "Phone"
+                case relationship = "Relationship"
+                case requiresWriteTransaction = "RequiresWriteTransaction"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel`.
+        public struct EmployeeResponseModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ActiveDeductionsPayload`.
+            public struct ActiveDeductionsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ActiveDeductionsPayload/value1`.
+                public var value1: Components.Schemas.DeductionEntryResponseModel
+                /// Creates a new `ActiveDeductionsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DeductionEntryResponseModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ActiveDeductions`.
+            public typealias ActiveDeductionsPayload = [Components.Schemas.EmployeeResponseModel.ActiveDeductionsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ActiveDeductions`.
+            public var activeDeductions: Components.Schemas.EmployeeResponseModel.ActiveDeductionsPayload?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ActiveGarnishmentsPayload`.
+            public struct ActiveGarnishmentsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ActiveGarnishmentsPayload/value1`.
+                public var value1: Components.Schemas.GarnishmentEntryResponseModel
+                /// Creates a new `ActiveGarnishmentsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.GarnishmentEntryResponseModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ActiveGarnishments`.
+            public typealias ActiveGarnishmentsPayload = [Components.Schemas.EmployeeResponseModel.ActiveGarnishmentsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ActiveGarnishments`.
+            public var activeGarnishments: Components.Schemas.EmployeeResponseModel.ActiveGarnishmentsPayload?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/Allowances`.
+            public var allowances: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/Birthdate`.
+            public var birthdate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/CompanyEmployeeId`.
+            public var companyEmployeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/CurrentPayRate`.
+            public struct CurrentPayRatePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/CurrentPayRate/value1`.
+                public var value1: Components.Schemas.PayRateEntryResponseModel
+                /// Creates a new `CurrentPayRatePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PayRateEntryResponseModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/CurrentPayRate`.
+            public var currentPayRate: Components.Schemas.EmployeeResponseModel.CurrentPayRatePayload?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/Department`.
+            public var department: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/Emails`.
+            public var emails: [Components.Schemas.LabeledEmailModel]?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/EmergencyContact`.
+            public var emergencyContact: Components.Schemas.EmergencyContactModel?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/EmployeeId`.
+            public var employeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ExtraWithholding`.
+            public var extraWithholding: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/FilingStatus`.
+            public var filingStatus: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/FirstName`.
+            public var firstName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/Gender`.
+            public var gender: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/HireDate`.
+            public var hireDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/HomeAddress`.
+            public var homeAddress: Components.Schemas.AddressModel?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/JobTitle`.
+            public var jobTitle: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/LastName`.
+            public var lastName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/MailingAddress`.
+            public var mailingAddress: Components.Schemas.AddressModel?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/ManagerId`.
+            public var managerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/PaySchedule`.
+            public var paySchedule: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/PayType`.
+            public var payType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/PaymentMethod`.
+            public var paymentMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/Phones`.
+            public var phones: [Components.Schemas.LabeledPhoneModel]?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/PreferredFirstName`.
+            public var preferredFirstName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/Ssn`.
+            public var ssn: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/TenantUserId`.
+            public var tenantUserId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/WcBillingRate`.
+            public var wcBillingRate: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/WcClassCode`.
+            public var wcClassCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/WorkLocationId`.
+            public var workLocationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/EmployeeResponseModel/WorkLocationType`.
+            public var workLocationType: Swift.String?
+            /// Creates a new `EmployeeResponseModel`.
+            ///
+            /// - Parameters:
+            ///   - activeDeductions:
+            ///   - activeGarnishments:
+            ///   - allowances:
+            ///   - birthdate:
+            ///   - companyEmployeeId:
+            ///   - createDate:
+            ///   - createdBy:
+            ///   - currentPayRate:
+            ///   - department:
+            ///   - emails:
+            ///   - emergencyContact:
+            ///   - employeeId:
+            ///   - extraWithholding:
+            ///   - filingStatus:
+            ///   - firstName:
+            ///   - gender:
+            ///   - hireDate:
+            ///   - homeAddress:
+            ///   - jobTitle:
+            ///   - lastName:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - mailingAddress:
+            ///   - managerId:
+            ///   - paySchedule:
+            ///   - payType:
+            ///   - paymentMethod:
+            ///   - phones:
+            ///   - preferredFirstName:
+            ///   - ssn:
+            ///   - status:
+            ///   - tenantUserId:
+            ///   - wcBillingRate:
+            ///   - wcClassCode:
+            ///   - workLocationId:
+            ///   - workLocationType:
+            public init(
+                activeDeductions: Components.Schemas.EmployeeResponseModel.ActiveDeductionsPayload? = nil,
+                activeGarnishments: Components.Schemas.EmployeeResponseModel.ActiveGarnishmentsPayload? = nil,
+                allowances: Swift.Int? = nil,
+                birthdate: Swift.String? = nil,
+                companyEmployeeId: Swift.String? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                currentPayRate: Components.Schemas.EmployeeResponseModel.CurrentPayRatePayload? = nil,
+                department: Swift.String? = nil,
+                emails: [Components.Schemas.LabeledEmailModel]? = nil,
+                emergencyContact: Components.Schemas.EmergencyContactModel? = nil,
+                employeeId: Swift.String? = nil,
+                extraWithholding: Swift.Double? = nil,
+                filingStatus: Swift.String? = nil,
+                firstName: Swift.String? = nil,
+                gender: Swift.String? = nil,
+                hireDate: Swift.String? = nil,
+                homeAddress: Components.Schemas.AddressModel? = nil,
+                jobTitle: Swift.String? = nil,
+                lastName: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                mailingAddress: Components.Schemas.AddressModel? = nil,
+                managerId: Swift.String? = nil,
+                paySchedule: Swift.String? = nil,
+                payType: Swift.String? = nil,
+                paymentMethod: Swift.String? = nil,
+                phones: [Components.Schemas.LabeledPhoneModel]? = nil,
+                preferredFirstName: Swift.String? = nil,
+                ssn: Swift.String? = nil,
+                status: Swift.String? = nil,
+                tenantUserId: Swift.String? = nil,
+                wcBillingRate: Swift.Double? = nil,
+                wcClassCode: Swift.String? = nil,
+                workLocationId: Swift.String? = nil,
+                workLocationType: Swift.String? = nil
+            ) {
+                self.activeDeductions = activeDeductions
+                self.activeGarnishments = activeGarnishments
+                self.allowances = allowances
+                self.birthdate = birthdate
+                self.companyEmployeeId = companyEmployeeId
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.currentPayRate = currentPayRate
+                self.department = department
+                self.emails = emails
+                self.emergencyContact = emergencyContact
+                self.employeeId = employeeId
+                self.extraWithholding = extraWithholding
+                self.filingStatus = filingStatus
+                self.firstName = firstName
+                self.gender = gender
+                self.hireDate = hireDate
+                self.homeAddress = homeAddress
+                self.jobTitle = jobTitle
+                self.lastName = lastName
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.mailingAddress = mailingAddress
+                self.managerId = managerId
+                self.paySchedule = paySchedule
+                self.payType = payType
+                self.paymentMethod = paymentMethod
+                self.phones = phones
+                self.preferredFirstName = preferredFirstName
+                self.ssn = ssn
+                self.status = status
+                self.tenantUserId = tenantUserId
+                self.wcBillingRate = wcBillingRate
+                self.wcClassCode = wcClassCode
+                self.workLocationId = workLocationId
+                self.workLocationType = workLocationType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case activeDeductions = "ActiveDeductions"
+                case activeGarnishments = "ActiveGarnishments"
+                case allowances = "Allowances"
+                case birthdate = "Birthdate"
+                case companyEmployeeId = "CompanyEmployeeId"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case currentPayRate = "CurrentPayRate"
+                case department = "Department"
+                case emails = "Emails"
+                case emergencyContact = "EmergencyContact"
+                case employeeId = "EmployeeId"
+                case extraWithholding = "ExtraWithholding"
+                case filingStatus = "FilingStatus"
+                case firstName = "FirstName"
+                case gender = "Gender"
+                case hireDate = "HireDate"
+                case homeAddress = "HomeAddress"
+                case jobTitle = "JobTitle"
+                case lastName = "LastName"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case mailingAddress = "MailingAddress"
+                case managerId = "ManagerId"
+                case paySchedule = "PaySchedule"
+                case payType = "PayType"
+                case paymentMethod = "PaymentMethod"
+                case phones = "Phones"
+                case preferredFirstName = "PreferredFirstName"
+                case ssn = "Ssn"
+                case status = "Status"
+                case tenantUserId = "TenantUserId"
+                case wcBillingRate = "WcBillingRate"
+                case wcClassCode = "WcClassCode"
+                case workLocationId = "WorkLocationId"
+                case workLocationType = "WorkLocationType"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ErrorResponse`.
         public struct ErrorResponse: Codable, Hashable, Sendable {
             /// Error message describing what went wrong
@@ -8289,201 +10661,6 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case message = "Message"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/ExecutionResponse`.
-        public struct ExecutionResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/CancelledAt`.
-            public var cancelledAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/CancelledBy`.
-            public var cancelledBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/CompletedAt`.
-            public var completedAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/CorrelationId`.
-            public var correlationId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/CurrentStepId`.
-            public var currentStepId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/Error`.
-            public var error: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/ExecutionId`.
-            public var executionId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StartedAt`.
-            public var startedAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/Status`.
-            public var status: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults`.
-            public struct StepResultsPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties`.
-                public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/DurationMs`.
-                    public var durationMs: Swift.Int64?
-                    /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/Error`.
-                    public var error: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/ExecutedAt`.
-                    public var executedAt: Foundation.Date?
-                    /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/Output`.
-                    public var output: OpenAPIRuntime.OpenAPIObjectContainer?
-                    /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/Status`.
-                    public var status: Swift.String?
-                    /// Creates a new `AdditionalPropertiesPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - durationMs:
-                    ///   - error:
-                    ///   - executedAt:
-                    ///   - output:
-                    ///   - status:
-                    public init(
-                        durationMs: Swift.Int64? = nil,
-                        error: Swift.String? = nil,
-                        executedAt: Foundation.Date? = nil,
-                        output: OpenAPIRuntime.OpenAPIObjectContainer? = nil,
-                        status: Swift.String? = nil
-                    ) {
-                        self.durationMs = durationMs
-                        self.error = error
-                        self.executedAt = executedAt
-                        self.output = output
-                        self.status = status
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case durationMs = "DurationMs"
-                        case error = "Error"
-                        case executedAt = "ExecutedAt"
-                        case output = "Output"
-                        case status = "Status"
-                    }
-                }
-                /// A container of undocumented properties.
-                public var additionalProperties: [String: Components.Schemas.ExecutionResponse.StepResultsPayload.AdditionalPropertiesPayload]
-                /// Creates a new `StepResultsPayload`.
-                ///
-                /// - Parameters:
-                ///   - additionalProperties: A container of undocumented properties.
-                public init(additionalProperties: [String: Components.Schemas.ExecutionResponse.StepResultsPayload.AdditionalPropertiesPayload] = .init()) {
-                    self.additionalProperties = additionalProperties
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try encoder.encodeAdditionalProperties(additionalProperties)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults`.
-            public var stepResults: Components.Schemas.ExecutionResponse.StepResultsPayload?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/WorkflowId`.
-            public var workflowId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/WorkflowVersion`.
-            public var workflowVersion: Swift.Int?
-            /// Creates a new `ExecutionResponse`.
-            ///
-            /// - Parameters:
-            ///   - cancelledAt:
-            ///   - cancelledBy:
-            ///   - completedAt:
-            ///   - correlationId:
-            ///   - currentStepId:
-            ///   - error:
-            ///   - executionId:
-            ///   - startedAt:
-            ///   - status:
-            ///   - stepResults:
-            ///   - workflowId:
-            ///   - workflowVersion:
-            public init(
-                cancelledAt: Foundation.Date? = nil,
-                cancelledBy: Swift.String? = nil,
-                completedAt: Foundation.Date? = nil,
-                correlationId: Swift.String? = nil,
-                currentStepId: Swift.String? = nil,
-                error: Swift.String? = nil,
-                executionId: Swift.String? = nil,
-                startedAt: Foundation.Date? = nil,
-                status: Swift.String? = nil,
-                stepResults: Components.Schemas.ExecutionResponse.StepResultsPayload? = nil,
-                workflowId: Swift.String? = nil,
-                workflowVersion: Swift.Int? = nil
-            ) {
-                self.cancelledAt = cancelledAt
-                self.cancelledBy = cancelledBy
-                self.completedAt = completedAt
-                self.correlationId = correlationId
-                self.currentStepId = currentStepId
-                self.error = error
-                self.executionId = executionId
-                self.startedAt = startedAt
-                self.status = status
-                self.stepResults = stepResults
-                self.workflowId = workflowId
-                self.workflowVersion = workflowVersion
-            }
-            public enum CodingKeys: String, CodingKey {
-                case cancelledAt = "CancelledAt"
-                case cancelledBy = "CancelledBy"
-                case completedAt = "CompletedAt"
-                case correlationId = "CorrelationId"
-                case currentStepId = "CurrentStepId"
-                case error = "Error"
-                case executionId = "ExecutionId"
-                case startedAt = "StartedAt"
-                case status = "Status"
-                case stepResults = "StepResults"
-                case workflowId = "WorkflowId"
-                case workflowVersion = "WorkflowVersion"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse`.
-        public struct ExecutionSummaryResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/CompletedAt`.
-            public var completedAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/DurationMs`.
-            public var durationMs: Swift.Int64?
-            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/ExecutionId`.
-            public var executionId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/StartedAt`.
-            public var startedAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/Status`.
-            public var status: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/WorkflowId`.
-            public var workflowId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/WorkflowVersion`.
-            public var workflowVersion: Swift.Int?
-            /// Creates a new `ExecutionSummaryResponse`.
-            ///
-            /// - Parameters:
-            ///   - completedAt:
-            ///   - durationMs:
-            ///   - executionId:
-            ///   - startedAt:
-            ///   - status:
-            ///   - workflowId:
-            ///   - workflowVersion:
-            public init(
-                completedAt: Foundation.Date? = nil,
-                durationMs: Swift.Int64? = nil,
-                executionId: Swift.String? = nil,
-                startedAt: Foundation.Date? = nil,
-                status: Swift.String? = nil,
-                workflowId: Swift.String? = nil,
-                workflowVersion: Swift.Int? = nil
-            ) {
-                self.completedAt = completedAt
-                self.durationMs = durationMs
-                self.executionId = executionId
-                self.startedAt = startedAt
-                self.status = status
-                self.workflowId = workflowId
-                self.workflowVersion = workflowVersion
-            }
-            public enum CodingKeys: String, CodingKey {
-                case completedAt = "CompletedAt"
-                case durationMs = "DurationMs"
-                case executionId = "ExecutionId"
-                case startedAt = "StartedAt"
-                case status = "Status"
-                case workflowId = "WorkflowId"
-                case workflowVersion = "WorkflowVersion"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ExternalAccessGrantResponse`.
@@ -8675,6 +10852,83 @@ extension Components {
                 case startMonth = "StartMonth"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel`.
+        public struct GarnishmentEntryResponseModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/CaseNumber`.
+            public var caseNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/EffectiveDate`.
+            public var effectiveDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/EndDate`.
+            public var endDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/EntryId`.
+            public var entryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `GarnishmentEntryResponseModel`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - caseNumber:
+            ///   - createDate:
+            ///   - createdBy:
+            ///   - effectiveDate:
+            ///   - endDate:
+            ///   - entryId:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - name:
+            ///   - _type:
+            public init(
+                amount: Swift.Double? = nil,
+                caseNumber: Swift.String? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                effectiveDate: Swift.String? = nil,
+                endDate: Swift.String? = nil,
+                entryId: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.caseNumber = caseNumber
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.effectiveDate = effectiveDate
+                self.endDate = endDate
+                self.entryId = entryId
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.name = name
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case caseNumber = "CaseNumber"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case effectiveDate = "EffectiveDate"
+                case endDate = "EndDate"
+                case entryId = "EntryId"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case name = "Name"
+                case _type = "Type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/GenerateFromTemplateApiRequest`.
         public struct GenerateFromTemplateApiRequest: Codable, Hashable, Sendable {
             /// Document date for generated document
@@ -8855,10 +11109,6 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/GetLedgerBalanceQuery/BalanceType`.
             public var balanceType: Components.Schemas.GetLedgerBalanceQuery.BalanceTypePayload?
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/GetLedgerBalanceQuery/CompanyId`.
-            public var companyId: Swift.String?
             /// The ledger ID to query the balance for
             ///
             /// - Remark: Generated from `#/components/schemas/GetLedgerBalanceQuery/LedgerId`.
@@ -8871,23 +11121,19 @@ extension Components {
             ///
             /// - Parameters:
             ///   - balanceType: The type of balance to retrieve: Final (committed only) or Current (committed + draft)
-            ///   - companyId: Required company identifier for authorization scope
             ///   - ledgerId: The ledger ID to query the balance for
             ///   - pointInTime: The point in time to query the balance at (UTC)
             public init(
                 balanceType: Components.Schemas.GetLedgerBalanceQuery.BalanceTypePayload? = nil,
-                companyId: Swift.String? = nil,
                 ledgerId: Swift.String? = nil,
                 pointInTime: Foundation.Date? = nil
             ) {
                 self.balanceType = balanceType
-                self.companyId = companyId
                 self.ledgerId = ledgerId
                 self.pointInTime = pointInTime
             }
             public enum CodingKeys: String, CodingKey {
                 case balanceType = "BalanceType"
-                case companyId = "CompanyId"
                 case ledgerId = "LedgerId"
                 case pointInTime = "PointInTime"
             }
@@ -8944,10 +11190,6 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/GetLedgersForCompanyQuery`.
         public struct GetLedgersForCompanyQuery: Codable, Hashable, Sendable {
-            /// Company identifier for filtering ledgers
-            ///
-            /// - Remark: Generated from `#/components/schemas/GetLedgersForCompanyQuery/CompanyId`.
-            public var companyId: Swift.String?
             /// Number of items to return per page
             ///
             /// - Remark: Generated from `#/components/schemas/GetLedgersForCompanyQuery/PageSize`.
@@ -8959,20 +11201,16 @@ extension Components {
             /// Creates a new `GetLedgersForCompanyQuery`.
             ///
             /// - Parameters:
-            ///   - companyId: Company identifier for filtering ledgers
             ///   - pageSize: Number of items to return per page
             ///   - paginationToken: Token for retrieving the next page of results
             public init(
-                companyId: Swift.String? = nil,
                 pageSize: Swift.Int? = nil,
                 paginationToken: Swift.String? = nil
             ) {
-                self.companyId = companyId
                 self.pageSize = pageSize
                 self.paginationToken = paginationToken
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case pageSize = "PageSize"
                 case paginationToken = "PaginationToken"
             }
@@ -9317,10 +11555,6 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/GetTransactionsForLedgerQuery/Ascending`.
             public var ascending: Swift.Bool?
-            /// Required company identifier for filtering and authorization
-            ///
-            /// - Remark: Generated from `#/components/schemas/GetTransactionsForLedgerQuery/CompanyId`.
-            public var companyId: Swift.String?
             /// The ledger ID to query transactions for
             ///
             /// - Remark: Generated from `#/components/schemas/GetTransactionsForLedgerQuery/LedgerId`.
@@ -9365,7 +11599,6 @@ extension Components {
             ///
             /// - Parameters:
             ///   - ascending: Whether to return results in ascending order by date
-            ///   - companyId: Required company identifier for filtering and authorization
             ///   - ledgerId: The ledger ID to query transactions for
             ///   - pageSize: Number of items to return per page
             ///   - paginationToken: Token for retrieving the next page of results
@@ -9373,7 +11606,6 @@ extension Components {
             ///   - retrieveLatestStateOnly: Whether to retrieve only the latest state of each transaction
             public init(
                 ascending: Swift.Bool? = nil,
-                companyId: Swift.String? = nil,
                 ledgerId: Swift.String? = nil,
                 pageSize: Swift.Int? = nil,
                 paginationToken: Swift.String? = nil,
@@ -9381,7 +11613,6 @@ extension Components {
                 retrieveLatestStateOnly: Swift.Bool? = nil
             ) {
                 self.ascending = ascending
-                self.companyId = companyId
                 self.ledgerId = ledgerId
                 self.pageSize = pageSize
                 self.paginationToken = paginationToken
@@ -9390,7 +11621,6 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case ascending = "Ascending"
-                case companyId = "CompanyId"
                 case ledgerId = "LedgerId"
                 case pageSize = "PageSize"
                 case paginationToken = "PaginationToken"
@@ -9429,7 +11659,27 @@ extension Components {
                 /// Custom metadata associated with the transaction
                 ///
                 /// - Remark: Generated from `#/components/schemas/GetTransactionsForLedgerQueryResponse/ItemsPayload/Metadata`.
-                public var metadata: [Swift.String]?
+                public struct MetadataPayload: Codable, Hashable, Sendable {
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Swift.String]
+                    /// Creates a new `MetadataPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Swift.String] = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+                /// Custom metadata associated with the transaction
+                ///
+                /// - Remark: Generated from `#/components/schemas/GetTransactionsForLedgerQueryResponse/ItemsPayload/Metadata`.
+                public var metadata: Components.Schemas.GetTransactionsForLedgerQueryResponse.ItemsPayloadPayload.MetadataPayload?
                 /// For corrections only - the original transaction that was corrected
                 ///
                 /// - Remark: Generated from `#/components/schemas/GetTransactionsForLedgerQueryResponse/ItemsPayload/OriginalTransactionId`.
@@ -9523,7 +11773,7 @@ extension Components {
                     from: Swift.Double? = nil,
                     ledgerId: Swift.String? = nil,
                     lineItemId: Swift.String? = nil,
-                    metadata: [Swift.String]? = nil,
+                    metadata: Components.Schemas.GetTransactionsForLedgerQueryResponse.ItemsPayloadPayload.MetadataPayload? = nil,
                     originalTransactionId: Swift.String? = nil,
                     parentTransactionId: Swift.String? = nil,
                     reason: Swift.String? = nil,
@@ -9683,127 +11933,175 @@ extension Components {
                 case locationId = "LocationId"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/JsonElement`.
-        public struct JsonElement: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/JsonElement/ValueKind`.
-            @frozen public enum ValueKindPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case undefined = "Undefined"
-                case object = "Object"
-                case array = "Array"
-                case string = "String"
-                case number = "Number"
-                case _true = "True"
-                case _false = "False"
-                case null = "Null"
-            }
-            /// - Remark: Generated from `#/components/schemas/JsonElement/ValueKind`.
-            public var valueKind: Components.Schemas.JsonElement.ValueKindPayload? {
-                get  {
-                    self.storage.value.valueKind
-                }
-                _modify {
-                    yield &self.storage.value.valueKind
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/JsonElement/this[]`.
-            public struct This_lbrack__rbrack_Payload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/JsonElement/this[]/value1`.
-                public var value1: Components.Schemas.JsonElement
-                /// Creates a new `This_lbrack__rbrack_Payload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.JsonElement) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/JsonElement/this[]`.
-            public var this_lbrack__rbrack_: Components.Schemas.JsonElement.This_lbrack__rbrack_Payload? {
-                get  {
-                    self.storage.value.this_lbrack__rbrack_
-                }
-                _modify {
-                    yield &self.storage.value.this_lbrack__rbrack_
-                }
-            }
-            /// Creates a new `JsonElement`.
+        /// - Remark: Generated from `#/components/schemas/JsonWebKeyModel`.
+        public struct JsonWebKeyModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/JsonWebKeyModel/Alg`.
+            public var alg: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/JsonWebKeyModel/E`.
+            public var e: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/JsonWebKeyModel/Kid`.
+            public var kid: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/JsonWebKeyModel/Kty`.
+            public var kty: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/JsonWebKeyModel/N`.
+            public var n: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/JsonWebKeyModel/Use`.
+            public var use: Swift.String?
+            /// Creates a new `JsonWebKeyModel`.
             ///
             /// - Parameters:
-            ///   - valueKind:
-            ///   - this_lbrack__rbrack_:
+            ///   - alg:
+            ///   - e:
+            ///   - kid:
+            ///   - kty:
+            ///   - n:
+            ///   - use:
             public init(
-                valueKind: Components.Schemas.JsonElement.ValueKindPayload? = nil,
-                this_lbrack__rbrack_: Components.Schemas.JsonElement.This_lbrack__rbrack_Payload? = nil
+                alg: Swift.String? = nil,
+                e: Swift.String? = nil,
+                kid: Swift.String? = nil,
+                kty: Swift.String? = nil,
+                n: Swift.String? = nil,
+                use: Swift.String? = nil
             ) {
-                self.storage = .init(value: .init(
-                    valueKind: valueKind,
-                    this_lbrack__rbrack_: this_lbrack__rbrack_
-                ))
+                self.alg = alg
+                self.e = e
+                self.kid = kid
+                self.kty = kty
+                self.n = n
+                self.use = use
             }
             public enum CodingKeys: String, CodingKey {
-                case valueKind = "ValueKind"
-                case this_lbrack__rbrack_ = "this[]"
-            }
-            public init(from decoder: any Swift.Decoder) throws {
-                self.storage = try .init(from: decoder)
-            }
-            public func encode(to encoder: any Swift.Encoder) throws {
-                try self.storage.encode(to: encoder)
-            }
-            /// Internal reference storage to allow type recursion.
-            private var storage: OpenAPIRuntime.CopyOnWriteBox<Storage>
-            private struct Storage: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/JsonElement/ValueKind`.
-                enum ValueKindPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case undefined = "Undefined"
-                    case object = "Object"
-                    case array = "Array"
-                    case string = "String"
-                    case number = "Number"
-                    case _true = "True"
-                    case _false = "False"
-                    case null = "Null"
-                }
-                /// - Remark: Generated from `#/components/schemas/JsonElement/ValueKind`.
-                var valueKind: Components.Schemas.JsonElement.ValueKindPayload?
-                /// - Remark: Generated from `#/components/schemas/JsonElement/this[]`.
-                struct This_lbrack__rbrack_Payload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/JsonElement/this[]/value1`.
-                    public var value1: Components.Schemas.JsonElement
-                    /// Creates a new `This_lbrack__rbrack_Payload`.
-                    ///
-                    /// - Parameters:
-                    ///   - value1:
-                    public init(value1: Components.Schemas.JsonElement) {
-                        self.value1 = value1
-                    }
-                    public init(from decoder: any Swift.Decoder) throws {
-                        self.value1 = try .init(from: decoder)
-                    }
-                    public func encode(to encoder: any Swift.Encoder) throws {
-                        try self.value1.encode(to: encoder)
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/JsonElement/this[]`.
-                var this_lbrack__rbrack_: Components.Schemas.JsonElement.This_lbrack__rbrack_Payload?
-                init(
-                    valueKind: Components.Schemas.JsonElement.ValueKindPayload? = nil,
-                    this_lbrack__rbrack_: Components.Schemas.JsonElement.This_lbrack__rbrack_Payload? = nil
-                ) {
-                    self.valueKind = valueKind
-                    self.this_lbrack__rbrack_ = this_lbrack__rbrack_
-                }
-                typealias CodingKeys = Components.Schemas.JsonElement.CodingKeys
+                case alg = "Alg"
+                case e = "E"
+                case kid = "Kid"
+                case kty = "Kty"
+                case n = "N"
+                case use = "Use"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/JwksResponse`.
-        public typealias JwksResponse = OpenAPIRuntime.OpenAPIObjectContainer
+        /// - Remark: Generated from `#/components/schemas/JwksDocument`.
+        public struct JwksDocument: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/JwksDocument/KeysPayload`.
+            public struct KeysPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/JwksDocument/KeysPayload/Alg`.
+                public var alg: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/JwksDocument/KeysPayload/E`.
+                public var e: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/JwksDocument/KeysPayload/Kid`.
+                public var kid: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/JwksDocument/KeysPayload/Kty`.
+                public var kty: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/JwksDocument/KeysPayload/N`.
+                public var n: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/JwksDocument/KeysPayload/Use`.
+                public var use: Swift.String?
+                /// Creates a new `KeysPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - alg:
+                ///   - e:
+                ///   - kid:
+                ///   - kty:
+                ///   - n:
+                ///   - use:
+                public init(
+                    alg: Swift.String? = nil,
+                    e: Swift.String? = nil,
+                    kid: Swift.String? = nil,
+                    kty: Swift.String? = nil,
+                    n: Swift.String? = nil,
+                    use: Swift.String? = nil
+                ) {
+                    self.alg = alg
+                    self.e = e
+                    self.kid = kid
+                    self.kty = kty
+                    self.n = n
+                    self.use = use
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case alg = "Alg"
+                    case e = "E"
+                    case kid = "Kid"
+                    case kty = "Kty"
+                    case n = "N"
+                    case use = "Use"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/JwksDocument/Keys`.
+            public typealias KeysPayload = [Components.Schemas.JwksDocument.KeysPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/JwksDocument/Keys`.
+            public var keys: Components.Schemas.JwksDocument.KeysPayload?
+            /// Creates a new `JwksDocument`.
+            ///
+            /// - Parameters:
+            ///   - keys:
+            public init(keys: Components.Schemas.JwksDocument.KeysPayload? = nil) {
+                self.keys = keys
+            }
+            public enum CodingKeys: String, CodingKey {
+                case keys = "Keys"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/LabeledEmailModel`.
+        public struct LabeledEmailModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/LabeledEmailModel/Email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LabeledEmailModel/Label`.
+            public var label: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LabeledEmailModel/RequiresWriteTransaction`.
+            public var requiresWriteTransaction: Swift.Bool?
+            /// Creates a new `LabeledEmailModel`.
+            ///
+            /// - Parameters:
+            ///   - email:
+            ///   - label:
+            ///   - requiresWriteTransaction:
+            public init(
+                email: Swift.String? = nil,
+                label: Swift.String? = nil,
+                requiresWriteTransaction: Swift.Bool? = nil
+            ) {
+                self.email = email
+                self.label = label
+                self.requiresWriteTransaction = requiresWriteTransaction
+            }
+            public enum CodingKeys: String, CodingKey {
+                case email = "Email"
+                case label = "Label"
+                case requiresWriteTransaction = "RequiresWriteTransaction"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/LabeledPhoneModel`.
+        public struct LabeledPhoneModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/LabeledPhoneModel/Label`.
+            public var label: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LabeledPhoneModel/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LabeledPhoneModel/RequiresWriteTransaction`.
+            public var requiresWriteTransaction: Swift.Bool?
+            /// Creates a new `LabeledPhoneModel`.
+            ///
+            /// - Parameters:
+            ///   - label:
+            ///   - phone:
+            ///   - requiresWriteTransaction:
+            public init(
+                label: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                requiresWriteTransaction: Swift.Bool? = nil
+            ) {
+                self.label = label
+                self.phone = phone
+                self.requiresWriteTransaction = requiresWriteTransaction
+            }
+            public enum CodingKeys: String, CodingKey {
+                case label = "Label"
+                case phone = "Phone"
+                case requiresWriteTransaction = "RequiresWriteTransaction"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/Ledger`.
         public struct Ledger: Codable, Hashable, Sendable {
             /// Cost center associated with the ledger
@@ -9897,7 +12195,27 @@ extension Components {
             /// Custom tags for categorization and reporting
             ///
             /// - Remark: Generated from `#/components/schemas/Ledger/Tags`.
-            public var tags: [Swift.String]?
+            public struct TagsPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `TagsPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Custom tags for categorization and reporting
+            ///
+            /// - Remark: Generated from `#/components/schemas/Ledger/Tags`.
+            public var tags: Components.Schemas.Ledger.TagsPayload?
             /// User ID who last updated the ledger
             ///
             /// - Remark: Generated from `#/components/schemas/Ledger/UpdatedBy`.
@@ -9947,7 +12265,7 @@ extension Components {
                 sumFrom: Swift.Double? = nil,
                 sumTo: Swift.Double? = nil,
                 sumUpdated: Foundation.Date? = nil,
-                tags: [Swift.String]? = nil,
+                tags: Components.Schemas.Ledger.TagsPayload? = nil,
                 updatedBy: Swift.String? = nil,
                 updatedDate: Foundation.Date? = nil
             ) {
@@ -10024,7 +12342,27 @@ extension Components {
             /// Custom metadata associated with the transaction
             ///
             /// - Remark: Generated from `#/components/schemas/LedgerTransactionResult/Metadata`.
-            public var metadata: [Swift.String]?
+            public struct MetadataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `MetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Custom metadata associated with the transaction
+            ///
+            /// - Remark: Generated from `#/components/schemas/LedgerTransactionResult/Metadata`.
+            public var metadata: Components.Schemas.LedgerTransactionResult.MetadataPayload?
             /// For corrections only - the original transaction that was corrected
             ///
             /// - Remark: Generated from `#/components/schemas/LedgerTransactionResult/OriginalTransactionId`.
@@ -10118,7 +12456,7 @@ extension Components {
                 from: Swift.Double? = nil,
                 ledgerId: Swift.String? = nil,
                 lineItemId: Swift.String? = nil,
-                metadata: [Swift.String]? = nil,
+                metadata: Components.Schemas.LedgerTransactionResult.MetadataPayload? = nil,
                 originalTransactionId: Swift.String? = nil,
                 parentTransactionId: Swift.String? = nil,
                 reason: Swift.String? = nil,
@@ -10316,6 +12654,35 @@ extension Components {
                 case unitPrice = "UnitPrice"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/LinkEmployeeCommand`.
+        public struct LinkEmployeeCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/LinkEmployeeCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LinkEmployeeCommand/EmployeeId`.
+            public var employeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LinkEmployeeCommand/TenantUserId`.
+            public var tenantUserId: Swift.String?
+            /// Creates a new `LinkEmployeeCommand`.
+            ///
+            /// - Parameters:
+            ///   - companyId:
+            ///   - employeeId:
+            ///   - tenantUserId:
+            public init(
+                companyId: Swift.String? = nil,
+                employeeId: Swift.String? = nil,
+                tenantUserId: Swift.String? = nil
+            ) {
+                self.companyId = companyId
+                self.employeeId = employeeId
+                self.tenantUserId = tenantUserId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case employeeId = "EmployeeId"
+                case tenantUserId = "TenantUserId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ListAvailablePlatformRolesResponse`.
         public struct ListAvailablePlatformRolesResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ListAvailablePlatformRolesResponse/ItemsPayload`.
@@ -10384,49 +12751,6 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case items = "Items"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/ListExecutionsResponse`.
-        public struct ListExecutionsResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/ListExecutionsResponse/ContinuationToken`.
-            public var continuationToken: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ListExecutionsResponse/ExecutionsPayload`.
-            public struct ExecutionsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ListExecutionsResponse/ExecutionsPayload/value1`.
-                public var value1: Components.Schemas.ExecutionSummaryResponse
-                /// Creates a new `ExecutionsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ExecutionSummaryResponse) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ListExecutionsResponse/Executions`.
-            public typealias ExecutionsPayload = [Components.Schemas.ListExecutionsResponse.ExecutionsPayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/ListExecutionsResponse/Executions`.
-            public var executions: Components.Schemas.ListExecutionsResponse.ExecutionsPayload?
-            /// Creates a new `ListExecutionsResponse`.
-            ///
-            /// - Parameters:
-            ///   - continuationToken:
-            ///   - executions:
-            public init(
-                continuationToken: Swift.String? = nil,
-                executions: Components.Schemas.ListExecutionsResponse.ExecutionsPayload? = nil
-            ) {
-                self.continuationToken = continuationToken
-                self.executions = executions
-            }
-            public enum CodingKeys: String, CodingKey {
-                case continuationToken = "ContinuationToken"
-                case executions = "Executions"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ListExternalAccessGrantsResponse`.
@@ -10817,119 +13141,6 @@ extension Components {
                 case totalCount = "TotalCount"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse`.
-        public struct ListWorkflowActionsResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload`.
-            public struct ActionsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/ActionCategory`.
-                public var actionCategory: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/ActionType`.
-                public var actionType: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/Category`.
-                public var category: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/Description`.
-                public var description: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/DisplayName`.
-                public var displayName: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/InputSchema`.
-                public var inputSchema: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/OutputSchema`.
-                public var outputSchema: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/RequiredCapabilities`.
-                public var requiredCapabilities: [Swift.String]?
-                /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/ActionsPayload/ServiceName`.
-                public var serviceName: Swift.String?
-                /// Creates a new `ActionsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - actionCategory:
-                ///   - actionType:
-                ///   - category:
-                ///   - description:
-                ///   - displayName:
-                ///   - inputSchema:
-                ///   - outputSchema:
-                ///   - requiredCapabilities:
-                ///   - serviceName:
-                public init(
-                    actionCategory: Swift.String? = nil,
-                    actionType: Swift.String? = nil,
-                    category: Swift.String? = nil,
-                    description: Swift.String? = nil,
-                    displayName: Swift.String? = nil,
-                    inputSchema: Swift.String? = nil,
-                    outputSchema: Swift.String? = nil,
-                    requiredCapabilities: [Swift.String]? = nil,
-                    serviceName: Swift.String? = nil
-                ) {
-                    self.actionCategory = actionCategory
-                    self.actionType = actionType
-                    self.category = category
-                    self.description = description
-                    self.displayName = displayName
-                    self.inputSchema = inputSchema
-                    self.outputSchema = outputSchema
-                    self.requiredCapabilities = requiredCapabilities
-                    self.serviceName = serviceName
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case actionCategory = "ActionCategory"
-                    case actionType = "ActionType"
-                    case category = "Category"
-                    case description = "Description"
-                    case displayName = "DisplayName"
-                    case inputSchema = "InputSchema"
-                    case outputSchema = "OutputSchema"
-                    case requiredCapabilities = "RequiredCapabilities"
-                    case serviceName = "ServiceName"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/Actions`.
-            public typealias ActionsPayload = [Components.Schemas.ListWorkflowActionsResponse.ActionsPayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/Actions`.
-            public var actions: Components.Schemas.ListWorkflowActionsResponse.ActionsPayload?
-            /// - Remark: Generated from `#/components/schemas/ListWorkflowActionsResponse/NextCursor`.
-            public var nextCursor: Swift.String?
-            /// Creates a new `ListWorkflowActionsResponse`.
-            ///
-            /// - Parameters:
-            ///   - actions:
-            ///   - nextCursor:
-            public init(
-                actions: Components.Schemas.ListWorkflowActionsResponse.ActionsPayload? = nil,
-                nextCursor: Swift.String? = nil
-            ) {
-                self.actions = actions
-                self.nextCursor = nextCursor
-            }
-            public enum CodingKeys: String, CodingKey {
-                case actions = "Actions"
-                case nextCursor = "NextCursor"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/ListWorkflowsResponse`.
-        public struct ListWorkflowsResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/ListWorkflowsResponse/ContinuationToken`.
-            public var continuationToken: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ListWorkflowsResponse/Workflows`.
-            public var workflows: [Components.Schemas.WorkflowResponse]?
-            /// Creates a new `ListWorkflowsResponse`.
-            ///
-            /// - Parameters:
-            ///   - continuationToken:
-            ///   - workflows:
-            public init(
-                continuationToken: Swift.String? = nil,
-                workflows: [Components.Schemas.WorkflowResponse]? = nil
-            ) {
-                self.continuationToken = continuationToken
-                self.workflows = workflows
-            }
-            public enum CodingKeys: String, CodingKey {
-                case continuationToken = "ContinuationToken"
-                case workflows = "Workflows"
-            }
-        }
         /// - Remark: Generated from `#/components/schemas/Location`.
         public struct Location: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/Location/Address`.
@@ -11183,6 +13394,83 @@ extension Components {
                 case shippedDate = "ShippedDate"
                 case shippingCarrier = "ShippingCarrier"
                 case trackingNumber = "TrackingNumber"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MileageEntryModel`.
+        public struct MileageEntryModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/Distance`.
+            public var distance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/EntryDate`.
+            public var entryDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/EntryId`.
+            public var entryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/OdometerReading`.
+            public var odometerReading: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// Creates a new `MileageEntryModel`.
+            ///
+            /// - Parameters:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - distance:
+            ///   - entryDate:
+            ///   - entryId:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - notes:
+            ///   - odometerReading:
+            ///   - projectId:
+            ///   - vehicleId:
+            public init(
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                distance: Swift.Double? = nil,
+                entryDate: Foundation.Date? = nil,
+                entryId: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                notes: Swift.String? = nil,
+                odometerReading: Swift.Double? = nil,
+                projectId: Swift.String? = nil,
+                vehicleId: Swift.String? = nil
+            ) {
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.distance = distance
+                self.entryDate = entryDate
+                self.entryId = entryId
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.notes = notes
+                self.odometerReading = odometerReading
+                self.projectId = projectId
+                self.vehicleId = vehicleId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case distance = "Distance"
+                case entryDate = "EntryDate"
+                case entryId = "EntryId"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case notes = "Notes"
+                case odometerReading = "OdometerReading"
+                case projectId = "ProjectId"
+                case vehicleId = "VehicleId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/OAuthErrorResponse`.
@@ -11484,6 +13772,49 @@ extension Components {
                 case salesOrderLineId = "SalesOrderLineId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponse`.
+        public struct PaginatedResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponse/ContinuationToken`.
+            public var continuationToken: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponse/ItemsPayload/value1`.
+                public var value1: Components.Schemas.EmployeeResponseModel
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.EmployeeResponseModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PaginatedResponse.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponse/Items`.
+            public var items: Components.Schemas.PaginatedResponse.ItemsPayload?
+            /// Creates a new `PaginatedResponse`.
+            ///
+            /// - Parameters:
+            ///   - continuationToken:
+            ///   - items:
+            public init(
+                continuationToken: Swift.String? = nil,
+                items: Components.Schemas.PaginatedResponse.ItemsPayload? = nil
+            ) {
+                self.continuationToken = continuationToken
+                self.items = items
+            }
+            public enum CodingKeys: String, CodingKey {
+                case continuationToken = "ContinuationToken"
+                case items = "Items"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PartyReferenceApiModel`.
         public struct PartyReferenceApiModel: Codable, Hashable, Sendable {
             /// Party email address
@@ -11525,6 +13856,53 @@ extension Components {
                 case id = "Id"
                 case name = "Name"
                 case phone = "Phone"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PayRateEntryResponseModel`.
+        public struct PayRateEntryResponseModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PayRateEntryResponseModel/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/PayRateEntryResponseModel/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PayRateEntryResponseModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PayRateEntryResponseModel/EffectiveDate`.
+            public var effectiveDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PayRateEntryResponseModel/EntryId`.
+            public var entryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PayRateEntryResponseModel/PayType`.
+            public var payType: Swift.String?
+            /// Creates a new `PayRateEntryResponseModel`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - createDate:
+            ///   - createdBy:
+            ///   - effectiveDate:
+            ///   - entryId:
+            ///   - payType:
+            public init(
+                amount: Swift.Double? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                effectiveDate: Swift.String? = nil,
+                entryId: Swift.String? = nil,
+                payType: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.effectiveDate = effectiveDate
+                self.entryId = entryId
+                self.payType = payType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case effectiveDate = "EffectiveDate"
+                case entryId = "EntryId"
+                case payType = "PayType"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PaymentApiModel`.
@@ -11915,6 +14293,21 @@ extension Components {
                 case hasMore = "HasMore"
                 case items = "Items"
                 case nextToken = "NextToken"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PlaceVendorOnHoldApiRequest`.
+        public struct PlaceVendorOnHoldApiRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PlaceVendorOnHoldApiRequest/HoldReason`.
+            public var holdReason: Swift.String?
+            /// Creates a new `PlaceVendorOnHoldApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - holdReason:
+            public init(holdReason: Swift.String? = nil) {
+                self.holdReason = holdReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case holdReason = "HoldReason"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ReceiptApiModel`.
@@ -13476,47 +15869,6 @@ extension Components {
                 case weeklySchedule = "WeeklySchedule"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/StepResultResponse`.
-        public struct StepResultResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/StepResultResponse/DurationMs`.
-            public var durationMs: Swift.Int64?
-            /// - Remark: Generated from `#/components/schemas/StepResultResponse/Error`.
-            public var error: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/StepResultResponse/ExecutedAt`.
-            public var executedAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/StepResultResponse/Output`.
-            public var output: OpenAPIRuntime.OpenAPIObjectContainer?
-            /// - Remark: Generated from `#/components/schemas/StepResultResponse/Status`.
-            public var status: Swift.String?
-            /// Creates a new `StepResultResponse`.
-            ///
-            /// - Parameters:
-            ///   - durationMs:
-            ///   - error:
-            ///   - executedAt:
-            ///   - output:
-            ///   - status:
-            public init(
-                durationMs: Swift.Int64? = nil,
-                error: Swift.String? = nil,
-                executedAt: Foundation.Date? = nil,
-                output: OpenAPIRuntime.OpenAPIObjectContainer? = nil,
-                status: Swift.String? = nil
-            ) {
-                self.durationMs = durationMs
-                self.error = error
-                self.executedAt = executedAt
-                self.output = output
-                self.status = status
-            }
-            public enum CodingKeys: String, CodingKey {
-                case durationMs = "DurationMs"
-                case error = "Error"
-                case executedAt = "ExecutedAt"
-                case output = "Output"
-                case status = "Status"
-            }
-        }
         /// - Remark: Generated from `#/components/schemas/SupportSessionResponse`.
         public struct SupportSessionResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SupportSessionResponse/AllowedResourceIds`.
@@ -14244,6 +16596,112 @@ extension Components {
                 case userId = "UserId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/TimeEntryListResponse`.
+        public struct TimeEntryListResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TimeEntryListResponse/ContinuationToken`.
+            public var continuationToken: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryListResponse/Items`.
+            public var items: [Components.Schemas.TimeEntryResponse]?
+            /// Creates a new `TimeEntryListResponse`.
+            ///
+            /// - Parameters:
+            ///   - continuationToken:
+            ///   - items:
+            public init(
+                continuationToken: Swift.String? = nil,
+                items: [Components.Schemas.TimeEntryResponse]? = nil
+            ) {
+                self.continuationToken = continuationToken
+                self.items = items
+            }
+            public enum CodingKeys: String, CodingKey {
+                case continuationToken = "ContinuationToken"
+                case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TimeEntryResponse`.
+        public struct TimeEntryResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/ContractorId`.
+            public var contractorId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/EmployeeId`.
+            public var employeeId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/EndTime`.
+            public var endTime: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/StartTime`.
+            public var startTime: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TimeEntryResponse/TimeEntryId`.
+            public var timeEntryId: Swift.String?
+            /// Creates a new `TimeEntryResponse`.
+            ///
+            /// - Parameters:
+            ///   - companyId:
+            ///   - contractorId:
+            ///   - createDate:
+            ///   - createdBy:
+            ///   - employeeId:
+            ///   - endTime:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - notes:
+            ///   - projectId:
+            ///   - startTime:
+            ///   - timeEntryId:
+            public init(
+                companyId: Swift.String? = nil,
+                contractorId: Swift.String? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                employeeId: Swift.String? = nil,
+                endTime: Foundation.Date? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                notes: Swift.String? = nil,
+                projectId: Swift.String? = nil,
+                startTime: Foundation.Date? = nil,
+                timeEntryId: Swift.String? = nil
+            ) {
+                self.companyId = companyId
+                self.contractorId = contractorId
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.employeeId = employeeId
+                self.endTime = endTime
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.notes = notes
+                self.projectId = projectId
+                self.startTime = startTime
+                self.timeEntryId = timeEntryId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case contractorId = "ContractorId"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case employeeId = "EmployeeId"
+                case endTime = "EndTime"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case notes = "Notes"
+                case projectId = "ProjectId"
+                case startTime = "StartTime"
+                case timeEntryId = "TimeEntryId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/TimePeriodModel`.
         public struct TimePeriodModel: Codable, Hashable, Sendable {
             /// Closing time
@@ -14500,12 +16958,32 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/TransactionMetadataEntry`.
         public struct TransactionMetadataEntry: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TransactionMetadataEntry/CompanyId`.
+            public var companyId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/TransactionMetadataEntry/CreatedBy`.
             public var createdBy: Swift.String?
             /// - Remark: Generated from `#/components/schemas/TransactionMetadataEntry/CreatedDate`.
             public var createdDate: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/TransactionMetadataEntry/Data`.
-            public var data: [Swift.String]?
+            public struct DataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `DataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/TransactionMetadataEntry/Data`.
+            public var data: Components.Schemas.TransactionMetadataEntry.DataPayload?
             /// - Remark: Generated from `#/components/schemas/TransactionMetadataEntry/IsMutable`.
             public var isMutable: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/TransactionMetadataEntry/MetaId`.
@@ -14531,6 +17009,7 @@ extension Components {
             /// Creates a new `TransactionMetadataEntry`.
             ///
             /// - Parameters:
+            ///   - companyId:
             ///   - createdBy:
             ///   - createdDate:
             ///   - data:
@@ -14542,9 +17021,10 @@ extension Components {
             ///   - updatedBy:
             ///   - updatedDate:
             public init(
+                companyId: Swift.String? = nil,
                 createdBy: Swift.String? = nil,
                 createdDate: Foundation.Date? = nil,
-                data: [Swift.String]? = nil,
+                data: Components.Schemas.TransactionMetadataEntry.DataPayload? = nil,
                 isMutable: Swift.Bool? = nil,
                 metaId: Swift.String? = nil,
                 metaType: Components.Schemas.TransactionMetadataEntry.MetaTypePayload? = nil,
@@ -14553,6 +17033,7 @@ extension Components {
                 updatedBy: Swift.String? = nil,
                 updatedDate: Foundation.Date? = nil
             ) {
+                self.companyId = companyId
                 self.createdBy = createdBy
                 self.createdDate = createdDate
                 self.data = data
@@ -14565,6 +17046,7 @@ extension Components {
                 self.updatedDate = updatedDate
             }
             public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
                 case createdBy = "CreatedBy"
                 case createdDate = "CreatedDate"
                 case data = "Data"
@@ -14575,6 +17057,101 @@ extension Components {
                 case transactionId = "TransactionId"
                 case updatedBy = "UpdatedBy"
                 case updatedDate = "UpdatedDate"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TripModel`.
+        public struct TripModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TripModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TripModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TripModel/Distance`.
+            public var distance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/TripModel/EndDate`.
+            public var endDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TripModel/EndLocation`.
+            public var endLocation: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TripModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TripModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TripModel/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TripModel/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TripModel/Purpose`.
+            public var purpose: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TripModel/StartDate`.
+            public var startDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TripModel/StartLocation`.
+            public var startLocation: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TripModel/TripId`.
+            public var tripId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TripModel/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// Creates a new `TripModel`.
+            ///
+            /// - Parameters:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - distance:
+            ///   - endDate:
+            ///   - endLocation:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - notes:
+            ///   - projectId:
+            ///   - purpose:
+            ///   - startDate:
+            ///   - startLocation:
+            ///   - tripId:
+            ///   - vehicleId:
+            public init(
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                distance: Swift.Double? = nil,
+                endDate: Foundation.Date? = nil,
+                endLocation: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                notes: Swift.String? = nil,
+                projectId: Swift.String? = nil,
+                purpose: Swift.String? = nil,
+                startDate: Foundation.Date? = nil,
+                startLocation: Swift.String? = nil,
+                tripId: Swift.String? = nil,
+                vehicleId: Swift.String? = nil
+            ) {
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.distance = distance
+                self.endDate = endDate
+                self.endLocation = endLocation
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.notes = notes
+                self.projectId = projectId
+                self.purpose = purpose
+                self.startDate = startDate
+                self.startLocation = startLocation
+                self.tripId = tripId
+                self.vehicleId = vehicleId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case distance = "Distance"
+                case endDate = "EndDate"
+                case endLocation = "EndLocation"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case notes = "Notes"
+                case projectId = "ProjectId"
+                case purpose = "Purpose"
+                case startDate = "StartDate"
+                case startLocation = "StartLocation"
+                case tripId = "TripId"
+                case vehicleId = "VehicleId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UInt64`.
@@ -15400,10 +17977,6 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/UpdateDraftTransactionCommand`.
         public struct UpdateDraftTransactionCommand: Codable, Hashable, Sendable {
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/UpdateDraftTransactionCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateDraftTransactionCommand/LedgerEntriesPayload`.
             public struct LedgerEntriesPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/UpdateDraftTransactionCommand/LedgerEntriesPayload/value1`.
@@ -15433,7 +18006,27 @@ extension Components {
             /// Optional client-specific metadata
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateDraftTransactionCommand/Metadata`.
-            public var metadata: [Swift.String]?
+            public struct MetadataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `MetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Optional client-specific metadata
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateDraftTransactionCommand/Metadata`.
+            public var metadata: Components.Schemas.UpdateDraftTransactionCommand.MetadataPayload?
             /// Updated source document ID
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateDraftTransactionCommand/SourceDocumentId`.
@@ -15449,21 +18042,18 @@ extension Components {
             /// Creates a new `UpdateDraftTransactionCommand`.
             ///
             /// - Parameters:
-            ///   - companyId: Required company identifier for authorization scope
             ///   - ledgerEntries: Updated list of ledger entries
             ///   - metadata: Optional client-specific metadata
             ///   - sourceDocumentId: Updated source document ID
             ///   - sourceDocumentType: Updated source document type
             ///   - transactionId: The ID of the draft transaction to update
             public init(
-                companyId: Swift.String? = nil,
                 ledgerEntries: Components.Schemas.UpdateDraftTransactionCommand.LedgerEntriesPayload? = nil,
-                metadata: [Swift.String]? = nil,
+                metadata: Components.Schemas.UpdateDraftTransactionCommand.MetadataPayload? = nil,
                 sourceDocumentId: Swift.String? = nil,
                 sourceDocumentType: Swift.String? = nil,
                 transactionId: Swift.String? = nil
             ) {
-                self.companyId = companyId
                 self.ledgerEntries = ledgerEntries
                 self.metadata = metadata
                 self.sourceDocumentId = sourceDocumentId
@@ -15471,7 +18061,6 @@ extension Components {
                 self.transactionId = transactionId
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case ledgerEntries = "LedgerEntries"
                 case metadata = "Metadata"
                 case sourceDocumentId = "SourceDocumentId"
@@ -15669,10 +18258,6 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/UpdateLedgerCommand`.
         public struct UpdateLedgerCommand: Codable, Hashable, Sendable {
-            /// Required company identifier for authorization scope
-            ///
-            /// - Remark: Generated from `#/components/schemas/UpdateLedgerCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// New description for the ledger
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateLedgerCommand/Description`.
@@ -15681,10 +18266,6 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateLedgerCommand/IsActive`.
             public var isActive: Swift.Bool?
-            /// The ID of the ledger to update
-            ///
-            /// - Remark: Generated from `#/components/schemas/UpdateLedgerCommand/LedgerId`.
-            public var ledgerId: Swift.String?
             /// New display name for the ledger
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateLedgerCommand/LedgerName`.
@@ -15692,29 +18273,21 @@ extension Components {
             /// Creates a new `UpdateLedgerCommand`.
             ///
             /// - Parameters:
-            ///   - companyId: Required company identifier for authorization scope
             ///   - description: New description for the ledger
             ///   - isActive: Whether the ledger should be active. Set to false to prevent new transactions.
-            ///   - ledgerId: The ID of the ledger to update
             ///   - ledgerName: New display name for the ledger
             public init(
-                companyId: Swift.String? = nil,
                 description: Swift.String? = nil,
                 isActive: Swift.Bool? = nil,
-                ledgerId: Swift.String? = nil,
                 ledgerName: Swift.String? = nil
             ) {
-                self.companyId = companyId
                 self.description = description
                 self.isActive = isActive
-                self.ledgerId = ledgerId
                 self.ledgerName = ledgerName
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case description = "Description"
                 case isActive = "IsActive"
-                case ledgerId = "LedgerId"
                 case ledgerName = "LedgerName"
             }
         }
@@ -15757,6 +18330,70 @@ extension Components {
                 case isActive = "IsActive"
                 case locationName = "LocationName"
                 case locationType = "LocationType"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest`.
+        public struct UpdateMileageEntryRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/ActorType`.
+            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case user = "User"
+                case serviceAccount = "ServiceAccount"
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/ActorType`.
+            public var actorType: Components.Schemas.UpdateMileageEntryRequest.ActorTypePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/Distance`.
+            public var distance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/EntryDate`.
+            public var entryDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/OdometerReading`.
+            public var odometerReading: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/TenantId`.
+            public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/UserId`.
+            public var userId: Swift.String?
+            /// Creates a new `UpdateMileageEntryRequest`.
+            ///
+            /// - Parameters:
+            ///   - actorType:
+            ///   - distance:
+            ///   - entryDate:
+            ///   - notes:
+            ///   - odometerReading:
+            ///   - projectId:
+            ///   - tenantId:
+            ///   - userId:
+            public init(
+                actorType: Components.Schemas.UpdateMileageEntryRequest.ActorTypePayload? = nil,
+                distance: Swift.Double? = nil,
+                entryDate: Foundation.Date? = nil,
+                notes: Swift.String? = nil,
+                odometerReading: Swift.Double? = nil,
+                projectId: Swift.String? = nil,
+                tenantId: Swift.String? = nil,
+                userId: Swift.String? = nil
+            ) {
+                self.actorType = actorType
+                self.distance = distance
+                self.entryDate = entryDate
+                self.notes = notes
+                self.odometerReading = odometerReading
+                self.projectId = projectId
+                self.tenantId = tenantId
+                self.userId = userId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case actorType = "ActorType"
+                case distance = "Distance"
+                case entryDate = "EntryDate"
+                case notes = "Notes"
+                case odometerReading = "OdometerReading"
+                case projectId = "ProjectId"
+                case tenantId = "TenantId"
+                case userId = "UserId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateReceivingCommand`.
@@ -16060,6 +18697,41 @@ extension Components {
                 case name = "Name"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateTagRequest`.
+        public struct UpdateTagRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateTagRequest/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTagRequest/Description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTagRequest/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTagRequest/TagId`.
+            public var tagId: Swift.String?
+            /// Creates a new `UpdateTagRequest`.
+            ///
+            /// - Parameters:
+            ///   - color:
+            ///   - description:
+            ///   - name:
+            ///   - tagId:
+            public init(
+                color: Swift.String? = nil,
+                description: Swift.String? = nil,
+                name: Swift.String? = nil,
+                tagId: Swift.String? = nil
+            ) {
+                self.color = color
+                self.description = description
+                self.name = name
+                self.tagId = tagId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case description = "Description"
+                case name = "Name"
+                case tagId = "TagId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateTenantApiRequest`.
         public struct UpdateTenantApiRequest: Codable, Hashable, Sendable {
             /// Updated display name of the tenant organization
@@ -16087,7 +18759,7 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateTenantSettingsApiRequest/DefaultRoleId`.
             public var defaultRoleId: Swift.String?
-            /// Hierarchy model for authorization (Independent, CeilingInheritance, AdditiveInheritance)
+            /// Hierarchy model for authorization. Only Independent is currently supported
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateTenantSettingsApiRequest/HierarchyModel`.
             public var hierarchyModel: Swift.String?
@@ -16100,7 +18772,7 @@ extension Components {
             /// - Parameters:
             ///   - allowCustomRoles: Whether custom roles are allowed
             ///   - defaultRoleId: Default role ID for new users
-            ///   - hierarchyModel: Hierarchy model for authorization (Independent, CeilingInheritance, AdditiveInheritance)
+            ///   - hierarchyModel: Hierarchy model for authorization. Only Independent is currently supported
             ///   - maxCustomRoles: Maximum number of custom roles
             public init(
                 allowCustomRoles: Swift.Bool? = nil,
@@ -16120,45 +18792,169 @@ extension Components {
                 case maxCustomRoles = "MaxCustomRoles"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand`.
+        public struct UpdateTimeEntryCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/ActorType`.
+            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case user = "User"
+                case serviceAccount = "ServiceAccount"
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/ActorType`.
+            public var actorType: Components.Schemas.UpdateTimeEntryCommand.ActorTypePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/ContractorId`.
+            public var contractorId: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/EmployeeId`.
+            public struct EmployeeIdPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/EmployeeId/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `EmployeeIdPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/EmployeeId`.
+            public var employeeId: Components.Schemas.UpdateTimeEntryCommand.EmployeeIdPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/EndTime`.
+            public var endTime: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/Notes`.
+            public var notes: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/ProjectId`.
+            public var projectId: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/StartTime`.
+            public struct StartTimePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/StartTime/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `StartTimePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/StartTime`.
+            public var startTime: Components.Schemas.UpdateTimeEntryCommand.StartTimePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/TenantId`.
+            public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/TimeEntryId`.
+            public var timeEntryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/UserId`.
+            public var userId: Swift.String?
+            /// Creates a new `UpdateTimeEntryCommand`.
+            ///
+            /// - Parameters:
+            ///   - actorType:
+            ///   - companyId:
+            ///   - contractorId:
+            ///   - employeeId:
+            ///   - endTime:
+            ///   - notes:
+            ///   - projectId:
+            ///   - startTime:
+            ///   - tenantId:
+            ///   - timeEntryId:
+            ///   - userId:
+            public init(
+                actorType: Components.Schemas.UpdateTimeEntryCommand.ActorTypePayload? = nil,
+                companyId: Swift.String? = nil,
+                contractorId: Components.Schemas.Optional? = nil,
+                employeeId: Components.Schemas.UpdateTimeEntryCommand.EmployeeIdPayload? = nil,
+                endTime: Components.Schemas.Optional? = nil,
+                notes: Components.Schemas.Optional? = nil,
+                projectId: Components.Schemas.Optional? = nil,
+                startTime: Components.Schemas.UpdateTimeEntryCommand.StartTimePayload? = nil,
+                tenantId: Swift.String? = nil,
+                timeEntryId: Swift.String? = nil,
+                userId: Swift.String? = nil
+            ) {
+                self.actorType = actorType
+                self.companyId = companyId
+                self.contractorId = contractorId
+                self.employeeId = employeeId
+                self.endTime = endTime
+                self.notes = notes
+                self.projectId = projectId
+                self.startTime = startTime
+                self.tenantId = tenantId
+                self.timeEntryId = timeEntryId
+                self.userId = userId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case actorType = "ActorType"
+                case companyId = "CompanyId"
+                case contractorId = "ContractorId"
+                case employeeId = "EmployeeId"
+                case endTime = "EndTime"
+                case notes = "Notes"
+                case projectId = "ProjectId"
+                case startTime = "StartTime"
+                case tenantId = "TenantId"
+                case timeEntryId = "TimeEntryId"
+                case userId = "UserId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateTransactionMetadataCommand`.
         public struct UpdateTransactionMetadataCommand: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/UpdateTransactionMetadataCommand/CompanyId`.
-            public var companyId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateTransactionMetadataCommand/Data`.
-            public var data: [Swift.String]?
+            public struct DataPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `DataPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateTransactionMetadataCommand/Data`.
+            public var data: Components.Schemas.UpdateTransactionMetadataCommand.DataPayload?
             /// - Remark: Generated from `#/components/schemas/UpdateTransactionMetadataCommand/MetaId`.
             public var metaId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateTransactionMetadataCommand/MetaType`.
             public var metaType: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateTransactionMetadataCommand/TransactionId`.
-            public var transactionId: Swift.String?
             /// Creates a new `UpdateTransactionMetadataCommand`.
             ///
             /// - Parameters:
-            ///   - companyId:
             ///   - data:
             ///   - metaId:
             ///   - metaType:
-            ///   - transactionId:
             public init(
-                companyId: Swift.String? = nil,
-                data: [Swift.String]? = nil,
+                data: Components.Schemas.UpdateTransactionMetadataCommand.DataPayload? = nil,
                 metaId: Swift.String? = nil,
-                metaType: Swift.String? = nil,
-                transactionId: Swift.String? = nil
+                metaType: Swift.String? = nil
             ) {
-                self.companyId = companyId
                 self.data = data
                 self.metaId = metaId
                 self.metaType = metaType
-                self.transactionId = transactionId
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
                 case data = "Data"
                 case metaId = "MetaId"
                 case metaType = "MetaType"
-                case transactionId = "TransactionId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateTransferCommand`.
@@ -16236,6 +19032,88 @@ extension Components {
                 case transferDate = "TransferDate"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateTripRequest`.
+        public struct UpdateTripRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/ActorType`.
+            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case user = "User"
+                case serviceAccount = "ServiceAccount"
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/ActorType`.
+            public var actorType: Components.Schemas.UpdateTripRequest.ActorTypePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/Distance`.
+            public var distance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/EndDate`.
+            public var endDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/EndLocation`.
+            public var endLocation: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/Purpose`.
+            public var purpose: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/StartDate`.
+            public var startDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/StartLocation`.
+            public var startLocation: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/TenantId`.
+            public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/UserId`.
+            public var userId: Swift.String?
+            /// Creates a new `UpdateTripRequest`.
+            ///
+            /// - Parameters:
+            ///   - actorType:
+            ///   - distance:
+            ///   - endDate:
+            ///   - endLocation:
+            ///   - notes:
+            ///   - projectId:
+            ///   - purpose:
+            ///   - startDate:
+            ///   - startLocation:
+            ///   - tenantId:
+            ///   - userId:
+            public init(
+                actorType: Components.Schemas.UpdateTripRequest.ActorTypePayload? = nil,
+                distance: Swift.Double? = nil,
+                endDate: Foundation.Date? = nil,
+                endLocation: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                projectId: Swift.String? = nil,
+                purpose: Swift.String? = nil,
+                startDate: Foundation.Date? = nil,
+                startLocation: Swift.String? = nil,
+                tenantId: Swift.String? = nil,
+                userId: Swift.String? = nil
+            ) {
+                self.actorType = actorType
+                self.distance = distance
+                self.endDate = endDate
+                self.endLocation = endLocation
+                self.notes = notes
+                self.projectId = projectId
+                self.purpose = purpose
+                self.startDate = startDate
+                self.startLocation = startLocation
+                self.tenantId = tenantId
+                self.userId = userId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case actorType = "ActorType"
+                case distance = "Distance"
+                case endDate = "EndDate"
+                case endLocation = "EndLocation"
+                case notes = "Notes"
+                case projectId = "ProjectId"
+                case purpose = "Purpose"
+                case startDate = "StartDate"
+                case startLocation = "StartLocation"
+                case tenantId = "TenantId"
+                case userId = "UserId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateUserApiRequest`.
         public struct UpdateUserApiRequest: Codable, Hashable, Sendable {
             /// Updated email address
@@ -16277,6 +19155,363 @@ extension Components {
                 case firstName = "FirstName"
                 case lastName = "LastName"
                 case targetUserId = "TargetUserId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest`.
+        public struct UpdateVehicleRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/ActorType`.
+            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case user = "User"
+                case serviceAccount = "ServiceAccount"
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/ActorType`.
+            public var actorType: Components.Schemas.UpdateVehicleRequest.ActorTypePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/LicensePlate`.
+            public var licensePlate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Make`.
+            public var make: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Model`.
+            public var model: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/TenantId`.
+            public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/UserId`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Vin`.
+            public var vin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Year`.
+            public var year: Swift.Int?
+            /// Creates a new `UpdateVehicleRequest`.
+            ///
+            /// - Parameters:
+            ///   - actorType:
+            ///   - color:
+            ///   - licensePlate:
+            ///   - make:
+            ///   - model:
+            ///   - name:
+            ///   - tenantId:
+            ///   - userId:
+            ///   - vin:
+            ///   - year:
+            public init(
+                actorType: Components.Schemas.UpdateVehicleRequest.ActorTypePayload? = nil,
+                color: Swift.String? = nil,
+                licensePlate: Swift.String? = nil,
+                make: Swift.String? = nil,
+                model: Swift.String? = nil,
+                name: Swift.String? = nil,
+                tenantId: Swift.String? = nil,
+                userId: Swift.String? = nil,
+                vin: Swift.String? = nil,
+                year: Swift.Int? = nil
+            ) {
+                self.actorType = actorType
+                self.color = color
+                self.licensePlate = licensePlate
+                self.make = make
+                self.model = model
+                self.name = name
+                self.tenantId = tenantId
+                self.userId = userId
+                self.vin = vin
+                self.year = year
+            }
+            public enum CodingKeys: String, CodingKey {
+                case actorType = "ActorType"
+                case color = "Color"
+                case licensePlate = "LicensePlate"
+                case make = "Make"
+                case model = "Model"
+                case name = "Name"
+                case tenantId = "TenantId"
+                case userId = "UserId"
+                case vin = "Vin"
+                case year = "Year"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest`.
+        public struct UpdateVendorApiRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/AccountNumber`.
+            public var accountNumber: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Addresses`.
+            public struct AddressesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Addresses/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `AddressesPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Addresses`.
+            public var addresses: Components.Schemas.UpdateVendorApiRequest.AddressesPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CheckName`.
+            public var checkName: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CompanyName`.
+            public struct CompanyNamePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CompanyName/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `CompanyNamePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CompanyName`.
+            public var companyName: Components.Schemas.UpdateVendorApiRequest.CompanyNamePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Contacts`.
+            public struct ContactsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Contacts/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `ContactsPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Contacts`.
+            public var contacts: Components.Schemas.UpdateVendorApiRequest.ContactsPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CreditLimit`.
+            public struct CreditLimitPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CreditLimit/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `CreditLimitPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CreditLimit`.
+            public var creditLimit: Components.Schemas.UpdateVendorApiRequest.CreditLimitPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CurrencyCode`.
+            public var currencyCode: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/DefaultExpenseAccount`.
+            public var defaultExpenseAccount: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/DisplayName`.
+            public var displayName: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Notes`.
+            public var notes: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/PaymentMethod`.
+            public struct PaymentMethodPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/PaymentMethod/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `PaymentMethodPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/PaymentMethod`.
+            public var paymentMethod: Components.Schemas.UpdateVendorApiRequest.PaymentMethodPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/PaymentTerms`.
+            public var paymentTerms: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxFormOnFile`.
+            public var taxFormOnFile: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxFormReceivedDate`.
+            public struct TaxFormReceivedDatePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxFormReceivedDate/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `TaxFormReceivedDatePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxFormReceivedDate`.
+            public var taxFormReceivedDate: Components.Schemas.UpdateVendorApiRequest.TaxFormReceivedDatePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxId`.
+            public var taxId: Components.Schemas.Optional?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxIdType`.
+            public struct TaxIdTypePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxIdType/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `TaxIdTypePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxIdType`.
+            public var taxIdType: Components.Schemas.UpdateVendorApiRequest.TaxIdTypePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxReportingEnabled`.
+            public struct TaxReportingEnabledPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxReportingEnabled/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `TaxReportingEnabledPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxReportingEnabled`.
+            public var taxReportingEnabled: Components.Schemas.UpdateVendorApiRequest.TaxReportingEnabledPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/VendorType`.
+            public struct VendorTypePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/VendorType/value1`.
+                public var value1: Components.Schemas.Optional
+                /// Creates a new `VendorTypePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Optional) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/VendorType`.
+            public var vendorType: Components.Schemas.UpdateVendorApiRequest.VendorTypePayload?
+            /// Creates a new `UpdateVendorApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - accountNumber:
+            ///   - addresses:
+            ///   - checkName:
+            ///   - companyName:
+            ///   - contacts:
+            ///   - creditLimit:
+            ///   - currencyCode:
+            ///   - defaultExpenseAccount:
+            ///   - displayName:
+            ///   - notes:
+            ///   - paymentMethod:
+            ///   - paymentTerms:
+            ///   - taxFormOnFile:
+            ///   - taxFormReceivedDate:
+            ///   - taxId:
+            ///   - taxIdType:
+            ///   - taxReportingEnabled:
+            ///   - vendorType:
+            public init(
+                accountNumber: Components.Schemas.Optional? = nil,
+                addresses: Components.Schemas.UpdateVendorApiRequest.AddressesPayload? = nil,
+                checkName: Components.Schemas.Optional? = nil,
+                companyName: Components.Schemas.UpdateVendorApiRequest.CompanyNamePayload? = nil,
+                contacts: Components.Schemas.UpdateVendorApiRequest.ContactsPayload? = nil,
+                creditLimit: Components.Schemas.UpdateVendorApiRequest.CreditLimitPayload? = nil,
+                currencyCode: Components.Schemas.Optional? = nil,
+                defaultExpenseAccount: Components.Schemas.Optional? = nil,
+                displayName: Components.Schemas.Optional? = nil,
+                notes: Components.Schemas.Optional? = nil,
+                paymentMethod: Components.Schemas.UpdateVendorApiRequest.PaymentMethodPayload? = nil,
+                paymentTerms: Components.Schemas.Optional? = nil,
+                taxFormOnFile: Components.Schemas.Optional? = nil,
+                taxFormReceivedDate: Components.Schemas.UpdateVendorApiRequest.TaxFormReceivedDatePayload? = nil,
+                taxId: Components.Schemas.Optional? = nil,
+                taxIdType: Components.Schemas.UpdateVendorApiRequest.TaxIdTypePayload? = nil,
+                taxReportingEnabled: Components.Schemas.UpdateVendorApiRequest.TaxReportingEnabledPayload? = nil,
+                vendorType: Components.Schemas.UpdateVendorApiRequest.VendorTypePayload? = nil
+            ) {
+                self.accountNumber = accountNumber
+                self.addresses = addresses
+                self.checkName = checkName
+                self.companyName = companyName
+                self.contacts = contacts
+                self.creditLimit = creditLimit
+                self.currencyCode = currencyCode
+                self.defaultExpenseAccount = defaultExpenseAccount
+                self.displayName = displayName
+                self.notes = notes
+                self.paymentMethod = paymentMethod
+                self.paymentTerms = paymentTerms
+                self.taxFormOnFile = taxFormOnFile
+                self.taxFormReceivedDate = taxFormReceivedDate
+                self.taxId = taxId
+                self.taxIdType = taxIdType
+                self.taxReportingEnabled = taxReportingEnabled
+                self.vendorType = vendorType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case accountNumber = "AccountNumber"
+                case addresses = "Addresses"
+                case checkName = "CheckName"
+                case companyName = "CompanyName"
+                case contacts = "Contacts"
+                case creditLimit = "CreditLimit"
+                case currencyCode = "CurrencyCode"
+                case defaultExpenseAccount = "DefaultExpenseAccount"
+                case displayName = "DisplayName"
+                case notes = "Notes"
+                case paymentMethod = "PaymentMethod"
+                case paymentTerms = "PaymentTerms"
+                case taxFormOnFile = "TaxFormOnFile"
+                case taxFormReceivedDate = "TaxFormReceivedDate"
+                case taxId = "TaxId"
+                case taxIdType = "TaxIdType"
+                case taxReportingEnabled = "TaxReportingEnabled"
+                case vendorType = "VendorType"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateWebhookSubscriptionApiRequest`.
@@ -16328,27 +19563,415 @@ extension Components {
                 case name = "Name"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest`.
-        public struct UpdateWorkflowApiRequest: Codable, Hashable, Sendable {
-            /// Company identifier
+        /// - Remark: Generated from `#/components/schemas/VehicleModel`.
+        public struct VehicleModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/LicensePlate`.
+            public var licensePlate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Make`.
+            public var make: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Model`.
+            public var model: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Vin`.
+            public var vin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Year`.
+            public var year: Swift.Int?
+            /// Creates a new `VehicleModel`.
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/CompanyId`.
+            /// - Parameters:
+            ///   - color:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - licensePlate:
+            ///   - make:
+            ///   - model:
+            ///   - name:
+            ///   - vehicleId:
+            ///   - vin:
+            ///   - year:
+            public init(
+                color: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                licensePlate: Swift.String? = nil,
+                make: Swift.String? = nil,
+                model: Swift.String? = nil,
+                name: Swift.String? = nil,
+                vehicleId: Swift.String? = nil,
+                vin: Swift.String? = nil,
+                year: Swift.Int? = nil
+            ) {
+                self.color = color
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.licensePlate = licensePlate
+                self.make = make
+                self.model = model
+                self.name = name
+                self.vehicleId = vehicleId
+                self.vin = vin
+                self.year = year
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case licensePlate = "LicensePlate"
+                case make = "Make"
+                case model = "Model"
+                case name = "Name"
+                case vehicleId = "VehicleId"
+                case vin = "Vin"
+                case year = "Year"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/Vendor`.
+        public struct Vendor: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/Vendor/AccountNumber`.
+            public var accountNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/Addresses`.
+            public var addresses: [Components.Schemas.VendorAddressDto]?
+            /// - Remark: Generated from `#/components/schemas/Vendor/CheckName`.
+            public var checkName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/CompanyId`.
             public var companyId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Definition`.
-            public var definition: Components.Schemas.Optional?
-            /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Description`.
-            public var description: Components.Schemas.Optional?
-            /// Updated workflow name (max 200 characters)
+            /// - Remark: Generated from `#/components/schemas/Vendor/CompanyName`.
+            public var companyName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/Contacts`.
+            public var contacts: [Components.Schemas.VendorContactDto]?
+            /// - Remark: Generated from `#/components/schemas/Vendor/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Vendor/CreditLimit`.
+            public var creditLimit: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/Vendor/CurrencyCode`.
+            public var currencyCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/DeactivatedAt`.
+            public var deactivatedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Vendor/DefaultExpenseAccount`.
+            public var defaultExpenseAccount: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/DisplayName`.
+            public var displayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/HoldReason`.
+            public var holdReason: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Vendor/MaskedTaxId`.
+            public var maskedTaxId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/OpeningBalance`.
+            public var openingBalance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/Vendor/OpeningBalanceDate`.
+            public var openingBalanceDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/PaymentMethod`.
+            @frozen public enum PaymentMethodPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case check = "Check"
+                case ach = "ACH"
+                case wire = "Wire"
+                case creditCard = "CreditCard"
+            }
+            /// - Remark: Generated from `#/components/schemas/Vendor/PaymentMethod`.
+            public var paymentMethod: Components.Schemas.Vendor.PaymentMethodPayload?
+            /// - Remark: Generated from `#/components/schemas/Vendor/PaymentTerms`.
+            public var paymentTerms: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/Status`.
+            @frozen public enum StatusPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case active = "Active"
+                case inactive = "Inactive"
+                case onHold = "OnHold"
+            }
+            /// - Remark: Generated from `#/components/schemas/Vendor/Status`.
+            public var status: Components.Schemas.Vendor.StatusPayload?
+            /// - Remark: Generated from `#/components/schemas/Vendor/TaxFormOnFile`.
+            public var taxFormOnFile: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/Vendor/TaxFormReceivedDate`.
+            public var taxFormReceivedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Vendor/TaxIdType`.
+            @frozen public enum TaxIdTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case ein = "EIN"
+                case ssn = "SSN"
+                case bn = "BN"
+                case abn = "ABN"
+                case vat = "VAT"
+                case utr = "UTR"
+                case other = "Other"
+            }
+            /// - Remark: Generated from `#/components/schemas/Vendor/TaxIdType`.
+            public var taxIdType: Components.Schemas.Vendor.TaxIdTypePayload?
+            /// - Remark: Generated from `#/components/schemas/Vendor/TaxReportingEnabled`.
+            public var taxReportingEnabled: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/Vendor/VendorId`.
+            public var vendorId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Vendor/VendorType`.
+            @frozen public enum VendorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case supplier = "Supplier"
+                case contractor = "Contractor"
+                case serviceProvider = "ServiceProvider"
+                case other = "Other"
+            }
+            /// - Remark: Generated from `#/components/schemas/Vendor/VendorType`.
+            public var vendorType: Components.Schemas.Vendor.VendorTypePayload?
+            /// Creates a new `Vendor`.
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Name`.
-            public struct NamePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Name/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `NamePayload`.
+            /// - Parameters:
+            ///   - accountNumber:
+            ///   - addresses:
+            ///   - checkName:
+            ///   - companyId:
+            ///   - companyName:
+            ///   - contacts:
+            ///   - createDate:
+            ///   - creditLimit:
+            ///   - currencyCode:
+            ///   - deactivatedAt:
+            ///   - defaultExpenseAccount:
+            ///   - displayName:
+            ///   - holdReason:
+            ///   - lastUpdatedDate:
+            ///   - maskedTaxId:
+            ///   - notes:
+            ///   - openingBalance:
+            ///   - openingBalanceDate:
+            ///   - paymentMethod:
+            ///   - paymentTerms:
+            ///   - status:
+            ///   - taxFormOnFile:
+            ///   - taxFormReceivedDate:
+            ///   - taxIdType:
+            ///   - taxReportingEnabled:
+            ///   - vendorId:
+            ///   - vendorType:
+            public init(
+                accountNumber: Swift.String? = nil,
+                addresses: [Components.Schemas.VendorAddressDto]? = nil,
+                checkName: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                companyName: Swift.String? = nil,
+                contacts: [Components.Schemas.VendorContactDto]? = nil,
+                createDate: Foundation.Date? = nil,
+                creditLimit: Swift.Double? = nil,
+                currencyCode: Swift.String? = nil,
+                deactivatedAt: Foundation.Date? = nil,
+                defaultExpenseAccount: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                holdReason: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                maskedTaxId: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                openingBalance: Swift.Double? = nil,
+                openingBalanceDate: Swift.String? = nil,
+                paymentMethod: Components.Schemas.Vendor.PaymentMethodPayload? = nil,
+                paymentTerms: Swift.String? = nil,
+                status: Components.Schemas.Vendor.StatusPayload? = nil,
+                taxFormOnFile: Swift.Bool? = nil,
+                taxFormReceivedDate: Foundation.Date? = nil,
+                taxIdType: Components.Schemas.Vendor.TaxIdTypePayload? = nil,
+                taxReportingEnabled: Swift.Bool? = nil,
+                vendorId: Swift.String? = nil,
+                vendorType: Components.Schemas.Vendor.VendorTypePayload? = nil
+            ) {
+                self.accountNumber = accountNumber
+                self.addresses = addresses
+                self.checkName = checkName
+                self.companyId = companyId
+                self.companyName = companyName
+                self.contacts = contacts
+                self.createDate = createDate
+                self.creditLimit = creditLimit
+                self.currencyCode = currencyCode
+                self.deactivatedAt = deactivatedAt
+                self.defaultExpenseAccount = defaultExpenseAccount
+                self.displayName = displayName
+                self.holdReason = holdReason
+                self.lastUpdatedDate = lastUpdatedDate
+                self.maskedTaxId = maskedTaxId
+                self.notes = notes
+                self.openingBalance = openingBalance
+                self.openingBalanceDate = openingBalanceDate
+                self.paymentMethod = paymentMethod
+                self.paymentTerms = paymentTerms
+                self.status = status
+                self.taxFormOnFile = taxFormOnFile
+                self.taxFormReceivedDate = taxFormReceivedDate
+                self.taxIdType = taxIdType
+                self.taxReportingEnabled = taxReportingEnabled
+                self.vendorId = vendorId
+                self.vendorType = vendorType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case accountNumber = "AccountNumber"
+                case addresses = "Addresses"
+                case checkName = "CheckName"
+                case companyId = "CompanyId"
+                case companyName = "CompanyName"
+                case contacts = "Contacts"
+                case createDate = "CreateDate"
+                case creditLimit = "CreditLimit"
+                case currencyCode = "CurrencyCode"
+                case deactivatedAt = "DeactivatedAt"
+                case defaultExpenseAccount = "DefaultExpenseAccount"
+                case displayName = "DisplayName"
+                case holdReason = "HoldReason"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case maskedTaxId = "MaskedTaxId"
+                case notes = "Notes"
+                case openingBalance = "OpeningBalance"
+                case openingBalanceDate = "OpeningBalanceDate"
+                case paymentMethod = "PaymentMethod"
+                case paymentTerms = "PaymentTerms"
+                case status = "Status"
+                case taxFormOnFile = "TaxFormOnFile"
+                case taxFormReceivedDate = "TaxFormReceivedDate"
+                case taxIdType = "TaxIdType"
+                case taxReportingEnabled = "TaxReportingEnabled"
+                case vendorId = "VendorId"
+                case vendorType = "VendorType"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VendorAddressDto`.
+        public struct VendorAddressDto: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/AddressId`.
+            public var addressId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/AddressLine1`.
+            public var addressLine1: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/AddressLine2`.
+            public var addressLine2: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/AddressType`.
+            @frozen public enum AddressTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case billing = "Billing"
+                case remittance = "Remittance"
+                case physical = "Physical"
+            }
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/AddressType`.
+            public var addressType: Components.Schemas.VendorAddressDto.AddressTypePayload?
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/City`.
+            public var city: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/Country`.
+            public var country: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/PostalCode`.
+            public var postalCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorAddressDto/State`.
+            public var state: Swift.String?
+            /// Creates a new `VendorAddressDto`.
+            ///
+            /// - Parameters:
+            ///   - addressId:
+            ///   - addressLine1:
+            ///   - addressLine2:
+            ///   - addressType:
+            ///   - city:
+            ///   - country:
+            ///   - postalCode:
+            ///   - state:
+            public init(
+                addressId: Swift.String? = nil,
+                addressLine1: Swift.String? = nil,
+                addressLine2: Swift.String? = nil,
+                addressType: Components.Schemas.VendorAddressDto.AddressTypePayload? = nil,
+                city: Swift.String? = nil,
+                country: Swift.String? = nil,
+                postalCode: Swift.String? = nil,
+                state: Swift.String? = nil
+            ) {
+                self.addressId = addressId
+                self.addressLine1 = addressLine1
+                self.addressLine2 = addressLine2
+                self.addressType = addressType
+                self.city = city
+                self.country = country
+                self.postalCode = postalCode
+                self.state = state
+            }
+            public enum CodingKeys: String, CodingKey {
+                case addressId = "AddressId"
+                case addressLine1 = "AddressLine1"
+                case addressLine2 = "AddressLine2"
+                case addressType = "AddressType"
+                case city = "City"
+                case country = "Country"
+                case postalCode = "PostalCode"
+                case state = "State"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VendorContactDto`.
+        public struct VendorContactDto: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/VendorContactDto/ContactId`.
+            public var contactId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorContactDto/Email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorContactDto/IsPrimary`.
+            public var isPrimary: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/VendorContactDto/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorContactDto/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorContactDto/Title`.
+            public var title: Swift.String?
+            /// Creates a new `VendorContactDto`.
+            ///
+            /// - Parameters:
+            ///   - contactId:
+            ///   - email:
+            ///   - isPrimary:
+            ///   - name:
+            ///   - phone:
+            ///   - title:
+            public init(
+                contactId: Swift.String? = nil,
+                email: Swift.String? = nil,
+                isPrimary: Swift.Bool? = nil,
+                name: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.contactId = contactId
+                self.email = email
+                self.isPrimary = isPrimary
+                self.name = name
+                self.phone = phone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case contactId = "ContactId"
+                case email = "Email"
+                case isPrimary = "IsPrimary"
+                case name = "Name"
+                case phone = "Phone"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VendorListResponse`.
+        public struct VendorListResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/VendorListResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/VendorListResponse/ItemsPayload/value1`.
+                public var value1: Components.Schemas.Vendor
+                /// Creates a new `ItemsPayloadPayload`.
                 ///
                 /// - Parameters:
                 ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
+                public init(value1: Components.Schemas.Vendor) {
                     self.value1 = value1
                 }
                 public init(from decoder: any Swift.Decoder) throws {
@@ -16358,39 +19981,33 @@ extension Components {
                     try self.value1.encode(to: encoder)
                 }
             }
-            /// Updated workflow name (max 200 characters)
-            ///
-            /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Name`.
-            public var name: Components.Schemas.UpdateWorkflowApiRequest.NamePayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/RunAsActor`.
-            public var runAsActor: Components.Schemas.Optional?
-            /// Creates a new `UpdateWorkflowApiRequest`.
+            /// - Remark: Generated from `#/components/schemas/VendorListResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.VendorListResponse.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/VendorListResponse/Items`.
+            public var items: Components.Schemas.VendorListResponse.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/VendorListResponse/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VendorListResponse/TotalCount`.
+            public var totalCount: Swift.Int?
+            /// Creates a new `VendorListResponse`.
             ///
             /// - Parameters:
-            ///   - companyId: Company identifier
-            ///   - definition:
-            ///   - description:
-            ///   - name: Updated workflow name (max 200 characters)
-            ///   - runAsActor:
+            ///   - items:
+            ///   - paginationToken:
+            ///   - totalCount:
             public init(
-                companyId: Swift.String? = nil,
-                definition: Components.Schemas.Optional? = nil,
-                description: Components.Schemas.Optional? = nil,
-                name: Components.Schemas.UpdateWorkflowApiRequest.NamePayload? = nil,
-                runAsActor: Components.Schemas.Optional? = nil
+                items: Components.Schemas.VendorListResponse.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil,
+                totalCount: Swift.Int? = nil
             ) {
-                self.companyId = companyId
-                self.definition = definition
-                self.description = description
-                self.name = name
-                self.runAsActor = runAsActor
+                self.items = items
+                self.paginationToken = paginationToken
+                self.totalCount = totalCount
             }
             public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
-                case definition = "Definition"
-                case description = "Description"
-                case name = "Name"
-                case runAsActor = "RunAsActor"
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+                case totalCount = "TotalCount"
             }
         }
         /// - Remark: Generated from `#/components/schemas/Void`.
@@ -16511,214 +20128,9 @@ extension Components {
                 case updatedAt = "UpdatedAt"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/WorkflowActionDto`.
-        public struct WorkflowActionDto: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/ActionCategory`.
-            public var actionCategory: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/ActionType`.
-            public var actionType: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/Category`.
-            public var category: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/Description`.
-            public var description: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/DisplayName`.
-            public var displayName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/InputSchema`.
-            public var inputSchema: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/OutputSchema`.
-            public var outputSchema: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/RequiredCapabilities`.
-            public var requiredCapabilities: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/WorkflowActionDto/ServiceName`.
-            public var serviceName: Swift.String?
-            /// Creates a new `WorkflowActionDto`.
-            ///
-            /// - Parameters:
-            ///   - actionCategory:
-            ///   - actionType:
-            ///   - category:
-            ///   - description:
-            ///   - displayName:
-            ///   - inputSchema:
-            ///   - outputSchema:
-            ///   - requiredCapabilities:
-            ///   - serviceName:
-            public init(
-                actionCategory: Swift.String? = nil,
-                actionType: Swift.String? = nil,
-                category: Swift.String? = nil,
-                description: Swift.String? = nil,
-                displayName: Swift.String? = nil,
-                inputSchema: Swift.String? = nil,
-                outputSchema: Swift.String? = nil,
-                requiredCapabilities: [Swift.String]? = nil,
-                serviceName: Swift.String? = nil
-            ) {
-                self.actionCategory = actionCategory
-                self.actionType = actionType
-                self.category = category
-                self.description = description
-                self.displayName = displayName
-                self.inputSchema = inputSchema
-                self.outputSchema = outputSchema
-                self.requiredCapabilities = requiredCapabilities
-                self.serviceName = serviceName
-            }
-            public enum CodingKeys: String, CodingKey {
-                case actionCategory = "ActionCategory"
-                case actionType = "ActionType"
-                case category = "Category"
-                case description = "Description"
-                case displayName = "DisplayName"
-                case inputSchema = "InputSchema"
-                case outputSchema = "OutputSchema"
-                case requiredCapabilities = "RequiredCapabilities"
-                case serviceName = "ServiceName"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/WorkflowResponse`.
-        public struct WorkflowResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/CompanyId`.
-            public var companyId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/CreatedAt`.
-            public var createdAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/CreatedBy`.
-            public var createdBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/CurrentVersion`.
-            public var currentVersion: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Description`.
-            public var description: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/LastModifiedAt`.
-            public var lastModifiedAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/LastModifiedBy`.
-            public var lastModifiedBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/RunAsActor`.
-            public var runAsActor: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Status`.
-            public var status: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/WorkflowId`.
-            public var workflowId: Swift.String?
-            /// Creates a new `WorkflowResponse`.
-            ///
-            /// - Parameters:
-            ///   - companyId:
-            ///   - createdAt:
-            ///   - createdBy:
-            ///   - currentVersion:
-            ///   - description:
-            ///   - lastModifiedAt:
-            ///   - lastModifiedBy:
-            ///   - name:
-            ///   - runAsActor:
-            ///   - status:
-            ///   - tenantId:
-            ///   - workflowId:
-            public init(
-                companyId: Swift.String? = nil,
-                createdAt: Foundation.Date? = nil,
-                createdBy: Swift.String? = nil,
-                currentVersion: Swift.Int? = nil,
-                description: Swift.String? = nil,
-                lastModifiedAt: Foundation.Date? = nil,
-                lastModifiedBy: Swift.String? = nil,
-                name: Swift.String? = nil,
-                runAsActor: Swift.String? = nil,
-                status: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                workflowId: Swift.String? = nil
-            ) {
-                self.companyId = companyId
-                self.createdAt = createdAt
-                self.createdBy = createdBy
-                self.currentVersion = currentVersion
-                self.description = description
-                self.lastModifiedAt = lastModifiedAt
-                self.lastModifiedBy = lastModifiedBy
-                self.name = name
-                self.runAsActor = runAsActor
-                self.status = status
-                self.tenantId = tenantId
-                self.workflowId = workflowId
-            }
-            public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
-                case createdAt = "CreatedAt"
-                case createdBy = "CreatedBy"
-                case currentVersion = "CurrentVersion"
-                case description = "Description"
-                case lastModifiedAt = "LastModifiedAt"
-                case lastModifiedBy = "LastModifiedBy"
-                case name = "Name"
-                case runAsActor = "RunAsActor"
-                case status = "Status"
-                case tenantId = "TenantId"
-                case workflowId = "WorkflowId"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse`.
-        public struct WorkflowVersionResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse/CompanyId`.
-            public var companyId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse/CreatedAt`.
-            public var createdAt: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse/CreatedBy`.
-            public var createdBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse/Definition`.
-            public var definition: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse/RunAsActor`.
-            public var runAsActor: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse/Version`.
-            public var version: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse/WorkflowId`.
-            public var workflowId: Swift.String?
-            /// Creates a new `WorkflowVersionResponse`.
-            ///
-            /// - Parameters:
-            ///   - companyId:
-            ///   - createdAt:
-            ///   - createdBy:
-            ///   - definition:
-            ///   - runAsActor:
-            ///   - tenantId:
-            ///   - version:
-            ///   - workflowId:
-            public init(
-                companyId: Swift.String? = nil,
-                createdAt: Foundation.Date? = nil,
-                createdBy: Swift.String? = nil,
-                definition: Swift.String? = nil,
-                runAsActor: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                version: Swift.Int? = nil,
-                workflowId: Swift.String? = nil
-            ) {
-                self.companyId = companyId
-                self.createdAt = createdAt
-                self.createdBy = createdBy
-                self.definition = definition
-                self.runAsActor = runAsActor
-                self.tenantId = tenantId
-                self.version = version
-                self.workflowId = workflowId
-            }
-            public enum CodingKeys: String, CodingKey {
-                case companyId = "CompanyId"
-                case createdAt = "CreatedAt"
-                case createdBy = "CreatedBy"
-                case definition = "Definition"
-                case runAsActor = "RunAsActor"
-                case tenantId = "TenantId"
-                case version = "Version"
-                case workflowId = "WorkflowId"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/openapi_Object`.
-        public typealias OpenapiObject = Components.Schemas.Object
+        /// - Remark: Generated from `#/components/schemas/vehicles_PaginatedResponse`.
+        public typealias VehiclesPaginatedResponse = Components.Schemas.PaginatedResponse
+        /// - Remark: Generated from `#/components/schemas/vendors_Optional`.
+        public typealias VendorsOptional = Components.Schemas.Optional
     }
 }
