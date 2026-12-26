@@ -672,6 +672,69 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /deposits/{id}/commit`.
     /// - Remark: Generated from `#/paths//deposits/{id}/commit/post(CommitDeposit)`.
     func commitDeposit(_ input: Operations.CommitDeposit.Input) async throws -> Operations.CommitDeposit.Output
+    /// List devices
+    ///
+    /// Retrieves all paired devices for the authenticated tenant with total count.
+    ///
+    /// - Remark: HTTP `GET /devices`.
+    /// - Remark: Generated from `#/paths//devices/get(ListDevices)`.
+    func listDevices(_ input: Operations.ListDevices.Input) async throws -> Operations.ListDevices.Output
+    /// List devices by role
+    ///
+    /// Retrieves all devices that have been assigned a specific role within the authenticated tenant. Uses GSI3 for efficient querying.
+    ///
+    /// - Remark: HTTP `GET /devices/by-role/{roleId}`.
+    /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)`.
+    func getDevicesByRole(_ input: Operations.GetDevicesByRole.Input) async throws -> Operations.GetDevicesByRole.Output
+    /// Get device
+    ///
+    /// Retrieves a specific device by ID.
+    ///
+    /// - Remark: HTTP `GET /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)`.
+    func getDevice(_ input: Operations.GetDevice.Input) async throws -> Operations.GetDevice.Output
+    /// Update device
+    ///
+    /// Updates a device's name, description, mode and expiration. The company or location binding and the status cannot be changed. Use role assignments to manage permissions and revoke to deactivate.
+    ///
+    /// - Remark: HTTP `PUT /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)`.
+    func updateDevice(_ input: Operations.UpdateDevice.Input) async throws -> Operations.UpdateDevice.Output
+    /// Delete device
+    ///
+    /// Permanently deletes a device record. This action cannot be undone. To stop a device immediately, revoke it first.
+    ///
+    /// - Remark: HTTP `DELETE /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)`.
+    func deleteDevice(_ input: Operations.DeleteDevice.Input) async throws -> Operations.DeleteDevice.Output
+    /// Revoke device
+    ///
+    /// Immediately deactivates a device. A revoked device can no longer refresh its token, and a token it already holds stops working at the next authorization check. Use this when a device is lost or stolen.
+    ///
+    /// - Remark: HTTP `POST /devices/{deviceId}/revoke`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)`.
+    func revokeDevice(_ input: Operations.RevokeDevice.Input) async throws -> Operations.RevokeDevice.Output
+    /// List device role assignments
+    ///
+    /// Retrieves all role assignments for a specific device within the authenticated tenant.
+    ///
+    /// - Remark: HTTP `GET /devices/{deviceId}/roles`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)`.
+    func getDeviceRoleAssignments(_ input: Operations.GetDeviceRoleAssignments.Input) async throws -> Operations.GetDeviceRoleAssignments.Output
+    /// Create device role assignment
+    ///
+    /// Assigns a role to a device with optional scope restriction. The role ID references a role defined in the Authorization Service.
+    ///
+    /// - Remark: HTTP `POST /devices/{deviceId}/roles`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)`.
+    func createDeviceRoleAssignment(_ input: Operations.CreateDeviceRoleAssignment.Input) async throws -> Operations.CreateDeviceRoleAssignment.Output
+    /// Delete device role assignment
+    ///
+    /// Removes a role assignment from a device. Publishes a DeviceRoleAssignmentChanged event for cache invalidation.
+    ///
+    /// - Remark: HTTP `DELETE /devices/{deviceId}/roles/{assignmentId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)`.
+    func deleteDeviceRoleAssignment(_ input: Operations.DeleteDeviceRoleAssignment.Input) async throws -> Operations.DeleteDeviceRoleAssignment.Output
     /// Get document chain
     ///
     /// Retrieves all documents in the conversion chain for a given document.
@@ -3460,6 +3523,139 @@ extension APIProtocol {
         try await commitDeposit(Operations.CommitDeposit.Input(
             path: path,
             query: query,
+            headers: headers
+        ))
+    }
+    /// List devices
+    ///
+    /// Retrieves all paired devices for the authenticated tenant with total count.
+    ///
+    /// - Remark: HTTP `GET /devices`.
+    /// - Remark: Generated from `#/paths//devices/get(ListDevices)`.
+    public func listDevices(headers: Operations.ListDevices.Input.Headers = .init()) async throws -> Operations.ListDevices.Output {
+        try await listDevices(Operations.ListDevices.Input(headers: headers))
+    }
+    /// List devices by role
+    ///
+    /// Retrieves all devices that have been assigned a specific role within the authenticated tenant. Uses GSI3 for efficient querying.
+    ///
+    /// - Remark: HTTP `GET /devices/by-role/{roleId}`.
+    /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)`.
+    public func getDevicesByRole(
+        path: Operations.GetDevicesByRole.Input.Path,
+        headers: Operations.GetDevicesByRole.Input.Headers = .init()
+    ) async throws -> Operations.GetDevicesByRole.Output {
+        try await getDevicesByRole(Operations.GetDevicesByRole.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Get device
+    ///
+    /// Retrieves a specific device by ID.
+    ///
+    /// - Remark: HTTP `GET /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)`.
+    public func getDevice(
+        path: Operations.GetDevice.Input.Path,
+        headers: Operations.GetDevice.Input.Headers = .init()
+    ) async throws -> Operations.GetDevice.Output {
+        try await getDevice(Operations.GetDevice.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Update device
+    ///
+    /// Updates a device's name, description, mode and expiration. The company or location binding and the status cannot be changed. Use role assignments to manage permissions and revoke to deactivate.
+    ///
+    /// - Remark: HTTP `PUT /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)`.
+    public func updateDevice(
+        path: Operations.UpdateDevice.Input.Path,
+        headers: Operations.UpdateDevice.Input.Headers = .init(),
+        body: Operations.UpdateDevice.Input.Body
+    ) async throws -> Operations.UpdateDevice.Output {
+        try await updateDevice(Operations.UpdateDevice.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete device
+    ///
+    /// Permanently deletes a device record. This action cannot be undone. To stop a device immediately, revoke it first.
+    ///
+    /// - Remark: HTTP `DELETE /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)`.
+    public func deleteDevice(
+        path: Operations.DeleteDevice.Input.Path,
+        headers: Operations.DeleteDevice.Input.Headers = .init()
+    ) async throws -> Operations.DeleteDevice.Output {
+        try await deleteDevice(Operations.DeleteDevice.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Revoke device
+    ///
+    /// Immediately deactivates a device. A revoked device can no longer refresh its token, and a token it already holds stops working at the next authorization check. Use this when a device is lost or stolen.
+    ///
+    /// - Remark: HTTP `POST /devices/{deviceId}/revoke`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)`.
+    public func revokeDevice(
+        path: Operations.RevokeDevice.Input.Path,
+        headers: Operations.RevokeDevice.Input.Headers = .init()
+    ) async throws -> Operations.RevokeDevice.Output {
+        try await revokeDevice(Operations.RevokeDevice.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// List device role assignments
+    ///
+    /// Retrieves all role assignments for a specific device within the authenticated tenant.
+    ///
+    /// - Remark: HTTP `GET /devices/{deviceId}/roles`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)`.
+    public func getDeviceRoleAssignments(
+        path: Operations.GetDeviceRoleAssignments.Input.Path,
+        headers: Operations.GetDeviceRoleAssignments.Input.Headers = .init()
+    ) async throws -> Operations.GetDeviceRoleAssignments.Output {
+        try await getDeviceRoleAssignments(Operations.GetDeviceRoleAssignments.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Create device role assignment
+    ///
+    /// Assigns a role to a device with optional scope restriction. The role ID references a role defined in the Authorization Service.
+    ///
+    /// - Remark: HTTP `POST /devices/{deviceId}/roles`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)`.
+    public func createDeviceRoleAssignment(
+        path: Operations.CreateDeviceRoleAssignment.Input.Path,
+        headers: Operations.CreateDeviceRoleAssignment.Input.Headers = .init(),
+        body: Operations.CreateDeviceRoleAssignment.Input.Body
+    ) async throws -> Operations.CreateDeviceRoleAssignment.Output {
+        try await createDeviceRoleAssignment(Operations.CreateDeviceRoleAssignment.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete device role assignment
+    ///
+    /// Removes a role assignment from a device. Publishes a DeviceRoleAssignmentChanged event for cache invalidation.
+    ///
+    /// - Remark: HTTP `DELETE /devices/{deviceId}/roles/{assignmentId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)`.
+    public func deleteDeviceRoleAssignment(
+        path: Operations.DeleteDeviceRoleAssignment.Input.Path,
+        headers: Operations.DeleteDeviceRoleAssignment.Input.Headers = .init()
+    ) async throws -> Operations.DeleteDeviceRoleAssignment.Output {
+        try await deleteDeviceRoleAssignment(Operations.DeleteDeviceRoleAssignment.Input(
+            path: path,
             headers: headers
         ))
     }

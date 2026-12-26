@@ -37951,6 +37951,3182 @@ public enum Operations {
             }
         }
     }
+    /// List devices
+    ///
+    /// Retrieves all paired devices for the authenticated tenant with total count.
+    ///
+    /// - Remark: HTTP `GET /devices`.
+    /// - Remark: Generated from `#/paths//devices/get(ListDevices)`.
+    public enum ListDevices {
+        public static let id: Swift.String = "ListDevices"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListDevices.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListDevices.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListDevices.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            public init(headers: Operations.ListDevices.Input.Headers = .init()) {
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// When the device was paired
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/CreatedAt`.
+                            public var createdAt: Foundation.Date?
+                            /// Actor who approved the pairing of this device
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/CreatedBy`.
+                            public var createdBy: Swift.String?
+                            /// Description of the device
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/Description`.
+                            public var description: Swift.String?
+                            /// Unique identifier for this device
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/DeviceId`.
+                            public var deviceId: Swift.String?
+                            /// Optional expiration date for the device
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/ExpiresAt`.
+                            public var expiresAt: Foundation.Date?
+                            /// Whether the device is currently active. A revoked device is inactive.
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/IsActive`.
+                            public var isActive: Swift.Bool?
+                            /// When the device last authenticated or refreshed its token
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/LastSeenAt`.
+                            public var lastSeenAt: Foundation.Date?
+                            /// The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/Mode`.
+                            public var mode: Swift.String?
+                            /// Human-readable name for the device
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/Name`.
+                            public var name: Swift.String?
+                            /// Number of role assignments for this device
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/RoleAssignmentCount`.
+                            public var roleAssignmentCount: Swift.Int?
+                            /// The company or location the device is bound to
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/Scope`.
+                            public struct ScopePayload: Codable, Hashable, Sendable {
+                                /// Company ID that restricts the scope
+                                ///
+                                /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/Scope/CompanyId`.
+                                public var companyId: Swift.String?
+                                /// Location ID that restricts the scope within the company
+                                ///
+                                /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/Scope/LocationId`.
+                                public var locationId: Swift.String?
+                                /// Creates a new `ScopePayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - companyId: Company ID that restricts the scope
+                                ///   - locationId: Location ID that restricts the scope within the company
+                                public init(
+                                    companyId: Swift.String? = nil,
+                                    locationId: Swift.String? = nil
+                                ) {
+                                    self.companyId = companyId
+                                    self.locationId = locationId
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case companyId = "CompanyId"
+                                    case locationId = "LocationId"
+                                }
+                            }
+                            /// The company or location the device is bound to
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/Scope`.
+                            public var scope: Operations.ListDevices.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.ScopePayload?
+                            /// Tenant ID this device belongs to
+                            ///
+                            /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/ItemsPayload/TenantId`.
+                            public var tenantId: Swift.String?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - createdAt: When the device was paired
+                            ///   - createdBy: Actor who approved the pairing of this device
+                            ///   - description: Description of the device
+                            ///   - deviceId: Unique identifier for this device
+                            ///   - expiresAt: Optional expiration date for the device
+                            ///   - isActive: Whether the device is currently active. A revoked device is inactive.
+                            ///   - lastSeenAt: When the device last authenticated or refreshed its token
+                            ///   - mode: The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+                            ///   - name: Human-readable name for the device
+                            ///   - roleAssignmentCount: Number of role assignments for this device
+                            ///   - scope: The company or location the device is bound to
+                            ///   - tenantId: Tenant ID this device belongs to
+                            public init(
+                                createdAt: Foundation.Date? = nil,
+                                createdBy: Swift.String? = nil,
+                                description: Swift.String? = nil,
+                                deviceId: Swift.String? = nil,
+                                expiresAt: Foundation.Date? = nil,
+                                isActive: Swift.Bool? = nil,
+                                lastSeenAt: Foundation.Date? = nil,
+                                mode: Swift.String? = nil,
+                                name: Swift.String? = nil,
+                                roleAssignmentCount: Swift.Int? = nil,
+                                scope: Operations.ListDevices.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.ScopePayload? = nil,
+                                tenantId: Swift.String? = nil
+                            ) {
+                                self.createdAt = createdAt
+                                self.createdBy = createdBy
+                                self.description = description
+                                self.deviceId = deviceId
+                                self.expiresAt = expiresAt
+                                self.isActive = isActive
+                                self.lastSeenAt = lastSeenAt
+                                self.mode = mode
+                                self.name = name
+                                self.roleAssignmentCount = roleAssignmentCount
+                                self.scope = scope
+                                self.tenantId = tenantId
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case createdAt = "CreatedAt"
+                                case createdBy = "CreatedBy"
+                                case description = "Description"
+                                case deviceId = "DeviceId"
+                                case expiresAt = "ExpiresAt"
+                                case isActive = "IsActive"
+                                case lastSeenAt = "LastSeenAt"
+                                case mode = "Mode"
+                                case name = "Name"
+                                case roleAssignmentCount = "RoleAssignmentCount"
+                                case scope = "Scope"
+                                case tenantId = "TenantId"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.ListDevices.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/Items`.
+                        public var items: Operations.ListDevices.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/json/TotalCount`.
+                        public var totalCount: Swift.Int?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        ///   - totalCount:
+                        public init(
+                            items: Operations.ListDevices.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            totalCount: Swift.Int? = nil
+                        ) {
+                            self.items = items
+                            self.totalCount = totalCount
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case totalCount = "TotalCount"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/devices/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListDevices.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListDevices.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListDevices.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListDevices.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of devices with total count
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.ListDevices.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.ListDevices.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.ListDevices.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.ListDevices.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.ListDevices.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.ListDevices.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.ListDevices.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.ListDevices.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.ListDevices.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/get(ListDevices)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.ListDevices.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// List devices by role
+    ///
+    /// Retrieves all devices that have been assigned a specific role within the authenticated tenant. Uses GSI3 for efficient querying.
+    ///
+    /// - Remark: HTTP `GET /devices/by-role/{roleId}`.
+    /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)`.
+    public enum GetDevicesByRole {
+        public static let id: Swift.String = "GetDevicesByRole"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/by-role/{roleId}/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/by-role/{roleId}/GET/path/roleId`.
+                public var roleId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - roleId:
+                public init(roleId: Swift.String) {
+                    self.roleId = roleId
+                }
+            }
+            public var path: Operations.GetDevicesByRole.Input.Path
+            /// - Remark: Generated from `#/paths/devices/by-role/{roleId}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetDevicesByRole.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetDevicesByRole.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetDevicesByRole.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.GetDevicesByRole.Input.Path,
+                headers: Operations.GetDevicesByRole.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/by-role/{roleId}/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/by-role/{roleId}/GET/responses/200/content/JsonPayload`.
+                    public struct JsonPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/devices/by-role/{roleId}/GET/responses/200/content/JsonPayload/value1`.
+                        public var value1: Components.Schemas.DeviceRoleAssignment
+                        /// Creates a new `JsonPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.DeviceRoleAssignment) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/devices/by-role/{roleId}/GET/responses/200/content/json`.
+                    public typealias JsonPayload = [Operations.GetDevicesByRole.Output.Ok.Body.JsonPayloadPayload]
+                    /// - Remark: Generated from `#/paths/devices/by-role/{roleId}/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetDevicesByRole.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetDevicesByRole.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetDevicesByRole.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetDevicesByRole.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of role assignments for the specified role
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetDevicesByRole.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetDevicesByRole.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetDevicesByRole.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetDevicesByRole.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetDevicesByRole.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetDevicesByRole.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetDevicesByRole.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetDevicesByRole.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetDevicesByRole.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetDevicesByRole.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Get device
+    ///
+    /// Retrieves a specific device by ID.
+    ///
+    /// - Remark: HTTP `GET /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)`.
+    public enum GetDevice {
+        public static let id: Swift.String = "GetDevice"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/path/deviceId`.
+                public var deviceId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - deviceId:
+                public init(deviceId: Swift.String) {
+                    self.deviceId = deviceId
+                }
+            }
+            public var path: Operations.GetDevice.Input.Path
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetDevice.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetDevice.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetDevice.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.GetDevice.Input.Path,
+                headers: Operations.GetDevice.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/responses/200/content/json/value1`.
+                        public var value1: Components.Schemas.Device
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.Device) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetDevice.Output.Ok.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetDevice.Output.Ok.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetDevice.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetDevice.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Device details
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetDevice.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetDevice.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetDevice.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetDevice.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetDevice.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetDevice.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetDevice.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetDevice.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/GET/responses/404/content/application\/json`.
+                    case json(OpenAPIRuntime.OpenAPIObjectContainer)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: OpenAPIRuntime.OpenAPIObjectContainer {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetDevice.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetDevice.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Device not found
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetDevice.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetDevice.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetDevice.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/get(GetDevice)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetDevice.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Update device
+    ///
+    /// Updates a device's name, description, mode and expiration. The company or location binding and the status cannot be changed. Use role assignments to manage permissions and revoke to deactivate.
+    ///
+    /// - Remark: HTTP `PUT /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)`.
+    public enum UpdateDevice {
+        public static let id: Swift.String = "UpdateDevice"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/path/deviceId`.
+                public var deviceId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - deviceId:
+                public init(deviceId: Swift.String) {
+                    self.deviceId = deviceId
+                }
+            }
+            public var path: Operations.UpdateDevice.Input.Path
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateDevice.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateDevice.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.UpdateDevice.Input.Headers
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Optional description of the device
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/requestBody/json/Description`.
+                    public var description: Swift.String?
+                    /// Optional expiration date for the device
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/requestBody/json/ExpiresAt`.
+                    public var expiresAt: Foundation.Date?
+                    /// The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/requestBody/json/Mode`.
+                    public var mode: Swift.String?
+                    /// Human-readable name for the device
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/requestBody/json/Name`.
+                    public var name: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - description: Optional description of the device
+                    ///   - expiresAt: Optional expiration date for the device
+                    ///   - mode: The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+                    ///   - name: Human-readable name for the device
+                    public init(
+                        description: Swift.String? = nil,
+                        expiresAt: Foundation.Date? = nil,
+                        mode: Swift.String? = nil,
+                        name: Swift.String? = nil
+                    ) {
+                        self.description = description
+                        self.expiresAt = expiresAt
+                        self.mode = mode
+                        self.name = name
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case description = "Description"
+                        case expiresAt = "ExpiresAt"
+                        case mode = "Mode"
+                        case name = "Name"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/requestBody/content/application\/json`.
+                case json(Operations.UpdateDevice.Input.Body.JsonPayload)
+            }
+            public var body: Operations.UpdateDevice.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.UpdateDevice.Input.Path,
+                headers: Operations.UpdateDevice.Input.Headers = .init(),
+                body: Operations.UpdateDevice.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/responses/200/content/json/value1`.
+                        public var value1: Components.Schemas.Void
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.Void) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/responses/200/content/application\/json`.
+                    case json(Operations.UpdateDevice.Output.Ok.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.UpdateDevice.Output.Ok.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateDevice.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateDevice.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Device updated successfully
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.UpdateDevice.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.UpdateDevice.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.UpdateDevice.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.UpdateDevice.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.UpdateDevice.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.UpdateDevice.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.UpdateDevice.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.UpdateDevice.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/PUT/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateDevice.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateDevice.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Device not found
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.UpdateDevice.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.UpdateDevice.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.UpdateDevice.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/put(UpdateDevice)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.UpdateDevice.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Delete device
+    ///
+    /// Permanently deletes a device record. This action cannot be undone. To stop a device immediately, revoke it first.
+    ///
+    /// - Remark: HTTP `DELETE /devices/{deviceId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)`.
+    public enum DeleteDevice {
+        public static let id: Swift.String = "DeleteDevice"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/DELETE/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/DELETE/path/deviceId`.
+                public var deviceId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - deviceId:
+                public init(deviceId: Swift.String) {
+                    self.deviceId = deviceId
+                }
+            }
+            public var path: Operations.DeleteDevice.Input.Path
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/DELETE/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteDevice.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteDevice.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DeleteDevice.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.DeleteDevice.Input.Path,
+                headers: Operations.DeleteDevice.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/DELETE/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/DELETE/responses/200/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteDevice.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteDevice.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Device deleted successfully
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.DeleteDevice.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.DeleteDevice.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.DeleteDevice.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.DeleteDevice.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.DeleteDevice.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.DeleteDevice.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.DeleteDevice.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.DeleteDevice.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/DELETE/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/DELETE/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteDevice.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteDevice.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Device not found
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.DeleteDevice.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.DeleteDevice.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.DeleteDevice.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/delete(DeleteDevice)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.DeleteDevice.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Revoke device
+    ///
+    /// Immediately deactivates a device. A revoked device can no longer refresh its token, and a token it already holds stops working at the next authorization check. Use this when a device is lost or stolen.
+    ///
+    /// - Remark: HTTP `POST /devices/{deviceId}/revoke`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)`.
+    public enum RevokeDevice {
+        public static let id: Swift.String = "RevokeDevice"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/revoke/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/revoke/POST/path/deviceId`.
+                public var deviceId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - deviceId:
+                public init(deviceId: Swift.String) {
+                    self.deviceId = deviceId
+                }
+            }
+            public var path: Operations.RevokeDevice.Input.Path
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/revoke/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.RevokeDevice.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.RevokeDevice.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.RevokeDevice.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.RevokeDevice.Input.Path,
+                headers: Operations.RevokeDevice.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/revoke/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/revoke/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.RevokeDevice.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.RevokeDevice.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Device revoked successfully
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.RevokeDevice.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.RevokeDevice.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.RevokeDevice.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.RevokeDevice.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.RevokeDevice.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.RevokeDevice.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.RevokeDevice.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.RevokeDevice.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/revoke/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/revoke/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.RevokeDevice.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.RevokeDevice.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Device not found
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.RevokeDevice.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.RevokeDevice.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.RevokeDevice.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/revoke/post(RevokeDevice)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.RevokeDevice.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// List device role assignments
+    ///
+    /// Retrieves all role assignments for a specific device within the authenticated tenant.
+    ///
+    /// - Remark: HTTP `GET /devices/{deviceId}/roles`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)`.
+    public enum GetDeviceRoleAssignments {
+        public static let id: Swift.String = "GetDeviceRoleAssignments"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/path/deviceId`.
+                public var deviceId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - deviceId:
+                public init(deviceId: Swift.String) {
+                    self.deviceId = deviceId
+                }
+            }
+            public var path: Operations.GetDeviceRoleAssignments.Input.Path
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetDeviceRoleAssignments.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetDeviceRoleAssignments.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetDeviceRoleAssignments.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.GetDeviceRoleAssignments.Input.Path,
+                headers: Operations.GetDeviceRoleAssignments.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload`.
+                    public struct JsonPayloadPayload: Codable, Hashable, Sendable {
+                        /// Unique identifier for this role assignment
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload/AssignmentId`.
+                        public var assignmentId: Swift.String?
+                        /// Tenant ID this assignment belongs to
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload/TenantId`.
+                        public var tenantId: Swift.String?
+                        /// Device ID this role is assigned to
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload/DeviceId`.
+                        public var deviceId: Swift.String?
+                        /// Role ID being assigned (references role in Authorization Service)
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload/RoleId`.
+                        public var roleId: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload/Scope`.
+                        public var scope: Components.Schemas.AssignmentScopeModel?
+                        /// User ID of who assigned this role
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload/AssignedBy`.
+                        public var assignedBy: Swift.String?
+                        /// When the role was assigned
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload/AssignedAt`.
+                        public var assignedAt: Foundation.Date?
+                        /// Optional expiration date for the role assignment
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/JsonPayload/ExpiresAt`.
+                        public var expiresAt: Foundation.Date?
+                        /// Creates a new `JsonPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - assignmentId: Unique identifier for this role assignment
+                        ///   - tenantId: Tenant ID this assignment belongs to
+                        ///   - deviceId: Device ID this role is assigned to
+                        ///   - roleId: Role ID being assigned (references role in Authorization Service)
+                        ///   - scope:
+                        ///   - assignedBy: User ID of who assigned this role
+                        ///   - assignedAt: When the role was assigned
+                        ///   - expiresAt: Optional expiration date for the role assignment
+                        public init(
+                            assignmentId: Swift.String? = nil,
+                            tenantId: Swift.String? = nil,
+                            deviceId: Swift.String? = nil,
+                            roleId: Swift.String? = nil,
+                            scope: Components.Schemas.AssignmentScopeModel? = nil,
+                            assignedBy: Swift.String? = nil,
+                            assignedAt: Foundation.Date? = nil,
+                            expiresAt: Foundation.Date? = nil
+                        ) {
+                            self.assignmentId = assignmentId
+                            self.tenantId = tenantId
+                            self.deviceId = deviceId
+                            self.roleId = roleId
+                            self.scope = scope
+                            self.assignedBy = assignedBy
+                            self.assignedAt = assignedAt
+                            self.expiresAt = expiresAt
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case assignmentId = "AssignmentId"
+                            case tenantId = "TenantId"
+                            case deviceId = "DeviceId"
+                            case roleId = "RoleId"
+                            case scope = "Scope"
+                            case assignedBy = "AssignedBy"
+                            case assignedAt = "AssignedAt"
+                            case expiresAt = "ExpiresAt"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/json`.
+                    public typealias JsonPayload = [Operations.GetDeviceRoleAssignments.Output.Ok.Body.JsonPayloadPayload]
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetDeviceRoleAssignments.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetDeviceRoleAssignments.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetDeviceRoleAssignments.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetDeviceRoleAssignments.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// List of role assignments
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetDeviceRoleAssignments.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetDeviceRoleAssignments.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetDeviceRoleAssignments.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetDeviceRoleAssignments.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetDeviceRoleAssignments.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetDeviceRoleAssignments.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetDeviceRoleAssignments.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetDeviceRoleAssignments.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetDeviceRoleAssignments.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/get(GetDeviceRoleAssignments)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetDeviceRoleAssignments.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Create device role assignment
+    ///
+    /// Assigns a role to a device with optional scope restriction. The role ID references a role defined in the Authorization Service.
+    ///
+    /// - Remark: HTTP `POST /devices/{deviceId}/roles`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)`.
+    public enum CreateDeviceRoleAssignment {
+        public static let id: Swift.String = "CreateDeviceRoleAssignment"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/path/deviceId`.
+                public var deviceId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - deviceId:
+                public init(deviceId: Swift.String) {
+                    self.deviceId = deviceId
+                }
+            }
+            public var path: Operations.CreateDeviceRoleAssignment.Input.Path
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateDeviceRoleAssignment.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateDeviceRoleAssignment.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateDeviceRoleAssignment.Input.Headers
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Optional expiration date for the role assignment
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/requestBody/json/ExpiresAt`.
+                    public var expiresAt: Foundation.Date?
+                    /// The role ID to assign (references role in Authorization Service)
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/requestBody/json/RoleId`.
+                    public var roleId: Swift.String?
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/requestBody/json/Scope`.
+                    public var scope: Components.Schemas.AssignmentScopeModel?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - expiresAt: Optional expiration date for the role assignment
+                    ///   - roleId: The role ID to assign (references role in Authorization Service)
+                    ///   - scope:
+                    public init(
+                        expiresAt: Foundation.Date? = nil,
+                        roleId: Swift.String? = nil,
+                        scope: Components.Schemas.AssignmentScopeModel? = nil
+                    ) {
+                        self.expiresAt = expiresAt
+                        self.roleId = roleId
+                        self.scope = scope
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case expiresAt = "ExpiresAt"
+                        case roleId = "RoleId"
+                        case scope = "Scope"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/requestBody/content/application\/json`.
+                case json(Operations.CreateDeviceRoleAssignment.Input.Body.JsonPayload)
+            }
+            public var body: Operations.CreateDeviceRoleAssignment.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.CreateDeviceRoleAssignment.Input.Path,
+                headers: Operations.CreateDeviceRoleAssignment.Input.Headers = .init(),
+                body: Operations.CreateDeviceRoleAssignment.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// When the role was assigned
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/200/content/json/AssignedAt`.
+                        public var assignedAt: Foundation.Date?
+                        /// The unique identifier for the created role assignment
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/200/content/json/AssignmentId`.
+                        public var assignmentId: Swift.String?
+                        /// When the role assignment expires, if set
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/200/content/json/ExpiresAt`.
+                        public var expiresAt: Foundation.Date?
+                        /// The role ID that was assigned
+                        ///
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/200/content/json/RoleId`.
+                        public var roleId: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/200/content/json/Scope`.
+                        public var scope: Components.Schemas.AssignmentScopeModel?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - assignedAt: When the role was assigned
+                        ///   - assignmentId: The unique identifier for the created role assignment
+                        ///   - expiresAt: When the role assignment expires, if set
+                        ///   - roleId: The role ID that was assigned
+                        ///   - scope:
+                        public init(
+                            assignedAt: Foundation.Date? = nil,
+                            assignmentId: Swift.String? = nil,
+                            expiresAt: Foundation.Date? = nil,
+                            roleId: Swift.String? = nil,
+                            scope: Components.Schemas.AssignmentScopeModel? = nil
+                        ) {
+                            self.assignedAt = assignedAt
+                            self.assignmentId = assignmentId
+                            self.expiresAt = expiresAt
+                            self.roleId = roleId
+                            self.scope = scope
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case assignedAt = "AssignedAt"
+                            case assignmentId = "AssignmentId"
+                            case expiresAt = "ExpiresAt"
+                            case roleId = "RoleId"
+                            case scope = "Scope"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/200/content/application\/json`.
+                    case json(Operations.CreateDeviceRoleAssignment.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.CreateDeviceRoleAssignment.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateDeviceRoleAssignment.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateDeviceRoleAssignment.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Role assignment created successfully
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.CreateDeviceRoleAssignment.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.CreateDeviceRoleAssignment.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateDeviceRoleAssignment.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateDeviceRoleAssignment.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Bad request - duplicate assignment or invalid input
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.CreateDeviceRoleAssignment.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.CreateDeviceRoleAssignment.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.CreateDeviceRoleAssignment.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.CreateDeviceRoleAssignment.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.CreateDeviceRoleAssignment.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.CreateDeviceRoleAssignment.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateDeviceRoleAssignment.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateDeviceRoleAssignment.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Device not found
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.CreateDeviceRoleAssignment.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.CreateDeviceRoleAssignment.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.CreateDeviceRoleAssignment.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/post(CreateDeviceRoleAssignment)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.CreateDeviceRoleAssignment.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Delete device role assignment
+    ///
+    /// Removes a role assignment from a device. Publishes a DeviceRoleAssignmentChanged event for cache invalidation.
+    ///
+    /// - Remark: HTTP `DELETE /devices/{deviceId}/roles/{assignmentId}`.
+    /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)`.
+    public enum DeleteDeviceRoleAssignment {
+        public static let id: Swift.String = "DeleteDeviceRoleAssignment"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/{assignmentId}/DELETE/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/{assignmentId}/DELETE/path/deviceId`.
+                public var deviceId: Swift.String
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/{assignmentId}/DELETE/path/assignmentId`.
+                public var assignmentId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - deviceId:
+                ///   - assignmentId:
+                public init(
+                    deviceId: Swift.String,
+                    assignmentId: Swift.String
+                ) {
+                    self.deviceId = deviceId
+                    self.assignmentId = assignmentId
+                }
+            }
+            public var path: Operations.DeleteDeviceRoleAssignment.Input.Path
+            /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/{assignmentId}/DELETE/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteDeviceRoleAssignment.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteDeviceRoleAssignment.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DeleteDeviceRoleAssignment.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.DeleteDeviceRoleAssignment.Input.Path,
+                headers: Operations.DeleteDeviceRoleAssignment.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/{assignmentId}/DELETE/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/{assignmentId}/DELETE/responses/200/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteDeviceRoleAssignment.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteDeviceRoleAssignment.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Role assignment deleted successfully
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.DeleteDeviceRoleAssignment.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.DeleteDeviceRoleAssignment.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.DeleteDeviceRoleAssignment.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.DeleteDeviceRoleAssignment.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.DeleteDeviceRoleAssignment.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.DeleteDeviceRoleAssignment.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.DeleteDeviceRoleAssignment.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.DeleteDeviceRoleAssignment.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/{assignmentId}/DELETE/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/{deviceId}/roles/{assignmentId}/DELETE/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteDeviceRoleAssignment.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteDeviceRoleAssignment.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Role assignment not found
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.DeleteDeviceRoleAssignment.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.DeleteDeviceRoleAssignment.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.DeleteDeviceRoleAssignment.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/{deviceId}/roles/{assignmentId}/delete(DeleteDeviceRoleAssignment)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.DeleteDeviceRoleAssignment.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Get document chain
     ///
     /// Retrieves all documents in the conversion chain for a given document.
@@ -103385,40 +106561,18 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/requestBody/json/RoleId`.
                     public var roleId: Swift.String?
-                    /// Optional scope restriction for the role assignment
-                    ///
                     /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/requestBody/json/Scope`.
-                    public struct ScopePayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/requestBody/json/Scope/value1`.
-                        public var value1: Components.Schemas.AssignmentScopeModel
-                        /// Creates a new `ScopePayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.AssignmentScopeModel) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// Optional scope restriction for the role assignment
-                    ///
-                    /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/requestBody/json/Scope`.
-                    public var scope: Operations.CreateRoleAssignment.Input.Body.JsonPayload.ScopePayload?
+                    public var scope: Components.Schemas.AssignmentScopeModel?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - expiresAt: Optional expiration date for the role assignment
                     ///   - roleId: The role ID to assign (references role in Authorization Service)
-                    ///   - scope: Optional scope restriction for the role assignment
+                    ///   - scope:
                     public init(
                         expiresAt: Foundation.Date? = nil,
                         roleId: Swift.String? = nil,
-                        scope: Operations.CreateRoleAssignment.Input.Body.JsonPayload.ScopePayload? = nil
+                        scope: Components.Schemas.AssignmentScopeModel? = nil
                     ) {
                         self.expiresAt = expiresAt
                         self.roleId = roleId
@@ -103472,39 +106626,8 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/200/content/json/RoleId`.
                         public var roleId: Swift.String?
-                        /// The scope restriction for the role assignment, if any
-                        ///
                         /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/200/content/json/Scope`.
-                        public struct ScopePayload: Codable, Hashable, Sendable {
-                            /// Company ID that restricts the scope
-                            ///
-                            /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/200/content/json/Scope/CompanyId`.
-                            public var companyId: Swift.String?
-                            /// Location ID that restricts the scope within the company
-                            ///
-                            /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/200/content/json/Scope/LocationId`.
-                            public var locationId: Swift.String?
-                            /// Creates a new `ScopePayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - companyId: Company ID that restricts the scope
-                            ///   - locationId: Location ID that restricts the scope within the company
-                            public init(
-                                companyId: Swift.String? = nil,
-                                locationId: Swift.String? = nil
-                            ) {
-                                self.companyId = companyId
-                                self.locationId = locationId
-                            }
-                            public enum CodingKeys: String, CodingKey {
-                                case companyId = "CompanyId"
-                                case locationId = "LocationId"
-                            }
-                        }
-                        /// The scope restriction for the role assignment, if any
-                        ///
-                        /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/200/content/json/Scope`.
-                        public var scope: Operations.CreateRoleAssignment.Output.Ok.Body.JsonPayload.ScopePayload?
+                        public var scope: Components.Schemas.AssignmentScopeModel?
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
@@ -103512,13 +106635,13 @@ public enum Operations {
                         ///   - assignmentId: The unique identifier for the created role assignment
                         ///   - expiresAt: When the role assignment expires, if set
                         ///   - roleId: The role ID that was assigned
-                        ///   - scope: The scope restriction for the role assignment, if any
+                        ///   - scope:
                         public init(
                             assignedAt: Foundation.Date? = nil,
                             assignmentId: Swift.String? = nil,
                             expiresAt: Foundation.Date? = nil,
                             roleId: Swift.String? = nil,
-                            scope: Operations.CreateRoleAssignment.Output.Ok.Body.JsonPayload.ScopePayload? = nil
+                            scope: Components.Schemas.AssignmentScopeModel? = nil
                         ) {
                             self.assignedAt = assignedAt
                             self.assignmentId = assignmentId
@@ -103586,12 +106709,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/400/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/400/content/application\/json`.
-                    case json(OpenAPIRuntime.OpenAPIObjectContainer)
+                    case json(Components.Schemas.Void)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: OpenAPIRuntime.OpenAPIObjectContainer {
+                    public var json: Components.Schemas.Void {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -103706,31 +106829,13 @@ public enum Operations {
             public struct NotFound: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/404/content`.
                 @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/404/content/json`.
-                    public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/404/content/json/value1`.
-                        public var value1: Components.Schemas.Void
-                        /// Creates a new `JsonPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.Void) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
                     /// - Remark: Generated from `#/paths/users/{userId}/roles/POST/responses/404/content/application\/json`.
-                    case json(Operations.CreateRoleAssignment.Output.NotFound.Body.JsonPayload?)
+                    case json(Components.Schemas.Void)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.CreateRoleAssignment.Output.NotFound.Body.JsonPayload? {
+                    public var json: Components.Schemas.Void {
                         get throws {
                             switch self {
                             case let .json(body):

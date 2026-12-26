@@ -4533,6 +4533,88 @@ extension Components {
                 case memo = "Memo"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiRequest`.
+        public struct CreateDeviceRoleAssignmentApiRequest: Codable, Hashable, Sendable {
+            /// Optional expiration date for the role assignment
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiRequest/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// The role ID to assign (references role in Authorization Service)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiRequest/RoleId`.
+            public var roleId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiRequest/Scope`.
+            public var scope: Components.Schemas.AssignmentScopeModel?
+            /// Creates a new `CreateDeviceRoleAssignmentApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - expiresAt: Optional expiration date for the role assignment
+            ///   - roleId: The role ID to assign (references role in Authorization Service)
+            ///   - scope:
+            public init(
+                expiresAt: Foundation.Date? = nil,
+                roleId: Swift.String? = nil,
+                scope: Components.Schemas.AssignmentScopeModel? = nil
+            ) {
+                self.expiresAt = expiresAt
+                self.roleId = roleId
+                self.scope = scope
+            }
+            public enum CodingKeys: String, CodingKey {
+                case expiresAt = "ExpiresAt"
+                case roleId = "RoleId"
+                case scope = "Scope"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiResponse`.
+        public struct CreateDeviceRoleAssignmentApiResponse: Codable, Hashable, Sendable {
+            /// When the role was assigned
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiResponse/AssignedAt`.
+            public var assignedAt: Foundation.Date?
+            /// The unique identifier for the created role assignment
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiResponse/AssignmentId`.
+            public var assignmentId: Swift.String?
+            /// When the role assignment expires, if set
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiResponse/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// The role ID that was assigned
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiResponse/RoleId`.
+            public var roleId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateDeviceRoleAssignmentApiResponse/Scope`.
+            public var scope: Components.Schemas.AssignmentScopeModel?
+            /// Creates a new `CreateDeviceRoleAssignmentApiResponse`.
+            ///
+            /// - Parameters:
+            ///   - assignedAt: When the role was assigned
+            ///   - assignmentId: The unique identifier for the created role assignment
+            ///   - expiresAt: When the role assignment expires, if set
+            ///   - roleId: The role ID that was assigned
+            ///   - scope:
+            public init(
+                assignedAt: Foundation.Date? = nil,
+                assignmentId: Swift.String? = nil,
+                expiresAt: Foundation.Date? = nil,
+                roleId: Swift.String? = nil,
+                scope: Components.Schemas.AssignmentScopeModel? = nil
+            ) {
+                self.assignedAt = assignedAt
+                self.assignmentId = assignmentId
+                self.expiresAt = expiresAt
+                self.roleId = roleId
+                self.scope = scope
+            }
+            public enum CodingKeys: String, CodingKey {
+                case assignedAt = "AssignedAt"
+                case assignmentId = "AssignmentId"
+                case expiresAt = "ExpiresAt"
+                case roleId = "RoleId"
+                case scope = "Scope"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand`.
         public struct CreateEmployeeCommand: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CreateEmployeeCommand/Allowances`.
@@ -6618,40 +6700,18 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiRequest/RoleId`.
             public var roleId: Swift.String?
-            /// Optional scope restriction for the role assignment
-            ///
             /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiRequest/Scope`.
-            public struct ScopePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiRequest/Scope/value1`.
-                public var value1: Components.Schemas.AssignmentScopeModel
-                /// Creates a new `ScopePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.AssignmentScopeModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Optional scope restriction for the role assignment
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiRequest/Scope`.
-            public var scope: Components.Schemas.CreateRoleAssignmentApiRequest.ScopePayload?
+            public var scope: Components.Schemas.AssignmentScopeModel?
             /// Creates a new `CreateRoleAssignmentApiRequest`.
             ///
             /// - Parameters:
             ///   - expiresAt: Optional expiration date for the role assignment
             ///   - roleId: The role ID to assign (references role in Authorization Service)
-            ///   - scope: Optional scope restriction for the role assignment
+            ///   - scope:
             public init(
                 expiresAt: Foundation.Date? = nil,
                 roleId: Swift.String? = nil,
-                scope: Components.Schemas.CreateRoleAssignmentApiRequest.ScopePayload? = nil
+                scope: Components.Schemas.AssignmentScopeModel? = nil
             ) {
                 self.expiresAt = expiresAt
                 self.roleId = roleId
@@ -6681,39 +6741,8 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiResponse/RoleId`.
             public var roleId: Swift.String?
-            /// The scope restriction for the role assignment, if any
-            ///
             /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiResponse/Scope`.
-            public struct ScopePayload: Codable, Hashable, Sendable {
-                /// Company ID that restricts the scope
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiResponse/Scope/CompanyId`.
-                public var companyId: Swift.String?
-                /// Location ID that restricts the scope within the company
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiResponse/Scope/LocationId`.
-                public var locationId: Swift.String?
-                /// Creates a new `ScopePayload`.
-                ///
-                /// - Parameters:
-                ///   - companyId: Company ID that restricts the scope
-                ///   - locationId: Location ID that restricts the scope within the company
-                public init(
-                    companyId: Swift.String? = nil,
-                    locationId: Swift.String? = nil
-                ) {
-                    self.companyId = companyId
-                    self.locationId = locationId
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case companyId = "CompanyId"
-                    case locationId = "LocationId"
-                }
-            }
-            /// The scope restriction for the role assignment, if any
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateRoleAssignmentApiResponse/Scope`.
-            public var scope: Components.Schemas.CreateRoleAssignmentApiResponse.ScopePayload?
+            public var scope: Components.Schemas.AssignmentScopeModel?
             /// Creates a new `CreateRoleAssignmentApiResponse`.
             ///
             /// - Parameters:
@@ -6721,13 +6750,13 @@ extension Components {
             ///   - assignmentId: The unique identifier for the created role assignment
             ///   - expiresAt: When the role assignment expires, if set
             ///   - roleId: The role ID that was assigned
-            ///   - scope: The scope restriction for the role assignment, if any
+            ///   - scope:
             public init(
                 assignedAt: Foundation.Date? = nil,
                 assignmentId: Swift.String? = nil,
                 expiresAt: Foundation.Date? = nil,
                 roleId: Swift.String? = nil,
-                scope: Components.Schemas.CreateRoleAssignmentApiResponse.ScopePayload? = nil
+                scope: Components.Schemas.AssignmentScopeModel? = nil
             ) {
                 self.assignedAt = assignedAt
                 self.assignmentId = assignmentId
@@ -9277,6 +9306,206 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case resourceRef = "ResourceRef"
                 case tagId = "TagId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/Device`.
+        public struct Device: Codable, Hashable, Sendable {
+            /// When the device was paired
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/CreatedAt`.
+            public var createdAt: Foundation.Date?
+            /// Actor who approved the pairing of this device
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// Description of the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/Description`.
+            public var description: Swift.String?
+            /// Unique identifier for this device
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/DeviceId`.
+            public var deviceId: Swift.String?
+            /// Optional expiration date for the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// Whether the device is currently active. A revoked device is inactive.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/IsActive`.
+            public var isActive: Swift.Bool?
+            /// When the device last authenticated or refreshed its token
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/LastSeenAt`.
+            public var lastSeenAt: Foundation.Date?
+            /// The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/Mode`.
+            public var mode: Swift.String?
+            /// Human-readable name for the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/Name`.
+            public var name: Swift.String?
+            /// Number of role assignments for this device
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/RoleAssignmentCount`.
+            public var roleAssignmentCount: Swift.Int?
+            /// The company or location the device is bound to
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/Scope`.
+            public struct ScopePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Device/Scope/value1`.
+                public var value1: Components.Schemas.AssignmentScopeModel
+                /// Creates a new `ScopePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AssignmentScopeModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The company or location the device is bound to
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/Scope`.
+            public var scope: Components.Schemas.Device.ScopePayload?
+            /// Tenant ID this device belongs to
+            ///
+            /// - Remark: Generated from `#/components/schemas/Device/TenantId`.
+            public var tenantId: Swift.String?
+            /// Creates a new `Device`.
+            ///
+            /// - Parameters:
+            ///   - createdAt: When the device was paired
+            ///   - createdBy: Actor who approved the pairing of this device
+            ///   - description: Description of the device
+            ///   - deviceId: Unique identifier for this device
+            ///   - expiresAt: Optional expiration date for the device
+            ///   - isActive: Whether the device is currently active. A revoked device is inactive.
+            ///   - lastSeenAt: When the device last authenticated or refreshed its token
+            ///   - mode: The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+            ///   - name: Human-readable name for the device
+            ///   - roleAssignmentCount: Number of role assignments for this device
+            ///   - scope: The company or location the device is bound to
+            ///   - tenantId: Tenant ID this device belongs to
+            public init(
+                createdAt: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                description: Swift.String? = nil,
+                deviceId: Swift.String? = nil,
+                expiresAt: Foundation.Date? = nil,
+                isActive: Swift.Bool? = nil,
+                lastSeenAt: Foundation.Date? = nil,
+                mode: Swift.String? = nil,
+                name: Swift.String? = nil,
+                roleAssignmentCount: Swift.Int? = nil,
+                scope: Components.Schemas.Device.ScopePayload? = nil,
+                tenantId: Swift.String? = nil
+            ) {
+                self.createdAt = createdAt
+                self.createdBy = createdBy
+                self.description = description
+                self.deviceId = deviceId
+                self.expiresAt = expiresAt
+                self.isActive = isActive
+                self.lastSeenAt = lastSeenAt
+                self.mode = mode
+                self.name = name
+                self.roleAssignmentCount = roleAssignmentCount
+                self.scope = scope
+                self.tenantId = tenantId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case createdAt = "CreatedAt"
+                case createdBy = "CreatedBy"
+                case description = "Description"
+                case deviceId = "DeviceId"
+                case expiresAt = "ExpiresAt"
+                case isActive = "IsActive"
+                case lastSeenAt = "LastSeenAt"
+                case mode = "Mode"
+                case name = "Name"
+                case roleAssignmentCount = "RoleAssignmentCount"
+                case scope = "Scope"
+                case tenantId = "TenantId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment`.
+        public struct DeviceRoleAssignment: Codable, Hashable, Sendable {
+            /// When the role was assigned
+            ///
+            /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment/AssignedAt`.
+            public var assignedAt: Foundation.Date?
+            /// User ID of who assigned this role
+            ///
+            /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment/AssignedBy`.
+            public var assignedBy: Swift.String?
+            /// Unique identifier for this role assignment
+            ///
+            /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment/AssignmentId`.
+            public var assignmentId: Swift.String?
+            /// Device ID this role is assigned to
+            ///
+            /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment/DeviceId`.
+            public var deviceId: Swift.String?
+            /// Optional expiration date for the role assignment
+            ///
+            /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// Role ID being assigned (references role in Authorization Service)
+            ///
+            /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment/RoleId`.
+            public var roleId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment/Scope`.
+            public var scope: Components.Schemas.AssignmentScopeModel?
+            /// Tenant ID this assignment belongs to
+            ///
+            /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment/TenantId`.
+            public var tenantId: Swift.String?
+            /// Creates a new `DeviceRoleAssignment`.
+            ///
+            /// - Parameters:
+            ///   - assignedAt: When the role was assigned
+            ///   - assignedBy: User ID of who assigned this role
+            ///   - assignmentId: Unique identifier for this role assignment
+            ///   - deviceId: Device ID this role is assigned to
+            ///   - expiresAt: Optional expiration date for the role assignment
+            ///   - roleId: Role ID being assigned (references role in Authorization Service)
+            ///   - scope:
+            ///   - tenantId: Tenant ID this assignment belongs to
+            public init(
+                assignedAt: Foundation.Date? = nil,
+                assignedBy: Swift.String? = nil,
+                assignmentId: Swift.String? = nil,
+                deviceId: Swift.String? = nil,
+                expiresAt: Foundation.Date? = nil,
+                roleId: Swift.String? = nil,
+                scope: Components.Schemas.AssignmentScopeModel? = nil,
+                tenantId: Swift.String? = nil
+            ) {
+                self.assignedAt = assignedAt
+                self.assignedBy = assignedBy
+                self.assignmentId = assignmentId
+                self.deviceId = deviceId
+                self.expiresAt = expiresAt
+                self.roleId = roleId
+                self.scope = scope
+                self.tenantId = tenantId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case assignedAt = "AssignedAt"
+                case assignedBy = "AssignedBy"
+                case assignmentId = "AssignmentId"
+                case deviceId = "DeviceId"
+                case expiresAt = "ExpiresAt"
+                case roleId = "RoleId"
+                case scope = "Scope"
+                case tenantId = "TenantId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/DocumentApiModel`.
@@ -12768,6 +12997,167 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse`.
+        public struct ListDevicesApiResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// When the device was paired
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/CreatedAt`.
+                public var createdAt: Foundation.Date?
+                /// Actor who approved the pairing of this device
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/CreatedBy`.
+                public var createdBy: Swift.String?
+                /// Description of the device
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/Description`.
+                public var description: Swift.String?
+                /// Unique identifier for this device
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/DeviceId`.
+                public var deviceId: Swift.String?
+                /// Optional expiration date for the device
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/ExpiresAt`.
+                public var expiresAt: Foundation.Date?
+                /// Whether the device is currently active. A revoked device is inactive.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/IsActive`.
+                public var isActive: Swift.Bool?
+                /// When the device last authenticated or refreshed its token
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/LastSeenAt`.
+                public var lastSeenAt: Foundation.Date?
+                /// The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/Mode`.
+                public var mode: Swift.String?
+                /// Human-readable name for the device
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/Name`.
+                public var name: Swift.String?
+                /// Number of role assignments for this device
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/RoleAssignmentCount`.
+                public var roleAssignmentCount: Swift.Int?
+                /// The company or location the device is bound to
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/Scope`.
+                public struct ScopePayload: Codable, Hashable, Sendable {
+                    /// Company ID that restricts the scope
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/Scope/CompanyId`.
+                    public var companyId: Swift.String?
+                    /// Location ID that restricts the scope within the company
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/Scope/LocationId`.
+                    public var locationId: Swift.String?
+                    /// Creates a new `ScopePayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - companyId: Company ID that restricts the scope
+                    ///   - locationId: Location ID that restricts the scope within the company
+                    public init(
+                        companyId: Swift.String? = nil,
+                        locationId: Swift.String? = nil
+                    ) {
+                        self.companyId = companyId
+                        self.locationId = locationId
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case companyId = "CompanyId"
+                        case locationId = "LocationId"
+                    }
+                }
+                /// The company or location the device is bound to
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/Scope`.
+                public var scope: Components.Schemas.ListDevicesApiResponse.ItemsPayloadPayload.ScopePayload?
+                /// Tenant ID this device belongs to
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/ItemsPayload/TenantId`.
+                public var tenantId: Swift.String?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - createdAt: When the device was paired
+                ///   - createdBy: Actor who approved the pairing of this device
+                ///   - description: Description of the device
+                ///   - deviceId: Unique identifier for this device
+                ///   - expiresAt: Optional expiration date for the device
+                ///   - isActive: Whether the device is currently active. A revoked device is inactive.
+                ///   - lastSeenAt: When the device last authenticated or refreshed its token
+                ///   - mode: The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+                ///   - name: Human-readable name for the device
+                ///   - roleAssignmentCount: Number of role assignments for this device
+                ///   - scope: The company or location the device is bound to
+                ///   - tenantId: Tenant ID this device belongs to
+                public init(
+                    createdAt: Foundation.Date? = nil,
+                    createdBy: Swift.String? = nil,
+                    description: Swift.String? = nil,
+                    deviceId: Swift.String? = nil,
+                    expiresAt: Foundation.Date? = nil,
+                    isActive: Swift.Bool? = nil,
+                    lastSeenAt: Foundation.Date? = nil,
+                    mode: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    roleAssignmentCount: Swift.Int? = nil,
+                    scope: Components.Schemas.ListDevicesApiResponse.ItemsPayloadPayload.ScopePayload? = nil,
+                    tenantId: Swift.String? = nil
+                ) {
+                    self.createdAt = createdAt
+                    self.createdBy = createdBy
+                    self.description = description
+                    self.deviceId = deviceId
+                    self.expiresAt = expiresAt
+                    self.isActive = isActive
+                    self.lastSeenAt = lastSeenAt
+                    self.mode = mode
+                    self.name = name
+                    self.roleAssignmentCount = roleAssignmentCount
+                    self.scope = scope
+                    self.tenantId = tenantId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case createdAt = "CreatedAt"
+                    case createdBy = "CreatedBy"
+                    case description = "Description"
+                    case deviceId = "DeviceId"
+                    case expiresAt = "ExpiresAt"
+                    case isActive = "IsActive"
+                    case lastSeenAt = "LastSeenAt"
+                    case mode = "Mode"
+                    case name = "Name"
+                    case roleAssignmentCount = "RoleAssignmentCount"
+                    case scope = "Scope"
+                    case tenantId = "TenantId"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.ListDevicesApiResponse.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/Items`.
+            public var items: Components.Schemas.ListDevicesApiResponse.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/ListDevicesApiResponse/TotalCount`.
+            public var totalCount: Swift.Int?
+            /// Creates a new `ListDevicesApiResponse`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - totalCount:
+            public init(
+                items: Components.Schemas.ListDevicesApiResponse.ItemsPayload? = nil,
+                totalCount: Swift.Int? = nil
+            ) {
+                self.items = items
+                self.totalCount = totalCount
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case totalCount = "TotalCount"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ListExternalAccessGrantsResponse`.
@@ -18006,6 +18396,49 @@ extension Components {
                 case contactValue = "ContactValue"
                 case label = "Label"
                 case sortOrder = "SortOrder"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateDeviceApiRequest`.
+        public struct UpdateDeviceApiRequest: Codable, Hashable, Sendable {
+            /// Optional description of the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateDeviceApiRequest/Description`.
+            public var description: Swift.String?
+            /// Optional expiration date for the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateDeviceApiRequest/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateDeviceApiRequest/Mode`.
+            public var mode: Swift.String?
+            /// Human-readable name for the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateDeviceApiRequest/Name`.
+            public var name: Swift.String?
+            /// Creates a new `UpdateDeviceApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - description: Optional description of the device
+            ///   - expiresAt: Optional expiration date for the device
+            ///   - mode: The mode the device runs in (for example 'point-of-sale' or 'kiosk')
+            ///   - name: Human-readable name for the device
+            public init(
+                description: Swift.String? = nil,
+                expiresAt: Foundation.Date? = nil,
+                mode: Swift.String? = nil,
+                name: Swift.String? = nil
+            ) {
+                self.description = description
+                self.expiresAt = expiresAt
+                self.mode = mode
+                self.name = name
+            }
+            public enum CodingKeys: String, CodingKey {
+                case description = "Description"
+                case expiresAt = "ExpiresAt"
+                case mode = "Mode"
+                case name = "Name"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateDraftTransactionCommand`.
