@@ -13958,100 +13958,38 @@ extension Components {
                 case errorDescription = "ErrorDescription"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/OAuthErrorResponse`.
-        public struct OAuthErrorResponse: Codable, Hashable, Sendable {
-            /// OAuth error code
-            ///
-            /// - Remark: Generated from `#/components/schemas/OAuthErrorResponse/Error`.
-            public var error: Swift.String?
-            /// Error description
-            ///
-            /// - Remark: Generated from `#/components/schemas/OAuthErrorResponse/ErrorDescription`.
-            public var errorDescription: Swift.String?
-            /// Creates a new `OAuthErrorResponse`.
-            ///
-            /// - Parameters:
-            ///   - error: OAuth error code
-            ///   - errorDescription: Error description
-            public init(
-                error: Swift.String? = nil,
-                errorDescription: Swift.String? = nil
-            ) {
-                self.error = error
-                self.errorDescription = errorDescription
-            }
-            public enum CodingKeys: String, CodingKey {
-                case error = "Error"
-                case errorDescription = "ErrorDescription"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/OAuthTokenRequest`.
-        public struct OAuthTokenRequest: Codable, Hashable, Sendable {
-            /// OAuth client ID
-            ///
-            /// - Remark: Generated from `#/components/schemas/OAuthTokenRequest/ClientId`.
-            public var clientId: Swift.String?
-            /// OAuth client secret
-            ///
-            /// - Remark: Generated from `#/components/schemas/OAuthTokenRequest/ClientSecret`.
-            public var clientSecret: Swift.String?
-            /// Grant type (must be 'client_credentials')
-            ///
-            /// - Remark: Generated from `#/components/schemas/OAuthTokenRequest/GrantType`.
-            public var grantType: Swift.String?
-            /// Creates a new `OAuthTokenRequest`.
-            ///
-            /// - Parameters:
-            ///   - clientId: OAuth client ID
-            ///   - clientSecret: OAuth client secret
-            ///   - grantType: Grant type (must be 'client_credentials')
-            public init(
-                clientId: Swift.String? = nil,
-                clientSecret: Swift.String? = nil,
-                grantType: Swift.String? = nil
-            ) {
-                self.clientId = clientId
-                self.clientSecret = clientSecret
-                self.grantType = grantType
-            }
-            public enum CodingKeys: String, CodingKey {
-                case clientId = "ClientId"
-                case clientSecret = "ClientSecret"
-                case grantType = "GrantType"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/OAuthTokenResponse`.
-        public struct OAuthTokenResponse: Codable, Hashable, Sendable {
-            /// JWT access token
-            ///
-            /// - Remark: Generated from `#/components/schemas/OAuthTokenResponse/AccessToken`.
+        /// - Remark: Generated from `#/components/schemas/OAuthTokenEndpointResponse`.
+        public struct OAuthTokenEndpointResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/OAuthTokenEndpointResponse/AccessToken`.
             public var accessToken: Swift.String?
-            /// Token expiration time in seconds
-            ///
-            /// - Remark: Generated from `#/components/schemas/OAuthTokenResponse/ExpiresIn`.
+            /// - Remark: Generated from `#/components/schemas/OAuthTokenEndpointResponse/ExpiresIn`.
             public var expiresIn: Swift.Int?
-            /// Token type (always 'Bearer')
-            ///
-            /// - Remark: Generated from `#/components/schemas/OAuthTokenResponse/TokenType`.
+            /// - Remark: Generated from `#/components/schemas/OAuthTokenEndpointResponse/RefreshToken`.
+            public var refreshToken: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/OAuthTokenEndpointResponse/TokenType`.
             public var tokenType: Swift.String?
-            /// Creates a new `OAuthTokenResponse`.
+            /// Creates a new `OAuthTokenEndpointResponse`.
             ///
             /// - Parameters:
-            ///   - accessToken: JWT access token
-            ///   - expiresIn: Token expiration time in seconds
-            ///   - tokenType: Token type (always 'Bearer')
+            ///   - accessToken:
+            ///   - expiresIn:
+            ///   - refreshToken:
+            ///   - tokenType:
             public init(
                 accessToken: Swift.String? = nil,
                 expiresIn: Swift.Int? = nil,
+                refreshToken: Swift.String? = nil,
                 tokenType: Swift.String? = nil
             ) {
                 self.accessToken = accessToken
                 self.expiresIn = expiresIn
+                self.refreshToken = refreshToken
                 self.tokenType = tokenType
             }
             public enum CodingKeys: String, CodingKey {
                 case accessToken = "AccessToken"
                 case expiresIn = "ExpiresIn"
+                case refreshToken = "RefreshToken"
                 case tokenType = "TokenType"
             }
         }

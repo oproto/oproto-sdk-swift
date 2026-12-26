@@ -1085,7 +1085,7 @@ public protocol APIProtocol: Sendable {
     func startDeviceAuthorization(_ input: Operations.StartDeviceAuthorization.Input) async throws -> Operations.StartDeviceAuthorization.Output
     /// Issue access token
     ///
-    /// Issues a JWT access token for a service account using the client_credentials grant type.
+    /// OAuth 2.0 token endpoint. Grants: client_credentials (service accounts, with client_id and client_secret), urn:ietf:params:oauth:grant-type:device_code (paired devices, RFC 8628, with device_code and client_id) and refresh_token (paired devices, with refresh_token and client_id). Accepts application/x-www-form-urlencoded or JSON with snake_case names. Errors follow RFC 6749 section 5.2 and RFC 8628 section 3.5.
     ///
     /// - Remark: HTTP `POST /oauth/token`.
     /// - Remark: Generated from `#/paths//oauth/token/post(issueAccessToken)`.
@@ -4500,18 +4500,12 @@ extension APIProtocol {
     }
     /// Issue access token
     ///
-    /// Issues a JWT access token for a service account using the client_credentials grant type.
+    /// OAuth 2.0 token endpoint. Grants: client_credentials (service accounts, with client_id and client_secret), urn:ietf:params:oauth:grant-type:device_code (paired devices, RFC 8628, with device_code and client_id) and refresh_token (paired devices, with refresh_token and client_id). Accepts application/x-www-form-urlencoded or JSON with snake_case names. Errors follow RFC 6749 section 5.2 and RFC 8628 section 3.5.
     ///
     /// - Remark: HTTP `POST /oauth/token`.
     /// - Remark: Generated from `#/paths//oauth/token/post(issueAccessToken)`.
-    public func issueAccessToken(
-        headers: Operations.IssueAccessToken.Input.Headers = .init(),
-        body: Operations.IssueAccessToken.Input.Body
-    ) async throws -> Operations.IssueAccessToken.Output {
-        try await issueAccessToken(Operations.IssueAccessToken.Input(
-            headers: headers,
-            body: body
-        ))
+    public func issueAccessToken(headers: Operations.IssueAccessToken.Input.Headers = .init()) async throws -> Operations.IssueAccessToken.Output {
+        try await issueAccessToken(Operations.IssueAccessToken.Input(headers: headers))
     }
     /// List packing slips
     ///

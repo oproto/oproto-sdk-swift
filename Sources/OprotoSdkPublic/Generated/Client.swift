@@ -18492,7 +18492,7 @@ public struct Client: APIProtocol {
     }
     /// Issue access token
     ///
-    /// Issues a JWT access token for a service account using the client_credentials grant type.
+    /// OAuth 2.0 token endpoint. Grants: client_credentials (service accounts, with client_id and client_secret), urn:ietf:params:oauth:grant-type:device_code (paired devices, RFC 8628, with device_code and client_id) and refresh_token (paired devices, with refresh_token and client_id). Accepts application/x-www-form-urlencoded or JSON with snake_case names. Errors follow RFC 6749 section 5.2 and RFC 8628 section 3.5.
     ///
     /// - Remark: HTTP `POST /oauth/token`.
     /// - Remark: Generated from `#/paths//oauth/token/post(issueAccessToken)`.
@@ -18514,16 +18514,7 @@ public struct Client: APIProtocol {
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
                 )
-                let body: OpenAPIRuntime.HTTPBody?
-                switch input.body {
-                case let .json(value):
-                    body = try converter.setRequiredRequestBodyAsJSON(
-                        value,
-                        headerFields: &request.headerFields,
-                        contentType: "application/json; charset=utf-8"
-                    )
-                }
-                return (request, body)
+                return (request, nil)
             },
             deserializer: { response, responseBody in
                 switch response.status.code {
@@ -18561,7 +18552,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Operations.IssueAccessToken.Output.BadRequest.Body.JsonPayload.self,
+                            Components.Schemas.OAuthErrorBody.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -18583,7 +18574,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Operations.IssueAccessToken.Output.Unauthorized.Body.JsonPayload?.self,
+                            Components.Schemas.OAuthErrorBody.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)

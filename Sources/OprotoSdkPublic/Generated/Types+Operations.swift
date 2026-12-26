@@ -61358,7 +61358,7 @@ public enum Operations {
     }
     /// Issue access token
     ///
-    /// Issues a JWT access token for a service account using the client_credentials grant type.
+    /// OAuth 2.0 token endpoint. Grants: client_credentials (service accounts, with client_id and client_secret), urn:ietf:params:oauth:grant-type:device_code (paired devices, RFC 8628, with device_code and client_id) and refresh_token (paired devices, with refresh_token and client_id). Accepts application/x-www-form-urlencoded or JSON with snake_case names. Errors follow RFC 6749 section 5.2 and RFC 8628 section 3.5.
     ///
     /// - Remark: HTTP `POST /oauth/token`.
     /// - Remark: Generated from `#/paths//oauth/token/post(issueAccessToken)`.
@@ -61377,58 +61377,12 @@ public enum Operations {
                 }
             }
             public var headers: Operations.IssueAccessToken.Input.Headers
-            /// - Remark: Generated from `#/paths/oauth/token/POST/requestBody`.
-            @frozen public enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/oauth/token/POST/requestBody/json`.
-                public struct JsonPayload: Codable, Hashable, Sendable {
-                    /// OAuth client ID
-                    ///
-                    /// - Remark: Generated from `#/paths/oauth/token/POST/requestBody/json/ClientId`.
-                    public var clientId: Swift.String?
-                    /// OAuth client secret
-                    ///
-                    /// - Remark: Generated from `#/paths/oauth/token/POST/requestBody/json/ClientSecret`.
-                    public var clientSecret: Swift.String?
-                    /// Grant type (must be 'client_credentials')
-                    ///
-                    /// - Remark: Generated from `#/paths/oauth/token/POST/requestBody/json/GrantType`.
-                    public var grantType: Swift.String?
-                    /// Creates a new `JsonPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - clientId: OAuth client ID
-                    ///   - clientSecret: OAuth client secret
-                    ///   - grantType: Grant type (must be 'client_credentials')
-                    public init(
-                        clientId: Swift.String? = nil,
-                        clientSecret: Swift.String? = nil,
-                        grantType: Swift.String? = nil
-                    ) {
-                        self.clientId = clientId
-                        self.clientSecret = clientSecret
-                        self.grantType = grantType
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case clientId = "ClientId"
-                        case clientSecret = "ClientSecret"
-                        case grantType = "GrantType"
-                    }
-                }
-                /// - Remark: Generated from `#/paths/oauth/token/POST/requestBody/content/application\/json`.
-                case json(Operations.IssueAccessToken.Input.Body.JsonPayload)
-            }
-            public var body: Operations.IssueAccessToken.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - headers:
-            ///   - body:
-            public init(
-                headers: Operations.IssueAccessToken.Input.Headers = .init(),
-                body: Operations.IssueAccessToken.Input.Body
-            ) {
+            public init(headers: Operations.IssueAccessToken.Input.Headers = .init()) {
                 self.headers = headers
-                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
@@ -61437,36 +61391,36 @@ public enum Operations {
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/oauth/token/POST/responses/200/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// JWT access token
-                        ///
                         /// - Remark: Generated from `#/paths/oauth/token/POST/responses/200/content/json/AccessToken`.
                         public var accessToken: Swift.String?
-                        /// Token expiration time in seconds
-                        ///
                         /// - Remark: Generated from `#/paths/oauth/token/POST/responses/200/content/json/ExpiresIn`.
                         public var expiresIn: Swift.Int?
-                        /// Token type (always 'Bearer')
-                        ///
+                        /// - Remark: Generated from `#/paths/oauth/token/POST/responses/200/content/json/RefreshToken`.
+                        public var refreshToken: Swift.String?
                         /// - Remark: Generated from `#/paths/oauth/token/POST/responses/200/content/json/TokenType`.
                         public var tokenType: Swift.String?
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
-                        ///   - accessToken: JWT access token
-                        ///   - expiresIn: Token expiration time in seconds
-                        ///   - tokenType: Token type (always 'Bearer')
+                        ///   - accessToken:
+                        ///   - expiresIn:
+                        ///   - refreshToken:
+                        ///   - tokenType:
                         public init(
                             accessToken: Swift.String? = nil,
                             expiresIn: Swift.Int? = nil,
+                            refreshToken: Swift.String? = nil,
                             tokenType: Swift.String? = nil
                         ) {
                             self.accessToken = accessToken
                             self.expiresIn = expiresIn
+                            self.refreshToken = refreshToken
                             self.tokenType = tokenType
                         }
                         public enum CodingKeys: String, CodingKey {
                             case accessToken = "AccessToken"
                             case expiresIn = "ExpiresIn"
+                            case refreshToken = "RefreshToken"
                             case tokenType = "TokenType"
                         }
                     }
@@ -61495,7 +61449,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// Token issued successfully
+            /// Token issued
             ///
             /// - Remark: Generated from `#/paths//oauth/token/post(issueAccessToken)/responses/200`.
             ///
@@ -61521,40 +61475,13 @@ public enum Operations {
             public struct BadRequest: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/oauth/token/POST/responses/400/content`.
                 @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/oauth/token/POST/responses/400/content/json`.
-                    public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// OAuth error code
-                        ///
-                        /// - Remark: Generated from `#/paths/oauth/token/POST/responses/400/content/json/Error`.
-                        public var error: Swift.String?
-                        /// Error description
-                        ///
-                        /// - Remark: Generated from `#/paths/oauth/token/POST/responses/400/content/json/ErrorDescription`.
-                        public var errorDescription: Swift.String?
-                        /// Creates a new `JsonPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - error: OAuth error code
-                        ///   - errorDescription: Error description
-                        public init(
-                            error: Swift.String? = nil,
-                            errorDescription: Swift.String? = nil
-                        ) {
-                            self.error = error
-                            self.errorDescription = errorDescription
-                        }
-                        public enum CodingKeys: String, CodingKey {
-                            case error = "Error"
-                            case errorDescription = "ErrorDescription"
-                        }
-                    }
                     /// - Remark: Generated from `#/paths/oauth/token/POST/responses/400/content/application\/json`.
-                    case json(Operations.IssueAccessToken.Output.BadRequest.Body.JsonPayload)
+                    case json(Components.Schemas.OAuthErrorBody)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.IssueAccessToken.Output.BadRequest.Body.JsonPayload {
+                    public var json: Components.Schemas.OAuthErrorBody {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -61573,7 +61500,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// Invalid request
+            /// invalid_request, invalid_grant, unsupported_grant_type, authorization_pending, slow_down, access_denied or expired_token
             ///
             /// - Remark: Generated from `#/paths//oauth/token/post(issueAccessToken)/responses/400`.
             ///
@@ -61599,31 +61526,13 @@ public enum Operations {
             public struct Unauthorized: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/oauth/token/POST/responses/401/content`.
                 @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/oauth/token/POST/responses/401/content/json`.
-                    public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/oauth/token/POST/responses/401/content/json/value1`.
-                        public var value1: Components.Schemas.OAuthErrorResponse
-                        /// Creates a new `JsonPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.OAuthErrorResponse) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
                     /// - Remark: Generated from `#/paths/oauth/token/POST/responses/401/content/application\/json`.
-                    case json(Operations.IssueAccessToken.Output.Unauthorized.Body.JsonPayload?)
+                    case json(Components.Schemas.OAuthErrorBody)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.IssueAccessToken.Output.Unauthorized.Body.JsonPayload? {
+                    public var json: Components.Schemas.OAuthErrorBody {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -61642,7 +61551,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// Invalid credentials
+            /// invalid_client
             ///
             /// - Remark: Generated from `#/paths//oauth/token/post(issueAccessToken)/responses/401`.
             ///
