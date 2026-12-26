@@ -2097,6 +2097,97 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /webhooks/{subscriptionId}/rotate-secret`.
     /// - Remark: Generated from `#/paths//webhooks/{subscriptionId}/rotate-secret/post(RotateWebhookSecret)`.
     func rotateWebhookSecret(_ input: Operations.RotateWebhookSecret.Input) async throws -> Operations.RotateWebhookSecret.Output
+    /// List workflows
+    ///
+    /// Lists workflows with optional status filtering and pagination.
+    ///
+    /// - Remark: HTTP `GET /workflows`.
+    /// - Remark: Generated from `#/paths//workflows/get(ListWorkflows)`.
+    func listWorkflows(_ input: Operations.ListWorkflows.Input) async throws -> Operations.ListWorkflows.Output
+    /// Create workflow
+    ///
+    /// Creates a new workflow definition with its initial version.
+    ///
+    /// - Remark: HTTP `POST /workflows`.
+    /// - Remark: Generated from `#/paths//workflows/post(CreateWorkflow)`.
+    func createWorkflow(_ input: Operations.CreateWorkflow.Input) async throws -> Operations.CreateWorkflow.Output
+    /// List workflow actions
+    ///
+    /// Lists available workflow actions with optional filtering by category, action category, and search term.
+    ///
+    /// - Remark: HTTP `GET /workflows/actions`.
+    /// - Remark: Generated from `#/paths//workflows/actions/get(ListWorkflowActions)`.
+    func listWorkflowActions(_ input: Operations.ListWorkflowActions.Input) async throws -> Operations.ListWorkflowActions.Output
+    /// Process workflow callback
+    ///
+    /// Processes an external callback to resume a paused workflow execution. Uses anonymous authentication — the task token serves as the credential.
+    ///
+    /// - Remark: HTTP `POST /workflows/callback`.
+    /// - Remark: Generated from `#/paths//workflows/callback/post(ProcessCallback)`.
+    func processCallback(_ input: Operations.ProcessCallback.Input) async throws -> Operations.ProcessCallback.Output
+    /// List executions
+    ///
+    /// Lists workflow executions with optional filtering by workflow and status.
+    ///
+    /// - Remark: HTTP `GET /workflows/executions`.
+    /// - Remark: Generated from `#/paths//workflows/executions/get(ListExecutions)`.
+    func listExecutions(_ input: Operations.ListExecutions.Input) async throws -> Operations.ListExecutions.Output
+    /// Get execution
+    ///
+    /// Retrieves a workflow execution by its unique identifier including step results.
+    ///
+    /// - Remark: HTTP `GET /workflows/executions/{executionId}`.
+    /// - Remark: Generated from `#/paths//workflows/executions/{executionId}/get(GetExecution)`.
+    func getExecution(_ input: Operations.GetExecution.Input) async throws -> Operations.GetExecution.Output
+    /// Cancel execution
+    ///
+    /// Cancels a running workflow execution. Only running executions can be cancelled.
+    ///
+    /// - Remark: HTTP `POST /workflows/executions/{executionId}/cancel`.
+    /// - Remark: Generated from `#/paths//workflows/executions/{executionId}/cancel/post(CancelExecution)`.
+    func cancelExecution(_ input: Operations.CancelExecution.Input) async throws -> Operations.CancelExecution.Output
+    /// Get workflow
+    ///
+    /// Retrieves a workflow definition by its unique identifier.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/get(GetWorkflow)`.
+    func getWorkflow(_ input: Operations.GetWorkflow.Input) async throws -> Operations.GetWorkflow.Output
+    /// Update workflow
+    ///
+    /// Updates a workflow definition and creates a new version.
+    ///
+    /// - Remark: HTTP `PUT /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/put(UpdateWorkflow)`.
+    func updateWorkflow(_ input: Operations.UpdateWorkflow.Input) async throws -> Operations.UpdateWorkflow.Output
+    /// Delete workflow
+    ///
+    /// Deletes a workflow and all its versions.
+    ///
+    /// - Remark: HTTP `DELETE /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/delete(DeleteWorkflow)`.
+    func deleteWorkflow(_ input: Operations.DeleteWorkflow.Input) async throws -> Operations.DeleteWorkflow.Output
+    /// Archive workflow
+    ///
+    /// Archives a workflow by changing its status to 'archived'.
+    ///
+    /// - Remark: HTTP `POST /workflows/{workflowId}/archive`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/archive/post(ArchiveWorkflow)`.
+    func archiveWorkflow(_ input: Operations.ArchiveWorkflow.Input) async throws -> Operations.ArchiveWorkflow.Output
+    /// List workflow executions
+    ///
+    /// Lists executions for a specific workflow with optional status filtering.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}/executions`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/executions/get(ListWorkflowExecutions)`.
+    func listWorkflowExecutions(_ input: Operations.ListWorkflowExecutions.Input) async throws -> Operations.ListWorkflowExecutions.Output
+    /// Get workflow version
+    ///
+    /// Retrieves a specific version of a workflow definition.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}/versions/{version}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/{version}/get(GetWorkflowVersion)`.
+    func getWorkflowVersion(_ input: Operations.GetWorkflowVersion.Input) async throws -> Operations.GetWorkflowVersion.Output
 }
 
 /// Convenience overloads for operation inputs.
@@ -6824,6 +6915,217 @@ extension APIProtocol {
     ) async throws -> Operations.RotateWebhookSecret.Output {
         try await rotateWebhookSecret(Operations.RotateWebhookSecret.Input(
             path: path,
+            headers: headers
+        ))
+    }
+    /// List workflows
+    ///
+    /// Lists workflows with optional status filtering and pagination.
+    ///
+    /// - Remark: HTTP `GET /workflows`.
+    /// - Remark: Generated from `#/paths//workflows/get(ListWorkflows)`.
+    public func listWorkflows(
+        query: Operations.ListWorkflows.Input.Query = .init(),
+        headers: Operations.ListWorkflows.Input.Headers = .init()
+    ) async throws -> Operations.ListWorkflows.Output {
+        try await listWorkflows(Operations.ListWorkflows.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create workflow
+    ///
+    /// Creates a new workflow definition with its initial version.
+    ///
+    /// - Remark: HTTP `POST /workflows`.
+    /// - Remark: Generated from `#/paths//workflows/post(CreateWorkflow)`.
+    public func createWorkflow(
+        headers: Operations.CreateWorkflow.Input.Headers = .init(),
+        body: Operations.CreateWorkflow.Input.Body
+    ) async throws -> Operations.CreateWorkflow.Output {
+        try await createWorkflow(Operations.CreateWorkflow.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List workflow actions
+    ///
+    /// Lists available workflow actions with optional filtering by category, action category, and search term.
+    ///
+    /// - Remark: HTTP `GET /workflows/actions`.
+    /// - Remark: Generated from `#/paths//workflows/actions/get(ListWorkflowActions)`.
+    public func listWorkflowActions(
+        query: Operations.ListWorkflowActions.Input.Query = .init(),
+        headers: Operations.ListWorkflowActions.Input.Headers = .init()
+    ) async throws -> Operations.ListWorkflowActions.Output {
+        try await listWorkflowActions(Operations.ListWorkflowActions.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Process workflow callback
+    ///
+    /// Processes an external callback to resume a paused workflow execution. Uses anonymous authentication — the task token serves as the credential.
+    ///
+    /// - Remark: HTTP `POST /workflows/callback`.
+    /// - Remark: Generated from `#/paths//workflows/callback/post(ProcessCallback)`.
+    public func processCallback(
+        headers: Operations.ProcessCallback.Input.Headers = .init(),
+        body: Operations.ProcessCallback.Input.Body
+    ) async throws -> Operations.ProcessCallback.Output {
+        try await processCallback(Operations.ProcessCallback.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List executions
+    ///
+    /// Lists workflow executions with optional filtering by workflow and status.
+    ///
+    /// - Remark: HTTP `GET /workflows/executions`.
+    /// - Remark: Generated from `#/paths//workflows/executions/get(ListExecutions)`.
+    public func listExecutions(
+        query: Operations.ListExecutions.Input.Query = .init(),
+        headers: Operations.ListExecutions.Input.Headers = .init()
+    ) async throws -> Operations.ListExecutions.Output {
+        try await listExecutions(Operations.ListExecutions.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Get execution
+    ///
+    /// Retrieves a workflow execution by its unique identifier including step results.
+    ///
+    /// - Remark: HTTP `GET /workflows/executions/{executionId}`.
+    /// - Remark: Generated from `#/paths//workflows/executions/{executionId}/get(GetExecution)`.
+    public func getExecution(
+        path: Operations.GetExecution.Input.Path,
+        query: Operations.GetExecution.Input.Query = .init(),
+        headers: Operations.GetExecution.Input.Headers = .init()
+    ) async throws -> Operations.GetExecution.Output {
+        try await getExecution(Operations.GetExecution.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Cancel execution
+    ///
+    /// Cancels a running workflow execution. Only running executions can be cancelled.
+    ///
+    /// - Remark: HTTP `POST /workflows/executions/{executionId}/cancel`.
+    /// - Remark: Generated from `#/paths//workflows/executions/{executionId}/cancel/post(CancelExecution)`.
+    public func cancelExecution(
+        path: Operations.CancelExecution.Input.Path,
+        query: Operations.CancelExecution.Input.Query = .init(),
+        headers: Operations.CancelExecution.Input.Headers = .init()
+    ) async throws -> Operations.CancelExecution.Output {
+        try await cancelExecution(Operations.CancelExecution.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Get workflow
+    ///
+    /// Retrieves a workflow definition by its unique identifier.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/get(GetWorkflow)`.
+    public func getWorkflow(
+        path: Operations.GetWorkflow.Input.Path,
+        query: Operations.GetWorkflow.Input.Query = .init(),
+        headers: Operations.GetWorkflow.Input.Headers = .init()
+    ) async throws -> Operations.GetWorkflow.Output {
+        try await getWorkflow(Operations.GetWorkflow.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Update workflow
+    ///
+    /// Updates a workflow definition and creates a new version.
+    ///
+    /// - Remark: HTTP `PUT /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/put(UpdateWorkflow)`.
+    public func updateWorkflow(
+        path: Operations.UpdateWorkflow.Input.Path,
+        headers: Operations.UpdateWorkflow.Input.Headers = .init(),
+        body: Operations.UpdateWorkflow.Input.Body
+    ) async throws -> Operations.UpdateWorkflow.Output {
+        try await updateWorkflow(Operations.UpdateWorkflow.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete workflow
+    ///
+    /// Deletes a workflow and all its versions.
+    ///
+    /// - Remark: HTTP `DELETE /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/delete(DeleteWorkflow)`.
+    public func deleteWorkflow(
+        path: Operations.DeleteWorkflow.Input.Path,
+        query: Operations.DeleteWorkflow.Input.Query = .init(),
+        headers: Operations.DeleteWorkflow.Input.Headers = .init()
+    ) async throws -> Operations.DeleteWorkflow.Output {
+        try await deleteWorkflow(Operations.DeleteWorkflow.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Archive workflow
+    ///
+    /// Archives a workflow by changing its status to 'archived'.
+    ///
+    /// - Remark: HTTP `POST /workflows/{workflowId}/archive`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/archive/post(ArchiveWorkflow)`.
+    public func archiveWorkflow(
+        path: Operations.ArchiveWorkflow.Input.Path,
+        query: Operations.ArchiveWorkflow.Input.Query = .init(),
+        headers: Operations.ArchiveWorkflow.Input.Headers = .init()
+    ) async throws -> Operations.ArchiveWorkflow.Output {
+        try await archiveWorkflow(Operations.ArchiveWorkflow.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List workflow executions
+    ///
+    /// Lists executions for a specific workflow with optional status filtering.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}/executions`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/executions/get(ListWorkflowExecutions)`.
+    public func listWorkflowExecutions(
+        path: Operations.ListWorkflowExecutions.Input.Path,
+        query: Operations.ListWorkflowExecutions.Input.Query = .init(),
+        headers: Operations.ListWorkflowExecutions.Input.Headers = .init()
+    ) async throws -> Operations.ListWorkflowExecutions.Output {
+        try await listWorkflowExecutions(Operations.ListWorkflowExecutions.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Get workflow version
+    ///
+    /// Retrieves a specific version of a workflow definition.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}/versions/{version}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/{version}/get(GetWorkflowVersion)`.
+    public func getWorkflowVersion(
+        path: Operations.GetWorkflowVersion.Input.Path,
+        query: Operations.GetWorkflowVersion.Input.Query = .init(),
+        headers: Operations.GetWorkflowVersion.Input.Headers = .init()
+    ) async throws -> Operations.GetWorkflowVersion.Output {
+        try await getWorkflowVersion(Operations.GetWorkflowVersion.Input(
+            path: path,
+            query: query,
             headers: headers
         ))
     }
