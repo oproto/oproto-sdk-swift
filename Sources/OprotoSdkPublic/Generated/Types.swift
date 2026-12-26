@@ -5068,8 +5068,14 @@ extension APIProtocol {
     ///
     /// - Remark: HTTP `GET /service-accounts`.
     /// - Remark: Generated from `#/paths//service-accounts/get(ListServiceAccounts)`.
-    public func listServiceAccounts(headers: Operations.ListServiceAccounts.Input.Headers = .init()) async throws -> Operations.ListServiceAccounts.Output {
-        try await listServiceAccounts(Operations.ListServiceAccounts.Input(headers: headers))
+    public func listServiceAccounts(
+        query: Operations.ListServiceAccounts.Input.Query = .init(),
+        headers: Operations.ListServiceAccounts.Input.Headers = .init()
+    ) async throws -> Operations.ListServiceAccounts.Output {
+        try await listServiceAccounts(Operations.ListServiceAccounts.Input(
+            query: query,
+            headers: headers
+        ))
     }
     /// Create service account
     ///

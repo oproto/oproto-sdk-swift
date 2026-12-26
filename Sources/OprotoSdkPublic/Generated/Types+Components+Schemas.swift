@@ -6868,6 +6868,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateServiceAccountApiRequest/Name`.
             public var name: Swift.String?
+            /// What the account is for: 'integration' (default, has a client secret) or 'workflow' (no client secret, used by workflows)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateServiceAccountApiRequest/Purpose`.
+            public var purpose: Swift.String?
             /// Creates a new `CreateServiceAccountApiRequest`.
             ///
             /// - Parameters:
@@ -6875,22 +6879,26 @@ extension Components {
             ///   - description: Optional description of the service account's purpose
             ///   - expiresAt: Optional expiration date for the service account
             ///   - name: Human-readable name for the service account
+            ///   - purpose: What the account is for: 'integration' (default, has a client secret) or 'workflow' (no client secret, used by workflows)
             public init(
                 allowedIpRanges: [Swift.String]? = nil,
                 description: Swift.String? = nil,
                 expiresAt: Foundation.Date? = nil,
-                name: Swift.String? = nil
+                name: Swift.String? = nil,
+                purpose: Swift.String? = nil
             ) {
                 self.allowedIpRanges = allowedIpRanges
                 self.description = description
                 self.expiresAt = expiresAt
                 self.name = name
+                self.purpose = purpose
             }
             public enum CodingKeys: String, CodingKey {
                 case allowedIpRanges = "AllowedIpRanges"
                 case description = "Description"
                 case expiresAt = "ExpiresAt"
                 case name = "Name"
+                case purpose = "Purpose"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateServiceAccountApiResponse`.
@@ -6899,7 +6907,7 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateServiceAccountApiResponse/ClientId`.
             public var clientId: Swift.String?
-            /// The client secret for authentication. Only shown once at creation time.
+            /// The client secret for authentication. Only shown once at creation time. Null for a workflow account, which has no secret.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateServiceAccountApiResponse/ClientSecret`.
             public var clientSecret: Swift.String?
@@ -6911,6 +6919,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateServiceAccountApiResponse/Name`.
             public var name: Swift.String?
+            /// What the account is for: 'integration' or 'workflow'
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateServiceAccountApiResponse/Purpose`.
+            public var purpose: Swift.String?
             /// Unique identifier for the created service account
             ///
             /// - Remark: Generated from `#/components/schemas/CreateServiceAccountApiResponse/ServiceAccountId`.
@@ -6923,9 +6935,10 @@ extension Components {
             ///
             /// - Parameters:
             ///   - clientId: Public identifier for authentication
-            ///   - clientSecret: The client secret for authentication. Only shown once at creation time.
+            ///   - clientSecret: The client secret for authentication. Only shown once at creation time. Null for a workflow account, which has no secret.
             ///   - createdAt: When the service account was created
             ///   - name: Human-readable name for the service account
+            ///   - purpose: What the account is for: 'integration' or 'workflow'
             ///   - serviceAccountId: Unique identifier for the created service account
             ///   - warning: Warning message about storing the client secret securely
             public init(
@@ -6933,6 +6946,7 @@ extension Components {
                 clientSecret: Swift.String? = nil,
                 createdAt: Foundation.Date? = nil,
                 name: Swift.String? = nil,
+                purpose: Swift.String? = nil,
                 serviceAccountId: Swift.String? = nil,
                 warning: Swift.String? = nil
             ) {
@@ -6940,6 +6954,7 @@ extension Components {
                 self.clientSecret = clientSecret
                 self.createdAt = createdAt
                 self.name = name
+                self.purpose = purpose
                 self.serviceAccountId = serviceAccountId
                 self.warning = warning
             }
@@ -6948,6 +6963,7 @@ extension Components {
                 case clientSecret = "ClientSecret"
                 case createdAt = "CreatedAt"
                 case name = "Name"
+                case purpose = "Purpose"
                 case serviceAccountId = "ServiceAccountId"
                 case warning = "Warning"
             }
@@ -12887,6 +12903,10 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/ListServiceAccountsApiResponse/ItemsPayload/Name`.
                 public var name: Swift.String?
+                /// What the account is for: 'integration' (has a client secret) or 'workflow' (no client secret)
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListServiceAccountsApiResponse/ItemsPayload/Purpose`.
+                public var purpose: Swift.String?
                 /// Number of role assignments for this service account
                 ///
                 /// - Remark: Generated from `#/components/schemas/ListServiceAccountsApiResponse/ItemsPayload/RoleAssignmentCount`.
@@ -12911,6 +12931,7 @@ extension Components {
                 ///   - isActive: Whether the service account is currently active
                 ///   - lastUsedAt: When the service account was last used for authentication
                 ///   - name: Human-readable name for the service account
+                ///   - purpose: What the account is for: 'integration' (has a client secret) or 'workflow' (no client secret)
                 ///   - roleAssignmentCount: Number of role assignments for this service account
                 ///   - serviceAccountId: Unique identifier for this service account
                 ///   - tenantId: Tenant ID this service account belongs to
@@ -12924,6 +12945,7 @@ extension Components {
                     isActive: Swift.Bool? = nil,
                     lastUsedAt: Foundation.Date? = nil,
                     name: Swift.String? = nil,
+                    purpose: Swift.String? = nil,
                     roleAssignmentCount: Swift.Int? = nil,
                     serviceAccountId: Swift.String? = nil,
                     tenantId: Swift.String? = nil
@@ -12937,6 +12959,7 @@ extension Components {
                     self.isActive = isActive
                     self.lastUsedAt = lastUsedAt
                     self.name = name
+                    self.purpose = purpose
                     self.roleAssignmentCount = roleAssignmentCount
                     self.serviceAccountId = serviceAccountId
                     self.tenantId = tenantId
@@ -12951,6 +12974,7 @@ extension Components {
                     case isActive = "IsActive"
                     case lastUsedAt = "LastUsedAt"
                     case name = "Name"
+                    case purpose = "Purpose"
                     case roleAssignmentCount = "RoleAssignmentCount"
                     case serviceAccountId = "ServiceAccountId"
                     case tenantId = "TenantId"
@@ -15399,6 +15423,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ServiceAccount/Name`.
             public var name: Swift.String?
+            /// What the account is for: 'integration' (has a client secret) or 'workflow' (no client secret)
+            ///
+            /// - Remark: Generated from `#/components/schemas/ServiceAccount/Purpose`.
+            public var purpose: Swift.String?
             /// Number of role assignments for this service account
             ///
             /// - Remark: Generated from `#/components/schemas/ServiceAccount/RoleAssignmentCount`.
@@ -15423,6 +15451,7 @@ extension Components {
             ///   - isActive: Whether the service account is currently active
             ///   - lastUsedAt: When the service account was last used for authentication
             ///   - name: Human-readable name for the service account
+            ///   - purpose: What the account is for: 'integration' (has a client secret) or 'workflow' (no client secret)
             ///   - roleAssignmentCount: Number of role assignments for this service account
             ///   - serviceAccountId: Unique identifier for this service account
             ///   - tenantId: Tenant ID this service account belongs to
@@ -15436,6 +15465,7 @@ extension Components {
                 isActive: Swift.Bool? = nil,
                 lastUsedAt: Foundation.Date? = nil,
                 name: Swift.String? = nil,
+                purpose: Swift.String? = nil,
                 roleAssignmentCount: Swift.Int? = nil,
                 serviceAccountId: Swift.String? = nil,
                 tenantId: Swift.String? = nil
@@ -15449,6 +15479,7 @@ extension Components {
                 self.isActive = isActive
                 self.lastUsedAt = lastUsedAt
                 self.name = name
+                self.purpose = purpose
                 self.roleAssignmentCount = roleAssignmentCount
                 self.serviceAccountId = serviceAccountId
                 self.tenantId = tenantId
@@ -15463,6 +15494,7 @@ extension Components {
                 case isActive = "IsActive"
                 case lastUsedAt = "LastUsedAt"
                 case name = "Name"
+                case purpose = "Purpose"
                 case roleAssignmentCount = "RoleAssignmentCount"
                 case serviceAccountId = "ServiceAccountId"
                 case tenantId = "TenantId"

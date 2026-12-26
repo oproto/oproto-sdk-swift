@@ -77309,6 +77309,21 @@ public enum Operations {
     public enum ListServiceAccounts {
         public static let id: Swift.String = "ListServiceAccounts"
         public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/service-accounts/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/service-accounts/GET/query/purpose`.
+                public var purpose: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - purpose:
+                public init(purpose: Swift.String? = nil) {
+                    self.purpose = purpose
+                }
+            }
+            public var query: Operations.ListServiceAccounts.Input.Query
             /// - Remark: Generated from `#/paths/service-accounts/GET/header`.
             public struct Headers: Sendable, Hashable {
                 public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListServiceAccounts.AcceptableContentType>]
@@ -77324,8 +77339,13 @@ public enum Operations {
             /// Creates a new `Input`.
             ///
             /// - Parameters:
+            ///   - query:
             ///   - headers:
-            public init(headers: Operations.ListServiceAccounts.Input.Headers = .init()) {
+            public init(
+                query: Operations.ListServiceAccounts.Input.Query = .init(),
+                headers: Operations.ListServiceAccounts.Input.Headers = .init()
+            ) {
+                self.query = query
                 self.headers = headers
             }
         }
@@ -77373,6 +77393,10 @@ public enum Operations {
                             ///
                             /// - Remark: Generated from `#/paths/service-accounts/GET/responses/200/content/json/ItemsPayload/Name`.
                             public var name: Swift.String?
+                            /// What the account is for: 'integration' (has a client secret) or 'workflow' (no client secret)
+                            ///
+                            /// - Remark: Generated from `#/paths/service-accounts/GET/responses/200/content/json/ItemsPayload/Purpose`.
+                            public var purpose: Swift.String?
                             /// Number of role assignments for this service account
                             ///
                             /// - Remark: Generated from `#/paths/service-accounts/GET/responses/200/content/json/ItemsPayload/RoleAssignmentCount`.
@@ -77397,6 +77421,7 @@ public enum Operations {
                             ///   - isActive: Whether the service account is currently active
                             ///   - lastUsedAt: When the service account was last used for authentication
                             ///   - name: Human-readable name for the service account
+                            ///   - purpose: What the account is for: 'integration' (has a client secret) or 'workflow' (no client secret)
                             ///   - roleAssignmentCount: Number of role assignments for this service account
                             ///   - serviceAccountId: Unique identifier for this service account
                             ///   - tenantId: Tenant ID this service account belongs to
@@ -77410,6 +77435,7 @@ public enum Operations {
                                 isActive: Swift.Bool? = nil,
                                 lastUsedAt: Foundation.Date? = nil,
                                 name: Swift.String? = nil,
+                                purpose: Swift.String? = nil,
                                 roleAssignmentCount: Swift.Int? = nil,
                                 serviceAccountId: Swift.String? = nil,
                                 tenantId: Swift.String? = nil
@@ -77423,6 +77449,7 @@ public enum Operations {
                                 self.isActive = isActive
                                 self.lastUsedAt = lastUsedAt
                                 self.name = name
+                                self.purpose = purpose
                                 self.roleAssignmentCount = roleAssignmentCount
                                 self.serviceAccountId = serviceAccountId
                                 self.tenantId = tenantId
@@ -77437,6 +77464,7 @@ public enum Operations {
                                 case isActive = "IsActive"
                                 case lastUsedAt = "LastUsedAt"
                                 case name = "Name"
+                                case purpose = "Purpose"
                                 case roleAssignmentCount = "RoleAssignmentCount"
                                 case serviceAccountId = "ServiceAccountId"
                                 case tenantId = "TenantId"
@@ -77725,6 +77753,10 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/service-accounts/POST/requestBody/json/Name`.
                     public var name: Swift.String?
+                    /// What the account is for: 'integration' (default, has a client secret) or 'workflow' (no client secret, used by workflows)
+                    ///
+                    /// - Remark: Generated from `#/paths/service-accounts/POST/requestBody/json/Purpose`.
+                    public var purpose: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -77732,22 +77764,26 @@ public enum Operations {
                     ///   - description: Optional description of the service account's purpose
                     ///   - expiresAt: Optional expiration date for the service account
                     ///   - name: Human-readable name for the service account
+                    ///   - purpose: What the account is for: 'integration' (default, has a client secret) or 'workflow' (no client secret, used by workflows)
                     public init(
                         allowedIpRanges: [Swift.String]? = nil,
                         description: Swift.String? = nil,
                         expiresAt: Foundation.Date? = nil,
-                        name: Swift.String? = nil
+                        name: Swift.String? = nil,
+                        purpose: Swift.String? = nil
                     ) {
                         self.allowedIpRanges = allowedIpRanges
                         self.description = description
                         self.expiresAt = expiresAt
                         self.name = name
+                        self.purpose = purpose
                     }
                     public enum CodingKeys: String, CodingKey {
                         case allowedIpRanges = "AllowedIpRanges"
                         case description = "Description"
                         case expiresAt = "ExpiresAt"
                         case name = "Name"
+                        case purpose = "Purpose"
                     }
                 }
                 /// - Remark: Generated from `#/paths/service-accounts/POST/requestBody/content/application\/json`.
@@ -77777,7 +77813,7 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/service-accounts/POST/responses/200/content/json/ClientId`.
                         public var clientId: Swift.String?
-                        /// The client secret for authentication. Only shown once at creation time.
+                        /// The client secret for authentication. Only shown once at creation time. Null for a workflow account, which has no secret.
                         ///
                         /// - Remark: Generated from `#/paths/service-accounts/POST/responses/200/content/json/ClientSecret`.
                         public var clientSecret: Swift.String?
@@ -77789,6 +77825,10 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/service-accounts/POST/responses/200/content/json/Name`.
                         public var name: Swift.String?
+                        /// What the account is for: 'integration' or 'workflow'
+                        ///
+                        /// - Remark: Generated from `#/paths/service-accounts/POST/responses/200/content/json/Purpose`.
+                        public var purpose: Swift.String?
                         /// Unique identifier for the created service account
                         ///
                         /// - Remark: Generated from `#/paths/service-accounts/POST/responses/200/content/json/ServiceAccountId`.
@@ -77801,9 +77841,10 @@ public enum Operations {
                         ///
                         /// - Parameters:
                         ///   - clientId: Public identifier for authentication
-                        ///   - clientSecret: The client secret for authentication. Only shown once at creation time.
+                        ///   - clientSecret: The client secret for authentication. Only shown once at creation time. Null for a workflow account, which has no secret.
                         ///   - createdAt: When the service account was created
                         ///   - name: Human-readable name for the service account
+                        ///   - purpose: What the account is for: 'integration' or 'workflow'
                         ///   - serviceAccountId: Unique identifier for the created service account
                         ///   - warning: Warning message about storing the client secret securely
                         public init(
@@ -77811,6 +77852,7 @@ public enum Operations {
                             clientSecret: Swift.String? = nil,
                             createdAt: Foundation.Date? = nil,
                             name: Swift.String? = nil,
+                            purpose: Swift.String? = nil,
                             serviceAccountId: Swift.String? = nil,
                             warning: Swift.String? = nil
                         ) {
@@ -77818,6 +77860,7 @@ public enum Operations {
                             self.clientSecret = clientSecret
                             self.createdAt = createdAt
                             self.name = name
+                            self.purpose = purpose
                             self.serviceAccountId = serviceAccountId
                             self.warning = warning
                         }
@@ -77826,6 +77869,7 @@ public enum Operations {
                             case clientSecret = "ClientSecret"
                             case createdAt = "CreatedAt"
                             case name = "Name"
+                            case purpose = "Purpose"
                             case serviceAccountId = "ServiceAccountId"
                             case warning = "Warning"
                         }
