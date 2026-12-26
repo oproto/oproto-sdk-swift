@@ -60933,6 +60933,429 @@ public enum Operations {
             }
         }
     }
+    /// Start device pairing
+    ///
+    /// Starts pairing a device with the OAuth 2.0 device authorization grant (RFC 8628). Returns a device code for the app to poll the token endpoint with and a user code for a person to approve in the web app. Accepts application/x-www-form-urlencoded with client_id, and optionally device_name_hint and platform.
+    ///
+    /// - Remark: HTTP `POST /oauth/device_authorization`.
+    /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)`.
+    public enum StartDeviceAuthorization {
+        public static let id: Swift.String = "startDeviceAuthorization"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.StartDeviceAuthorization.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.StartDeviceAuthorization.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.StartDeviceAuthorization.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            public init(headers: Operations.StartDeviceAuthorization.Input.Headers = .init()) {
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content/json/DeviceCode`.
+                        public var deviceCode: Swift.String?
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content/json/ExpiresIn`.
+                        public var expiresIn: Swift.Int?
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content/json/Interval`.
+                        public var interval: Swift.Int?
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content/json/UserCode`.
+                        public var userCode: Swift.String?
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content/json/VerificationUri`.
+                        public var verificationUri: Swift.String?
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content/json/VerificationUriComplete`.
+                        public var verificationUriComplete: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - deviceCode:
+                        ///   - expiresIn:
+                        ///   - interval:
+                        ///   - userCode:
+                        ///   - verificationUri:
+                        ///   - verificationUriComplete:
+                        public init(
+                            deviceCode: Swift.String? = nil,
+                            expiresIn: Swift.Int? = nil,
+                            interval: Swift.Int? = nil,
+                            userCode: Swift.String? = nil,
+                            verificationUri: Swift.String? = nil,
+                            verificationUriComplete: Swift.String? = nil
+                        ) {
+                            self.deviceCode = deviceCode
+                            self.expiresIn = expiresIn
+                            self.interval = interval
+                            self.userCode = userCode
+                            self.verificationUri = verificationUri
+                            self.verificationUriComplete = verificationUriComplete
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case deviceCode = "DeviceCode"
+                            case expiresIn = "ExpiresIn"
+                            case interval = "Interval"
+                            case userCode = "UserCode"
+                            case verificationUri = "VerificationUri"
+                            case verificationUriComplete = "VerificationUriComplete"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/200/content/application\/json`.
+                    case json(Operations.StartDeviceAuthorization.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.StartDeviceAuthorization.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.StartDeviceAuthorization.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.StartDeviceAuthorization.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Pairing started
+            ///
+            /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.StartDeviceAuthorization.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.StartDeviceAuthorization.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/400/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/400/content/json/Error`.
+                        public var error: Swift.String?
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/400/content/json/ErrorDescription`.
+                        public var errorDescription: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - error:
+                        ///   - errorDescription:
+                        public init(
+                            error: Swift.String? = nil,
+                            errorDescription: Swift.String? = nil
+                        ) {
+                            self.error = error
+                            self.errorDescription = errorDescription
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case error = "Error"
+                            case errorDescription = "ErrorDescription"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/400/content/application\/json`.
+                    case json(Operations.StartDeviceAuthorization.Output.BadRequest.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.StartDeviceAuthorization.Output.BadRequest.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.StartDeviceAuthorization.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.StartDeviceAuthorization.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// invalid_request
+            ///
+            /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.StartDeviceAuthorization.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.StartDeviceAuthorization.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/401/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/401/content/json/value1`.
+                        public var value1: Components.Schemas.OAuthErrorBody
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.OAuthErrorBody) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/401/content/application\/json`.
+                    case json(Operations.StartDeviceAuthorization.Output.Unauthorized.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.StartDeviceAuthorization.Output.Unauthorized.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.StartDeviceAuthorization.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.StartDeviceAuthorization.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// invalid_client
+            ///
+            /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.StartDeviceAuthorization.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.StartDeviceAuthorization.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.StartDeviceAuthorization.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.StartDeviceAuthorization.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct TooManyRequests: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/429/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/oauth/device_authorization/POST/responses/429/content/application\/json`.
+                    case json(Components.Schemas.OAuthErrorBody)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.OAuthErrorBody {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.StartDeviceAuthorization.Output.TooManyRequests.Body
+                /// Creates a new `TooManyRequests`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.StartDeviceAuthorization.Output.TooManyRequests.Body) {
+                    self.body = body
+                }
+            }
+            /// too_many_requests
+            ///
+            /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)/responses/429`.
+            ///
+            /// HTTP response code: `429 tooManyRequests`.
+            case tooManyRequests(Operations.StartDeviceAuthorization.Output.TooManyRequests)
+            /// The associated value of the enum case if `self` is `.tooManyRequests`.
+            ///
+            /// - Throws: An error if `self` is not `.tooManyRequests`.
+            /// - SeeAlso: `.tooManyRequests`.
+            public var tooManyRequests: Operations.StartDeviceAuthorization.Output.TooManyRequests {
+                get throws {
+                    switch self {
+                    case let .tooManyRequests(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "tooManyRequests",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.StartDeviceAuthorization.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.StartDeviceAuthorization.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Issue access token
     ///
     /// Issues a JWT access token for a service account using the client_credentials grant type.

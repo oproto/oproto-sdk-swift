@@ -9435,6 +9435,53 @@ extension Components {
                 case tenantId = "TenantId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/DeviceAuthorizationResponse`.
+        public struct DeviceAuthorizationResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DeviceAuthorizationResponse/DeviceCode`.
+            public var deviceCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeviceAuthorizationResponse/ExpiresIn`.
+            public var expiresIn: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/DeviceAuthorizationResponse/Interval`.
+            public var interval: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/DeviceAuthorizationResponse/UserCode`.
+            public var userCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeviceAuthorizationResponse/VerificationUri`.
+            public var verificationUri: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DeviceAuthorizationResponse/VerificationUriComplete`.
+            public var verificationUriComplete: Swift.String?
+            /// Creates a new `DeviceAuthorizationResponse`.
+            ///
+            /// - Parameters:
+            ///   - deviceCode:
+            ///   - expiresIn:
+            ///   - interval:
+            ///   - userCode:
+            ///   - verificationUri:
+            ///   - verificationUriComplete:
+            public init(
+                deviceCode: Swift.String? = nil,
+                expiresIn: Swift.Int? = nil,
+                interval: Swift.Int? = nil,
+                userCode: Swift.String? = nil,
+                verificationUri: Swift.String? = nil,
+                verificationUriComplete: Swift.String? = nil
+            ) {
+                self.deviceCode = deviceCode
+                self.expiresIn = expiresIn
+                self.interval = interval
+                self.userCode = userCode
+                self.verificationUri = verificationUri
+                self.verificationUriComplete = verificationUriComplete
+            }
+            public enum CodingKeys: String, CodingKey {
+                case deviceCode = "DeviceCode"
+                case expiresIn = "ExpiresIn"
+                case interval = "Interval"
+                case userCode = "UserCode"
+                case verificationUri = "VerificationUri"
+                case verificationUriComplete = "VerificationUriComplete"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/DeviceRoleAssignment`.
         public struct DeviceRoleAssignment: Codable, Hashable, Sendable {
             /// When the role was assigned
@@ -13886,6 +13933,29 @@ extension Components {
                 case odometerReading = "OdometerReading"
                 case projectId = "ProjectId"
                 case vehicleId = "VehicleId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/OAuthErrorBody`.
+        public struct OAuthErrorBody: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/OAuthErrorBody/Error`.
+            public var error: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/OAuthErrorBody/ErrorDescription`.
+            public var errorDescription: Swift.String?
+            /// Creates a new `OAuthErrorBody`.
+            ///
+            /// - Parameters:
+            ///   - error:
+            ///   - errorDescription:
+            public init(
+                error: Swift.String? = nil,
+                errorDescription: Swift.String? = nil
+            ) {
+                self.error = error
+                self.errorDescription = errorDescription
+            }
+            public enum CodingKeys: String, CodingKey {
+                case error = "Error"
+                case errorDescription = "ErrorDescription"
             }
         }
         /// - Remark: Generated from `#/components/schemas/OAuthErrorResponse`.

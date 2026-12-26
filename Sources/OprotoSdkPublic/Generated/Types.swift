@@ -1076,6 +1076,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PUT /ledgers/{id}`.
     /// - Remark: Generated from `#/paths//ledgers/{id}/put(UpdateLedger)`.
     func updateLedger(_ input: Operations.UpdateLedger.Input) async throws -> Operations.UpdateLedger.Output
+    /// Start device pairing
+    ///
+    /// Starts pairing a device with the OAuth 2.0 device authorization grant (RFC 8628). Returns a device code for the app to poll the token endpoint with and a user code for a person to approve in the web app. Accepts application/x-www-form-urlencoded with client_id, and optionally device_name_hint and platform.
+    ///
+    /// - Remark: HTTP `POST /oauth/device_authorization`.
+    /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)`.
+    func startDeviceAuthorization(_ input: Operations.StartDeviceAuthorization.Input) async throws -> Operations.StartDeviceAuthorization.Output
     /// Issue access token
     ///
     /// Issues a JWT access token for a service account using the client_credentials grant type.
@@ -4481,6 +4488,15 @@ extension APIProtocol {
             headers: headers,
             body: body
         ))
+    }
+    /// Start device pairing
+    ///
+    /// Starts pairing a device with the OAuth 2.0 device authorization grant (RFC 8628). Returns a device code for the app to poll the token endpoint with and a user code for a person to approve in the web app. Accepts application/x-www-form-urlencoded with client_id, and optionally device_name_hint and platform.
+    ///
+    /// - Remark: HTTP `POST /oauth/device_authorization`.
+    /// - Remark: Generated from `#/paths//oauth/device_authorization/post(startDeviceAuthorization)`.
+    public func startDeviceAuthorization(headers: Operations.StartDeviceAuthorization.Input.Headers = .init()) async throws -> Operations.StartDeviceAuthorization.Output {
+        try await startDeviceAuthorization(Operations.StartDeviceAuthorization.Input(headers: headers))
     }
     /// Issue access token
     ///
