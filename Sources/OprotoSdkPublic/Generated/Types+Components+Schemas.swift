@@ -724,6 +724,114 @@ extension Components {
                 case applications = "Applications"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingApiRequest`.
+        public struct ApproveDevicePairingApiRequest: Codable, Hashable, Sendable {
+            /// Company the device is bound to
+            ///
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingApiRequest/CompanyId`.
+            public var companyId: Swift.String?
+            /// Optional description
+            ///
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingApiRequest/Description`.
+            public var description: Swift.String?
+            /// Optional expiration of the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingApiRequest/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// Location the device is bound to (optional)
+            ///
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingApiRequest/LocationId`.
+            public var locationId: Swift.String?
+            /// The mode the app runs in, for example point-of-sale or kiosk
+            ///
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingApiRequest/Mode`.
+            public var mode: Swift.String?
+            /// Name for the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingApiRequest/Name`.
+            public var name: Swift.String?
+            /// Tenant role IDs for the device (1 to 10). Each role's scope is the device's company or location.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingApiRequest/RoleIds`.
+            public var roleIds: [Swift.String]?
+            /// Creates a new `ApproveDevicePairingApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - companyId: Company the device is bound to
+            ///   - description: Optional description
+            ///   - expiresAt: Optional expiration of the device
+            ///   - locationId: Location the device is bound to (optional)
+            ///   - mode: The mode the app runs in, for example point-of-sale or kiosk
+            ///   - name: Name for the device
+            ///   - roleIds: Tenant role IDs for the device (1 to 10). Each role's scope is the device's company or location.
+            public init(
+                companyId: Swift.String? = nil,
+                description: Swift.String? = nil,
+                expiresAt: Foundation.Date? = nil,
+                locationId: Swift.String? = nil,
+                mode: Swift.String? = nil,
+                name: Swift.String? = nil,
+                roleIds: [Swift.String]? = nil
+            ) {
+                self.companyId = companyId
+                self.description = description
+                self.expiresAt = expiresAt
+                self.locationId = locationId
+                self.mode = mode
+                self.name = name
+                self.roleIds = roleIds
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case description = "Description"
+                case expiresAt = "ExpiresAt"
+                case locationId = "LocationId"
+                case mode = "Mode"
+                case name = "Name"
+                case roleIds = "RoleIds"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingResponse`.
+        public struct ApproveDevicePairingResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingResponse/AssignmentIds`.
+            public var assignmentIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingResponse/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingResponse/DeviceId`.
+            public var deviceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingResponse/LocationId`.
+            public var locationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ApproveDevicePairingResponse/Mode`.
+            public var mode: Swift.String?
+            /// Creates a new `ApproveDevicePairingResponse`.
+            ///
+            /// - Parameters:
+            ///   - assignmentIds:
+            ///   - companyId:
+            ///   - deviceId:
+            ///   - locationId:
+            ///   - mode:
+            public init(
+                assignmentIds: [Swift.String]? = nil,
+                companyId: Swift.String? = nil,
+                deviceId: Swift.String? = nil,
+                locationId: Swift.String? = nil,
+                mode: Swift.String? = nil
+            ) {
+                self.assignmentIds = assignmentIds
+                self.companyId = companyId
+                self.deviceId = deviceId
+                self.locationId = locationId
+                self.mode = mode
+            }
+            public enum CodingKeys: String, CodingKey {
+                case assignmentIds = "AssignmentIds"
+                case companyId = "CompanyId"
+                case deviceId = "DeviceId"
+                case locationId = "LocationId"
+                case mode = "Mode"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/AssignmentScopeModel`.
         public struct AssignmentScopeModel: Codable, Hashable, Sendable {
             /// Company ID that restricts the scope
@@ -14716,6 +14824,59 @@ extension Components {
                 case hasMore = "HasMore"
                 case items = "Items"
                 case nextToken = "NextToken"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PendingDevicePairingView`.
+        public struct PendingDevicePairingView: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PendingDevicePairingView/ClientDisplayName`.
+            public var clientDisplayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PendingDevicePairingView/ClientId`.
+            public var clientId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PendingDevicePairingView/CreatedAt`.
+            public var createdAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PendingDevicePairingView/DeviceNameHint`.
+            public var deviceNameHint: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PendingDevicePairingView/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PendingDevicePairingView/Platform`.
+            public var platform: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PendingDevicePairingView/UserCode`.
+            public var userCode: Swift.String?
+            /// Creates a new `PendingDevicePairingView`.
+            ///
+            /// - Parameters:
+            ///   - clientDisplayName:
+            ///   - clientId:
+            ///   - createdAt:
+            ///   - deviceNameHint:
+            ///   - expiresAt:
+            ///   - platform:
+            ///   - userCode:
+            public init(
+                clientDisplayName: Swift.String? = nil,
+                clientId: Swift.String? = nil,
+                createdAt: Foundation.Date? = nil,
+                deviceNameHint: Swift.String? = nil,
+                expiresAt: Foundation.Date? = nil,
+                platform: Swift.String? = nil,
+                userCode: Swift.String? = nil
+            ) {
+                self.clientDisplayName = clientDisplayName
+                self.clientId = clientId
+                self.createdAt = createdAt
+                self.deviceNameHint = deviceNameHint
+                self.expiresAt = expiresAt
+                self.platform = platform
+                self.userCode = userCode
+            }
+            public enum CodingKeys: String, CodingKey {
+                case clientDisplayName = "ClientDisplayName"
+                case clientId = "ClientId"
+                case createdAt = "CreatedAt"
+                case deviceNameHint = "DeviceNameHint"
+                case expiresAt = "ExpiresAt"
+                case platform = "Platform"
+                case userCode = "UserCode"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PlaceVendorOnHoldApiRequest`.

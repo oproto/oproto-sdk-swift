@@ -38654,6 +38654,1171 @@ public enum Operations {
             }
         }
     }
+    /// Get a pending device pairing
+    ///
+    /// Shows what is asking to be paired: the app, the platform and name hint the device sent (untrusted text), and when it expires. Unknown, expired and already decided codes answer 404.
+    ///
+    /// - Remark: HTTP `GET /devices/pairings/{userCode}`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)`.
+    public enum GetPendingDevicePairing {
+        public static let id: Swift.String = "getPendingDevicePairing"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/path/userCode`.
+                public var userCode: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - userCode:
+                public init(userCode: Swift.String) {
+                    self.userCode = userCode
+                }
+            }
+            public var path: Operations.GetPendingDevicePairing.Input.Path
+            /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetPendingDevicePairing.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetPendingDevicePairing.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetPendingDevicePairing.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.GetPendingDevicePairing.Input.Path,
+                headers: Operations.GetPendingDevicePairing.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/json/ClientDisplayName`.
+                        public var clientDisplayName: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/json/ClientId`.
+                        public var clientId: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/json/CreatedAt`.
+                        public var createdAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/json/DeviceNameHint`.
+                        public var deviceNameHint: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/json/ExpiresAt`.
+                        public var expiresAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/json/Platform`.
+                        public var platform: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/json/UserCode`.
+                        public var userCode: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - clientDisplayName:
+                        ///   - clientId:
+                        ///   - createdAt:
+                        ///   - deviceNameHint:
+                        ///   - expiresAt:
+                        ///   - platform:
+                        ///   - userCode:
+                        public init(
+                            clientDisplayName: Swift.String? = nil,
+                            clientId: Swift.String? = nil,
+                            createdAt: Foundation.Date? = nil,
+                            deviceNameHint: Swift.String? = nil,
+                            expiresAt: Foundation.Date? = nil,
+                            platform: Swift.String? = nil,
+                            userCode: Swift.String? = nil
+                        ) {
+                            self.clientDisplayName = clientDisplayName
+                            self.clientId = clientId
+                            self.createdAt = createdAt
+                            self.deviceNameHint = deviceNameHint
+                            self.expiresAt = expiresAt
+                            self.platform = platform
+                            self.userCode = userCode
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case clientDisplayName = "ClientDisplayName"
+                            case clientId = "ClientId"
+                            case createdAt = "CreatedAt"
+                            case deviceNameHint = "DeviceNameHint"
+                            case expiresAt = "ExpiresAt"
+                            case platform = "Platform"
+                            case userCode = "UserCode"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetPendingDevicePairing.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetPendingDevicePairing.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetPendingDevicePairing.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetPendingDevicePairing.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// The pending pairing
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetPendingDevicePairing.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetPendingDevicePairing.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetPendingDevicePairing.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetPendingDevicePairing.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetPendingDevicePairing.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetPendingDevicePairing.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetPendingDevicePairing.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetPendingDevicePairing.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetPendingDevicePairing.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetPendingDevicePairing.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// No pending pairing with this code
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetPendingDevicePairing.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetPendingDevicePairing.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetPendingDevicePairing.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetPendingDevicePairing.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Approve a device pairing
+    ///
+    /// Creates the device in your tenant, bound to the company or location, with the given roles. Requires canCreateDevices at that company or location, and you must hold every capability of every role you assign there. The device receives its tokens on its next poll.
+    ///
+    /// - Remark: HTTP `POST /devices/pairings/{userCode}/approve`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)`.
+    public enum ApproveDevicePairing {
+        public static let id: Swift.String = "approveDevicePairing"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/path/userCode`.
+                public var userCode: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - userCode:
+                public init(userCode: Swift.String) {
+                    self.userCode = userCode
+                }
+            }
+            public var path: Operations.ApproveDevicePairing.Input.Path
+            /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ApproveDevicePairing.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ApproveDevicePairing.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ApproveDevicePairing.Input.Headers
+            /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Company the device is bound to
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/json/CompanyId`.
+                    public var companyId: Swift.String?
+                    /// Optional description
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/json/Description`.
+                    public var description: Swift.String?
+                    /// Optional expiration of the device
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/json/ExpiresAt`.
+                    public var expiresAt: Foundation.Date?
+                    /// Location the device is bound to (optional)
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/json/LocationId`.
+                    public var locationId: Swift.String?
+                    /// The mode the app runs in, for example point-of-sale or kiosk
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/json/Mode`.
+                    public var mode: Swift.String?
+                    /// Name for the device
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/json/Name`.
+                    public var name: Swift.String?
+                    /// Tenant role IDs for the device (1 to 10). Each role's scope is the device's company or location.
+                    ///
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/json/RoleIds`.
+                    public var roleIds: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - companyId: Company the device is bound to
+                    ///   - description: Optional description
+                    ///   - expiresAt: Optional expiration of the device
+                    ///   - locationId: Location the device is bound to (optional)
+                    ///   - mode: The mode the app runs in, for example point-of-sale or kiosk
+                    ///   - name: Name for the device
+                    ///   - roleIds: Tenant role IDs for the device (1 to 10). Each role's scope is the device's company or location.
+                    public init(
+                        companyId: Swift.String? = nil,
+                        description: Swift.String? = nil,
+                        expiresAt: Foundation.Date? = nil,
+                        locationId: Swift.String? = nil,
+                        mode: Swift.String? = nil,
+                        name: Swift.String? = nil,
+                        roleIds: [Swift.String]? = nil
+                    ) {
+                        self.companyId = companyId
+                        self.description = description
+                        self.expiresAt = expiresAt
+                        self.locationId = locationId
+                        self.mode = mode
+                        self.name = name
+                        self.roleIds = roleIds
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case companyId = "CompanyId"
+                        case description = "Description"
+                        case expiresAt = "ExpiresAt"
+                        case locationId = "LocationId"
+                        case mode = "Mode"
+                        case name = "Name"
+                        case roleIds = "RoleIds"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/requestBody/content/application\/json`.
+                case json(Operations.ApproveDevicePairing.Input.Body.JsonPayload)
+            }
+            public var body: Operations.ApproveDevicePairing.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.ApproveDevicePairing.Input.Path,
+                headers: Operations.ApproveDevicePairing.Input.Headers = .init(),
+                body: Operations.ApproveDevicePairing.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/200/content/json/AssignmentIds`.
+                        public var assignmentIds: [Swift.String]?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/200/content/json/CompanyId`.
+                        public var companyId: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/200/content/json/DeviceId`.
+                        public var deviceId: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/200/content/json/LocationId`.
+                        public var locationId: Swift.String?
+                        /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/200/content/json/Mode`.
+                        public var mode: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - assignmentIds:
+                        ///   - companyId:
+                        ///   - deviceId:
+                        ///   - locationId:
+                        ///   - mode:
+                        public init(
+                            assignmentIds: [Swift.String]? = nil,
+                            companyId: Swift.String? = nil,
+                            deviceId: Swift.String? = nil,
+                            locationId: Swift.String? = nil,
+                            mode: Swift.String? = nil
+                        ) {
+                            self.assignmentIds = assignmentIds
+                            self.companyId = companyId
+                            self.deviceId = deviceId
+                            self.locationId = locationId
+                            self.mode = mode
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case assignmentIds = "AssignmentIds"
+                            case companyId = "CompanyId"
+                            case deviceId = "DeviceId"
+                            case locationId = "LocationId"
+                            case mode = "Mode"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/200/content/application\/json`.
+                    case json(Operations.ApproveDevicePairing.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ApproveDevicePairing.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ApproveDevicePairing.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ApproveDevicePairing.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Device created
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.ApproveDevicePairing.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.ApproveDevicePairing.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ApproveDevicePairing.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ApproveDevicePairing.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Invalid request, unknown company, location or role, or the pairing is no longer pending
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.ApproveDevicePairing.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.ApproveDevicePairing.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.ApproveDevicePairing.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.ApproveDevicePairing.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ApproveDevicePairing.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ApproveDevicePairing.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Not allowed to pair devices at this scope or to assign one of the roles
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.ApproveDevicePairing.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.ApproveDevicePairing.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/approve/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ApproveDevicePairing.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ApproveDevicePairing.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// No pending pairing with this code
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.ApproveDevicePairing.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.ApproveDevicePairing.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.ApproveDevicePairing.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.ApproveDevicePairing.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Deny a device pairing
+    ///
+    /// Refuses the pairing. The device's next poll answers access_denied.
+    ///
+    /// - Remark: HTTP `POST /devices/pairings/{userCode}/deny`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)`.
+    public enum DenyDevicePairing {
+        public static let id: Swift.String = "denyDevicePairing"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/deny/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/deny/POST/path/userCode`.
+                public var userCode: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - userCode:
+                public init(userCode: Swift.String) {
+                    self.userCode = userCode
+                }
+            }
+            public var path: Operations.DenyDevicePairing.Input.Path
+            /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/deny/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DenyDevicePairing.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DenyDevicePairing.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DenyDevicePairing.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.DenyDevicePairing.Input.Path,
+                headers: Operations.DenyDevicePairing.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/deny/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/deny/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DenyDevicePairing.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DenyDevicePairing.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Pairing denied
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.DenyDevicePairing.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.DenyDevicePairing.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.DenyDevicePairing.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.DenyDevicePairing.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.DenyDevicePairing.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.DenyDevicePairing.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.DenyDevicePairing.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.DenyDevicePairing.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/deny/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/devices/pairings/{userCode}/deny/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DenyDevicePairing.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DenyDevicePairing.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// No pending pairing with this code
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.DenyDevicePairing.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.DenyDevicePairing.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.DenyDevicePairing.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.DenyDevicePairing.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Get device
     ///
     /// Retrieves a specific device by ID.

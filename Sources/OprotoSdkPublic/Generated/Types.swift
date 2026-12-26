@@ -686,6 +686,27 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /devices/by-role/{roleId}`.
     /// - Remark: Generated from `#/paths//devices/by-role/{roleId}/get(GetDevicesByRole)`.
     func getDevicesByRole(_ input: Operations.GetDevicesByRole.Input) async throws -> Operations.GetDevicesByRole.Output
+    /// Get a pending device pairing
+    ///
+    /// Shows what is asking to be paired: the app, the platform and name hint the device sent (untrusted text), and when it expires. Unknown, expired and already decided codes answer 404.
+    ///
+    /// - Remark: HTTP `GET /devices/pairings/{userCode}`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)`.
+    func getPendingDevicePairing(_ input: Operations.GetPendingDevicePairing.Input) async throws -> Operations.GetPendingDevicePairing.Output
+    /// Approve a device pairing
+    ///
+    /// Creates the device in your tenant, bound to the company or location, with the given roles. Requires canCreateDevices at that company or location, and you must hold every capability of every role you assign there. The device receives its tokens on its next poll.
+    ///
+    /// - Remark: HTTP `POST /devices/pairings/{userCode}/approve`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)`.
+    func approveDevicePairing(_ input: Operations.ApproveDevicePairing.Input) async throws -> Operations.ApproveDevicePairing.Output
+    /// Deny a device pairing
+    ///
+    /// Refuses the pairing. The device's next poll answers access_denied.
+    ///
+    /// - Remark: HTTP `POST /devices/pairings/{userCode}/deny`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)`.
+    func denyDevicePairing(_ input: Operations.DenyDevicePairing.Input) async throws -> Operations.DenyDevicePairing.Output
     /// Get device
     ///
     /// Retrieves a specific device by ID.
@@ -3553,6 +3574,53 @@ extension APIProtocol {
         headers: Operations.GetDevicesByRole.Input.Headers = .init()
     ) async throws -> Operations.GetDevicesByRole.Output {
         try await getDevicesByRole(Operations.GetDevicesByRole.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Get a pending device pairing
+    ///
+    /// Shows what is asking to be paired: the app, the platform and name hint the device sent (untrusted text), and when it expires. Unknown, expired and already decided codes answer 404.
+    ///
+    /// - Remark: HTTP `GET /devices/pairings/{userCode}`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/get(getPendingDevicePairing)`.
+    public func getPendingDevicePairing(
+        path: Operations.GetPendingDevicePairing.Input.Path,
+        headers: Operations.GetPendingDevicePairing.Input.Headers = .init()
+    ) async throws -> Operations.GetPendingDevicePairing.Output {
+        try await getPendingDevicePairing(Operations.GetPendingDevicePairing.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Approve a device pairing
+    ///
+    /// Creates the device in your tenant, bound to the company or location, with the given roles. Requires canCreateDevices at that company or location, and you must hold every capability of every role you assign there. The device receives its tokens on its next poll.
+    ///
+    /// - Remark: HTTP `POST /devices/pairings/{userCode}/approve`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/approve/post(approveDevicePairing)`.
+    public func approveDevicePairing(
+        path: Operations.ApproveDevicePairing.Input.Path,
+        headers: Operations.ApproveDevicePairing.Input.Headers = .init(),
+        body: Operations.ApproveDevicePairing.Input.Body
+    ) async throws -> Operations.ApproveDevicePairing.Output {
+        try await approveDevicePairing(Operations.ApproveDevicePairing.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Deny a device pairing
+    ///
+    /// Refuses the pairing. The device's next poll answers access_denied.
+    ///
+    /// - Remark: HTTP `POST /devices/pairings/{userCode}/deny`.
+    /// - Remark: Generated from `#/paths//devices/pairings/{userCode}/deny/post(denyDevicePairing)`.
+    public func denyDevicePairing(
+        path: Operations.DenyDevicePairing.Input.Path,
+        headers: Operations.DenyDevicePairing.Input.Headers = .init()
+    ) async throws -> Operations.DenyDevicePairing.Output {
+        try await denyDevicePairing(Operations.DenyDevicePairing.Input(
             path: path,
             headers: headers
         ))
