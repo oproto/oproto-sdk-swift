@@ -88699,6 +88699,7 @@ public enum Operations {
                     @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                         case user = "User"
                         case serviceAccount = "ServiceAccount"
+                        case device = "Device"
                     }
                     /// - Remark: Generated from `#/paths/time-entries/POST/requestBody/json/ActorType`.
                     public var actorType: Operations.CreateTimeEntry.Input.Body.JsonPayload.ActorTypePayload?
@@ -90325,6 +90326,7 @@ public enum Operations {
                     @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                         case user = "User"
                         case serviceAccount = "ServiceAccount"
+                        case device = "Device"
                     }
                     /// - Remark: Generated from `#/paths/time-entries/{timeEntryId}/PUT/requestBody/json/ActorType`.
                     public var actorType: Operations.UpdateTimeEntry.Input.Body.JsonPayload.ActorTypePayload?

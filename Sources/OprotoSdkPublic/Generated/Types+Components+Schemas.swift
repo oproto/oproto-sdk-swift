@@ -7185,6 +7185,7 @@ extension Components {
             @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case user = "User"
                 case serviceAccount = "ServiceAccount"
+                case device = "Device"
             }
             /// - Remark: Generated from `#/components/schemas/CreateTimeEntryCommand/ActorType`.
             public var actorType: Components.Schemas.CreateTimeEntryCommand.ActorTypePayload?
@@ -18798,6 +18799,7 @@ extension Components {
             @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case user = "User"
                 case serviceAccount = "ServiceAccount"
+                case device = "Device"
             }
             /// - Remark: Generated from `#/components/schemas/UpdateTimeEntryCommand/ActorType`.
             public var actorType: Components.Schemas.UpdateTimeEntryCommand.ActorTypePayload?
