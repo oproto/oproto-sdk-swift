@@ -28687,200 +28687,62 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/AccountNumber`.
-                    public var accountNumber: Components.Schemas.VendorsOptional?
+                    public var accountNumber: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/Addresses`.
-                    public struct AddressesPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/Addresses/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `AddressesPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/Addresses`.
-                    public var addresses: Operations.UpdateVendor.Input.Body.JsonPayload.AddressesPayload?
+                    public var addresses: [Components.Schemas.VendorAddressDto]?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/CheckName`.
-                    public var checkName: Components.Schemas.VendorsOptional?
+                    public var checkName: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/CompanyName`.
-                    public struct CompanyNamePayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/CompanyName/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `CompanyNamePayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/CompanyName`.
-                    public var companyName: Operations.UpdateVendor.Input.Body.JsonPayload.CompanyNamePayload?
+                    public var companyName: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/Contacts`.
-                    public struct ContactsPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/Contacts/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `ContactsPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/Contacts`.
-                    public var contacts: Operations.UpdateVendor.Input.Body.JsonPayload.ContactsPayload?
+                    public var contacts: [Components.Schemas.VendorContactDto]?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/CreditLimit`.
-                    public struct CreditLimitPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/CreditLimit/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `CreditLimitPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/CreditLimit`.
-                    public var creditLimit: Operations.UpdateVendor.Input.Body.JsonPayload.CreditLimitPayload?
+                    public var creditLimit: Swift.Double?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/CurrencyCode`.
-                    public var currencyCode: Components.Schemas.VendorsOptional?
+                    public var currencyCode: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/DefaultExpenseAccount`.
-                    public var defaultExpenseAccount: Components.Schemas.VendorsOptional?
+                    public var defaultExpenseAccount: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/DisplayName`.
-                    public var displayName: Components.Schemas.VendorsOptional?
+                    public var displayName: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/Notes`.
-                    public var notes: Components.Schemas.VendorsOptional?
+                    public var notes: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/PaymentMethod`.
-                    public struct PaymentMethodPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/PaymentMethod/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `PaymentMethodPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
+                    @frozen public enum PaymentMethodPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case check = "Check"
+                        case ach = "ACH"
+                        case wire = "Wire"
+                        case creditCard = "CreditCard"
                     }
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/PaymentMethod`.
                     public var paymentMethod: Operations.UpdateVendor.Input.Body.JsonPayload.PaymentMethodPayload?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/PaymentTerms`.
-                    public var paymentTerms: Components.Schemas.VendorsOptional?
+                    public var paymentTerms: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxFormOnFile`.
-                    public var taxFormOnFile: Components.Schemas.VendorsOptional?
+                    public var taxFormOnFile: Swift.Bool?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxFormReceivedDate`.
-                    public struct TaxFormReceivedDatePayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxFormReceivedDate/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `TaxFormReceivedDatePayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxFormReceivedDate`.
-                    public var taxFormReceivedDate: Operations.UpdateVendor.Input.Body.JsonPayload.TaxFormReceivedDatePayload?
+                    public var taxFormReceivedDate: Foundation.Date?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxId`.
-                    public var taxId: Components.Schemas.VendorsOptional?
+                    public var taxId: Swift.String?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxIdType`.
-                    public struct TaxIdTypePayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxIdType/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `TaxIdTypePayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
+                    @frozen public enum TaxIdTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case ein = "EIN"
+                        case ssn = "SSN"
+                        case bn = "BN"
+                        case abn = "ABN"
+                        case vat = "VAT"
+                        case utr = "UTR"
+                        case other = "Other"
                     }
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxIdType`.
                     public var taxIdType: Operations.UpdateVendor.Input.Body.JsonPayload.TaxIdTypePayload?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxReportingEnabled`.
-                    public struct TaxReportingEnabledPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxReportingEnabled/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `TaxReportingEnabledPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/TaxReportingEnabled`.
-                    public var taxReportingEnabled: Operations.UpdateVendor.Input.Body.JsonPayload.TaxReportingEnabledPayload?
+                    public var taxReportingEnabled: Swift.Bool?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/VendorType`.
-                    public struct VendorTypePayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/VendorType/value1`.
-                        public var value1: Components.Schemas.VendorsOptional
-                        /// Creates a new `VendorTypePayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.VendorsOptional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
+                    @frozen public enum VendorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case supplier = "Supplier"
+                        case contractor = "Contractor"
+                        case serviceProvider = "ServiceProvider"
+                        case other = "Other"
                     }
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/{vendorId}/PUT/requestBody/json/VendorType`.
                     public var vendorType: Operations.UpdateVendor.Input.Body.JsonPayload.VendorTypePayload?
@@ -28906,23 +28768,23 @@ public enum Operations {
                     ///   - taxReportingEnabled:
                     ///   - vendorType:
                     public init(
-                        accountNumber: Components.Schemas.VendorsOptional? = nil,
-                        addresses: Operations.UpdateVendor.Input.Body.JsonPayload.AddressesPayload? = nil,
-                        checkName: Components.Schemas.VendorsOptional? = nil,
-                        companyName: Operations.UpdateVendor.Input.Body.JsonPayload.CompanyNamePayload? = nil,
-                        contacts: Operations.UpdateVendor.Input.Body.JsonPayload.ContactsPayload? = nil,
-                        creditLimit: Operations.UpdateVendor.Input.Body.JsonPayload.CreditLimitPayload? = nil,
-                        currencyCode: Components.Schemas.VendorsOptional? = nil,
-                        defaultExpenseAccount: Components.Schemas.VendorsOptional? = nil,
-                        displayName: Components.Schemas.VendorsOptional? = nil,
-                        notes: Components.Schemas.VendorsOptional? = nil,
+                        accountNumber: Swift.String? = nil,
+                        addresses: [Components.Schemas.VendorAddressDto]? = nil,
+                        checkName: Swift.String? = nil,
+                        companyName: Swift.String? = nil,
+                        contacts: [Components.Schemas.VendorContactDto]? = nil,
+                        creditLimit: Swift.Double? = nil,
+                        currencyCode: Swift.String? = nil,
+                        defaultExpenseAccount: Swift.String? = nil,
+                        displayName: Swift.String? = nil,
+                        notes: Swift.String? = nil,
                         paymentMethod: Operations.UpdateVendor.Input.Body.JsonPayload.PaymentMethodPayload? = nil,
-                        paymentTerms: Components.Schemas.VendorsOptional? = nil,
-                        taxFormOnFile: Components.Schemas.VendorsOptional? = nil,
-                        taxFormReceivedDate: Operations.UpdateVendor.Input.Body.JsonPayload.TaxFormReceivedDatePayload? = nil,
-                        taxId: Components.Schemas.VendorsOptional? = nil,
+                        paymentTerms: Swift.String? = nil,
+                        taxFormOnFile: Swift.Bool? = nil,
+                        taxFormReceivedDate: Foundation.Date? = nil,
+                        taxId: Swift.String? = nil,
                         taxIdType: Operations.UpdateVendor.Input.Body.JsonPayload.TaxIdTypePayload? = nil,
-                        taxReportingEnabled: Operations.UpdateVendor.Input.Body.JsonPayload.TaxReportingEnabledPayload? = nil,
+                        taxReportingEnabled: Swift.Bool? = nil,
                         vendorType: Operations.UpdateVendor.Input.Body.JsonPayload.VendorTypePayload? = nil
                     ) {
                         self.accountNumber = accountNumber
@@ -35040,33 +34902,115 @@ public enum Operations {
                 }
             }
             public var query: Operations.ListCustomers.Input.Query
+            /// - Remark: Generated from `#/paths/customers/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListCustomers.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListCustomers.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListCustomers.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - query:
-            public init(query: Operations.ListCustomers.Input.Query = .init()) {
+            ///   - headers:
+            public init(
+                query: Operations.ListCustomers.Input.Query = .init(),
+                headers: Operations.ListCustomers.Input.Headers = .init()
+            ) {
                 self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/ItemsPayload/value1`.
+                            public var value1: Components.Schemas.Customer
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.Customer) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.ListCustomers.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/Items`.
+                        public var items: Operations.ListCustomers.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/PaginationToken`.
+                        public var paginationToken: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/HasMorePages`.
+                        public var hasMorePages: Swift.Bool?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        ///   - paginationToken:
+                        ///   - hasMorePages:
+                        public init(
+                            items: Operations.ListCustomers.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            paginationToken: Swift.String? = nil,
+                            hasMorePages: Swift.Bool? = nil
+                        ) {
+                            self.items = items
+                            self.paginationToken = paginationToken
+                            self.hasMorePages = hasMorePages
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case paginationToken = "PaginationToken"
+                            case hasMorePages = "HasMorePages"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListCustomers.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListCustomers.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListCustomers.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListCustomers.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// OK
             ///
             /// - Remark: Generated from `#/paths//customers/get(ListCustomers)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.ListCustomers.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//customers/get(ListCustomers)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -35229,6 +35173,31 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Create a new customer
     ///
@@ -35237,6 +35206,18 @@ public enum Operations {
     public enum CreateCustomer {
         public static let id: Swift.String = "CreateCustomer"
         public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/customers/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateCustomer.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateCustomer.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateCustomer.Input.Headers
             /// - Remark: Generated from `#/paths/customers/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/customers/POST/requestBody/json`.
@@ -35550,30 +35531,51 @@ public enum Operations {
             /// Creates a new `Input`.
             ///
             /// - Parameters:
+            ///   - headers:
             ///   - body:
-            public init(body: Operations.CreateCustomer.Input.Body) {
+            public init(
+                headers: Operations.CreateCustomer.Input.Headers = .init(),
+                body: Operations.CreateCustomer.Input.Body
+            ) {
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/customers/POST/responses/200/content/application\/json`.
+                    case json(Swift.String)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Swift.String {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateCustomer.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateCustomer.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// ID of the new customer (ULID)
             ///
             /// - Remark: Generated from `#/paths//customers/post(CreateCustomer)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.CreateCustomer.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//customers/post(CreateCustomer)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -35736,6 +35738,31 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Get a customer by ID
     ///
@@ -35772,38 +35799,445 @@ public enum Operations {
                 }
             }
             public var query: Operations.GetCustomer.Input.Query
+            /// - Remark: Generated from `#/paths/customers/{customerId}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCustomer.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCustomer.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetCustomer.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - query:
+            ///   - headers:
             public init(
                 path: Operations.GetCustomer.Input.Path,
-                query: Operations.GetCustomer.Input.Query = .init()
+                query: Operations.GetCustomer.Input.Query = .init(),
+                headers: Operations.GetCustomer.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CustomerId`.
+                        public var customerId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CompanyId`.
+                        public var companyId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CustomerNumber`.
+                        public var customerNumber: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/DisplayName`.
+                        public var displayName: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/LegalName`.
+                        public var legalName: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CompanyName`.
+                        public var companyName: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/NameOnChecks`.
+                        public var nameOnChecks: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CustomerType`.
+                        public var customerType: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/ParentCustomerId`.
+                        public var parentCustomerId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/PrimaryEmail`.
+                        public var primaryEmail: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CcEmails`.
+                        public var ccEmails: [Swift.String]?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BccEmails`.
+                        public var bccEmails: [Swift.String]?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/Phone`.
+                        public var phone: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/Mobile`.
+                        public var mobile: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/Fax`.
+                        public var fax: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/Website`.
+                        public var website: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BillingAddress`.
+                        public struct BillingAddressPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BillingAddress/Line1`.
+                            public var line1: Swift.String?
+                            /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BillingAddress/Line2`.
+                            public var line2: Swift.String?
+                            /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BillingAddress/City`.
+                            public var city: Swift.String?
+                            /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BillingAddress/State`.
+                            public var state: Swift.String?
+                            /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BillingAddress/PostalCode`.
+                            public var postalCode: Swift.String?
+                            /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BillingAddress/Country`.
+                            public var country: Swift.String?
+                            /// Creates a new `BillingAddressPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - line1:
+                            ///   - line2:
+                            ///   - city:
+                            ///   - state:
+                            ///   - postalCode:
+                            ///   - country:
+                            public init(
+                                line1: Swift.String? = nil,
+                                line2: Swift.String? = nil,
+                                city: Swift.String? = nil,
+                                state: Swift.String? = nil,
+                                postalCode: Swift.String? = nil,
+                                country: Swift.String? = nil
+                            ) {
+                                self.line1 = line1
+                                self.line2 = line2
+                                self.city = city
+                                self.state = state
+                                self.postalCode = postalCode
+                                self.country = country
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case line1 = "Line1"
+                                case line2 = "Line2"
+                                case city = "City"
+                                case state = "State"
+                                case postalCode = "PostalCode"
+                                case country = "Country"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/BillingAddress`.
+                        public var billingAddress: Operations.GetCustomer.Output.Ok.Body.JsonPayload.BillingAddressPayload?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/ShippingAddress`.
+                        public struct ShippingAddressPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/ShippingAddress/value1`.
+                            public var value1: Components.Schemas.CustomersAddress
+                            /// Creates a new `ShippingAddressPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.CustomersAddress) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/ShippingAddress`.
+                        public var shippingAddress: Operations.GetCustomer.Output.Ok.Body.JsonPayload.ShippingAddressPayload?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/EmailMarketingConsent`.
+                        public var emailMarketingConsent: Swift.Bool?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/PreferredCommunicationMethod`.
+                        public var preferredCommunicationMethod: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/LanguagePreference`.
+                        public var languagePreference: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/DocumentDeliveryMethod`.
+                        public var documentDeliveryMethod: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/DefaultPaymentMethod`.
+                        public var defaultPaymentMethod: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/PaymentTerms`.
+                        public var paymentTerms: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CreditLimit`.
+                        public var creditLimit: Swift.Double?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CurrencyPreference`.
+                        public var currencyPreference: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/TaxExempt`.
+                        public var taxExempt: Swift.Bool?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/TaxExemptionReason`.
+                        public var taxExemptionReason: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/TaxExemptionNotes`.
+                        public var taxExemptionNotes: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/TaxId`.
+                        public var taxId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/OpeningBalance`.
+                        public var openingBalance: Swift.Double?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/OpeningBalanceDate`.
+                        public var openingBalanceDate: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/AccountStatus`.
+                        public var accountStatus: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/IsActive`.
+                        public var isActive: Swift.Bool?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CustomerSinceDate`.
+                        public var customerSinceDate: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/LastActivityDate`.
+                        public var lastActivityDate: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/DefaultLocationId`.
+                        public var defaultLocationId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/Notes`.
+                        public var notes: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/SalesRepUserId`.
+                        public var salesRepUserId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/PriceLevelId`.
+                        public var priceLevelId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/PriceLevelName`.
+                        public var priceLevelName: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CreateDate`.
+                        public var createDate: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/CreatedBy`.
+                        public var createdBy: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/LastUpdatedDate`.
+                        public var lastUpdatedDate: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/LastUpdatedBy`.
+                        public var lastUpdatedBy: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/DeactivatedAt`.
+                        public var deactivatedAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/DeactivatedBy`.
+                        public var deactivatedBy: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/ReactivatedAt`.
+                        public var reactivatedAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/ReactivatedBy`.
+                        public var reactivatedBy: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/json/Contacts`.
+                        public var contacts: [Components.Schemas.CustomersContact]?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - customerId:
+                        ///   - companyId:
+                        ///   - customerNumber:
+                        ///   - displayName:
+                        ///   - legalName:
+                        ///   - companyName:
+                        ///   - nameOnChecks:
+                        ///   - customerType:
+                        ///   - parentCustomerId:
+                        ///   - primaryEmail:
+                        ///   - ccEmails:
+                        ///   - bccEmails:
+                        ///   - phone:
+                        ///   - mobile:
+                        ///   - fax:
+                        ///   - website:
+                        ///   - billingAddress:
+                        ///   - shippingAddress:
+                        ///   - emailMarketingConsent:
+                        ///   - preferredCommunicationMethod:
+                        ///   - languagePreference:
+                        ///   - documentDeliveryMethod:
+                        ///   - defaultPaymentMethod:
+                        ///   - paymentTerms:
+                        ///   - creditLimit:
+                        ///   - currencyPreference:
+                        ///   - taxExempt:
+                        ///   - taxExemptionReason:
+                        ///   - taxExemptionNotes:
+                        ///   - taxId:
+                        ///   - openingBalance:
+                        ///   - openingBalanceDate:
+                        ///   - accountStatus:
+                        ///   - isActive:
+                        ///   - customerSinceDate:
+                        ///   - lastActivityDate:
+                        ///   - defaultLocationId:
+                        ///   - notes:
+                        ///   - salesRepUserId:
+                        ///   - priceLevelId:
+                        ///   - priceLevelName:
+                        ///   - createDate:
+                        ///   - createdBy:
+                        ///   - lastUpdatedDate:
+                        ///   - lastUpdatedBy:
+                        ///   - deactivatedAt:
+                        ///   - deactivatedBy:
+                        ///   - reactivatedAt:
+                        ///   - reactivatedBy:
+                        ///   - contacts:
+                        public init(
+                            customerId: Swift.String? = nil,
+                            companyId: Swift.String? = nil,
+                            customerNumber: Swift.String? = nil,
+                            displayName: Swift.String? = nil,
+                            legalName: Swift.String? = nil,
+                            companyName: Swift.String? = nil,
+                            nameOnChecks: Swift.String? = nil,
+                            customerType: Swift.String? = nil,
+                            parentCustomerId: Swift.String? = nil,
+                            primaryEmail: Swift.String? = nil,
+                            ccEmails: [Swift.String]? = nil,
+                            bccEmails: [Swift.String]? = nil,
+                            phone: Swift.String? = nil,
+                            mobile: Swift.String? = nil,
+                            fax: Swift.String? = nil,
+                            website: Swift.String? = nil,
+                            billingAddress: Operations.GetCustomer.Output.Ok.Body.JsonPayload.BillingAddressPayload? = nil,
+                            shippingAddress: Operations.GetCustomer.Output.Ok.Body.JsonPayload.ShippingAddressPayload? = nil,
+                            emailMarketingConsent: Swift.Bool? = nil,
+                            preferredCommunicationMethod: Swift.String? = nil,
+                            languagePreference: Swift.String? = nil,
+                            documentDeliveryMethod: Swift.String? = nil,
+                            defaultPaymentMethod: Swift.String? = nil,
+                            paymentTerms: Swift.String? = nil,
+                            creditLimit: Swift.Double? = nil,
+                            currencyPreference: Swift.String? = nil,
+                            taxExempt: Swift.Bool? = nil,
+                            taxExemptionReason: Swift.String? = nil,
+                            taxExemptionNotes: Swift.String? = nil,
+                            taxId: Swift.String? = nil,
+                            openingBalance: Swift.Double? = nil,
+                            openingBalanceDate: Swift.String? = nil,
+                            accountStatus: Swift.String? = nil,
+                            isActive: Swift.Bool? = nil,
+                            customerSinceDate: Swift.String? = nil,
+                            lastActivityDate: Foundation.Date? = nil,
+                            defaultLocationId: Swift.String? = nil,
+                            notes: Swift.String? = nil,
+                            salesRepUserId: Swift.String? = nil,
+                            priceLevelId: Swift.String? = nil,
+                            priceLevelName: Swift.String? = nil,
+                            createDate: Foundation.Date? = nil,
+                            createdBy: Swift.String? = nil,
+                            lastUpdatedDate: Foundation.Date? = nil,
+                            lastUpdatedBy: Swift.String? = nil,
+                            deactivatedAt: Foundation.Date? = nil,
+                            deactivatedBy: Swift.String? = nil,
+                            reactivatedAt: Foundation.Date? = nil,
+                            reactivatedBy: Swift.String? = nil,
+                            contacts: [Components.Schemas.CustomersContact]? = nil
+                        ) {
+                            self.customerId = customerId
+                            self.companyId = companyId
+                            self.customerNumber = customerNumber
+                            self.displayName = displayName
+                            self.legalName = legalName
+                            self.companyName = companyName
+                            self.nameOnChecks = nameOnChecks
+                            self.customerType = customerType
+                            self.parentCustomerId = parentCustomerId
+                            self.primaryEmail = primaryEmail
+                            self.ccEmails = ccEmails
+                            self.bccEmails = bccEmails
+                            self.phone = phone
+                            self.mobile = mobile
+                            self.fax = fax
+                            self.website = website
+                            self.billingAddress = billingAddress
+                            self.shippingAddress = shippingAddress
+                            self.emailMarketingConsent = emailMarketingConsent
+                            self.preferredCommunicationMethod = preferredCommunicationMethod
+                            self.languagePreference = languagePreference
+                            self.documentDeliveryMethod = documentDeliveryMethod
+                            self.defaultPaymentMethod = defaultPaymentMethod
+                            self.paymentTerms = paymentTerms
+                            self.creditLimit = creditLimit
+                            self.currencyPreference = currencyPreference
+                            self.taxExempt = taxExempt
+                            self.taxExemptionReason = taxExemptionReason
+                            self.taxExemptionNotes = taxExemptionNotes
+                            self.taxId = taxId
+                            self.openingBalance = openingBalance
+                            self.openingBalanceDate = openingBalanceDate
+                            self.accountStatus = accountStatus
+                            self.isActive = isActive
+                            self.customerSinceDate = customerSinceDate
+                            self.lastActivityDate = lastActivityDate
+                            self.defaultLocationId = defaultLocationId
+                            self.notes = notes
+                            self.salesRepUserId = salesRepUserId
+                            self.priceLevelId = priceLevelId
+                            self.priceLevelName = priceLevelName
+                            self.createDate = createDate
+                            self.createdBy = createdBy
+                            self.lastUpdatedDate = lastUpdatedDate
+                            self.lastUpdatedBy = lastUpdatedBy
+                            self.deactivatedAt = deactivatedAt
+                            self.deactivatedBy = deactivatedBy
+                            self.reactivatedAt = reactivatedAt
+                            self.reactivatedBy = reactivatedBy
+                            self.contacts = contacts
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case customerId = "CustomerId"
+                            case companyId = "CompanyId"
+                            case customerNumber = "CustomerNumber"
+                            case displayName = "DisplayName"
+                            case legalName = "LegalName"
+                            case companyName = "CompanyName"
+                            case nameOnChecks = "NameOnChecks"
+                            case customerType = "CustomerType"
+                            case parentCustomerId = "ParentCustomerId"
+                            case primaryEmail = "PrimaryEmail"
+                            case ccEmails = "CcEmails"
+                            case bccEmails = "BccEmails"
+                            case phone = "Phone"
+                            case mobile = "Mobile"
+                            case fax = "Fax"
+                            case website = "Website"
+                            case billingAddress = "BillingAddress"
+                            case shippingAddress = "ShippingAddress"
+                            case emailMarketingConsent = "EmailMarketingConsent"
+                            case preferredCommunicationMethod = "PreferredCommunicationMethod"
+                            case languagePreference = "LanguagePreference"
+                            case documentDeliveryMethod = "DocumentDeliveryMethod"
+                            case defaultPaymentMethod = "DefaultPaymentMethod"
+                            case paymentTerms = "PaymentTerms"
+                            case creditLimit = "CreditLimit"
+                            case currencyPreference = "CurrencyPreference"
+                            case taxExempt = "TaxExempt"
+                            case taxExemptionReason = "TaxExemptionReason"
+                            case taxExemptionNotes = "TaxExemptionNotes"
+                            case taxId = "TaxId"
+                            case openingBalance = "OpeningBalance"
+                            case openingBalanceDate = "OpeningBalanceDate"
+                            case accountStatus = "AccountStatus"
+                            case isActive = "IsActive"
+                            case customerSinceDate = "CustomerSinceDate"
+                            case lastActivityDate = "LastActivityDate"
+                            case defaultLocationId = "DefaultLocationId"
+                            case notes = "Notes"
+                            case salesRepUserId = "SalesRepUserId"
+                            case priceLevelId = "PriceLevelId"
+                            case priceLevelName = "PriceLevelName"
+                            case createDate = "CreateDate"
+                            case createdBy = "CreatedBy"
+                            case lastUpdatedDate = "LastUpdatedDate"
+                            case lastUpdatedBy = "LastUpdatedBy"
+                            case deactivatedAt = "DeactivatedAt"
+                            case deactivatedBy = "DeactivatedBy"
+                            case reactivatedAt = "ReactivatedAt"
+                            case reactivatedBy = "ReactivatedBy"
+                            case contacts = "Contacts"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetCustomer.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetCustomer.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCustomer.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCustomer.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// OK
             ///
             /// - Remark: Generated from `#/paths//customers/{customerId}/get(GetCustomer)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.GetCustomer.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//customers/{customerId}/get(GetCustomer)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -35966,6 +36400,31 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Update a customer
     ///
@@ -35987,12 +36446,310 @@ public enum Operations {
                 }
             }
             public var path: Operations.UpdateCustomer.Input.Path
+            /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/query/companyId`.
+                public var companyId: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String? = nil) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.UpdateCustomer.Input.Query
+            /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/AccountStatus`.
+                    public var accountStatus: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/BccEmails`.
+                    public var bccEmails: [Swift.String]?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/BillingAddress`.
+                    public struct BillingAddressPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/BillingAddress/value1`.
+                        public var value1: Components.Schemas.AddressInput
+                        /// Creates a new `BillingAddressPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.AddressInput) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/BillingAddress`.
+                    public var billingAddress: Operations.UpdateCustomer.Input.Body.JsonPayload.BillingAddressPayload?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/CcEmails`.
+                    public var ccEmails: [Swift.String]?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/CompanyName`.
+                    public var companyName: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/CreditLimit`.
+                    public var creditLimit: Swift.Double?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/CurrencyPreference`.
+                    public var currencyPreference: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/CustomerNumber`.
+                    public var customerNumber: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/CustomerSinceDate`.
+                    public var customerSinceDate: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/CustomerType`.
+                    public var customerType: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/DefaultLocationId`.
+                    public var defaultLocationId: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/DefaultPaymentMethod`.
+                    public var defaultPaymentMethod: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/DisplayName`.
+                    public var displayName: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/DocumentDeliveryMethod`.
+                    public var documentDeliveryMethod: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/EmailMarketingConsent`.
+                    public var emailMarketingConsent: Swift.Bool?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/Fax`.
+                    public var fax: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/LanguagePreference`.
+                    public var languagePreference: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/LegalName`.
+                    public var legalName: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/Mobile`.
+                    public var mobile: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/NameOnChecks`.
+                    public var nameOnChecks: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/Notes`.
+                    public var notes: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/OpeningBalance`.
+                    public var openingBalance: Swift.Double?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/OpeningBalanceDate`.
+                    public var openingBalanceDate: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/ParentCustomerId`.
+                    public var parentCustomerId: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/PaymentTerms`.
+                    public var paymentTerms: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/Phone`.
+                    public var phone: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/PreferredCommunicationMethod`.
+                    public var preferredCommunicationMethod: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/PriceLevelId`.
+                    public var priceLevelId: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/PriceLevelName`.
+                    public var priceLevelName: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/PrimaryEmail`.
+                    public var primaryEmail: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/SalesRepUserId`.
+                    public var salesRepUserId: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/ShippingAddress`.
+                    public struct ShippingAddressPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/ShippingAddress/value1`.
+                        public var value1: Components.Schemas.AddressInput
+                        /// Creates a new `ShippingAddressPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.AddressInput) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/ShippingAddress`.
+                    public var shippingAddress: Operations.UpdateCustomer.Input.Body.JsonPayload.ShippingAddressPayload?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/TaxExempt`.
+                    public var taxExempt: Swift.Bool?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/TaxExemptionNotes`.
+                    public var taxExemptionNotes: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/TaxExemptionReason`.
+                    public var taxExemptionReason: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/TaxId`.
+                    public var taxId: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/json/Website`.
+                    public var website: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - accountStatus:
+                    ///   - bccEmails:
+                    ///   - billingAddress:
+                    ///   - ccEmails:
+                    ///   - companyName:
+                    ///   - creditLimit:
+                    ///   - currencyPreference:
+                    ///   - customerNumber:
+                    ///   - customerSinceDate:
+                    ///   - customerType:
+                    ///   - defaultLocationId:
+                    ///   - defaultPaymentMethod:
+                    ///   - displayName:
+                    ///   - documentDeliveryMethod:
+                    ///   - emailMarketingConsent:
+                    ///   - fax:
+                    ///   - languagePreference:
+                    ///   - legalName:
+                    ///   - mobile:
+                    ///   - nameOnChecks:
+                    ///   - notes:
+                    ///   - openingBalance:
+                    ///   - openingBalanceDate:
+                    ///   - parentCustomerId:
+                    ///   - paymentTerms:
+                    ///   - phone:
+                    ///   - preferredCommunicationMethod:
+                    ///   - priceLevelId:
+                    ///   - priceLevelName:
+                    ///   - primaryEmail:
+                    ///   - salesRepUserId:
+                    ///   - shippingAddress:
+                    ///   - taxExempt:
+                    ///   - taxExemptionNotes:
+                    ///   - taxExemptionReason:
+                    ///   - taxId:
+                    ///   - website:
+                    public init(
+                        accountStatus: Swift.String? = nil,
+                        bccEmails: [Swift.String]? = nil,
+                        billingAddress: Operations.UpdateCustomer.Input.Body.JsonPayload.BillingAddressPayload? = nil,
+                        ccEmails: [Swift.String]? = nil,
+                        companyName: Swift.String? = nil,
+                        creditLimit: Swift.Double? = nil,
+                        currencyPreference: Swift.String? = nil,
+                        customerNumber: Swift.String? = nil,
+                        customerSinceDate: Swift.String? = nil,
+                        customerType: Swift.String? = nil,
+                        defaultLocationId: Swift.String? = nil,
+                        defaultPaymentMethod: Swift.String? = nil,
+                        displayName: Swift.String? = nil,
+                        documentDeliveryMethod: Swift.String? = nil,
+                        emailMarketingConsent: Swift.Bool? = nil,
+                        fax: Swift.String? = nil,
+                        languagePreference: Swift.String? = nil,
+                        legalName: Swift.String? = nil,
+                        mobile: Swift.String? = nil,
+                        nameOnChecks: Swift.String? = nil,
+                        notes: Swift.String? = nil,
+                        openingBalance: Swift.Double? = nil,
+                        openingBalanceDate: Swift.String? = nil,
+                        parentCustomerId: Swift.String? = nil,
+                        paymentTerms: Swift.String? = nil,
+                        phone: Swift.String? = nil,
+                        preferredCommunicationMethod: Swift.String? = nil,
+                        priceLevelId: Swift.String? = nil,
+                        priceLevelName: Swift.String? = nil,
+                        primaryEmail: Swift.String? = nil,
+                        salesRepUserId: Swift.String? = nil,
+                        shippingAddress: Operations.UpdateCustomer.Input.Body.JsonPayload.ShippingAddressPayload? = nil,
+                        taxExempt: Swift.Bool? = nil,
+                        taxExemptionNotes: Swift.String? = nil,
+                        taxExemptionReason: Swift.String? = nil,
+                        taxId: Swift.String? = nil,
+                        website: Swift.String? = nil
+                    ) {
+                        self.accountStatus = accountStatus
+                        self.bccEmails = bccEmails
+                        self.billingAddress = billingAddress
+                        self.ccEmails = ccEmails
+                        self.companyName = companyName
+                        self.creditLimit = creditLimit
+                        self.currencyPreference = currencyPreference
+                        self.customerNumber = customerNumber
+                        self.customerSinceDate = customerSinceDate
+                        self.customerType = customerType
+                        self.defaultLocationId = defaultLocationId
+                        self.defaultPaymentMethod = defaultPaymentMethod
+                        self.displayName = displayName
+                        self.documentDeliveryMethod = documentDeliveryMethod
+                        self.emailMarketingConsent = emailMarketingConsent
+                        self.fax = fax
+                        self.languagePreference = languagePreference
+                        self.legalName = legalName
+                        self.mobile = mobile
+                        self.nameOnChecks = nameOnChecks
+                        self.notes = notes
+                        self.openingBalance = openingBalance
+                        self.openingBalanceDate = openingBalanceDate
+                        self.parentCustomerId = parentCustomerId
+                        self.paymentTerms = paymentTerms
+                        self.phone = phone
+                        self.preferredCommunicationMethod = preferredCommunicationMethod
+                        self.priceLevelId = priceLevelId
+                        self.priceLevelName = priceLevelName
+                        self.primaryEmail = primaryEmail
+                        self.salesRepUserId = salesRepUserId
+                        self.shippingAddress = shippingAddress
+                        self.taxExempt = taxExempt
+                        self.taxExemptionNotes = taxExemptionNotes
+                        self.taxExemptionReason = taxExemptionReason
+                        self.taxId = taxId
+                        self.website = website
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case accountStatus = "AccountStatus"
+                        case bccEmails = "BccEmails"
+                        case billingAddress = "BillingAddress"
+                        case ccEmails = "CcEmails"
+                        case companyName = "CompanyName"
+                        case creditLimit = "CreditLimit"
+                        case currencyPreference = "CurrencyPreference"
+                        case customerNumber = "CustomerNumber"
+                        case customerSinceDate = "CustomerSinceDate"
+                        case customerType = "CustomerType"
+                        case defaultLocationId = "DefaultLocationId"
+                        case defaultPaymentMethod = "DefaultPaymentMethod"
+                        case displayName = "DisplayName"
+                        case documentDeliveryMethod = "DocumentDeliveryMethod"
+                        case emailMarketingConsent = "EmailMarketingConsent"
+                        case fax = "Fax"
+                        case languagePreference = "LanguagePreference"
+                        case legalName = "LegalName"
+                        case mobile = "Mobile"
+                        case nameOnChecks = "NameOnChecks"
+                        case notes = "Notes"
+                        case openingBalance = "OpeningBalance"
+                        case openingBalanceDate = "OpeningBalanceDate"
+                        case parentCustomerId = "ParentCustomerId"
+                        case paymentTerms = "PaymentTerms"
+                        case phone = "Phone"
+                        case preferredCommunicationMethod = "PreferredCommunicationMethod"
+                        case priceLevelId = "PriceLevelId"
+                        case priceLevelName = "PriceLevelName"
+                        case primaryEmail = "PrimaryEmail"
+                        case salesRepUserId = "SalesRepUserId"
+                        case shippingAddress = "ShippingAddress"
+                        case taxExempt = "TaxExempt"
+                        case taxExemptionNotes = "TaxExemptionNotes"
+                        case taxExemptionReason = "TaxExemptionReason"
+                        case taxId = "TaxId"
+                        case website = "Website"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/customers/{customerId}/PATCH/requestBody/content/application\/json`.
+                case json(Operations.UpdateCustomer.Input.Body.JsonPayload)
+            }
+            public var body: Operations.UpdateCustomer.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.UpdateCustomer.Input.Path) {
+            ///   - query:
+            ///   - body:
+            public init(
+                path: Operations.UpdateCustomer.Input.Path,
+                query: Operations.UpdateCustomer.Input.Query = .init(),
+                body: Operations.UpdateCustomer.Input.Body
+            ) {
                 self.path = path
+                self.query = query
+                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
@@ -36228,38 +36985,87 @@ public enum Operations {
                 }
             }
             public var query: Operations.ListChildCustomers.Input.Query
+            /// - Remark: Generated from `#/paths/customers/{customerId}/children/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListChildCustomers.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListChildCustomers.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListChildCustomers.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - query:
+            ///   - headers:
             public init(
                 path: Operations.ListChildCustomers.Input.Path,
-                query: Operations.ListChildCustomers.Input.Query = .init()
+                query: Operations.ListChildCustomers.Input.Query = .init(),
+                headers: Operations.ListChildCustomers.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/{customerId}/children/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/children/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/children/GET/responses/200/content/json/value1`.
+                        public var value1: Components.Schemas.PaginatedResultOfCustomer
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.PaginatedResultOfCustomer) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/children/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListChildCustomers.Output.Ok.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListChildCustomers.Output.Ok.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListChildCustomers.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListChildCustomers.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// OK
             ///
             /// - Remark: Generated from `#/paths//customers/{customerId}/children/get(ListChildCustomers)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.ListChildCustomers.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//customers/{customerId}/children/get(ListChildCustomers)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -36422,6 +37228,31 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// List all contacts for a customer
     ///
@@ -36458,38 +37289,89 @@ public enum Operations {
                 }
             }
             public var query: Operations.ListContacts.Input.Query
+            /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListContacts.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListContacts.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListContacts.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - query:
+            ///   - headers:
             public init(
                 path: Operations.ListContacts.Input.Path,
-                query: Operations.ListContacts.Input.Query = .init()
+                query: Operations.ListContacts.Input.Query = .init(),
+                headers: Operations.ListContacts.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/GET/responses/200/content/JsonPayload`.
+                    public struct JsonPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/GET/responses/200/content/JsonPayload/value1`.
+                        public var value1: Components.Schemas.CustomersContact
+                        /// Creates a new `JsonPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.CustomersContact) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/GET/responses/200/content/json`.
+                    public typealias JsonPayload = [Operations.ListContacts.Output.Ok.Body.JsonPayloadPayload]
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListContacts.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListContacts.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListContacts.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListContacts.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// OK
             ///
             /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/get(ListContacts)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.ListContacts.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/get(ListContacts)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -36652,6 +37534,31 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Create a new contact for a customer
     ///
@@ -36673,6 +37580,18 @@ public enum Operations {
                 }
             }
             public var path: Operations.CreateCustomerContact.Input.Path
+            /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateCustomerContact.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateCustomerContact.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateCustomerContact.Input.Headers
             /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/requestBody/json`.
@@ -36742,34 +37661,53 @@ public enum Operations {
             ///
             /// - Parameters:
             ///   - path:
+            ///   - headers:
             ///   - body:
             public init(
                 path: Operations.CreateCustomerContact.Input.Path,
+                headers: Operations.CreateCustomerContact.Input.Headers = .init(),
                 body: Operations.CreateCustomerContact.Input.Body
             ) {
                 self.path = path
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/responses/200/content/application\/json`.
+                    case json(Swift.String)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Swift.String {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateCustomerContact.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateCustomerContact.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// ID of the new contact (ULID)
             ///
             /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/post(CreateCustomerContact)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.CreateCustomerContact.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/post(CreateCustomerContact)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -36932,6 +37870,31 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Get a contact by ID
     ///
@@ -36975,38 +37938,152 @@ public enum Operations {
                 }
             }
             public var query: Operations.GetContact.Input.Query
+            /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetContact.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetContact.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetContact.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - query:
+            ///   - headers:
             public init(
                 path: Operations.GetContact.Input.Path,
-                query: Operations.GetContact.Input.Query = .init()
+                query: Operations.GetContact.Input.Query = .init(),
+                headers: Operations.GetContact.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/ContactId`.
+                        public var contactId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/CustomerId`.
+                        public var customerId: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/ContactType`.
+                        public var contactType: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/Name`.
+                        public var name: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/Title`.
+                        public var title: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/Email`.
+                        public var email: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/Phone`.
+                        public var phone: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/Mobile`.
+                        public var mobile: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/CreateDate`.
+                        public var createDate: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/CreatedBy`.
+                        public var createdBy: Swift.String?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/LastUpdatedDate`.
+                        public var lastUpdatedDate: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/json/LastUpdatedBy`.
+                        public var lastUpdatedBy: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - contactId:
+                        ///   - customerId:
+                        ///   - contactType:
+                        ///   - name:
+                        ///   - title:
+                        ///   - email:
+                        ///   - phone:
+                        ///   - mobile:
+                        ///   - createDate:
+                        ///   - createdBy:
+                        ///   - lastUpdatedDate:
+                        ///   - lastUpdatedBy:
+                        public init(
+                            contactId: Swift.String? = nil,
+                            customerId: Swift.String? = nil,
+                            contactType: Swift.String? = nil,
+                            name: Swift.String? = nil,
+                            title: Swift.String? = nil,
+                            email: Swift.String? = nil,
+                            phone: Swift.String? = nil,
+                            mobile: Swift.String? = nil,
+                            createDate: Foundation.Date? = nil,
+                            createdBy: Swift.String? = nil,
+                            lastUpdatedDate: Foundation.Date? = nil,
+                            lastUpdatedBy: Swift.String? = nil
+                        ) {
+                            self.contactId = contactId
+                            self.customerId = customerId
+                            self.contactType = contactType
+                            self.name = name
+                            self.title = title
+                            self.email = email
+                            self.phone = phone
+                            self.mobile = mobile
+                            self.createDate = createDate
+                            self.createdBy = createdBy
+                            self.lastUpdatedDate = lastUpdatedDate
+                            self.lastUpdatedBy = lastUpdatedBy
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case contactId = "ContactId"
+                            case customerId = "CustomerId"
+                            case contactType = "ContactType"
+                            case name = "Name"
+                            case title = "Title"
+                            case email = "Email"
+                            case phone = "Phone"
+                            case mobile = "Mobile"
+                            case createDate = "CreateDate"
+                            case createdBy = "CreatedBy"
+                            case lastUpdatedDate = "LastUpdatedDate"
+                            case lastUpdatedBy = "LastUpdatedBy"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetContact.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetContact.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetContact.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetContact.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// OK
             ///
             /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/get(GetContact)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.GetContact.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/get(GetContact)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -37169,6 +38246,31 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Update a contact
     ///
@@ -37197,12 +38299,88 @@ public enum Operations {
                 }
             }
             public var path: Operations.UpdateCustomerContact.Input.Path
+            /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/query/companyId`.
+                public var companyId: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String? = nil) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.UpdateCustomerContact.Input.Query
+            /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody/json/ContactType`.
+                    public var contactType: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody/json/Email`.
+                    public var email: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody/json/Mobile`.
+                    public var mobile: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody/json/Name`.
+                    public var name: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody/json/Phone`.
+                    public var phone: Swift.String?
+                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody/json/Title`.
+                    public var title: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - contactType:
+                    ///   - email:
+                    ///   - mobile:
+                    ///   - name:
+                    ///   - phone:
+                    ///   - title:
+                    public init(
+                        contactType: Swift.String? = nil,
+                        email: Swift.String? = nil,
+                        mobile: Swift.String? = nil,
+                        name: Swift.String? = nil,
+                        phone: Swift.String? = nil,
+                        title: Swift.String? = nil
+                    ) {
+                        self.contactType = contactType
+                        self.email = email
+                        self.mobile = mobile
+                        self.name = name
+                        self.phone = phone
+                        self.title = title
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case contactType = "ContactType"
+                        case email = "Email"
+                        case mobile = "Mobile"
+                        case name = "Name"
+                        case phone = "Phone"
+                        case title = "Title"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/{contactId}/PATCH/requestBody/content/application\/json`.
+                case json(Operations.UpdateCustomerContact.Input.Body.JsonPayload)
+            }
+            public var body: Operations.UpdateCustomerContact.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.UpdateCustomerContact.Input.Path) {
+            ///   - query:
+            ///   - body:
+            public init(
+                path: Operations.UpdateCustomerContact.Input.Path,
+                query: Operations.UpdateCustomerContact.Input.Query = .init(),
+                body: Operations.UpdateCustomerContact.Input.Body
+            ) {
                 self.path = path
+                self.query = query
+                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {

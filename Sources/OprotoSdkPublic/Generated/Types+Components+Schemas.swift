@@ -9556,6 +9556,317 @@ extension Components {
                 case userId = "UserId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/Customer`.
+        public struct Customer: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/Customer/AccountStatus`.
+            public var accountStatus: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/BccEmails`.
+            public var bccEmails: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/Customer/BillingAddress`.
+            public var billingAddress: Components.Schemas.Address?
+            /// - Remark: Generated from `#/components/schemas/Customer/CcEmails`.
+            public var ccEmails: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/Customer/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/CompanyName`.
+            public var companyName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/Contacts`.
+            public var contacts: [Components.Schemas.Contact]?
+            /// - Remark: Generated from `#/components/schemas/Customer/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Customer/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/CreditLimit`.
+            public var creditLimit: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/Customer/CurrencyPreference`.
+            public var currencyPreference: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/CustomerId`.
+            public var customerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/CustomerNumber`.
+            public var customerNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/CustomerSinceDate`.
+            public var customerSinceDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/CustomerType`.
+            public var customerType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/DeactivatedAt`.
+            public var deactivatedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Customer/DeactivatedBy`.
+            public var deactivatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/DefaultLocationId`.
+            public var defaultLocationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/DefaultPaymentMethod`.
+            public var defaultPaymentMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/DisplayName`.
+            public var displayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/DocumentDeliveryMethod`.
+            public var documentDeliveryMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/EmailMarketingConsent`.
+            public var emailMarketingConsent: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/Customer/Fax`.
+            public var fax: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/IsActive`.
+            public var isActive: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/Customer/LanguagePreference`.
+            public var languagePreference: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/LastActivityDate`.
+            public var lastActivityDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Customer/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Customer/LegalName`.
+            public var legalName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/Mobile`.
+            public var mobile: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/NameOnChecks`.
+            public var nameOnChecks: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/OpeningBalance`.
+            public var openingBalance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/Customer/OpeningBalanceDate`.
+            public var openingBalanceDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/ParentCustomerId`.
+            public var parentCustomerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/PaymentTerms`.
+            public var paymentTerms: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/PreferredCommunicationMethod`.
+            public var preferredCommunicationMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/PriceLevelId`.
+            public var priceLevelId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/PriceLevelName`.
+            public var priceLevelName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/PrimaryEmail`.
+            public var primaryEmail: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/ReactivatedAt`.
+            public var reactivatedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Customer/ReactivatedBy`.
+            public var reactivatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/SalesRepUserId`.
+            public var salesRepUserId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/ShippingAddress`.
+            public var shippingAddress: Components.Schemas.Address?
+            /// - Remark: Generated from `#/components/schemas/Customer/TaxExempt`.
+            public var taxExempt: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/Customer/TaxExemptionNotes`.
+            public var taxExemptionNotes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/TaxExemptionReason`.
+            public var taxExemptionReason: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/TaxId`.
+            public var taxId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Customer/Website`.
+            public var website: Swift.String?
+            /// Creates a new `Customer`.
+            ///
+            /// - Parameters:
+            ///   - accountStatus:
+            ///   - bccEmails:
+            ///   - billingAddress:
+            ///   - ccEmails:
+            ///   - companyId:
+            ///   - companyName:
+            ///   - contacts:
+            ///   - createDate:
+            ///   - createdBy:
+            ///   - creditLimit:
+            ///   - currencyPreference:
+            ///   - customerId:
+            ///   - customerNumber:
+            ///   - customerSinceDate:
+            ///   - customerType:
+            ///   - deactivatedAt:
+            ///   - deactivatedBy:
+            ///   - defaultLocationId:
+            ///   - defaultPaymentMethod:
+            ///   - displayName:
+            ///   - documentDeliveryMethod:
+            ///   - emailMarketingConsent:
+            ///   - fax:
+            ///   - isActive:
+            ///   - languagePreference:
+            ///   - lastActivityDate:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - legalName:
+            ///   - mobile:
+            ///   - nameOnChecks:
+            ///   - notes:
+            ///   - openingBalance:
+            ///   - openingBalanceDate:
+            ///   - parentCustomerId:
+            ///   - paymentTerms:
+            ///   - phone:
+            ///   - preferredCommunicationMethod:
+            ///   - priceLevelId:
+            ///   - priceLevelName:
+            ///   - primaryEmail:
+            ///   - reactivatedAt:
+            ///   - reactivatedBy:
+            ///   - salesRepUserId:
+            ///   - shippingAddress:
+            ///   - taxExempt:
+            ///   - taxExemptionNotes:
+            ///   - taxExemptionReason:
+            ///   - taxId:
+            ///   - website:
+            public init(
+                accountStatus: Swift.String? = nil,
+                bccEmails: [Swift.String]? = nil,
+                billingAddress: Components.Schemas.Address? = nil,
+                ccEmails: [Swift.String]? = nil,
+                companyId: Swift.String? = nil,
+                companyName: Swift.String? = nil,
+                contacts: [Components.Schemas.Contact]? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                creditLimit: Swift.Double? = nil,
+                currencyPreference: Swift.String? = nil,
+                customerId: Swift.String? = nil,
+                customerNumber: Swift.String? = nil,
+                customerSinceDate: Swift.String? = nil,
+                customerType: Swift.String? = nil,
+                deactivatedAt: Foundation.Date? = nil,
+                deactivatedBy: Swift.String? = nil,
+                defaultLocationId: Swift.String? = nil,
+                defaultPaymentMethod: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                documentDeliveryMethod: Swift.String? = nil,
+                emailMarketingConsent: Swift.Bool? = nil,
+                fax: Swift.String? = nil,
+                isActive: Swift.Bool? = nil,
+                languagePreference: Swift.String? = nil,
+                lastActivityDate: Foundation.Date? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                legalName: Swift.String? = nil,
+                mobile: Swift.String? = nil,
+                nameOnChecks: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                openingBalance: Swift.Double? = nil,
+                openingBalanceDate: Swift.String? = nil,
+                parentCustomerId: Swift.String? = nil,
+                paymentTerms: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                preferredCommunicationMethod: Swift.String? = nil,
+                priceLevelId: Swift.String? = nil,
+                priceLevelName: Swift.String? = nil,
+                primaryEmail: Swift.String? = nil,
+                reactivatedAt: Foundation.Date? = nil,
+                reactivatedBy: Swift.String? = nil,
+                salesRepUserId: Swift.String? = nil,
+                shippingAddress: Components.Schemas.Address? = nil,
+                taxExempt: Swift.Bool? = nil,
+                taxExemptionNotes: Swift.String? = nil,
+                taxExemptionReason: Swift.String? = nil,
+                taxId: Swift.String? = nil,
+                website: Swift.String? = nil
+            ) {
+                self.accountStatus = accountStatus
+                self.bccEmails = bccEmails
+                self.billingAddress = billingAddress
+                self.ccEmails = ccEmails
+                self.companyId = companyId
+                self.companyName = companyName
+                self.contacts = contacts
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.creditLimit = creditLimit
+                self.currencyPreference = currencyPreference
+                self.customerId = customerId
+                self.customerNumber = customerNumber
+                self.customerSinceDate = customerSinceDate
+                self.customerType = customerType
+                self.deactivatedAt = deactivatedAt
+                self.deactivatedBy = deactivatedBy
+                self.defaultLocationId = defaultLocationId
+                self.defaultPaymentMethod = defaultPaymentMethod
+                self.displayName = displayName
+                self.documentDeliveryMethod = documentDeliveryMethod
+                self.emailMarketingConsent = emailMarketingConsent
+                self.fax = fax
+                self.isActive = isActive
+                self.languagePreference = languagePreference
+                self.lastActivityDate = lastActivityDate
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.legalName = legalName
+                self.mobile = mobile
+                self.nameOnChecks = nameOnChecks
+                self.notes = notes
+                self.openingBalance = openingBalance
+                self.openingBalanceDate = openingBalanceDate
+                self.parentCustomerId = parentCustomerId
+                self.paymentTerms = paymentTerms
+                self.phone = phone
+                self.preferredCommunicationMethod = preferredCommunicationMethod
+                self.priceLevelId = priceLevelId
+                self.priceLevelName = priceLevelName
+                self.primaryEmail = primaryEmail
+                self.reactivatedAt = reactivatedAt
+                self.reactivatedBy = reactivatedBy
+                self.salesRepUserId = salesRepUserId
+                self.shippingAddress = shippingAddress
+                self.taxExempt = taxExempt
+                self.taxExemptionNotes = taxExemptionNotes
+                self.taxExemptionReason = taxExemptionReason
+                self.taxId = taxId
+                self.website = website
+            }
+            public enum CodingKeys: String, CodingKey {
+                case accountStatus = "AccountStatus"
+                case bccEmails = "BccEmails"
+                case billingAddress = "BillingAddress"
+                case ccEmails = "CcEmails"
+                case companyId = "CompanyId"
+                case companyName = "CompanyName"
+                case contacts = "Contacts"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case creditLimit = "CreditLimit"
+                case currencyPreference = "CurrencyPreference"
+                case customerId = "CustomerId"
+                case customerNumber = "CustomerNumber"
+                case customerSinceDate = "CustomerSinceDate"
+                case customerType = "CustomerType"
+                case deactivatedAt = "DeactivatedAt"
+                case deactivatedBy = "DeactivatedBy"
+                case defaultLocationId = "DefaultLocationId"
+                case defaultPaymentMethod = "DefaultPaymentMethod"
+                case displayName = "DisplayName"
+                case documentDeliveryMethod = "DocumentDeliveryMethod"
+                case emailMarketingConsent = "EmailMarketingConsent"
+                case fax = "Fax"
+                case isActive = "IsActive"
+                case languagePreference = "LanguagePreference"
+                case lastActivityDate = "LastActivityDate"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case legalName = "LegalName"
+                case mobile = "Mobile"
+                case nameOnChecks = "NameOnChecks"
+                case notes = "Notes"
+                case openingBalance = "OpeningBalance"
+                case openingBalanceDate = "OpeningBalanceDate"
+                case parentCustomerId = "ParentCustomerId"
+                case paymentTerms = "PaymentTerms"
+                case phone = "Phone"
+                case preferredCommunicationMethod = "PreferredCommunicationMethod"
+                case priceLevelId = "PriceLevelId"
+                case priceLevelName = "PriceLevelName"
+                case primaryEmail = "PrimaryEmail"
+                case reactivatedAt = "ReactivatedAt"
+                case reactivatedBy = "ReactivatedBy"
+                case salesRepUserId = "SalesRepUserId"
+                case shippingAddress = "ShippingAddress"
+                case taxExempt = "TaxExempt"
+                case taxExemptionNotes = "TaxExemptionNotes"
+                case taxExemptionReason = "TaxExemptionReason"
+                case taxId = "TaxId"
+                case website = "Website"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/DateOverrideModel`.
         public struct DateOverrideModel: Codable, Hashable, Sendable {
             /// The specific date for this override
@@ -15943,6 +16254,35 @@ extension Components {
                 case items = "Items"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResultOfCustomer`.
+        public struct PaginatedResultOfCustomer: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResultOfCustomer/HasMorePages`.
+            public var hasMorePages: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResultOfCustomer/Items`.
+            public var items: [Components.Schemas.Customer]?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResultOfCustomer/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResultOfCustomer`.
+            ///
+            /// - Parameters:
+            ///   - hasMorePages:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                hasMorePages: Swift.Bool? = nil,
+                items: [Components.Schemas.Customer]? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.hasMorePages = hasMorePages
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case hasMorePages = "HasMorePages"
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PartyReferenceApiModel`.
         public struct PartyReferenceApiModel: Codable, Hashable, Sendable {
             /// Party email address
@@ -20279,6 +20619,322 @@ extension Components {
                 case sortOrder = "SortOrder"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateContactCommand`.
+        public struct UpdateContactCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateContactCommand/ContactType`.
+            public var contactType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateContactCommand/Email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateContactCommand/Mobile`.
+            public var mobile: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateContactCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateContactCommand/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateContactCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `UpdateContactCommand`.
+            ///
+            /// - Parameters:
+            ///   - contactType:
+            ///   - email:
+            ///   - mobile:
+            ///   - name:
+            ///   - phone:
+            ///   - title:
+            public init(
+                contactType: Swift.String? = nil,
+                email: Swift.String? = nil,
+                mobile: Swift.String? = nil,
+                name: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.contactType = contactType
+                self.email = email
+                self.mobile = mobile
+                self.name = name
+                self.phone = phone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case contactType = "ContactType"
+                case email = "Email"
+                case mobile = "Mobile"
+                case name = "Name"
+                case phone = "Phone"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand`.
+        public struct UpdateCustomerCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/AccountStatus`.
+            public var accountStatus: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/BccEmails`.
+            public var bccEmails: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/BillingAddress`.
+            public struct BillingAddressPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/BillingAddress/value1`.
+                public var value1: Components.Schemas.AddressInput
+                /// Creates a new `BillingAddressPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AddressInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/BillingAddress`.
+            public var billingAddress: Components.Schemas.UpdateCustomerCommand.BillingAddressPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/CcEmails`.
+            public var ccEmails: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/CompanyName`.
+            public var companyName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/CreditLimit`.
+            public var creditLimit: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/CurrencyPreference`.
+            public var currencyPreference: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/CustomerNumber`.
+            public var customerNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/CustomerSinceDate`.
+            public var customerSinceDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/CustomerType`.
+            public var customerType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/DefaultLocationId`.
+            public var defaultLocationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/DefaultPaymentMethod`.
+            public var defaultPaymentMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/DisplayName`.
+            public var displayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/DocumentDeliveryMethod`.
+            public var documentDeliveryMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/EmailMarketingConsent`.
+            public var emailMarketingConsent: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/Fax`.
+            public var fax: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/LanguagePreference`.
+            public var languagePreference: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/LegalName`.
+            public var legalName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/Mobile`.
+            public var mobile: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/NameOnChecks`.
+            public var nameOnChecks: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/OpeningBalance`.
+            public var openingBalance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/OpeningBalanceDate`.
+            public var openingBalanceDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/ParentCustomerId`.
+            public var parentCustomerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/PaymentTerms`.
+            public var paymentTerms: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/PreferredCommunicationMethod`.
+            public var preferredCommunicationMethod: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/PriceLevelId`.
+            public var priceLevelId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/PriceLevelName`.
+            public var priceLevelName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/PrimaryEmail`.
+            public var primaryEmail: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/SalesRepUserId`.
+            public var salesRepUserId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/ShippingAddress`.
+            public struct ShippingAddressPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/ShippingAddress/value1`.
+                public var value1: Components.Schemas.AddressInput
+                /// Creates a new `ShippingAddressPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AddressInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/ShippingAddress`.
+            public var shippingAddress: Components.Schemas.UpdateCustomerCommand.ShippingAddressPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/TaxExempt`.
+            public var taxExempt: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/TaxExemptionNotes`.
+            public var taxExemptionNotes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/TaxExemptionReason`.
+            public var taxExemptionReason: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/TaxId`.
+            public var taxId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCustomerCommand/Website`.
+            public var website: Swift.String?
+            /// Creates a new `UpdateCustomerCommand`.
+            ///
+            /// - Parameters:
+            ///   - accountStatus:
+            ///   - bccEmails:
+            ///   - billingAddress:
+            ///   - ccEmails:
+            ///   - companyName:
+            ///   - creditLimit:
+            ///   - currencyPreference:
+            ///   - customerNumber:
+            ///   - customerSinceDate:
+            ///   - customerType:
+            ///   - defaultLocationId:
+            ///   - defaultPaymentMethod:
+            ///   - displayName:
+            ///   - documentDeliveryMethod:
+            ///   - emailMarketingConsent:
+            ///   - fax:
+            ///   - languagePreference:
+            ///   - legalName:
+            ///   - mobile:
+            ///   - nameOnChecks:
+            ///   - notes:
+            ///   - openingBalance:
+            ///   - openingBalanceDate:
+            ///   - parentCustomerId:
+            ///   - paymentTerms:
+            ///   - phone:
+            ///   - preferredCommunicationMethod:
+            ///   - priceLevelId:
+            ///   - priceLevelName:
+            ///   - primaryEmail:
+            ///   - salesRepUserId:
+            ///   - shippingAddress:
+            ///   - taxExempt:
+            ///   - taxExemptionNotes:
+            ///   - taxExemptionReason:
+            ///   - taxId:
+            ///   - website:
+            public init(
+                accountStatus: Swift.String? = nil,
+                bccEmails: [Swift.String]? = nil,
+                billingAddress: Components.Schemas.UpdateCustomerCommand.BillingAddressPayload? = nil,
+                ccEmails: [Swift.String]? = nil,
+                companyName: Swift.String? = nil,
+                creditLimit: Swift.Double? = nil,
+                currencyPreference: Swift.String? = nil,
+                customerNumber: Swift.String? = nil,
+                customerSinceDate: Swift.String? = nil,
+                customerType: Swift.String? = nil,
+                defaultLocationId: Swift.String? = nil,
+                defaultPaymentMethod: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                documentDeliveryMethod: Swift.String? = nil,
+                emailMarketingConsent: Swift.Bool? = nil,
+                fax: Swift.String? = nil,
+                languagePreference: Swift.String? = nil,
+                legalName: Swift.String? = nil,
+                mobile: Swift.String? = nil,
+                nameOnChecks: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                openingBalance: Swift.Double? = nil,
+                openingBalanceDate: Swift.String? = nil,
+                parentCustomerId: Swift.String? = nil,
+                paymentTerms: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                preferredCommunicationMethod: Swift.String? = nil,
+                priceLevelId: Swift.String? = nil,
+                priceLevelName: Swift.String? = nil,
+                primaryEmail: Swift.String? = nil,
+                salesRepUserId: Swift.String? = nil,
+                shippingAddress: Components.Schemas.UpdateCustomerCommand.ShippingAddressPayload? = nil,
+                taxExempt: Swift.Bool? = nil,
+                taxExemptionNotes: Swift.String? = nil,
+                taxExemptionReason: Swift.String? = nil,
+                taxId: Swift.String? = nil,
+                website: Swift.String? = nil
+            ) {
+                self.accountStatus = accountStatus
+                self.bccEmails = bccEmails
+                self.billingAddress = billingAddress
+                self.ccEmails = ccEmails
+                self.companyName = companyName
+                self.creditLimit = creditLimit
+                self.currencyPreference = currencyPreference
+                self.customerNumber = customerNumber
+                self.customerSinceDate = customerSinceDate
+                self.customerType = customerType
+                self.defaultLocationId = defaultLocationId
+                self.defaultPaymentMethod = defaultPaymentMethod
+                self.displayName = displayName
+                self.documentDeliveryMethod = documentDeliveryMethod
+                self.emailMarketingConsent = emailMarketingConsent
+                self.fax = fax
+                self.languagePreference = languagePreference
+                self.legalName = legalName
+                self.mobile = mobile
+                self.nameOnChecks = nameOnChecks
+                self.notes = notes
+                self.openingBalance = openingBalance
+                self.openingBalanceDate = openingBalanceDate
+                self.parentCustomerId = parentCustomerId
+                self.paymentTerms = paymentTerms
+                self.phone = phone
+                self.preferredCommunicationMethod = preferredCommunicationMethod
+                self.priceLevelId = priceLevelId
+                self.priceLevelName = priceLevelName
+                self.primaryEmail = primaryEmail
+                self.salesRepUserId = salesRepUserId
+                self.shippingAddress = shippingAddress
+                self.taxExempt = taxExempt
+                self.taxExemptionNotes = taxExemptionNotes
+                self.taxExemptionReason = taxExemptionReason
+                self.taxId = taxId
+                self.website = website
+            }
+            public enum CodingKeys: String, CodingKey {
+                case accountStatus = "AccountStatus"
+                case bccEmails = "BccEmails"
+                case billingAddress = "BillingAddress"
+                case ccEmails = "CcEmails"
+                case companyName = "CompanyName"
+                case creditLimit = "CreditLimit"
+                case currencyPreference = "CurrencyPreference"
+                case customerNumber = "CustomerNumber"
+                case customerSinceDate = "CustomerSinceDate"
+                case customerType = "CustomerType"
+                case defaultLocationId = "DefaultLocationId"
+                case defaultPaymentMethod = "DefaultPaymentMethod"
+                case displayName = "DisplayName"
+                case documentDeliveryMethod = "DocumentDeliveryMethod"
+                case emailMarketingConsent = "EmailMarketingConsent"
+                case fax = "Fax"
+                case languagePreference = "LanguagePreference"
+                case legalName = "LegalName"
+                case mobile = "Mobile"
+                case nameOnChecks = "NameOnChecks"
+                case notes = "Notes"
+                case openingBalance = "OpeningBalance"
+                case openingBalanceDate = "OpeningBalanceDate"
+                case parentCustomerId = "ParentCustomerId"
+                case paymentTerms = "PaymentTerms"
+                case phone = "Phone"
+                case preferredCommunicationMethod = "PreferredCommunicationMethod"
+                case priceLevelId = "PriceLevelId"
+                case priceLevelName = "PriceLevelName"
+                case primaryEmail = "PrimaryEmail"
+                case salesRepUserId = "SalesRepUserId"
+                case shippingAddress = "ShippingAddress"
+                case taxExempt = "TaxExempt"
+                case taxExemptionNotes = "TaxExemptionNotes"
+                case taxExemptionReason = "TaxExemptionReason"
+                case taxId = "TaxId"
+                case website = "Website"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateDeviceApiRequest`.
         public struct UpdateDeviceApiRequest: Codable, Hashable, Sendable {
             /// Optional description of the device
@@ -21584,200 +22240,62 @@ extension Components {
         /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest`.
         public struct UpdateVendorApiRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/AccountNumber`.
-            public var accountNumber: Components.Schemas.Optional?
+            public var accountNumber: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Addresses`.
-            public struct AddressesPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Addresses/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `AddressesPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Addresses`.
-            public var addresses: Components.Schemas.UpdateVendorApiRequest.AddressesPayload?
+            public var addresses: [Components.Schemas.VendorAddressDto]?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CheckName`.
-            public var checkName: Components.Schemas.Optional?
+            public var checkName: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CompanyName`.
-            public struct CompanyNamePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CompanyName/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `CompanyNamePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CompanyName`.
-            public var companyName: Components.Schemas.UpdateVendorApiRequest.CompanyNamePayload?
+            public var companyName: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Contacts`.
-            public struct ContactsPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Contacts/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `ContactsPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Contacts`.
-            public var contacts: Components.Schemas.UpdateVendorApiRequest.ContactsPayload?
+            public var contacts: [Components.Schemas.VendorContactDto]?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CreditLimit`.
-            public struct CreditLimitPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CreditLimit/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `CreditLimitPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CreditLimit`.
-            public var creditLimit: Components.Schemas.UpdateVendorApiRequest.CreditLimitPayload?
+            public var creditLimit: Swift.Double?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/CurrencyCode`.
-            public var currencyCode: Components.Schemas.Optional?
+            public var currencyCode: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/DefaultExpenseAccount`.
-            public var defaultExpenseAccount: Components.Schemas.Optional?
+            public var defaultExpenseAccount: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/DisplayName`.
-            public var displayName: Components.Schemas.Optional?
+            public var displayName: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/Notes`.
-            public var notes: Components.Schemas.Optional?
+            public var notes: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/PaymentMethod`.
-            public struct PaymentMethodPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/PaymentMethod/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `PaymentMethodPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
+            @frozen public enum PaymentMethodPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case check = "Check"
+                case ach = "ACH"
+                case wire = "Wire"
+                case creditCard = "CreditCard"
             }
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/PaymentMethod`.
             public var paymentMethod: Components.Schemas.UpdateVendorApiRequest.PaymentMethodPayload?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/PaymentTerms`.
-            public var paymentTerms: Components.Schemas.Optional?
+            public var paymentTerms: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxFormOnFile`.
-            public var taxFormOnFile: Components.Schemas.Optional?
+            public var taxFormOnFile: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxFormReceivedDate`.
-            public struct TaxFormReceivedDatePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxFormReceivedDate/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `TaxFormReceivedDatePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxFormReceivedDate`.
-            public var taxFormReceivedDate: Components.Schemas.UpdateVendorApiRequest.TaxFormReceivedDatePayload?
+            public var taxFormReceivedDate: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxId`.
-            public var taxId: Components.Schemas.Optional?
+            public var taxId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxIdType`.
-            public struct TaxIdTypePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxIdType/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `TaxIdTypePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
+            @frozen public enum TaxIdTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case ein = "EIN"
+                case ssn = "SSN"
+                case bn = "BN"
+                case abn = "ABN"
+                case vat = "VAT"
+                case utr = "UTR"
+                case other = "Other"
             }
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxIdType`.
             public var taxIdType: Components.Schemas.UpdateVendorApiRequest.TaxIdTypePayload?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxReportingEnabled`.
-            public struct TaxReportingEnabledPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxReportingEnabled/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `TaxReportingEnabledPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/TaxReportingEnabled`.
-            public var taxReportingEnabled: Components.Schemas.UpdateVendorApiRequest.TaxReportingEnabledPayload?
+            public var taxReportingEnabled: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/VendorType`.
-            public struct VendorTypePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/VendorType/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `VendorTypePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
+            @frozen public enum VendorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case supplier = "Supplier"
+                case contractor = "Contractor"
+                case serviceProvider = "ServiceProvider"
+                case other = "Other"
             }
             /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest/VendorType`.
             public var vendorType: Components.Schemas.UpdateVendorApiRequest.VendorTypePayload?
@@ -21803,23 +22321,23 @@ extension Components {
             ///   - taxReportingEnabled:
             ///   - vendorType:
             public init(
-                accountNumber: Components.Schemas.Optional? = nil,
-                addresses: Components.Schemas.UpdateVendorApiRequest.AddressesPayload? = nil,
-                checkName: Components.Schemas.Optional? = nil,
-                companyName: Components.Schemas.UpdateVendorApiRequest.CompanyNamePayload? = nil,
-                contacts: Components.Schemas.UpdateVendorApiRequest.ContactsPayload? = nil,
-                creditLimit: Components.Schemas.UpdateVendorApiRequest.CreditLimitPayload? = nil,
-                currencyCode: Components.Schemas.Optional? = nil,
-                defaultExpenseAccount: Components.Schemas.Optional? = nil,
-                displayName: Components.Schemas.Optional? = nil,
-                notes: Components.Schemas.Optional? = nil,
+                accountNumber: Swift.String? = nil,
+                addresses: [Components.Schemas.VendorAddressDto]? = nil,
+                checkName: Swift.String? = nil,
+                companyName: Swift.String? = nil,
+                contacts: [Components.Schemas.VendorContactDto]? = nil,
+                creditLimit: Swift.Double? = nil,
+                currencyCode: Swift.String? = nil,
+                defaultExpenseAccount: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                notes: Swift.String? = nil,
                 paymentMethod: Components.Schemas.UpdateVendorApiRequest.PaymentMethodPayload? = nil,
-                paymentTerms: Components.Schemas.Optional? = nil,
-                taxFormOnFile: Components.Schemas.Optional? = nil,
-                taxFormReceivedDate: Components.Schemas.UpdateVendorApiRequest.TaxFormReceivedDatePayload? = nil,
-                taxId: Components.Schemas.Optional? = nil,
+                paymentTerms: Swift.String? = nil,
+                taxFormOnFile: Swift.Bool? = nil,
+                taxFormReceivedDate: Foundation.Date? = nil,
+                taxId: Swift.String? = nil,
                 taxIdType: Components.Schemas.UpdateVendorApiRequest.TaxIdTypePayload? = nil,
-                taxReportingEnabled: Components.Schemas.UpdateVendorApiRequest.TaxReportingEnabledPayload? = nil,
+                taxReportingEnabled: Swift.Bool? = nil,
                 vendorType: Components.Schemas.UpdateVendorApiRequest.VendorTypePayload? = nil
             ) {
                 self.accountNumber = accountNumber
@@ -22748,10 +23266,12 @@ extension Components {
                 case workflowId = "WorkflowId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/customers_Address`.
+        public typealias CustomersAddress = Components.Schemas.Address
+        /// - Remark: Generated from `#/components/schemas/customers_Contact`.
+        public typealias CustomersContact = Components.Schemas.Contact
         /// - Remark: Generated from `#/components/schemas/vehicles_PaginatedResponse`.
         public typealias VehiclesPaginatedResponse = Components.Schemas.PaginatedResponse
-        /// - Remark: Generated from `#/components/schemas/vendors_Optional`.
-        public typealias VendorsOptional = Components.Schemas.Optional
         /// - Remark: Generated from `#/components/schemas/workflows_Object`.
         public typealias WorkflowsObject = Components.Schemas.Object
     }

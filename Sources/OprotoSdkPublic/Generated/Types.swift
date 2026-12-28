@@ -3560,15 +3560,27 @@ extension APIProtocol {
     ///
     /// - Remark: HTTP `GET /customers`.
     /// - Remark: Generated from `#/paths//customers/get(ListCustomers)`.
-    public func listCustomers(query: Operations.ListCustomers.Input.Query = .init()) async throws -> Operations.ListCustomers.Output {
-        try await listCustomers(Operations.ListCustomers.Input(query: query))
+    public func listCustomers(
+        query: Operations.ListCustomers.Input.Query = .init(),
+        headers: Operations.ListCustomers.Input.Headers = .init()
+    ) async throws -> Operations.ListCustomers.Output {
+        try await listCustomers(Operations.ListCustomers.Input(
+            query: query,
+            headers: headers
+        ))
     }
     /// Create a new customer
     ///
     /// - Remark: HTTP `POST /customers`.
     /// - Remark: Generated from `#/paths//customers/post(CreateCustomer)`.
-    public func createCustomer(body: Operations.CreateCustomer.Input.Body) async throws -> Operations.CreateCustomer.Output {
-        try await createCustomer(Operations.CreateCustomer.Input(body: body))
+    public func createCustomer(
+        headers: Operations.CreateCustomer.Input.Headers = .init(),
+        body: Operations.CreateCustomer.Input.Body
+    ) async throws -> Operations.CreateCustomer.Output {
+        try await createCustomer(Operations.CreateCustomer.Input(
+            headers: headers,
+            body: body
+        ))
     }
     /// Get a customer by ID
     ///
@@ -3576,19 +3588,29 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//customers/{customerId}/get(GetCustomer)`.
     public func getCustomer(
         path: Operations.GetCustomer.Input.Path,
-        query: Operations.GetCustomer.Input.Query = .init()
+        query: Operations.GetCustomer.Input.Query = .init(),
+        headers: Operations.GetCustomer.Input.Headers = .init()
     ) async throws -> Operations.GetCustomer.Output {
         try await getCustomer(Operations.GetCustomer.Input(
             path: path,
-            query: query
+            query: query,
+            headers: headers
         ))
     }
     /// Update a customer
     ///
     /// - Remark: HTTP `PATCH /customers/{customerId}`.
     /// - Remark: Generated from `#/paths//customers/{customerId}/patch(UpdateCustomer)`.
-    public func updateCustomer(path: Operations.UpdateCustomer.Input.Path) async throws -> Operations.UpdateCustomer.Output {
-        try await updateCustomer(Operations.UpdateCustomer.Input(path: path))
+    public func updateCustomer(
+        path: Operations.UpdateCustomer.Input.Path,
+        query: Operations.UpdateCustomer.Input.Query = .init(),
+        body: Operations.UpdateCustomer.Input.Body
+    ) async throws -> Operations.UpdateCustomer.Output {
+        try await updateCustomer(Operations.UpdateCustomer.Input(
+            path: path,
+            query: query,
+            body: body
+        ))
     }
     /// List child customers of a parent customer
     ///
@@ -3596,11 +3618,13 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//customers/{customerId}/children/get(ListChildCustomers)`.
     public func listChildCustomers(
         path: Operations.ListChildCustomers.Input.Path,
-        query: Operations.ListChildCustomers.Input.Query = .init()
+        query: Operations.ListChildCustomers.Input.Query = .init(),
+        headers: Operations.ListChildCustomers.Input.Headers = .init()
     ) async throws -> Operations.ListChildCustomers.Output {
         try await listChildCustomers(Operations.ListChildCustomers.Input(
             path: path,
-            query: query
+            query: query,
+            headers: headers
         ))
     }
     /// List all contacts for a customer
@@ -3609,11 +3633,13 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/get(ListContacts)`.
     public func listContacts(
         path: Operations.ListContacts.Input.Path,
-        query: Operations.ListContacts.Input.Query = .init()
+        query: Operations.ListContacts.Input.Query = .init(),
+        headers: Operations.ListContacts.Input.Headers = .init()
     ) async throws -> Operations.ListContacts.Output {
         try await listContacts(Operations.ListContacts.Input(
             path: path,
-            query: query
+            query: query,
+            headers: headers
         ))
     }
     /// Create a new contact for a customer
@@ -3622,10 +3648,12 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/post(CreateCustomerContact)`.
     public func createCustomerContact(
         path: Operations.CreateCustomerContact.Input.Path,
+        headers: Operations.CreateCustomerContact.Input.Headers = .init(),
         body: Operations.CreateCustomerContact.Input.Body
     ) async throws -> Operations.CreateCustomerContact.Output {
         try await createCustomerContact(Operations.CreateCustomerContact.Input(
             path: path,
+            headers: headers,
             body: body
         ))
     }
@@ -3635,19 +3663,29 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/get(GetContact)`.
     public func getContact(
         path: Operations.GetContact.Input.Path,
-        query: Operations.GetContact.Input.Query = .init()
+        query: Operations.GetContact.Input.Query = .init(),
+        headers: Operations.GetContact.Input.Headers = .init()
     ) async throws -> Operations.GetContact.Output {
         try await getContact(Operations.GetContact.Input(
             path: path,
-            query: query
+            query: query,
+            headers: headers
         ))
     }
     /// Update a contact
     ///
     /// - Remark: HTTP `PATCH /customers/{customerId}/contacts/{contactId}`.
     /// - Remark: Generated from `#/paths//customers/{customerId}/contacts/{contactId}/patch(UpdateCustomerContact)`.
-    public func updateCustomerContact(path: Operations.UpdateCustomerContact.Input.Path) async throws -> Operations.UpdateCustomerContact.Output {
-        try await updateCustomerContact(Operations.UpdateCustomerContact.Input(path: path))
+    public func updateCustomerContact(
+        path: Operations.UpdateCustomerContact.Input.Path,
+        query: Operations.UpdateCustomerContact.Input.Query = .init(),
+        body: Operations.UpdateCustomerContact.Input.Body
+    ) async throws -> Operations.UpdateCustomerContact.Output {
+        try await updateCustomerContact(Operations.UpdateCustomerContact.Input(
+            path: path,
+            query: query,
+            body: body
+        ))
     }
     /// Delete a contact
     ///
