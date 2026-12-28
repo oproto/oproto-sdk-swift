@@ -17335,6 +17335,244 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/WebsiteUrl`.
                         public var websiteUrl: Swift.String?
+                        /// Business-type template the company started from; null for companies created before templates
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/TemplateId`.
+                        public var templateId: Swift.String?
+                        /// Whether each feature is on. Clients hide a switched-off feature; the APIs keep accepting its data. Null when no states are stored: every feature is on.
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features`.
+                        public struct FeaturesPayload: Codable, Hashable, Sendable {
+                            /// Estimates is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/Estimates`.
+                            public var estimates: Swift.Bool?
+                            /// Sales orders is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/SalesOrders`.
+                            public var salesOrders: Swift.Bool?
+                            /// Progress invoicing is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/ProgressInvoicing`.
+                            public var progressInvoicing: Swift.Bool?
+                            /// Deposits is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/Deposits`.
+                            public var deposits: Swift.Bool?
+                            /// Late fees is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/LateFees`.
+                            public var lateFees: Swift.Bool?
+                            /// Tips is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/Tips`.
+                            public var tips: Swift.Bool?
+                            /// Recurring invoices is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/RecurringInvoices`.
+                            public var recurringInvoices: Swift.Bool?
+                            /// Purchase orders is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/PurchaseOrders`.
+                            public var purchaseOrders: Swift.Bool?
+                            /// Vendor credits is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/VendorCredits`.
+                            public var vendorCredits: Swift.Bool?
+                            /// Checks is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/Checks`.
+                            public var checks: Swift.Bool?
+                            /// Inventory tracking is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/InventoryTracking`.
+                            public var inventoryTracking: Swift.Bool?
+                            /// Item builds (needs inventoryTracking) is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/ItemBuilds`.
+                            public var itemBuilds: Swift.Bool?
+                            /// Time tracking is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/TimeTracking`.
+                            public var timeTracking: Swift.Bool?
+                            /// Scheduling and appointments is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/Scheduling`.
+                            public var scheduling: Swift.Bool?
+                            /// Employees and payroll is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/EmployeesAndPayroll`.
+                            public var employeesAndPayroll: Swift.Bool?
+                            /// Projects is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/Projects`.
+                            public var projects: Swift.Bool?
+                            /// Mileage and vehicles is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/MileageAndVehicles`.
+                            public var mileageAndVehicles: Swift.Bool?
+                            /// Banking and reconciliation is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/Banking`.
+                            public var banking: Swift.Bool?
+                            /// Multi-currency is on
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features/MultiCurrency`.
+                            public var multiCurrency: Swift.Bool?
+                            /// Creates a new `FeaturesPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - estimates: Estimates is on
+                            ///   - salesOrders: Sales orders is on
+                            ///   - progressInvoicing: Progress invoicing is on
+                            ///   - deposits: Deposits is on
+                            ///   - lateFees: Late fees is on
+                            ///   - tips: Tips is on
+                            ///   - recurringInvoices: Recurring invoices is on
+                            ///   - purchaseOrders: Purchase orders is on
+                            ///   - vendorCredits: Vendor credits is on
+                            ///   - checks: Checks is on
+                            ///   - inventoryTracking: Inventory tracking is on
+                            ///   - itemBuilds: Item builds (needs inventoryTracking) is on
+                            ///   - timeTracking: Time tracking is on
+                            ///   - scheduling: Scheduling and appointments is on
+                            ///   - employeesAndPayroll: Employees and payroll is on
+                            ///   - projects: Projects is on
+                            ///   - mileageAndVehicles: Mileage and vehicles is on
+                            ///   - banking: Banking and reconciliation is on
+                            ///   - multiCurrency: Multi-currency is on
+                            public init(
+                                estimates: Swift.Bool? = nil,
+                                salesOrders: Swift.Bool? = nil,
+                                progressInvoicing: Swift.Bool? = nil,
+                                deposits: Swift.Bool? = nil,
+                                lateFees: Swift.Bool? = nil,
+                                tips: Swift.Bool? = nil,
+                                recurringInvoices: Swift.Bool? = nil,
+                                purchaseOrders: Swift.Bool? = nil,
+                                vendorCredits: Swift.Bool? = nil,
+                                checks: Swift.Bool? = nil,
+                                inventoryTracking: Swift.Bool? = nil,
+                                itemBuilds: Swift.Bool? = nil,
+                                timeTracking: Swift.Bool? = nil,
+                                scheduling: Swift.Bool? = nil,
+                                employeesAndPayroll: Swift.Bool? = nil,
+                                projects: Swift.Bool? = nil,
+                                mileageAndVehicles: Swift.Bool? = nil,
+                                banking: Swift.Bool? = nil,
+                                multiCurrency: Swift.Bool? = nil
+                            ) {
+                                self.estimates = estimates
+                                self.salesOrders = salesOrders
+                                self.progressInvoicing = progressInvoicing
+                                self.deposits = deposits
+                                self.lateFees = lateFees
+                                self.tips = tips
+                                self.recurringInvoices = recurringInvoices
+                                self.purchaseOrders = purchaseOrders
+                                self.vendorCredits = vendorCredits
+                                self.checks = checks
+                                self.inventoryTracking = inventoryTracking
+                                self.itemBuilds = itemBuilds
+                                self.timeTracking = timeTracking
+                                self.scheduling = scheduling
+                                self.employeesAndPayroll = employeesAndPayroll
+                                self.projects = projects
+                                self.mileageAndVehicles = mileageAndVehicles
+                                self.banking = banking
+                                self.multiCurrency = multiCurrency
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case estimates = "Estimates"
+                                case salesOrders = "SalesOrders"
+                                case progressInvoicing = "ProgressInvoicing"
+                                case deposits = "Deposits"
+                                case lateFees = "LateFees"
+                                case tips = "Tips"
+                                case recurringInvoices = "RecurringInvoices"
+                                case purchaseOrders = "PurchaseOrders"
+                                case vendorCredits = "VendorCredits"
+                                case checks = "Checks"
+                                case inventoryTracking = "InventoryTracking"
+                                case itemBuilds = "ItemBuilds"
+                                case timeTracking = "TimeTracking"
+                                case scheduling = "Scheduling"
+                                case employeesAndPayroll = "EmployeesAndPayroll"
+                                case projects = "Projects"
+                                case mileageAndVehicles = "MileageAndVehicles"
+                                case banking = "Banking"
+                                case multiCurrency = "MultiCurrency"
+                            }
+                        }
+                        /// Whether each feature is on. Clients hide a switched-off feature; the APIs keep accepting its data. Null when no states are stored: every feature is on.
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Features`.
+                        public var features: Operations.GetCompany.Output.Ok.Body.JsonPayload.FeaturesPayload?
+                        /// The words clients show (customer, vendor, employee, item, appointment, invoice); null means the defaults
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Labels`.
+                        public struct LabelsPayload: Codable, Hashable, Sendable {
+                            /// The word for customers
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Labels/Customer`.
+                            public var customer: Swift.String?
+                            /// The word for vendors
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Labels/Vendor`.
+                            public var vendor: Swift.String?
+                            /// The word for employees
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Labels/Employee`.
+                            public var employee: Swift.String?
+                            /// The word for items
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Labels/Item`.
+                            public var item: Swift.String?
+                            /// The word for appointments
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Labels/Appointment`.
+                            public var appointment: Swift.String?
+                            /// The word for invoices
+                            ///
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Labels/Invoice`.
+                            public var invoice: Swift.String?
+                            /// Creates a new `LabelsPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - customer: The word for customers
+                            ///   - vendor: The word for vendors
+                            ///   - employee: The word for employees
+                            ///   - item: The word for items
+                            ///   - appointment: The word for appointments
+                            ///   - invoice: The word for invoices
+                            public init(
+                                customer: Swift.String? = nil,
+                                vendor: Swift.String? = nil,
+                                employee: Swift.String? = nil,
+                                item: Swift.String? = nil,
+                                appointment: Swift.String? = nil,
+                                invoice: Swift.String? = nil
+                            ) {
+                                self.customer = customer
+                                self.vendor = vendor
+                                self.employee = employee
+                                self.item = item
+                                self.appointment = appointment
+                                self.invoice = invoice
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case customer = "Customer"
+                                case vendor = "Vendor"
+                                case employee = "Employee"
+                                case item = "Item"
+                                case appointment = "Appointment"
+                                case invoice = "Invoice"
+                            }
+                        }
+                        /// The words clients show (customer, vendor, employee, item, appointment, invoice); null means the defaults
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/Labels`.
+                        public var labels: Operations.GetCompany.Output.Ok.Body.JsonPayload.LabelsPayload?
                         /// Date the company record was created
                         ///
                         /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/CreateDate`.
@@ -17365,6 +17603,9 @@ public enum Operations {
                         ///   - mailingAddress:
                         ///   - physicalAddress:
                         ///   - websiteUrl: Company website URL
+                        ///   - templateId: Business-type template the company started from; null for companies created before templates
+                        ///   - features: Whether each feature is on. Clients hide a switched-off feature; the APIs keep accepting its data. Null when no states are stored: every feature is on.
+                        ///   - labels: The words clients show (customer, vendor, employee, item, appointment, invoice); null means the defaults
                         ///   - createDate: Date the company record was created
                         ///   - lastUpdatedDate: Date the company record was last updated
                         public init(
@@ -17387,6 +17628,9 @@ public enum Operations {
                             mailingAddress: Components.Schemas.Address? = nil,
                             physicalAddress: Components.Schemas.Address? = nil,
                             websiteUrl: Swift.String? = nil,
+                            templateId: Swift.String? = nil,
+                            features: Operations.GetCompany.Output.Ok.Body.JsonPayload.FeaturesPayload? = nil,
+                            labels: Operations.GetCompany.Output.Ok.Body.JsonPayload.LabelsPayload? = nil,
                             createDate: Foundation.Date? = nil,
                             lastUpdatedDate: Foundation.Date? = nil
                         ) {
@@ -17409,6 +17653,9 @@ public enum Operations {
                             self.mailingAddress = mailingAddress
                             self.physicalAddress = physicalAddress
                             self.websiteUrl = websiteUrl
+                            self.templateId = templateId
+                            self.features = features
+                            self.labels = labels
                             self.createDate = createDate
                             self.lastUpdatedDate = lastUpdatedDate
                         }
@@ -17432,6 +17679,9 @@ public enum Operations {
                             case mailingAddress = "MailingAddress"
                             case physicalAddress = "PhysicalAddress"
                             case websiteUrl = "WebsiteUrl"
+                            case templateId = "TemplateId"
+                            case features = "Features"
+                            case labels = "Labels"
                             case createDate = "CreateDate"
                             case lastUpdatedDate = "LastUpdatedDate"
                         }
@@ -23878,6 +24128,2558 @@ public enum Operations {
             }
         }
     }
+    /// Get company features
+    ///
+    /// Reads which features are on for the company, with the template defaults and the ETag to send in If-Match when writing.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)`.
+    public enum GetCompanyFeatures {
+        public static let id: Swift.String = "GetCompanyFeatures"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/path/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var path: Operations.GetCompanyFeatures.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCompanyFeatures.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCompanyFeatures.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetCompanyFeatures.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.GetCompanyFeatures.Input.Path,
+                headers: Operations.GetCompanyFeatures.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// Settings namespace
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/Namespace`.
+                        public var namespace: Swift.String?
+                        /// Company identifier (ULID)
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/CompanyId`.
+                        public var companyId: Swift.String?
+                        /// Schema version of the values
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/SchemaVersion`.
+                        public var schemaVersion: Swift.Int?
+                        /// Business-type template the company started from; null for companies created before templates
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/TemplateId`.
+                        public var templateId: Swift.String?
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/Values`.
+                        public var values: Components.Schemas.CompanyFeatureValues?
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/Defaults`.
+                        public var defaults: Components.Schemas.CompanyFeatureValues?
+                        /// ETag to send in If-Match when writing
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/ETag`.
+                        public var eTag: Swift.String?
+                        /// When the company record last changed
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/UpdatedAt`.
+                        public var updatedAt: Foundation.Date?
+                        /// Who last changed the company record (ActorRef)
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/json/UpdatedBy`.
+                        public var updatedBy: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - namespace: Settings namespace
+                        ///   - companyId: Company identifier (ULID)
+                        ///   - schemaVersion: Schema version of the values
+                        ///   - templateId: Business-type template the company started from; null for companies created before templates
+                        ///   - values:
+                        ///   - defaults:
+                        ///   - eTag: ETag to send in If-Match when writing
+                        ///   - updatedAt: When the company record last changed
+                        ///   - updatedBy: Who last changed the company record (ActorRef)
+                        public init(
+                            namespace: Swift.String? = nil,
+                            companyId: Swift.String? = nil,
+                            schemaVersion: Swift.Int? = nil,
+                            templateId: Swift.String? = nil,
+                            values: Components.Schemas.CompanyFeatureValues? = nil,
+                            defaults: Components.Schemas.CompanyFeatureValues? = nil,
+                            eTag: Swift.String? = nil,
+                            updatedAt: Foundation.Date? = nil,
+                            updatedBy: Swift.String? = nil
+                        ) {
+                            self.namespace = namespace
+                            self.companyId = companyId
+                            self.schemaVersion = schemaVersion
+                            self.templateId = templateId
+                            self.values = values
+                            self.defaults = defaults
+                            self.eTag = eTag
+                            self.updatedAt = updatedAt
+                            self.updatedBy = updatedBy
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case namespace = "Namespace"
+                            case companyId = "CompanyId"
+                            case schemaVersion = "SchemaVersion"
+                            case templateId = "TemplateId"
+                            case values = "Values"
+                            case defaults = "Defaults"
+                            case eTag = "ETag"
+                            case updatedAt = "UpdatedAt"
+                            case updatedBy = "UpdatedBy"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetCompanyFeatures.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetCompanyFeatures.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCompanyFeatures.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCompanyFeatures.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Company features
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetCompanyFeatures.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetCompanyFeatures.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetCompanyFeatures.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetCompanyFeatures.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetCompanyFeatures.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetCompanyFeatures.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetCompanyFeatures.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetCompanyFeatures.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCompanyFeatures.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCompanyFeatures.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Company not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetCompanyFeatures.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetCompanyFeatures.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetCompanyFeatures.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetCompanyFeatures.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Update company features
+    ///
+    /// Changes the listed features and keeps the others. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)`.
+    public enum PatchCompanyFeatures {
+        public static let id: Swift.String = "PatchCompanyFeatures"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/path/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var path: Operations.PatchCompanyFeatures.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/header`.
+            public struct Headers: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/header/If-Match`.
+                public var ifMatch: Swift.String?
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PatchCompanyFeatures.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - ifMatch:
+                ///   - accept:
+                public init(
+                    ifMatch: Swift.String? = nil,
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PatchCompanyFeatures.AcceptableContentType>] = .defaultValues()
+                ) {
+                    self.ifMatch = ifMatch
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.PatchCompanyFeatures.Input.Headers
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/requestBody/json/value1`.
+                    public var value1: Components.Schemas.UpdateCompanyFeaturesApiRequest
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.UpdateCompanyFeaturesApiRequest) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/requestBody/content/application\/json`.
+                case json(Operations.PatchCompanyFeatures.Input.Body.JsonPayload)
+            }
+            public var body: Operations.PatchCompanyFeatures.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.PatchCompanyFeatures.Input.Path,
+                headers: Operations.PatchCompanyFeatures.Input.Headers = .init(),
+                body: Operations.PatchCompanyFeatures.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/responses/200/content/application\/json`.
+                    case json(Components.Schemas.CompanyFeaturesSettings)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.CompanyFeaturesSettings {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompanyFeatures.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompanyFeatures.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Company features after the change
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.PatchCompanyFeatures.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.PatchCompanyFeatures.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompanyFeatures.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompanyFeatures.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error, missing If-Match, or the ETag no longer matches
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.PatchCompanyFeatures.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.PatchCompanyFeatures.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.PatchCompanyFeatures.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.PatchCompanyFeatures.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.PatchCompanyFeatures.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.PatchCompanyFeatures.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompanyFeatures.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompanyFeatures.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Company not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.PatchCompanyFeatures.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.PatchCompanyFeatures.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.PatchCompanyFeatures.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.PatchCompanyFeatures.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Replace company features
+    ///
+    /// Sets the features of the company; features not listed return to the template defaults. Needs the ETag of the last read in If-Match. A feature that needs another cannot be on while that one is off.
+    ///
+    /// - Remark: HTTP `PUT /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)`.
+    public enum PutCompanyFeatures {
+        public static let id: Swift.String = "PutCompanyFeatures"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/path/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var path: Operations.PutCompanyFeatures.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/header`.
+            public struct Headers: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/header/If-Match`.
+                public var ifMatch: Swift.String?
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PutCompanyFeatures.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - ifMatch:
+                ///   - accept:
+                public init(
+                    ifMatch: Swift.String? = nil,
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PutCompanyFeatures.AcceptableContentType>] = .defaultValues()
+                ) {
+                    self.ifMatch = ifMatch
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.PutCompanyFeatures.Input.Headers
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Whether each feature is on, by feature id. PUT: features not listed return to the template defaults. PATCH: features not listed keep their value.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values`.
+                    public struct ValuesPayload: Codable, Hashable, Sendable {
+                        /// Set Estimates on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/Estimates`.
+                        public var estimates: Swift.Bool?
+                        /// Set Sales orders on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/SalesOrders`.
+                        public var salesOrders: Swift.Bool?
+                        /// Set Progress invoicing on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/ProgressInvoicing`.
+                        public var progressInvoicing: Swift.Bool?
+                        /// Set Deposits on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/Deposits`.
+                        public var deposits: Swift.Bool?
+                        /// Set Late fees on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/LateFees`.
+                        public var lateFees: Swift.Bool?
+                        /// Set Tips on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/Tips`.
+                        public var tips: Swift.Bool?
+                        /// Set Recurring invoices on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/RecurringInvoices`.
+                        public var recurringInvoices: Swift.Bool?
+                        /// Set Purchase orders on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/PurchaseOrders`.
+                        public var purchaseOrders: Swift.Bool?
+                        /// Set Vendor credits on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/VendorCredits`.
+                        public var vendorCredits: Swift.Bool?
+                        /// Set Checks on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/Checks`.
+                        public var checks: Swift.Bool?
+                        /// Set Inventory tracking on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/InventoryTracking`.
+                        public var inventoryTracking: Swift.Bool?
+                        /// Set Item builds (needs inventoryTracking) on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/ItemBuilds`.
+                        public var itemBuilds: Swift.Bool?
+                        /// Set Time tracking on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/TimeTracking`.
+                        public var timeTracking: Swift.Bool?
+                        /// Set Scheduling and appointments on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/Scheduling`.
+                        public var scheduling: Swift.Bool?
+                        /// Set Employees and payroll on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/EmployeesAndPayroll`.
+                        public var employeesAndPayroll: Swift.Bool?
+                        /// Set Projects on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/Projects`.
+                        public var projects: Swift.Bool?
+                        /// Set Mileage and vehicles on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/MileageAndVehicles`.
+                        public var mileageAndVehicles: Swift.Bool?
+                        /// Set Banking and reconciliation on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/Banking`.
+                        public var banking: Swift.Bool?
+                        /// Set Multi-currency on or off; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values/MultiCurrency`.
+                        public var multiCurrency: Swift.Bool?
+                        /// Creates a new `ValuesPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - estimates: Set Estimates on or off; omit to keep
+                        ///   - salesOrders: Set Sales orders on or off; omit to keep
+                        ///   - progressInvoicing: Set Progress invoicing on or off; omit to keep
+                        ///   - deposits: Set Deposits on or off; omit to keep
+                        ///   - lateFees: Set Late fees on or off; omit to keep
+                        ///   - tips: Set Tips on or off; omit to keep
+                        ///   - recurringInvoices: Set Recurring invoices on or off; omit to keep
+                        ///   - purchaseOrders: Set Purchase orders on or off; omit to keep
+                        ///   - vendorCredits: Set Vendor credits on or off; omit to keep
+                        ///   - checks: Set Checks on or off; omit to keep
+                        ///   - inventoryTracking: Set Inventory tracking on or off; omit to keep
+                        ///   - itemBuilds: Set Item builds (needs inventoryTracking) on or off; omit to keep
+                        ///   - timeTracking: Set Time tracking on or off; omit to keep
+                        ///   - scheduling: Set Scheduling and appointments on or off; omit to keep
+                        ///   - employeesAndPayroll: Set Employees and payroll on or off; omit to keep
+                        ///   - projects: Set Projects on or off; omit to keep
+                        ///   - mileageAndVehicles: Set Mileage and vehicles on or off; omit to keep
+                        ///   - banking: Set Banking and reconciliation on or off; omit to keep
+                        ///   - multiCurrency: Set Multi-currency on or off; omit to keep
+                        public init(
+                            estimates: Swift.Bool? = nil,
+                            salesOrders: Swift.Bool? = nil,
+                            progressInvoicing: Swift.Bool? = nil,
+                            deposits: Swift.Bool? = nil,
+                            lateFees: Swift.Bool? = nil,
+                            tips: Swift.Bool? = nil,
+                            recurringInvoices: Swift.Bool? = nil,
+                            purchaseOrders: Swift.Bool? = nil,
+                            vendorCredits: Swift.Bool? = nil,
+                            checks: Swift.Bool? = nil,
+                            inventoryTracking: Swift.Bool? = nil,
+                            itemBuilds: Swift.Bool? = nil,
+                            timeTracking: Swift.Bool? = nil,
+                            scheduling: Swift.Bool? = nil,
+                            employeesAndPayroll: Swift.Bool? = nil,
+                            projects: Swift.Bool? = nil,
+                            mileageAndVehicles: Swift.Bool? = nil,
+                            banking: Swift.Bool? = nil,
+                            multiCurrency: Swift.Bool? = nil
+                        ) {
+                            self.estimates = estimates
+                            self.salesOrders = salesOrders
+                            self.progressInvoicing = progressInvoicing
+                            self.deposits = deposits
+                            self.lateFees = lateFees
+                            self.tips = tips
+                            self.recurringInvoices = recurringInvoices
+                            self.purchaseOrders = purchaseOrders
+                            self.vendorCredits = vendorCredits
+                            self.checks = checks
+                            self.inventoryTracking = inventoryTracking
+                            self.itemBuilds = itemBuilds
+                            self.timeTracking = timeTracking
+                            self.scheduling = scheduling
+                            self.employeesAndPayroll = employeesAndPayroll
+                            self.projects = projects
+                            self.mileageAndVehicles = mileageAndVehicles
+                            self.banking = banking
+                            self.multiCurrency = multiCurrency
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case estimates = "Estimates"
+                            case salesOrders = "SalesOrders"
+                            case progressInvoicing = "ProgressInvoicing"
+                            case deposits = "Deposits"
+                            case lateFees = "LateFees"
+                            case tips = "Tips"
+                            case recurringInvoices = "RecurringInvoices"
+                            case purchaseOrders = "PurchaseOrders"
+                            case vendorCredits = "VendorCredits"
+                            case checks = "Checks"
+                            case inventoryTracking = "InventoryTracking"
+                            case itemBuilds = "ItemBuilds"
+                            case timeTracking = "TimeTracking"
+                            case scheduling = "Scheduling"
+                            case employeesAndPayroll = "EmployeesAndPayroll"
+                            case projects = "Projects"
+                            case mileageAndVehicles = "MileageAndVehicles"
+                            case banking = "Banking"
+                            case multiCurrency = "MultiCurrency"
+                        }
+                    }
+                    /// Whether each feature is on, by feature id. PUT: features not listed return to the template defaults. PATCH: features not listed keep their value.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/json/Values`.
+                    public var values: Operations.PutCompanyFeatures.Input.Body.JsonPayload.ValuesPayload?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - values: Whether each feature is on, by feature id. PUT: features not listed return to the template defaults. PATCH: features not listed keep their value.
+                    public init(values: Operations.PutCompanyFeatures.Input.Body.JsonPayload.ValuesPayload? = nil) {
+                        self.values = values
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case values = "Values"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/requestBody/content/application\/json`.
+                case json(Operations.PutCompanyFeatures.Input.Body.JsonPayload)
+            }
+            public var body: Operations.PutCompanyFeatures.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.PutCompanyFeatures.Input.Path,
+                headers: Operations.PutCompanyFeatures.Input.Headers = .init(),
+                body: Operations.PutCompanyFeatures.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/responses/200/content/json/value1`.
+                        public var value1: Components.Schemas.CompanyFeaturesSettings
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.CompanyFeaturesSettings) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/responses/200/content/application\/json`.
+                    case json(Operations.PutCompanyFeatures.Output.Ok.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.PutCompanyFeatures.Output.Ok.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PutCompanyFeatures.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PutCompanyFeatures.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Company features after the change
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.PutCompanyFeatures.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.PutCompanyFeatures.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PutCompanyFeatures.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PutCompanyFeatures.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error, missing If-Match, or the ETag no longer matches
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.PutCompanyFeatures.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.PutCompanyFeatures.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.PutCompanyFeatures.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.PutCompanyFeatures.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.PutCompanyFeatures.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.PutCompanyFeatures.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.features/PUT/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PutCompanyFeatures.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PutCompanyFeatures.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Company not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.PutCompanyFeatures.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.PutCompanyFeatures.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.PutCompanyFeatures.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.PutCompanyFeatures.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Get company labels
+    ///
+    /// Reads the words clients show (customers, vendors, ...), with the template defaults and the ETag to send in If-Match when writing.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)`.
+    public enum GetCompanyLabels {
+        public static let id: Swift.String = "GetCompanyLabels"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/path/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var path: Operations.GetCompanyLabels.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCompanyLabels.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCompanyLabels.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetCompanyLabels.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.GetCompanyLabels.Input.Path,
+                headers: Operations.GetCompanyLabels.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// Settings namespace
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/Namespace`.
+                        public var namespace: Swift.String?
+                        /// Company identifier (ULID)
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/CompanyId`.
+                        public var companyId: Swift.String?
+                        /// Schema version of the values
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/SchemaVersion`.
+                        public var schemaVersion: Swift.Int?
+                        /// Business-type template the company started from; null for companies created before templates
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/TemplateId`.
+                        public var templateId: Swift.String?
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/Values`.
+                        public var values: Components.Schemas.CompanyLabelValues?
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/Defaults`.
+                        public var defaults: Components.Schemas.CompanyLabelValues?
+                        /// ETag to send in If-Match when writing
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/ETag`.
+                        public var eTag: Swift.String?
+                        /// When the company record last changed
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/UpdatedAt`.
+                        public var updatedAt: Foundation.Date?
+                        /// Who last changed the company record (ActorRef)
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/json/UpdatedBy`.
+                        public var updatedBy: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - namespace: Settings namespace
+                        ///   - companyId: Company identifier (ULID)
+                        ///   - schemaVersion: Schema version of the values
+                        ///   - templateId: Business-type template the company started from; null for companies created before templates
+                        ///   - values:
+                        ///   - defaults:
+                        ///   - eTag: ETag to send in If-Match when writing
+                        ///   - updatedAt: When the company record last changed
+                        ///   - updatedBy: Who last changed the company record (ActorRef)
+                        public init(
+                            namespace: Swift.String? = nil,
+                            companyId: Swift.String? = nil,
+                            schemaVersion: Swift.Int? = nil,
+                            templateId: Swift.String? = nil,
+                            values: Components.Schemas.CompanyLabelValues? = nil,
+                            defaults: Components.Schemas.CompanyLabelValues? = nil,
+                            eTag: Swift.String? = nil,
+                            updatedAt: Foundation.Date? = nil,
+                            updatedBy: Swift.String? = nil
+                        ) {
+                            self.namespace = namespace
+                            self.companyId = companyId
+                            self.schemaVersion = schemaVersion
+                            self.templateId = templateId
+                            self.values = values
+                            self.defaults = defaults
+                            self.eTag = eTag
+                            self.updatedAt = updatedAt
+                            self.updatedBy = updatedBy
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case namespace = "Namespace"
+                            case companyId = "CompanyId"
+                            case schemaVersion = "SchemaVersion"
+                            case templateId = "TemplateId"
+                            case values = "Values"
+                            case defaults = "Defaults"
+                            case eTag = "ETag"
+                            case updatedAt = "UpdatedAt"
+                            case updatedBy = "UpdatedBy"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetCompanyLabels.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetCompanyLabels.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCompanyLabels.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCompanyLabels.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Company labels
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetCompanyLabels.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetCompanyLabels.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetCompanyLabels.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetCompanyLabels.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetCompanyLabels.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetCompanyLabels.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetCompanyLabels.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetCompanyLabels.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCompanyLabels.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCompanyLabels.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Company not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetCompanyLabels.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetCompanyLabels.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetCompanyLabels.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetCompanyLabels.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Update company labels
+    ///
+    /// Changes the listed labels and keeps the others. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)`.
+    public enum PatchCompanyLabels {
+        public static let id: Swift.String = "PatchCompanyLabels"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/path/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var path: Operations.PatchCompanyLabels.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/header`.
+            public struct Headers: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/header/If-Match`.
+                public var ifMatch: Swift.String?
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PatchCompanyLabels.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - ifMatch:
+                ///   - accept:
+                public init(
+                    ifMatch: Swift.String? = nil,
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PatchCompanyLabels.AcceptableContentType>] = .defaultValues()
+                ) {
+                    self.ifMatch = ifMatch
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.PatchCompanyLabels.Input.Headers
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/requestBody/json/value1`.
+                    public var value1: Components.Schemas.UpdateCompanyLabelsApiRequest
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.UpdateCompanyLabelsApiRequest) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/requestBody/content/application\/json`.
+                case json(Operations.PatchCompanyLabels.Input.Body.JsonPayload)
+            }
+            public var body: Operations.PatchCompanyLabels.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.PatchCompanyLabels.Input.Path,
+                headers: Operations.PatchCompanyLabels.Input.Headers = .init(),
+                body: Operations.PatchCompanyLabels.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/responses/200/content/application\/json`.
+                    case json(Components.Schemas.CompanyLabelsSettings)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.CompanyLabelsSettings {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompanyLabels.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompanyLabels.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Company labels after the change
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.PatchCompanyLabels.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.PatchCompanyLabels.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompanyLabels.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompanyLabels.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error, missing If-Match, or the ETag no longer matches
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.PatchCompanyLabels.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.PatchCompanyLabels.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.PatchCompanyLabels.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.PatchCompanyLabels.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.PatchCompanyLabels.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.PatchCompanyLabels.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompanyLabels.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompanyLabels.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Company not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.PatchCompanyLabels.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.PatchCompanyLabels.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.PatchCompanyLabels.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.PatchCompanyLabels.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Replace company labels
+    ///
+    /// Sets the labels of the company; labels not listed return to the template defaults. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PUT /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)`.
+    public enum PutCompanyLabels {
+        public static let id: Swift.String = "PutCompanyLabels"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/path/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var path: Operations.PutCompanyLabels.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/header`.
+            public struct Headers: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/header/If-Match`.
+                public var ifMatch: Swift.String?
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PutCompanyLabels.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - ifMatch:
+                ///   - accept:
+                public init(
+                    ifMatch: Swift.String? = nil,
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PutCompanyLabels.AcceptableContentType>] = .defaultValues()
+                ) {
+                    self.ifMatch = ifMatch
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.PutCompanyLabels.Input.Headers
+            /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// The word clients show, by label key. PUT: labels not listed return to the template defaults. PATCH: labels not listed keep their value.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json/Values`.
+                    public struct ValuesPayload: Codable, Hashable, Sendable {
+                        /// Set the word for customers; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json/Values/Customer`.
+                        public var customer: Swift.String?
+                        /// Set the word for vendors; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json/Values/Vendor`.
+                        public var vendor: Swift.String?
+                        /// Set the word for employees; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json/Values/Employee`.
+                        public var employee: Swift.String?
+                        /// Set the word for items; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json/Values/Item`.
+                        public var item: Swift.String?
+                        /// Set the word for appointments; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json/Values/Appointment`.
+                        public var appointment: Swift.String?
+                        /// Set the word for invoices; omit to keep
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json/Values/Invoice`.
+                        public var invoice: Swift.String?
+                        /// Creates a new `ValuesPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - customer: Set the word for customers; omit to keep
+                        ///   - vendor: Set the word for vendors; omit to keep
+                        ///   - employee: Set the word for employees; omit to keep
+                        ///   - item: Set the word for items; omit to keep
+                        ///   - appointment: Set the word for appointments; omit to keep
+                        ///   - invoice: Set the word for invoices; omit to keep
+                        public init(
+                            customer: Swift.String? = nil,
+                            vendor: Swift.String? = nil,
+                            employee: Swift.String? = nil,
+                            item: Swift.String? = nil,
+                            appointment: Swift.String? = nil,
+                            invoice: Swift.String? = nil
+                        ) {
+                            self.customer = customer
+                            self.vendor = vendor
+                            self.employee = employee
+                            self.item = item
+                            self.appointment = appointment
+                            self.invoice = invoice
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case customer = "Customer"
+                            case vendor = "Vendor"
+                            case employee = "Employee"
+                            case item = "Item"
+                            case appointment = "Appointment"
+                            case invoice = "Invoice"
+                        }
+                    }
+                    /// The word clients show, by label key. PUT: labels not listed return to the template defaults. PATCH: labels not listed keep their value.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/json/Values`.
+                    public var values: Operations.PutCompanyLabels.Input.Body.JsonPayload.ValuesPayload?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - values: The word clients show, by label key. PUT: labels not listed return to the template defaults. PATCH: labels not listed keep their value.
+                    public init(values: Operations.PutCompanyLabels.Input.Body.JsonPayload.ValuesPayload? = nil) {
+                        self.values = values
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case values = "Values"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/requestBody/content/application\/json`.
+                case json(Operations.PutCompanyLabels.Input.Body.JsonPayload)
+            }
+            public var body: Operations.PutCompanyLabels.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.PutCompanyLabels.Input.Path,
+                headers: Operations.PutCompanyLabels.Input.Headers = .init(),
+                body: Operations.PutCompanyLabels.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/responses/200/content/json/value1`.
+                        public var value1: Components.Schemas.CompanyLabelsSettings
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.CompanyLabelsSettings) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/responses/200/content/application\/json`.
+                    case json(Operations.PutCompanyLabels.Output.Ok.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.PutCompanyLabels.Output.Ok.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PutCompanyLabels.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PutCompanyLabels.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Company labels after the change
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.PutCompanyLabels.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.PutCompanyLabels.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PutCompanyLabels.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PutCompanyLabels.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error, missing If-Match, or the ETag no longer matches
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.PutCompanyLabels.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.PutCompanyLabels.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.PutCompanyLabels.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.PutCompanyLabels.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.PutCompanyLabels.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.PutCompanyLabels.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/settings/company.labels/PUT/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PutCompanyLabels.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PutCompanyLabels.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Company not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.PutCompanyLabels.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.PutCompanyLabels.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.PutCompanyLabels.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.PutCompanyLabels.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Get subsidiaries
     ///
     /// Lists direct subsidiary companies of a parent.
@@ -27582,6 +30384,439 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.ReactivateVendor.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Get company template catalog
+    ///
+    /// Lists the switchable features, the always-on features, the label keys and the business-type templates. Static reference data: a new business type needs no client release.
+    ///
+    /// - Remark: HTTP `GET /company-templates`.
+    /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)`.
+    public enum GetCompanyTemplates {
+        public static let id: Swift.String = "GetCompanyTemplates"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/company-templates/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCompanyTemplates.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCompanyTemplates.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetCompanyTemplates.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            public init(headers: Operations.GetCompanyTemplates.Input.Headers = .init()) {
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// Features that cannot be switched off; clients always show them
+                        ///
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/AlwaysOn`.
+                        public var alwaysOn: [Swift.String]?
+                        /// Label keys with the default word
+                        ///
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/DefaultLabels`.
+                        public struct DefaultLabelsPayload: Codable, Hashable, Sendable {
+                            /// A container of undocumented properties.
+                            public var additionalProperties: [String: Swift.String]
+                            /// Creates a new `DefaultLabelsPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - additionalProperties: A container of undocumented properties.
+                            public init(additionalProperties: [String: Swift.String] = .init()) {
+                                self.additionalProperties = additionalProperties
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try encoder.encodeAdditionalProperties(additionalProperties)
+                            }
+                        }
+                        /// Label keys with the default word
+                        ///
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/DefaultLabels`.
+                        public var defaultLabels: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.DefaultLabelsPayload?
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/FeaturesPayload`.
+                        public struct FeaturesPayloadPayload: Codable, Hashable, Sendable {
+                            /// Area clients group the feature under
+                            ///
+                            /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/FeaturesPayload/Area`.
+                            public var area: Swift.String?
+                            /// Feature identifier
+                            ///
+                            /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/FeaturesPayload/Id`.
+                            public var id: Swift.String?
+                            /// Feature that must be on for this one to be on
+                            ///
+                            /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/FeaturesPayload/Needs`.
+                            public var needs: Swift.String?
+                            /// Creates a new `FeaturesPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - area: Area clients group the feature under
+                            ///   - id: Feature identifier
+                            ///   - needs: Feature that must be on for this one to be on
+                            public init(
+                                area: Swift.String? = nil,
+                                id: Swift.String? = nil,
+                                needs: Swift.String? = nil
+                            ) {
+                                self.area = area
+                                self.id = id
+                                self.needs = needs
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case area = "Area"
+                                case id = "Id"
+                                case needs = "Needs"
+                            }
+                        }
+                        /// Switchable features
+                        ///
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/Features`.
+                        public typealias FeaturesPayload = [Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.FeaturesPayloadPayload]
+                        /// Switchable features
+                        ///
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/Features`.
+                        public var features: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.FeaturesPayload?
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/TemplatesPayload`.
+                        public struct TemplatesPayloadPayload: Codable, Hashable, Sendable {
+                            /// Feature states the template sets, by feature id
+                            ///
+                            /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/TemplatesPayload/Features`.
+                            public struct FeaturesPayload: Codable, Hashable, Sendable {
+                                /// A container of undocumented properties.
+                                public var additionalProperties: [String: Swift.Bool]
+                                /// Creates a new `FeaturesPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - additionalProperties: A container of undocumented properties.
+                                public init(additionalProperties: [String: Swift.Bool] = .init()) {
+                                    self.additionalProperties = additionalProperties
+                                }
+                                public init(from decoder: any Swift.Decoder) throws {
+                                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                                }
+                                public func encode(to encoder: any Swift.Encoder) throws {
+                                    try encoder.encodeAdditionalProperties(additionalProperties)
+                                }
+                            }
+                            /// Feature states the template sets, by feature id
+                            ///
+                            /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/TemplatesPayload/Features`.
+                            public var features: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.TemplatesPayloadPayload.FeaturesPayload?
+                            /// Template identifier
+                            ///
+                            /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/TemplatesPayload/Id`.
+                            public var id: Swift.String?
+                            /// Label values the template sets, by label key
+                            ///
+                            /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/TemplatesPayload/Labels`.
+                            public struct LabelsPayload: Codable, Hashable, Sendable {
+                                /// A container of undocumented properties.
+                                public var additionalProperties: [String: Swift.String]
+                                /// Creates a new `LabelsPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - additionalProperties: A container of undocumented properties.
+                                public init(additionalProperties: [String: Swift.String] = .init()) {
+                                    self.additionalProperties = additionalProperties
+                                }
+                                public init(from decoder: any Swift.Decoder) throws {
+                                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                                }
+                                public func encode(to encoder: any Swift.Encoder) throws {
+                                    try encoder.encodeAdditionalProperties(additionalProperties)
+                                }
+                            }
+                            /// Label values the template sets, by label key
+                            ///
+                            /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/TemplatesPayload/Labels`.
+                            public var labels: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.TemplatesPayloadPayload.LabelsPayload?
+                            /// Creates a new `TemplatesPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - features: Feature states the template sets, by feature id
+                            ///   - id: Template identifier
+                            ///   - labels: Label values the template sets, by label key
+                            public init(
+                                features: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.TemplatesPayloadPayload.FeaturesPayload? = nil,
+                                id: Swift.String? = nil,
+                                labels: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.TemplatesPayloadPayload.LabelsPayload? = nil
+                            ) {
+                                self.features = features
+                                self.id = id
+                                self.labels = labels
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case features = "Features"
+                                case id = "Id"
+                                case labels = "Labels"
+                            }
+                        }
+                        /// Business-type templates
+                        ///
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/Templates`.
+                        public typealias TemplatesPayload = [Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.TemplatesPayloadPayload]
+                        /// Business-type templates
+                        ///
+                        /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/json/Templates`.
+                        public var templates: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.TemplatesPayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - alwaysOn: Features that cannot be switched off; clients always show them
+                        ///   - defaultLabels: Label keys with the default word
+                        ///   - features: Switchable features
+                        ///   - templates: Business-type templates
+                        public init(
+                            alwaysOn: [Swift.String]? = nil,
+                            defaultLabels: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.DefaultLabelsPayload? = nil,
+                            features: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.FeaturesPayload? = nil,
+                            templates: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload.TemplatesPayload? = nil
+                        ) {
+                            self.alwaysOn = alwaysOn
+                            self.defaultLabels = defaultLabels
+                            self.features = features
+                            self.templates = templates
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case alwaysOn = "AlwaysOn"
+                            case defaultLabels = "DefaultLabels"
+                            case features = "Features"
+                            case templates = "Templates"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/company-templates/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetCompanyTemplates.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCompanyTemplates.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCompanyTemplates.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Catalog
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetCompanyTemplates.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetCompanyTemplates.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetCompanyTemplates.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetCompanyTemplates.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetCompanyTemplates.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetCompanyTemplates.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetCompanyTemplates.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetCompanyTemplates.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetCompanyTemplates.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetCompanyTemplates.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):

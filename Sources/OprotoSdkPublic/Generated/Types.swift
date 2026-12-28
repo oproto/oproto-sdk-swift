@@ -430,6 +430,48 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /companies/{companyId}/reactivate`.
     /// - Remark: Generated from `#/paths//companies/{companyId}/reactivate/post(ReactivateCompany)`.
     func reactivateCompany(_ input: Operations.ReactivateCompany.Input) async throws -> Operations.ReactivateCompany.Output
+    /// Get company features
+    ///
+    /// Reads which features are on for the company, with the template defaults and the ETag to send in If-Match when writing.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)`.
+    func getCompanyFeatures(_ input: Operations.GetCompanyFeatures.Input) async throws -> Operations.GetCompanyFeatures.Output
+    /// Update company features
+    ///
+    /// Changes the listed features and keeps the others. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)`.
+    func patchCompanyFeatures(_ input: Operations.PatchCompanyFeatures.Input) async throws -> Operations.PatchCompanyFeatures.Output
+    /// Replace company features
+    ///
+    /// Sets the features of the company; features not listed return to the template defaults. Needs the ETag of the last read in If-Match. A feature that needs another cannot be on while that one is off.
+    ///
+    /// - Remark: HTTP `PUT /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)`.
+    func putCompanyFeatures(_ input: Operations.PutCompanyFeatures.Input) async throws -> Operations.PutCompanyFeatures.Output
+    /// Get company labels
+    ///
+    /// Reads the words clients show (customers, vendors, ...), with the template defaults and the ETag to send in If-Match when writing.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)`.
+    func getCompanyLabels(_ input: Operations.GetCompanyLabels.Input) async throws -> Operations.GetCompanyLabels.Output
+    /// Update company labels
+    ///
+    /// Changes the listed labels and keeps the others. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)`.
+    func patchCompanyLabels(_ input: Operations.PatchCompanyLabels.Input) async throws -> Operations.PatchCompanyLabels.Output
+    /// Replace company labels
+    ///
+    /// Sets the labels of the company; labels not listed return to the template defaults. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PUT /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)`.
+    func putCompanyLabels(_ input: Operations.PutCompanyLabels.Input) async throws -> Operations.PutCompanyLabels.Output
     /// Get subsidiaries
     ///
     /// Lists direct subsidiary companies of a parent.
@@ -486,6 +528,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /companies/{companyId}/vendors/{vendorId}/reactivate`.
     /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/{vendorId}/reactivate/post(ReactivateVendor)`.
     func reactivateVendor(_ input: Operations.ReactivateVendor.Input) async throws -> Operations.ReactivateVendor.Output
+    /// Get company template catalog
+    ///
+    /// Lists the switchable features, the always-on features, the label keys and the business-type templates. Static reference data: a new business type needs no client release.
+    ///
+    /// - Remark: HTTP `GET /company-templates`.
+    /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)`.
+    func getCompanyTemplates(_ input: Operations.GetCompanyTemplates.Input) async throws -> Operations.GetCompanyTemplates.Output
     /// List contractors
     ///
     /// Returns a paginated list of contractors for the requesting company.
@@ -3089,6 +3138,104 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// Get company features
+    ///
+    /// Reads which features are on for the company, with the template defaults and the ETag to send in If-Match when writing.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/get(GetCompanyFeatures)`.
+    public func getCompanyFeatures(
+        path: Operations.GetCompanyFeatures.Input.Path,
+        headers: Operations.GetCompanyFeatures.Input.Headers = .init()
+    ) async throws -> Operations.GetCompanyFeatures.Output {
+        try await getCompanyFeatures(Operations.GetCompanyFeatures.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Update company features
+    ///
+    /// Changes the listed features and keeps the others. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/patch(PatchCompanyFeatures)`.
+    public func patchCompanyFeatures(
+        path: Operations.PatchCompanyFeatures.Input.Path,
+        headers: Operations.PatchCompanyFeatures.Input.Headers = .init(),
+        body: Operations.PatchCompanyFeatures.Input.Body
+    ) async throws -> Operations.PatchCompanyFeatures.Output {
+        try await patchCompanyFeatures(Operations.PatchCompanyFeatures.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Replace company features
+    ///
+    /// Sets the features of the company; features not listed return to the template defaults. Needs the ETag of the last read in If-Match. A feature that needs another cannot be on while that one is off.
+    ///
+    /// - Remark: HTTP `PUT /companies/{companyId}/settings/company.features`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.features/put(PutCompanyFeatures)`.
+    public func putCompanyFeatures(
+        path: Operations.PutCompanyFeatures.Input.Path,
+        headers: Operations.PutCompanyFeatures.Input.Headers = .init(),
+        body: Operations.PutCompanyFeatures.Input.Body
+    ) async throws -> Operations.PutCompanyFeatures.Output {
+        try await putCompanyFeatures(Operations.PutCompanyFeatures.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get company labels
+    ///
+    /// Reads the words clients show (customers, vendors, ...), with the template defaults and the ETag to send in If-Match when writing.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/get(GetCompanyLabels)`.
+    public func getCompanyLabels(
+        path: Operations.GetCompanyLabels.Input.Path,
+        headers: Operations.GetCompanyLabels.Input.Headers = .init()
+    ) async throws -> Operations.GetCompanyLabels.Output {
+        try await getCompanyLabels(Operations.GetCompanyLabels.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Update company labels
+    ///
+    /// Changes the listed labels and keeps the others. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/patch(PatchCompanyLabels)`.
+    public func patchCompanyLabels(
+        path: Operations.PatchCompanyLabels.Input.Path,
+        headers: Operations.PatchCompanyLabels.Input.Headers = .init(),
+        body: Operations.PatchCompanyLabels.Input.Body
+    ) async throws -> Operations.PatchCompanyLabels.Output {
+        try await patchCompanyLabels(Operations.PatchCompanyLabels.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Replace company labels
+    ///
+    /// Sets the labels of the company; labels not listed return to the template defaults. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PUT /companies/{companyId}/settings/company.labels`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)`.
+    public func putCompanyLabels(
+        path: Operations.PutCompanyLabels.Input.Path,
+        headers: Operations.PutCompanyLabels.Input.Headers = .init(),
+        body: Operations.PutCompanyLabels.Input.Body
+    ) async throws -> Operations.PutCompanyLabels.Output {
+        try await putCompanyLabels(Operations.PutCompanyLabels.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
     /// Get subsidiaries
     ///
     /// Lists direct subsidiary companies of a parent.
@@ -3218,6 +3365,15 @@ extension APIProtocol {
             path: path,
             headers: headers
         ))
+    }
+    /// Get company template catalog
+    ///
+    /// Lists the switchable features, the always-on features, the label keys and the business-type templates. Static reference data: a new business type needs no client release.
+    ///
+    /// - Remark: HTTP `GET /company-templates`.
+    /// - Remark: Generated from `#/paths//company-templates/get(GetCompanyTemplates)`.
+    public func getCompanyTemplates(headers: Operations.GetCompanyTemplates.Input.Headers = .init()) async throws -> Operations.GetCompanyTemplates.Output {
+        try await getCompanyTemplates(Operations.GetCompanyTemplates.Input(headers: headers))
     }
     /// List contractors
     ///

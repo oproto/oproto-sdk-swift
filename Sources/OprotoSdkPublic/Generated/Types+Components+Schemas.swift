@@ -2688,6 +2688,30 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/Company/EnabledCurrencies`.
             public var enabledCurrencies: [Swift.String]?
+            /// Whether each feature is on. Clients hide a switched-off feature; the APIs keep accepting its data. Null when no states are stored: every feature is on.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Company/Features`.
+            public struct FeaturesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Company/Features/value1`.
+                public var value1: Components.Schemas.CompanyFeatureValues
+                /// Creates a new `FeaturesPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CompanyFeatureValues) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Whether each feature is on. Clients hide a switched-off feature; the APIs keep accepting its data. Null when no states are stored: every feature is on.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Company/Features`.
+            public var features: Components.Schemas.Company.FeaturesPayload?
             /// Fiscal year end month (1-12)
             ///
             /// - Remark: Generated from `#/components/schemas/Company/FiscalYearEndMonth`.
@@ -2712,6 +2736,30 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/Company/IsActive`.
             public var isActive: Swift.Bool?
+            /// The words clients show (customer, vendor, employee, item, appointment, invoice); null means the defaults
+            ///
+            /// - Remark: Generated from `#/components/schemas/Company/Labels`.
+            public struct LabelsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Company/Labels/value1`.
+                public var value1: Components.Schemas.CompanyLabelValues
+                /// Creates a new `LabelsPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CompanyLabelValues) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The words clients show (customer, vendor, employee, item, appointment, invoice); null means the defaults
+            ///
+            /// - Remark: Generated from `#/components/schemas/Company/Labels`.
+            public var labels: Components.Schemas.Company.LabelsPayload?
             /// Date the company record was last updated
             ///
             /// - Remark: Generated from `#/components/schemas/Company/LastUpdatedDate`.
@@ -2728,6 +2776,10 @@ extension Components {
             public var parentCompanyId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/Company/PhysicalAddress`.
             public var physicalAddress: Components.Schemas.Address?
+            /// Business-type template the company started from; null for companies created before templates
+            ///
+            /// - Remark: Generated from `#/components/schemas/Company/TemplateId`.
+            public var templateId: Swift.String?
             /// IANA timezone identifier
             ///
             /// - Remark: Generated from `#/components/schemas/Company/Timezone`.
@@ -2747,17 +2799,20 @@ extension Components {
             ///   - dba: Doing Business As (DBA) name
             ///   - defaultCurrency: Default currency code (ISO 4217)
             ///   - enabledCurrencies: List of enabled currency codes for multi-currency transactions
+            ///   - features: Whether each feature is on. Clients hide a switched-off feature; the APIs keep accepting its data. Null when no states are stored: every feature is on.
             ///   - fiscalYearEndMonth: Fiscal year end month (1-12)
             ///   - fiscalYearStartMonth: Fiscal year start month (1-12)
             ///   - incorporationCountry: Country of incorporation (ISO 3166-1 alpha-2)
             ///   - incorporationDate: Date of incorporation
             ///   - incorporationState: State or province of incorporation
             ///   - isActive: Whether the company is currently active
+            ///   - labels: The words clients show (customer, vendor, employee, item, appointment, invoice); null means the defaults
             ///   - lastUpdatedDate: Date the company record was last updated
             ///   - mailingAddress:
             ///   - observesDst: Whether the company observes daylight saving time
             ///   - parentCompanyId: Parent company identifier for subsidiary relationships
             ///   - physicalAddress:
+            ///   - templateId: Business-type template the company started from; null for companies created before templates
             ///   - timezone: IANA timezone identifier
             ///   - websiteUrl: Company website URL
             public init(
@@ -2769,17 +2824,20 @@ extension Components {
                 dba: Swift.String? = nil,
                 defaultCurrency: Swift.String? = nil,
                 enabledCurrencies: [Swift.String]? = nil,
+                features: Components.Schemas.Company.FeaturesPayload? = nil,
                 fiscalYearEndMonth: Swift.Int? = nil,
                 fiscalYearStartMonth: Swift.Int? = nil,
                 incorporationCountry: Swift.String? = nil,
                 incorporationDate: Foundation.Date? = nil,
                 incorporationState: Swift.String? = nil,
                 isActive: Swift.Bool? = nil,
+                labels: Components.Schemas.Company.LabelsPayload? = nil,
                 lastUpdatedDate: Foundation.Date? = nil,
                 mailingAddress: Components.Schemas.Address? = nil,
                 observesDst: Swift.Bool? = nil,
                 parentCompanyId: Swift.String? = nil,
                 physicalAddress: Components.Schemas.Address? = nil,
+                templateId: Swift.String? = nil,
                 timezone: Swift.String? = nil,
                 websiteUrl: Swift.String? = nil
             ) {
@@ -2791,17 +2849,20 @@ extension Components {
                 self.dba = dba
                 self.defaultCurrency = defaultCurrency
                 self.enabledCurrencies = enabledCurrencies
+                self.features = features
                 self.fiscalYearEndMonth = fiscalYearEndMonth
                 self.fiscalYearStartMonth = fiscalYearStartMonth
                 self.incorporationCountry = incorporationCountry
                 self.incorporationDate = incorporationDate
                 self.incorporationState = incorporationState
                 self.isActive = isActive
+                self.labels = labels
                 self.lastUpdatedDate = lastUpdatedDate
                 self.mailingAddress = mailingAddress
                 self.observesDst = observesDst
                 self.parentCompanyId = parentCompanyId
                 self.physicalAddress = physicalAddress
+                self.templateId = templateId
                 self.timezone = timezone
                 self.websiteUrl = websiteUrl
             }
@@ -2814,19 +2875,915 @@ extension Components {
                 case dba = "Dba"
                 case defaultCurrency = "DefaultCurrency"
                 case enabledCurrencies = "EnabledCurrencies"
+                case features = "Features"
                 case fiscalYearEndMonth = "FiscalYearEndMonth"
                 case fiscalYearStartMonth = "FiscalYearStartMonth"
                 case incorporationCountry = "IncorporationCountry"
                 case incorporationDate = "IncorporationDate"
                 case incorporationState = "IncorporationState"
                 case isActive = "IsActive"
+                case labels = "Labels"
                 case lastUpdatedDate = "LastUpdatedDate"
                 case mailingAddress = "MailingAddress"
                 case observesDst = "ObservesDst"
                 case parentCompanyId = "ParentCompanyId"
                 case physicalAddress = "PhysicalAddress"
+                case templateId = "TemplateId"
                 case timezone = "Timezone"
                 case websiteUrl = "WebsiteUrl"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges`.
+        public struct CompanyFeatureChanges: Codable, Hashable, Sendable {
+            /// Set Banking and reconciliation on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/Banking`.
+            public var banking: Swift.Bool?
+            /// Set Checks on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/Checks`.
+            public var checks: Swift.Bool?
+            /// Set Deposits on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/Deposits`.
+            public var deposits: Swift.Bool?
+            /// Set Employees and payroll on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/EmployeesAndPayroll`.
+            public var employeesAndPayroll: Swift.Bool?
+            /// Set Estimates on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/Estimates`.
+            public var estimates: Swift.Bool?
+            /// Set Inventory tracking on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/InventoryTracking`.
+            public var inventoryTracking: Swift.Bool?
+            /// Set Item builds (needs inventoryTracking) on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/ItemBuilds`.
+            public var itemBuilds: Swift.Bool?
+            /// Set Late fees on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/LateFees`.
+            public var lateFees: Swift.Bool?
+            /// Set Mileage and vehicles on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/MileageAndVehicles`.
+            public var mileageAndVehicles: Swift.Bool?
+            /// Set Multi-currency on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/MultiCurrency`.
+            public var multiCurrency: Swift.Bool?
+            /// Set Progress invoicing on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/ProgressInvoicing`.
+            public var progressInvoicing: Swift.Bool?
+            /// Set Projects on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/Projects`.
+            public var projects: Swift.Bool?
+            /// Set Purchase orders on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/PurchaseOrders`.
+            public var purchaseOrders: Swift.Bool?
+            /// Set Recurring invoices on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/RecurringInvoices`.
+            public var recurringInvoices: Swift.Bool?
+            /// Set Sales orders on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/SalesOrders`.
+            public var salesOrders: Swift.Bool?
+            /// Set Scheduling and appointments on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/Scheduling`.
+            public var scheduling: Swift.Bool?
+            /// Set Time tracking on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/TimeTracking`.
+            public var timeTracking: Swift.Bool?
+            /// Set Tips on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/Tips`.
+            public var tips: Swift.Bool?
+            /// Set Vendor credits on or off; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureChanges/VendorCredits`.
+            public var vendorCredits: Swift.Bool?
+            /// Creates a new `CompanyFeatureChanges`.
+            ///
+            /// - Parameters:
+            ///   - banking: Set Banking and reconciliation on or off; omit to keep
+            ///   - checks: Set Checks on or off; omit to keep
+            ///   - deposits: Set Deposits on or off; omit to keep
+            ///   - employeesAndPayroll: Set Employees and payroll on or off; omit to keep
+            ///   - estimates: Set Estimates on or off; omit to keep
+            ///   - inventoryTracking: Set Inventory tracking on or off; omit to keep
+            ///   - itemBuilds: Set Item builds (needs inventoryTracking) on or off; omit to keep
+            ///   - lateFees: Set Late fees on or off; omit to keep
+            ///   - mileageAndVehicles: Set Mileage and vehicles on or off; omit to keep
+            ///   - multiCurrency: Set Multi-currency on or off; omit to keep
+            ///   - progressInvoicing: Set Progress invoicing on or off; omit to keep
+            ///   - projects: Set Projects on or off; omit to keep
+            ///   - purchaseOrders: Set Purchase orders on or off; omit to keep
+            ///   - recurringInvoices: Set Recurring invoices on or off; omit to keep
+            ///   - salesOrders: Set Sales orders on or off; omit to keep
+            ///   - scheduling: Set Scheduling and appointments on or off; omit to keep
+            ///   - timeTracking: Set Time tracking on or off; omit to keep
+            ///   - tips: Set Tips on or off; omit to keep
+            ///   - vendorCredits: Set Vendor credits on or off; omit to keep
+            public init(
+                banking: Swift.Bool? = nil,
+                checks: Swift.Bool? = nil,
+                deposits: Swift.Bool? = nil,
+                employeesAndPayroll: Swift.Bool? = nil,
+                estimates: Swift.Bool? = nil,
+                inventoryTracking: Swift.Bool? = nil,
+                itemBuilds: Swift.Bool? = nil,
+                lateFees: Swift.Bool? = nil,
+                mileageAndVehicles: Swift.Bool? = nil,
+                multiCurrency: Swift.Bool? = nil,
+                progressInvoicing: Swift.Bool? = nil,
+                projects: Swift.Bool? = nil,
+                purchaseOrders: Swift.Bool? = nil,
+                recurringInvoices: Swift.Bool? = nil,
+                salesOrders: Swift.Bool? = nil,
+                scheduling: Swift.Bool? = nil,
+                timeTracking: Swift.Bool? = nil,
+                tips: Swift.Bool? = nil,
+                vendorCredits: Swift.Bool? = nil
+            ) {
+                self.banking = banking
+                self.checks = checks
+                self.deposits = deposits
+                self.employeesAndPayroll = employeesAndPayroll
+                self.estimates = estimates
+                self.inventoryTracking = inventoryTracking
+                self.itemBuilds = itemBuilds
+                self.lateFees = lateFees
+                self.mileageAndVehicles = mileageAndVehicles
+                self.multiCurrency = multiCurrency
+                self.progressInvoicing = progressInvoicing
+                self.projects = projects
+                self.purchaseOrders = purchaseOrders
+                self.recurringInvoices = recurringInvoices
+                self.salesOrders = salesOrders
+                self.scheduling = scheduling
+                self.timeTracking = timeTracking
+                self.tips = tips
+                self.vendorCredits = vendorCredits
+            }
+            public enum CodingKeys: String, CodingKey {
+                case banking = "Banking"
+                case checks = "Checks"
+                case deposits = "Deposits"
+                case employeesAndPayroll = "EmployeesAndPayroll"
+                case estimates = "Estimates"
+                case inventoryTracking = "InventoryTracking"
+                case itemBuilds = "ItemBuilds"
+                case lateFees = "LateFees"
+                case mileageAndVehicles = "MileageAndVehicles"
+                case multiCurrency = "MultiCurrency"
+                case progressInvoicing = "ProgressInvoicing"
+                case projects = "Projects"
+                case purchaseOrders = "PurchaseOrders"
+                case recurringInvoices = "RecurringInvoices"
+                case salesOrders = "SalesOrders"
+                case scheduling = "Scheduling"
+                case timeTracking = "TimeTracking"
+                case tips = "Tips"
+                case vendorCredits = "VendorCredits"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyFeatureInfo`.
+        public struct CompanyFeatureInfo: Codable, Hashable, Sendable {
+            /// Area clients group the feature under
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureInfo/Area`.
+            public var area: Swift.String?
+            /// Feature identifier
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureInfo/Id`.
+            public var id: Swift.String?
+            /// Feature that must be on for this one to be on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureInfo/Needs`.
+            public var needs: Swift.String?
+            /// Creates a new `CompanyFeatureInfo`.
+            ///
+            /// - Parameters:
+            ///   - area: Area clients group the feature under
+            ///   - id: Feature identifier
+            ///   - needs: Feature that must be on for this one to be on
+            public init(
+                area: Swift.String? = nil,
+                id: Swift.String? = nil,
+                needs: Swift.String? = nil
+            ) {
+                self.area = area
+                self.id = id
+                self.needs = needs
+            }
+            public enum CodingKeys: String, CodingKey {
+                case area = "Area"
+                case id = "Id"
+                case needs = "Needs"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues`.
+        public struct CompanyFeatureValues: Codable, Hashable, Sendable {
+            /// Banking and reconciliation is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/Banking`.
+            public var banking: Swift.Bool?
+            /// Checks is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/Checks`.
+            public var checks: Swift.Bool?
+            /// Deposits is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/Deposits`.
+            public var deposits: Swift.Bool?
+            /// Employees and payroll is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/EmployeesAndPayroll`.
+            public var employeesAndPayroll: Swift.Bool?
+            /// Estimates is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/Estimates`.
+            public var estimates: Swift.Bool?
+            /// Inventory tracking is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/InventoryTracking`.
+            public var inventoryTracking: Swift.Bool?
+            /// Item builds (needs inventoryTracking) is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/ItemBuilds`.
+            public var itemBuilds: Swift.Bool?
+            /// Late fees is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/LateFees`.
+            public var lateFees: Swift.Bool?
+            /// Mileage and vehicles is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/MileageAndVehicles`.
+            public var mileageAndVehicles: Swift.Bool?
+            /// Multi-currency is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/MultiCurrency`.
+            public var multiCurrency: Swift.Bool?
+            /// Progress invoicing is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/ProgressInvoicing`.
+            public var progressInvoicing: Swift.Bool?
+            /// Projects is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/Projects`.
+            public var projects: Swift.Bool?
+            /// Purchase orders is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/PurchaseOrders`.
+            public var purchaseOrders: Swift.Bool?
+            /// Recurring invoices is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/RecurringInvoices`.
+            public var recurringInvoices: Swift.Bool?
+            /// Sales orders is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/SalesOrders`.
+            public var salesOrders: Swift.Bool?
+            /// Scheduling and appointments is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/Scheduling`.
+            public var scheduling: Swift.Bool?
+            /// Time tracking is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/TimeTracking`.
+            public var timeTracking: Swift.Bool?
+            /// Tips is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/Tips`.
+            public var tips: Swift.Bool?
+            /// Vendor credits is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeatureValues/VendorCredits`.
+            public var vendorCredits: Swift.Bool?
+            /// Creates a new `CompanyFeatureValues`.
+            ///
+            /// - Parameters:
+            ///   - banking: Banking and reconciliation is on
+            ///   - checks: Checks is on
+            ///   - deposits: Deposits is on
+            ///   - employeesAndPayroll: Employees and payroll is on
+            ///   - estimates: Estimates is on
+            ///   - inventoryTracking: Inventory tracking is on
+            ///   - itemBuilds: Item builds (needs inventoryTracking) is on
+            ///   - lateFees: Late fees is on
+            ///   - mileageAndVehicles: Mileage and vehicles is on
+            ///   - multiCurrency: Multi-currency is on
+            ///   - progressInvoicing: Progress invoicing is on
+            ///   - projects: Projects is on
+            ///   - purchaseOrders: Purchase orders is on
+            ///   - recurringInvoices: Recurring invoices is on
+            ///   - salesOrders: Sales orders is on
+            ///   - scheduling: Scheduling and appointments is on
+            ///   - timeTracking: Time tracking is on
+            ///   - tips: Tips is on
+            ///   - vendorCredits: Vendor credits is on
+            public init(
+                banking: Swift.Bool? = nil,
+                checks: Swift.Bool? = nil,
+                deposits: Swift.Bool? = nil,
+                employeesAndPayroll: Swift.Bool? = nil,
+                estimates: Swift.Bool? = nil,
+                inventoryTracking: Swift.Bool? = nil,
+                itemBuilds: Swift.Bool? = nil,
+                lateFees: Swift.Bool? = nil,
+                mileageAndVehicles: Swift.Bool? = nil,
+                multiCurrency: Swift.Bool? = nil,
+                progressInvoicing: Swift.Bool? = nil,
+                projects: Swift.Bool? = nil,
+                purchaseOrders: Swift.Bool? = nil,
+                recurringInvoices: Swift.Bool? = nil,
+                salesOrders: Swift.Bool? = nil,
+                scheduling: Swift.Bool? = nil,
+                timeTracking: Swift.Bool? = nil,
+                tips: Swift.Bool? = nil,
+                vendorCredits: Swift.Bool? = nil
+            ) {
+                self.banking = banking
+                self.checks = checks
+                self.deposits = deposits
+                self.employeesAndPayroll = employeesAndPayroll
+                self.estimates = estimates
+                self.inventoryTracking = inventoryTracking
+                self.itemBuilds = itemBuilds
+                self.lateFees = lateFees
+                self.mileageAndVehicles = mileageAndVehicles
+                self.multiCurrency = multiCurrency
+                self.progressInvoicing = progressInvoicing
+                self.projects = projects
+                self.purchaseOrders = purchaseOrders
+                self.recurringInvoices = recurringInvoices
+                self.salesOrders = salesOrders
+                self.scheduling = scheduling
+                self.timeTracking = timeTracking
+                self.tips = tips
+                self.vendorCredits = vendorCredits
+            }
+            public enum CodingKeys: String, CodingKey {
+                case banking = "Banking"
+                case checks = "Checks"
+                case deposits = "Deposits"
+                case employeesAndPayroll = "EmployeesAndPayroll"
+                case estimates = "Estimates"
+                case inventoryTracking = "InventoryTracking"
+                case itemBuilds = "ItemBuilds"
+                case lateFees = "LateFees"
+                case mileageAndVehicles = "MileageAndVehicles"
+                case multiCurrency = "MultiCurrency"
+                case progressInvoicing = "ProgressInvoicing"
+                case projects = "Projects"
+                case purchaseOrders = "PurchaseOrders"
+                case recurringInvoices = "RecurringInvoices"
+                case salesOrders = "SalesOrders"
+                case scheduling = "Scheduling"
+                case timeTracking = "TimeTracking"
+                case tips = "Tips"
+                case vendorCredits = "VendorCredits"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings`.
+        public struct CompanyFeaturesSettings: Codable, Hashable, Sendable {
+            /// Company identifier (ULID)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/Defaults`.
+            public var defaults: Components.Schemas.CompanyFeatureValues?
+            /// ETag to send in If-Match when writing
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/ETag`.
+            public var eTag: Swift.String?
+            /// Settings namespace
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/Namespace`.
+            public var namespace: Swift.String?
+            /// Schema version of the values
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/SchemaVersion`.
+            public var schemaVersion: Swift.Int?
+            /// Business-type template the company started from; null for companies created before templates
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/TemplateId`.
+            public var templateId: Swift.String?
+            /// When the company record last changed
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/UpdatedAt`.
+            public var updatedAt: Foundation.Date?
+            /// Who last changed the company record (ActorRef)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/UpdatedBy`.
+            public var updatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyFeaturesSettings/Values`.
+            public var values: Components.Schemas.CompanyFeatureValues?
+            /// Creates a new `CompanyFeaturesSettings`.
+            ///
+            /// - Parameters:
+            ///   - companyId: Company identifier (ULID)
+            ///   - defaults:
+            ///   - eTag: ETag to send in If-Match when writing
+            ///   - namespace: Settings namespace
+            ///   - schemaVersion: Schema version of the values
+            ///   - templateId: Business-type template the company started from; null for companies created before templates
+            ///   - updatedAt: When the company record last changed
+            ///   - updatedBy: Who last changed the company record (ActorRef)
+            ///   - values:
+            public init(
+                companyId: Swift.String? = nil,
+                defaults: Components.Schemas.CompanyFeatureValues? = nil,
+                eTag: Swift.String? = nil,
+                namespace: Swift.String? = nil,
+                schemaVersion: Swift.Int? = nil,
+                templateId: Swift.String? = nil,
+                updatedAt: Foundation.Date? = nil,
+                updatedBy: Swift.String? = nil,
+                values: Components.Schemas.CompanyFeatureValues? = nil
+            ) {
+                self.companyId = companyId
+                self.defaults = defaults
+                self.eTag = eTag
+                self.namespace = namespace
+                self.schemaVersion = schemaVersion
+                self.templateId = templateId
+                self.updatedAt = updatedAt
+                self.updatedBy = updatedBy
+                self.values = values
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case defaults = "Defaults"
+                case eTag = "ETag"
+                case namespace = "Namespace"
+                case schemaVersion = "SchemaVersion"
+                case templateId = "TemplateId"
+                case updatedAt = "UpdatedAt"
+                case updatedBy = "UpdatedBy"
+                case values = "Values"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyLabelChanges`.
+        public struct CompanyLabelChanges: Codable, Hashable, Sendable {
+            /// Set the word for appointments; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelChanges/Appointment`.
+            public var appointment: Swift.String?
+            /// Set the word for customers; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelChanges/Customer`.
+            public var customer: Swift.String?
+            /// Set the word for employees; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelChanges/Employee`.
+            public var employee: Swift.String?
+            /// Set the word for invoices; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelChanges/Invoice`.
+            public var invoice: Swift.String?
+            /// Set the word for items; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelChanges/Item`.
+            public var item: Swift.String?
+            /// Set the word for vendors; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelChanges/Vendor`.
+            public var vendor: Swift.String?
+            /// Creates a new `CompanyLabelChanges`.
+            ///
+            /// - Parameters:
+            ///   - appointment: Set the word for appointments; omit to keep
+            ///   - customer: Set the word for customers; omit to keep
+            ///   - employee: Set the word for employees; omit to keep
+            ///   - invoice: Set the word for invoices; omit to keep
+            ///   - item: Set the word for items; omit to keep
+            ///   - vendor: Set the word for vendors; omit to keep
+            public init(
+                appointment: Swift.String? = nil,
+                customer: Swift.String? = nil,
+                employee: Swift.String? = nil,
+                invoice: Swift.String? = nil,
+                item: Swift.String? = nil,
+                vendor: Swift.String? = nil
+            ) {
+                self.appointment = appointment
+                self.customer = customer
+                self.employee = employee
+                self.invoice = invoice
+                self.item = item
+                self.vendor = vendor
+            }
+            public enum CodingKeys: String, CodingKey {
+                case appointment = "Appointment"
+                case customer = "Customer"
+                case employee = "Employee"
+                case invoice = "Invoice"
+                case item = "Item"
+                case vendor = "Vendor"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyLabelValues`.
+        public struct CompanyLabelValues: Codable, Hashable, Sendable {
+            /// The word for appointments
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelValues/Appointment`.
+            public var appointment: Swift.String?
+            /// The word for customers
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelValues/Customer`.
+            public var customer: Swift.String?
+            /// The word for employees
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelValues/Employee`.
+            public var employee: Swift.String?
+            /// The word for invoices
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelValues/Invoice`.
+            public var invoice: Swift.String?
+            /// The word for items
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelValues/Item`.
+            public var item: Swift.String?
+            /// The word for vendors
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelValues/Vendor`.
+            public var vendor: Swift.String?
+            /// Creates a new `CompanyLabelValues`.
+            ///
+            /// - Parameters:
+            ///   - appointment: The word for appointments
+            ///   - customer: The word for customers
+            ///   - employee: The word for employees
+            ///   - invoice: The word for invoices
+            ///   - item: The word for items
+            ///   - vendor: The word for vendors
+            public init(
+                appointment: Swift.String? = nil,
+                customer: Swift.String? = nil,
+                employee: Swift.String? = nil,
+                invoice: Swift.String? = nil,
+                item: Swift.String? = nil,
+                vendor: Swift.String? = nil
+            ) {
+                self.appointment = appointment
+                self.customer = customer
+                self.employee = employee
+                self.invoice = invoice
+                self.item = item
+                self.vendor = vendor
+            }
+            public enum CodingKeys: String, CodingKey {
+                case appointment = "Appointment"
+                case customer = "Customer"
+                case employee = "Employee"
+                case invoice = "Invoice"
+                case item = "Item"
+                case vendor = "Vendor"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings`.
+        public struct CompanyLabelsSettings: Codable, Hashable, Sendable {
+            /// Company identifier (ULID)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/Defaults`.
+            public var defaults: Components.Schemas.CompanyLabelValues?
+            /// ETag to send in If-Match when writing
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/ETag`.
+            public var eTag: Swift.String?
+            /// Settings namespace
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/Namespace`.
+            public var namespace: Swift.String?
+            /// Schema version of the values
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/SchemaVersion`.
+            public var schemaVersion: Swift.Int?
+            /// Business-type template the company started from; null for companies created before templates
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/TemplateId`.
+            public var templateId: Swift.String?
+            /// When the company record last changed
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/UpdatedAt`.
+            public var updatedAt: Foundation.Date?
+            /// Who last changed the company record (ActorRef)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/UpdatedBy`.
+            public var updatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLabelsSettings/Values`.
+            public var values: Components.Schemas.CompanyLabelValues?
+            /// Creates a new `CompanyLabelsSettings`.
+            ///
+            /// - Parameters:
+            ///   - companyId: Company identifier (ULID)
+            ///   - defaults:
+            ///   - eTag: ETag to send in If-Match when writing
+            ///   - namespace: Settings namespace
+            ///   - schemaVersion: Schema version of the values
+            ///   - templateId: Business-type template the company started from; null for companies created before templates
+            ///   - updatedAt: When the company record last changed
+            ///   - updatedBy: Who last changed the company record (ActorRef)
+            ///   - values:
+            public init(
+                companyId: Swift.String? = nil,
+                defaults: Components.Schemas.CompanyLabelValues? = nil,
+                eTag: Swift.String? = nil,
+                namespace: Swift.String? = nil,
+                schemaVersion: Swift.Int? = nil,
+                templateId: Swift.String? = nil,
+                updatedAt: Foundation.Date? = nil,
+                updatedBy: Swift.String? = nil,
+                values: Components.Schemas.CompanyLabelValues? = nil
+            ) {
+                self.companyId = companyId
+                self.defaults = defaults
+                self.eTag = eTag
+                self.namespace = namespace
+                self.schemaVersion = schemaVersion
+                self.templateId = templateId
+                self.updatedAt = updatedAt
+                self.updatedBy = updatedBy
+                self.values = values
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case defaults = "Defaults"
+                case eTag = "ETag"
+                case namespace = "Namespace"
+                case schemaVersion = "SchemaVersion"
+                case templateId = "TemplateId"
+                case updatedAt = "UpdatedAt"
+                case updatedBy = "UpdatedBy"
+                case values = "Values"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse`.
+        public struct CompanyTemplateCatalogResponse: Codable, Hashable, Sendable {
+            /// Features that cannot be switched off; clients always show them
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/AlwaysOn`.
+            public var alwaysOn: [Swift.String]?
+            /// Label keys with the default word
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/DefaultLabels`.
+            public struct DefaultLabelsPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `DefaultLabelsPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Label keys with the default word
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/DefaultLabels`.
+            public var defaultLabels: Components.Schemas.CompanyTemplateCatalogResponse.DefaultLabelsPayload?
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/FeaturesPayload`.
+            public struct FeaturesPayloadPayload: Codable, Hashable, Sendable {
+                /// Area clients group the feature under
+                ///
+                /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/FeaturesPayload/Area`.
+                public var area: Swift.String?
+                /// Feature identifier
+                ///
+                /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/FeaturesPayload/Id`.
+                public var id: Swift.String?
+                /// Feature that must be on for this one to be on
+                ///
+                /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/FeaturesPayload/Needs`.
+                public var needs: Swift.String?
+                /// Creates a new `FeaturesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - area: Area clients group the feature under
+                ///   - id: Feature identifier
+                ///   - needs: Feature that must be on for this one to be on
+                public init(
+                    area: Swift.String? = nil,
+                    id: Swift.String? = nil,
+                    needs: Swift.String? = nil
+                ) {
+                    self.area = area
+                    self.id = id
+                    self.needs = needs
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case area = "Area"
+                    case id = "Id"
+                    case needs = "Needs"
+                }
+            }
+            /// Switchable features
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/Features`.
+            public typealias FeaturesPayload = [Components.Schemas.CompanyTemplateCatalogResponse.FeaturesPayloadPayload]
+            /// Switchable features
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/Features`.
+            public var features: Components.Schemas.CompanyTemplateCatalogResponse.FeaturesPayload?
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/TemplatesPayload`.
+            public struct TemplatesPayloadPayload: Codable, Hashable, Sendable {
+                /// Feature states the template sets, by feature id
+                ///
+                /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/TemplatesPayload/Features`.
+                public struct FeaturesPayload: Codable, Hashable, Sendable {
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Swift.Bool]
+                    /// Creates a new `FeaturesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Swift.Bool] = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+                /// Feature states the template sets, by feature id
+                ///
+                /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/TemplatesPayload/Features`.
+                public var features: Components.Schemas.CompanyTemplateCatalogResponse.TemplatesPayloadPayload.FeaturesPayload?
+                /// Template identifier
+                ///
+                /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/TemplatesPayload/Id`.
+                public var id: Swift.String?
+                /// Label values the template sets, by label key
+                ///
+                /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/TemplatesPayload/Labels`.
+                public struct LabelsPayload: Codable, Hashable, Sendable {
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Swift.String]
+                    /// Creates a new `LabelsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Swift.String] = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+                /// Label values the template sets, by label key
+                ///
+                /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/TemplatesPayload/Labels`.
+                public var labels: Components.Schemas.CompanyTemplateCatalogResponse.TemplatesPayloadPayload.LabelsPayload?
+                /// Creates a new `TemplatesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - features: Feature states the template sets, by feature id
+                ///   - id: Template identifier
+                ///   - labels: Label values the template sets, by label key
+                public init(
+                    features: Components.Schemas.CompanyTemplateCatalogResponse.TemplatesPayloadPayload.FeaturesPayload? = nil,
+                    id: Swift.String? = nil,
+                    labels: Components.Schemas.CompanyTemplateCatalogResponse.TemplatesPayloadPayload.LabelsPayload? = nil
+                ) {
+                    self.features = features
+                    self.id = id
+                    self.labels = labels
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case features = "Features"
+                    case id = "Id"
+                    case labels = "Labels"
+                }
+            }
+            /// Business-type templates
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/Templates`.
+            public typealias TemplatesPayload = [Components.Schemas.CompanyTemplateCatalogResponse.TemplatesPayloadPayload]
+            /// Business-type templates
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse/Templates`.
+            public var templates: Components.Schemas.CompanyTemplateCatalogResponse.TemplatesPayload?
+            /// Creates a new `CompanyTemplateCatalogResponse`.
+            ///
+            /// - Parameters:
+            ///   - alwaysOn: Features that cannot be switched off; clients always show them
+            ///   - defaultLabels: Label keys with the default word
+            ///   - features: Switchable features
+            ///   - templates: Business-type templates
+            public init(
+                alwaysOn: [Swift.String]? = nil,
+                defaultLabels: Components.Schemas.CompanyTemplateCatalogResponse.DefaultLabelsPayload? = nil,
+                features: Components.Schemas.CompanyTemplateCatalogResponse.FeaturesPayload? = nil,
+                templates: Components.Schemas.CompanyTemplateCatalogResponse.TemplatesPayload? = nil
+            ) {
+                self.alwaysOn = alwaysOn
+                self.defaultLabels = defaultLabels
+                self.features = features
+                self.templates = templates
+            }
+            public enum CodingKeys: String, CodingKey {
+                case alwaysOn = "AlwaysOn"
+                case defaultLabels = "DefaultLabels"
+                case features = "Features"
+                case templates = "Templates"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CompanyTemplateInfo`.
+        public struct CompanyTemplateInfo: Codable, Hashable, Sendable {
+            /// Feature states the template sets, by feature id
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateInfo/Features`.
+            public struct FeaturesPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.Bool]
+                /// Creates a new `FeaturesPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.Bool] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Feature states the template sets, by feature id
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateInfo/Features`.
+            public var features: Components.Schemas.CompanyTemplateInfo.FeaturesPayload?
+            /// Template identifier
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateInfo/Id`.
+            public var id: Swift.String?
+            /// Label values the template sets, by label key
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateInfo/Labels`.
+            public struct LabelsPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `LabelsPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Label values the template sets, by label key
+            ///
+            /// - Remark: Generated from `#/components/schemas/CompanyTemplateInfo/Labels`.
+            public var labels: Components.Schemas.CompanyTemplateInfo.LabelsPayload?
+            /// Creates a new `CompanyTemplateInfo`.
+            ///
+            /// - Parameters:
+            ///   - features: Feature states the template sets, by feature id
+            ///   - id: Template identifier
+            ///   - labels: Label values the template sets, by label key
+            public init(
+                features: Components.Schemas.CompanyTemplateInfo.FeaturesPayload? = nil,
+                id: Swift.String? = nil,
+                labels: Components.Schemas.CompanyTemplateInfo.LabelsPayload? = nil
+            ) {
+                self.features = features
+                self.id = id
+                self.labels = labels
+            }
+            public enum CodingKeys: String, CodingKey {
+                case features = "Features"
+                case id = "Id"
+                case labels = "Labels"
             }
         }
         /// - Remark: Generated from `#/components/schemas/Contact`.
@@ -19203,6 +20160,80 @@ extension Components {
                 case physicalAddress = "PhysicalAddress"
                 case timezone = "Timezone"
                 case websiteUrl = "WebsiteUrl"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateCompanyFeaturesApiRequest`.
+        public struct UpdateCompanyFeaturesApiRequest: Codable, Hashable, Sendable {
+            /// Whether each feature is on, by feature id. PUT: features not listed return to the template defaults. PATCH: features not listed keep their value.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyFeaturesApiRequest/Values`.
+            public struct ValuesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCompanyFeaturesApiRequest/Values/value1`.
+                public var value1: Components.Schemas.CompanyFeatureChanges
+                /// Creates a new `ValuesPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CompanyFeatureChanges) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Whether each feature is on, by feature id. PUT: features not listed return to the template defaults. PATCH: features not listed keep their value.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyFeaturesApiRequest/Values`.
+            public var values: Components.Schemas.UpdateCompanyFeaturesApiRequest.ValuesPayload?
+            /// Creates a new `UpdateCompanyFeaturesApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - values: Whether each feature is on, by feature id. PUT: features not listed return to the template defaults. PATCH: features not listed keep their value.
+            public init(values: Components.Schemas.UpdateCompanyFeaturesApiRequest.ValuesPayload? = nil) {
+                self.values = values
+            }
+            public enum CodingKeys: String, CodingKey {
+                case values = "Values"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateCompanyLabelsApiRequest`.
+        public struct UpdateCompanyLabelsApiRequest: Codable, Hashable, Sendable {
+            /// The word clients show, by label key. PUT: labels not listed return to the template defaults. PATCH: labels not listed keep their value.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyLabelsApiRequest/Values`.
+            public struct ValuesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCompanyLabelsApiRequest/Values/value1`.
+                public var value1: Components.Schemas.CompanyLabelChanges
+                /// Creates a new `ValuesPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CompanyLabelChanges) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The word clients show, by label key. PUT: labels not listed return to the template defaults. PATCH: labels not listed keep their value.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyLabelsApiRequest/Values`.
+            public var values: Components.Schemas.UpdateCompanyLabelsApiRequest.ValuesPayload?
+            /// Creates a new `UpdateCompanyLabelsApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - values: The word clients show, by label key. PUT: labels not listed return to the template defaults. PATCH: labels not listed keep their value.
+            public init(values: Components.Schemas.UpdateCompanyLabelsApiRequest.ValuesPayload? = nil) {
+                self.values = values
+            }
+            public enum CodingKeys: String, CodingKey {
+                case values = "Values"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateContactApiRequest`.
