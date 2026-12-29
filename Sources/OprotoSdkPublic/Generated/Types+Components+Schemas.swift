@@ -17597,6 +17597,8 @@ extension Components {
             public var capabilities: Components.Schemas.RoleResponse.CapabilitiesPayload?
             /// - Remark: Generated from `#/components/schemas/RoleResponse/CreateDate`.
             public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/RoleResponse/DeactivatedAt`.
+            public var deactivatedAt: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/RoleResponse/Description`.
             public var description: Swift.String?
             /// - Remark: Generated from `#/components/schemas/RoleResponse/IsActive`.
@@ -17614,6 +17616,7 @@ extension Components {
             /// - Parameters:
             ///   - capabilities:
             ///   - createDate:
+            ///   - deactivatedAt:
             ///   - description:
             ///   - isActive:
             ///   - lastUpdatedDate:
@@ -17623,6 +17626,7 @@ extension Components {
             public init(
                 capabilities: Components.Schemas.RoleResponse.CapabilitiesPayload? = nil,
                 createDate: Foundation.Date? = nil,
+                deactivatedAt: Foundation.Date? = nil,
                 description: Swift.String? = nil,
                 isActive: Swift.Bool? = nil,
                 lastUpdatedDate: Foundation.Date? = nil,
@@ -17632,6 +17636,7 @@ extension Components {
             ) {
                 self.capabilities = capabilities
                 self.createDate = createDate
+                self.deactivatedAt = deactivatedAt
                 self.description = description
                 self.isActive = isActive
                 self.lastUpdatedDate = lastUpdatedDate
@@ -17642,6 +17647,7 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case capabilities = "Capabilities"
                 case createDate = "CreateDate"
+                case deactivatedAt = "DeactivatedAt"
                 case description = "Description"
                 case isActive = "IsActive"
                 case lastUpdatedDate = "LastUpdatedDate"

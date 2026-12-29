@@ -1391,7 +1391,7 @@ public protocol APIProtocol: Sendable {
     func listAttachments(_ input: Operations.ListAttachments.Input) async throws -> Operations.ListAttachments.Output
     /// List roles
     ///
-    /// Lists all roles (system and custom) for the tenant.
+    /// Lists the tenant's roles, active and inactive. Deleted roles are not listed. Set isActive to true or false to list only active or only inactive roles; the filter applies to each page after it is read, so a page can hold fewer roles than limit.
     ///
     /// - Remark: HTTP `GET /roles`.
     /// - Remark: Generated from `#/paths//roles/get(listRoles)`.
@@ -1440,11 +1440,25 @@ public protocol APIProtocol: Sendable {
     func updateRole(_ input: Operations.UpdateRole.Input) async throws -> Operations.UpdateRole.Output
     /// Delete role
     ///
-    /// Soft-deletes a custom role. System roles cannot be deleted.
+    /// Deletes a custom role. A deleted role is no longer listed or found and cannot be reactivated; to switch a role off reversibly, deactivate it instead. System roles cannot be deleted.
     ///
     /// - Remark: HTTP `DELETE /roles/{roleId}`.
     /// - Remark: Generated from `#/paths//roles/{roleId}/delete(deleteRole)`.
     func deleteRole(_ input: Operations.DeleteRole.Input) async throws -> Operations.DeleteRole.Output
+    /// Deactivate role
+    ///
+    /// Switches a custom role off. An inactive role grants no capabilities but keeps its capabilities and every assignment, and can be reactivated. Deactivating an inactive role succeeds without change. Reference and platform roles cannot be deactivated; a deleted role is not found.
+    ///
+    /// - Remark: HTTP `POST /roles/{roleId}/deactivate`.
+    /// - Remark: Generated from `#/paths//roles/{roleId}/deactivate/post(deactivateRole)`.
+    func deactivateRole(_ input: Operations.DeactivateRole.Input) async throws -> Operations.DeactivateRole.Output
+    /// Reactivate role
+    ///
+    /// Switches an inactive custom role back on. Its existing assignments grant its capabilities again. Reactivating an active role succeeds without change. A deleted role cannot be reactivated.
+    ///
+    /// - Remark: HTTP `POST /roles/{roleId}/reactivate`.
+    /// - Remark: Generated from `#/paths//roles/{roleId}/reactivate/post(reactivateRole)`.
+    func reactivateRole(_ input: Operations.ReactivateRole.Input) async throws -> Operations.ReactivateRole.Output
     /// List sales orders
     ///
     /// Returns a paginated list of sales orders for the specified company.
@@ -5412,7 +5426,7 @@ extension APIProtocol {
     }
     /// List roles
     ///
-    /// Lists all roles (system and custom) for the tenant.
+    /// Lists the tenant's roles, active and inactive. Deleted roles are not listed. Set isActive to true or false to list only active or only inactive roles; the filter applies to each page after it is read, so a page can hold fewer roles than limit.
     ///
     /// - Remark: HTTP `GET /roles`.
     /// - Remark: Generated from `#/paths//roles/get(listRoles)`.
@@ -5513,7 +5527,7 @@ extension APIProtocol {
     }
     /// Delete role
     ///
-    /// Soft-deletes a custom role. System roles cannot be deleted.
+    /// Deletes a custom role. A deleted role is no longer listed or found and cannot be reactivated; to switch a role off reversibly, deactivate it instead. System roles cannot be deleted.
     ///
     /// - Remark: HTTP `DELETE /roles/{roleId}`.
     /// - Remark: Generated from `#/paths//roles/{roleId}/delete(deleteRole)`.
@@ -5522,6 +5536,36 @@ extension APIProtocol {
         headers: Operations.DeleteRole.Input.Headers = .init()
     ) async throws -> Operations.DeleteRole.Output {
         try await deleteRole(Operations.DeleteRole.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Deactivate role
+    ///
+    /// Switches a custom role off. An inactive role grants no capabilities but keeps its capabilities and every assignment, and can be reactivated. Deactivating an inactive role succeeds without change. Reference and platform roles cannot be deactivated; a deleted role is not found.
+    ///
+    /// - Remark: HTTP `POST /roles/{roleId}/deactivate`.
+    /// - Remark: Generated from `#/paths//roles/{roleId}/deactivate/post(deactivateRole)`.
+    public func deactivateRole(
+        path: Operations.DeactivateRole.Input.Path,
+        headers: Operations.DeactivateRole.Input.Headers = .init()
+    ) async throws -> Operations.DeactivateRole.Output {
+        try await deactivateRole(Operations.DeactivateRole.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Reactivate role
+    ///
+    /// Switches an inactive custom role back on. Its existing assignments grant its capabilities again. Reactivating an active role succeeds without change. A deleted role cannot be reactivated.
+    ///
+    /// - Remark: HTTP `POST /roles/{roleId}/reactivate`.
+    /// - Remark: Generated from `#/paths//roles/{roleId}/reactivate/post(reactivateRole)`.
+    public func reactivateRole(
+        path: Operations.ReactivateRole.Input.Path,
+        headers: Operations.ReactivateRole.Input.Headers = .init()
+    ) async throws -> Operations.ReactivateRole.Output {
+        try await reactivateRole(Operations.ReactivateRole.Input(
             path: path,
             headers: headers
         ))
