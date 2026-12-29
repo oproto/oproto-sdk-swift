@@ -5536,8 +5536,6 @@ extension Components {
             public var companyId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateContactCommand/ContactType`.
             public var contactType: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateContactCommand/CustomerId`.
-            public var customerId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateContactCommand/Email`.
             public var email: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateContactCommand/Mobile`.
@@ -5553,7 +5551,6 @@ extension Components {
             /// - Parameters:
             ///   - companyId:
             ///   - contactType:
-            ///   - customerId:
             ///   - email:
             ///   - mobile:
             ///   - name:
@@ -5562,7 +5559,6 @@ extension Components {
             public init(
                 companyId: Swift.String? = nil,
                 contactType: Swift.String? = nil,
-                customerId: Swift.String? = nil,
                 email: Swift.String? = nil,
                 mobile: Swift.String? = nil,
                 name: Swift.String? = nil,
@@ -5571,7 +5567,6 @@ extension Components {
             ) {
                 self.companyId = companyId
                 self.contactType = contactType
-                self.customerId = customerId
                 self.email = email
                 self.mobile = mobile
                 self.name = name
@@ -5581,7 +5576,6 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case companyId = "CompanyId"
                 case contactType = "ContactType"
-                case customerId = "CustomerId"
                 case email = "Email"
                 case mobile = "Mobile"
                 case name = "Name"
@@ -17230,6 +17224,145 @@ extension Components {
                 case id = "Id"
                 case name = "Name"
                 case phone = "Phone"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest`.
+        public struct PatchCompanyApiRequest: Codable, Hashable, Sendable {
+            /// Accounting method: Cash or Accrual. Cannot be null.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/AccountingMethod`.
+            public var accountingMethod: Swift.String?
+            /// Legal company name. Cannot be null.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/CompanyName`.
+            public var companyName: Swift.String?
+            /// Corporation type. Null clears it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/CorporationType`.
+            public var corporationType: Swift.String?
+            /// Doing Business As (DBA) name. Null clears it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/Dba`.
+            public var dba: Swift.String?
+            /// Default currency code (ISO 4217). Cannot be null.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/DefaultCurrency`.
+            public var defaultCurrency: Swift.String?
+            /// List of enabled currency codes. Null clears it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/EnabledCurrencies`.
+            public var enabledCurrencies: [Swift.String]?
+            /// Fiscal year end month (1-12). Cannot be null.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/FiscalYearEndMonth`.
+            public var fiscalYearEndMonth: Swift.Int?
+            /// Fiscal year start month (1-12). Cannot be null.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/FiscalYearStartMonth`.
+            public var fiscalYearStartMonth: Swift.Int?
+            /// Country of incorporation (ISO 3166-1 alpha-2). Null clears it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/IncorporationCountry`.
+            public var incorporationCountry: Swift.String?
+            /// Date of incorporation. Null clears it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/IncorporationDate`.
+            public var incorporationDate: Foundation.Date?
+            /// State or province of incorporation. Null clears it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/IncorporationState`.
+            public var incorporationState: Swift.String?
+            /// Whether the company is active. Cannot be null.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/IsActive`.
+            public var isActive: Swift.Bool?
+            /// Whether the company observes DST. Cannot be null.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/ObservesDst`.
+            public var observesDst: Swift.Bool?
+            /// Tax year start month (1-12). Null means the tax year starts with the fiscal year.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/TaxYearStartMonth`.
+            public var taxYearStartMonth: Swift.Int?
+            /// IANA timezone identifier. Cannot be null.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/Timezone`.
+            public var timezone: Swift.String?
+            /// Company website URL. Null clears it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PatchCompanyApiRequest/WebsiteUrl`.
+            public var websiteUrl: Swift.String?
+            /// Creates a new `PatchCompanyApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - accountingMethod: Accounting method: Cash or Accrual. Cannot be null.
+            ///   - companyName: Legal company name. Cannot be null.
+            ///   - corporationType: Corporation type. Null clears it.
+            ///   - dba: Doing Business As (DBA) name. Null clears it.
+            ///   - defaultCurrency: Default currency code (ISO 4217). Cannot be null.
+            ///   - enabledCurrencies: List of enabled currency codes. Null clears it.
+            ///   - fiscalYearEndMonth: Fiscal year end month (1-12). Cannot be null.
+            ///   - fiscalYearStartMonth: Fiscal year start month (1-12). Cannot be null.
+            ///   - incorporationCountry: Country of incorporation (ISO 3166-1 alpha-2). Null clears it.
+            ///   - incorporationDate: Date of incorporation. Null clears it.
+            ///   - incorporationState: State or province of incorporation. Null clears it.
+            ///   - isActive: Whether the company is active. Cannot be null.
+            ///   - observesDst: Whether the company observes DST. Cannot be null.
+            ///   - taxYearStartMonth: Tax year start month (1-12). Null means the tax year starts with the fiscal year.
+            ///   - timezone: IANA timezone identifier. Cannot be null.
+            ///   - websiteUrl: Company website URL. Null clears it.
+            public init(
+                accountingMethod: Swift.String? = nil,
+                companyName: Swift.String? = nil,
+                corporationType: Swift.String? = nil,
+                dba: Swift.String? = nil,
+                defaultCurrency: Swift.String? = nil,
+                enabledCurrencies: [Swift.String]? = nil,
+                fiscalYearEndMonth: Swift.Int? = nil,
+                fiscalYearStartMonth: Swift.Int? = nil,
+                incorporationCountry: Swift.String? = nil,
+                incorporationDate: Foundation.Date? = nil,
+                incorporationState: Swift.String? = nil,
+                isActive: Swift.Bool? = nil,
+                observesDst: Swift.Bool? = nil,
+                taxYearStartMonth: Swift.Int? = nil,
+                timezone: Swift.String? = nil,
+                websiteUrl: Swift.String? = nil
+            ) {
+                self.accountingMethod = accountingMethod
+                self.companyName = companyName
+                self.corporationType = corporationType
+                self.dba = dba
+                self.defaultCurrency = defaultCurrency
+                self.enabledCurrencies = enabledCurrencies
+                self.fiscalYearEndMonth = fiscalYearEndMonth
+                self.fiscalYearStartMonth = fiscalYearStartMonth
+                self.incorporationCountry = incorporationCountry
+                self.incorporationDate = incorporationDate
+                self.incorporationState = incorporationState
+                self.isActive = isActive
+                self.observesDst = observesDst
+                self.taxYearStartMonth = taxYearStartMonth
+                self.timezone = timezone
+                self.websiteUrl = websiteUrl
+            }
+            public enum CodingKeys: String, CodingKey {
+                case accountingMethod = "AccountingMethod"
+                case companyName = "CompanyName"
+                case corporationType = "CorporationType"
+                case dba = "Dba"
+                case defaultCurrency = "DefaultCurrency"
+                case enabledCurrencies = "EnabledCurrencies"
+                case fiscalYearEndMonth = "FiscalYearEndMonth"
+                case fiscalYearStartMonth = "FiscalYearStartMonth"
+                case incorporationCountry = "IncorporationCountry"
+                case incorporationDate = "IncorporationDate"
+                case incorporationState = "IncorporationState"
+                case isActive = "IsActive"
+                case observesDst = "ObservesDst"
+                case taxYearStartMonth = "TaxYearStartMonth"
+                case timezone = "Timezone"
+                case websiteUrl = "WebsiteUrl"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PayRateEntryResponseModel`.

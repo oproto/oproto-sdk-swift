@@ -19007,6 +19007,509 @@ public enum Operations {
             }
         }
     }
+    /// Patch company
+    ///
+    /// Changes the listed fields. A field that is left out is not changed, a value sets it, and null clears a nullable field. Required fields reject null.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)`.
+    public enum PatchCompany {
+        public static let id: Swift.String = "PatchCompany"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/path/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var path: Operations.PatchCompany.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PatchCompany.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PatchCompany.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.PatchCompany.Input.Headers
+            /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Accounting method: Cash or Accrual. Cannot be null.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/AccountingMethod`.
+                    public var accountingMethod: Swift.String?
+                    /// Legal company name. Cannot be null.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/CompanyName`.
+                    public var companyName: Swift.String?
+                    /// Corporation type. Null clears it.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/CorporationType`.
+                    public var corporationType: Swift.String?
+                    /// Doing Business As (DBA) name. Null clears it.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/Dba`.
+                    public var dba: Swift.String?
+                    /// Default currency code (ISO 4217). Cannot be null.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/DefaultCurrency`.
+                    public var defaultCurrency: Swift.String?
+                    /// List of enabled currency codes. Null clears it.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/EnabledCurrencies`.
+                    public var enabledCurrencies: [Swift.String]?
+                    /// Fiscal year end month (1-12). Cannot be null.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/FiscalYearEndMonth`.
+                    public var fiscalYearEndMonth: Swift.Int?
+                    /// Fiscal year start month (1-12). Cannot be null.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/FiscalYearStartMonth`.
+                    public var fiscalYearStartMonth: Swift.Int?
+                    /// Country of incorporation (ISO 3166-1 alpha-2). Null clears it.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/IncorporationCountry`.
+                    public var incorporationCountry: Swift.String?
+                    /// Date of incorporation. Null clears it.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/IncorporationDate`.
+                    public var incorporationDate: Foundation.Date?
+                    /// State or province of incorporation. Null clears it.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/IncorporationState`.
+                    public var incorporationState: Swift.String?
+                    /// Whether the company is active. Cannot be null.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/IsActive`.
+                    public var isActive: Swift.Bool?
+                    /// Whether the company observes DST. Cannot be null.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/ObservesDst`.
+                    public var observesDst: Swift.Bool?
+                    /// Tax year start month (1-12). Null means the tax year starts with the fiscal year.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/TaxYearStartMonth`.
+                    public var taxYearStartMonth: Swift.Int?
+                    /// IANA timezone identifier. Cannot be null.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/Timezone`.
+                    public var timezone: Swift.String?
+                    /// Company website URL. Null clears it.
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/json/WebsiteUrl`.
+                    public var websiteUrl: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - accountingMethod: Accounting method: Cash or Accrual. Cannot be null.
+                    ///   - companyName: Legal company name. Cannot be null.
+                    ///   - corporationType: Corporation type. Null clears it.
+                    ///   - dba: Doing Business As (DBA) name. Null clears it.
+                    ///   - defaultCurrency: Default currency code (ISO 4217). Cannot be null.
+                    ///   - enabledCurrencies: List of enabled currency codes. Null clears it.
+                    ///   - fiscalYearEndMonth: Fiscal year end month (1-12). Cannot be null.
+                    ///   - fiscalYearStartMonth: Fiscal year start month (1-12). Cannot be null.
+                    ///   - incorporationCountry: Country of incorporation (ISO 3166-1 alpha-2). Null clears it.
+                    ///   - incorporationDate: Date of incorporation. Null clears it.
+                    ///   - incorporationState: State or province of incorporation. Null clears it.
+                    ///   - isActive: Whether the company is active. Cannot be null.
+                    ///   - observesDst: Whether the company observes DST. Cannot be null.
+                    ///   - taxYearStartMonth: Tax year start month (1-12). Null means the tax year starts with the fiscal year.
+                    ///   - timezone: IANA timezone identifier. Cannot be null.
+                    ///   - websiteUrl: Company website URL. Null clears it.
+                    public init(
+                        accountingMethod: Swift.String? = nil,
+                        companyName: Swift.String? = nil,
+                        corporationType: Swift.String? = nil,
+                        dba: Swift.String? = nil,
+                        defaultCurrency: Swift.String? = nil,
+                        enabledCurrencies: [Swift.String]? = nil,
+                        fiscalYearEndMonth: Swift.Int? = nil,
+                        fiscalYearStartMonth: Swift.Int? = nil,
+                        incorporationCountry: Swift.String? = nil,
+                        incorporationDate: Foundation.Date? = nil,
+                        incorporationState: Swift.String? = nil,
+                        isActive: Swift.Bool? = nil,
+                        observesDst: Swift.Bool? = nil,
+                        taxYearStartMonth: Swift.Int? = nil,
+                        timezone: Swift.String? = nil,
+                        websiteUrl: Swift.String? = nil
+                    ) {
+                        self.accountingMethod = accountingMethod
+                        self.companyName = companyName
+                        self.corporationType = corporationType
+                        self.dba = dba
+                        self.defaultCurrency = defaultCurrency
+                        self.enabledCurrencies = enabledCurrencies
+                        self.fiscalYearEndMonth = fiscalYearEndMonth
+                        self.fiscalYearStartMonth = fiscalYearStartMonth
+                        self.incorporationCountry = incorporationCountry
+                        self.incorporationDate = incorporationDate
+                        self.incorporationState = incorporationState
+                        self.isActive = isActive
+                        self.observesDst = observesDst
+                        self.taxYearStartMonth = taxYearStartMonth
+                        self.timezone = timezone
+                        self.websiteUrl = websiteUrl
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case accountingMethod = "AccountingMethod"
+                        case companyName = "CompanyName"
+                        case corporationType = "CorporationType"
+                        case dba = "Dba"
+                        case defaultCurrency = "DefaultCurrency"
+                        case enabledCurrencies = "EnabledCurrencies"
+                        case fiscalYearEndMonth = "FiscalYearEndMonth"
+                        case fiscalYearStartMonth = "FiscalYearStartMonth"
+                        case incorporationCountry = "IncorporationCountry"
+                        case incorporationDate = "IncorporationDate"
+                        case incorporationState = "IncorporationState"
+                        case isActive = "IsActive"
+                        case observesDst = "ObservesDst"
+                        case taxYearStartMonth = "TaxYearStartMonth"
+                        case timezone = "Timezone"
+                        case websiteUrl = "WebsiteUrl"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/requestBody/content/application\/json`.
+                case json(Operations.PatchCompany.Input.Body.JsonPayload)
+            }
+            public var body: Operations.PatchCompany.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.PatchCompany.Input.Path,
+                headers: Operations.PatchCompany.Input.Headers = .init(),
+                body: Operations.PatchCompany.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/responses/204/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/responses/204/content/json/value1`.
+                        public var value1: Components.Schemas.Void
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.Void) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/responses/204/content/application\/json`.
+                    case json(Operations.PatchCompany.Output.NoContent.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.PatchCompany.Output.NoContent.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompany.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompany.Output.NoContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Company updated successfully
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/204`.
+            ///
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.PatchCompany.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
+            ///
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.PatchCompany.Output.NoContent {
+                get throws {
+                    switch self {
+                    case let .noContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "noContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompany.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompany.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.PatchCompany.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.PatchCompany.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.PatchCompany.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.PatchCompany.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.PatchCompany.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.PatchCompany.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchCompany.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchCompany.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Company not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.PatchCompany.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.PatchCompany.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.PatchCompany.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.PatchCompany.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Update company
     ///
     /// Updates an existing company.
@@ -19555,31 +20058,13 @@ public enum Operations {
             public struct NoContent: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/companies/{companyId}/DELETE/responses/204/content`.
                 @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/companies/{companyId}/DELETE/responses/204/content/json`.
-                    public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/DELETE/responses/204/content/json/value1`.
-                        public var value1: Components.Schemas.Void
-                        /// Creates a new `JsonPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.Void) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
                     /// - Remark: Generated from `#/paths/companies/{companyId}/DELETE/responses/204/content/application\/json`.
-                    case json(Operations.DeleteCompany.Output.NoContent.Body.JsonPayload?)
+                    case json(Components.Schemas.Void)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.DeleteCompany.Output.NoContent.Body.JsonPayload? {
+                    public var json: Components.Schemas.Void {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -39669,8 +40154,6 @@ public enum Operations {
                     public var companyId: Swift.String?
                     /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/requestBody/json/ContactType`.
                     public var contactType: Swift.String?
-                    /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/requestBody/json/CustomerId`.
-                    public var customerId: Swift.String?
                     /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/requestBody/json/Email`.
                     public var email: Swift.String?
                     /// - Remark: Generated from `#/paths/customers/{customerId}/contacts/POST/requestBody/json/Mobile`.
@@ -39686,7 +40169,6 @@ public enum Operations {
                     /// - Parameters:
                     ///   - companyId:
                     ///   - contactType:
-                    ///   - customerId:
                     ///   - email:
                     ///   - mobile:
                     ///   - name:
@@ -39695,7 +40177,6 @@ public enum Operations {
                     public init(
                         companyId: Swift.String? = nil,
                         contactType: Swift.String? = nil,
-                        customerId: Swift.String? = nil,
                         email: Swift.String? = nil,
                         mobile: Swift.String? = nil,
                         name: Swift.String? = nil,
@@ -39704,7 +40185,6 @@ public enum Operations {
                     ) {
                         self.companyId = companyId
                         self.contactType = contactType
-                        self.customerId = customerId
                         self.email = email
                         self.mobile = mobile
                         self.name = name
@@ -39714,7 +40194,6 @@ public enum Operations {
                     public enum CodingKeys: String, CodingKey {
                         case companyId = "CompanyId"
                         case contactType = "ContactType"
-                        case customerId = "CustomerId"
                         case email = "Email"
                         case mobile = "Mobile"
                         case name = "Name"

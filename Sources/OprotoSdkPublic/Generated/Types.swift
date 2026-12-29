@@ -325,6 +325,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /companies/{companyId}`.
     /// - Remark: Generated from `#/paths//companies/{companyId}/get(GetCompany)`.
     func getCompany(_ input: Operations.GetCompany.Input) async throws -> Operations.GetCompany.Output
+    /// Patch company
+    ///
+    /// Changes the listed fields. A field that is left out is not changed, a value sets it, and null clears a nullable field. Required fields reject null.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)`.
+    func patchCompany(_ input: Operations.PatchCompany.Input) async throws -> Operations.PatchCompany.Output
     /// Update company
     ///
     /// Updates an existing company.
@@ -3029,6 +3036,23 @@ extension APIProtocol {
         try await getCompany(Operations.GetCompany.Input(
             path: path,
             headers: headers
+        ))
+    }
+    /// Patch company
+    ///
+    /// Changes the listed fields. A field that is left out is not changed, a value sets it, and null clears a nullable field. Required fields reject null.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/patch(PatchCompany)`.
+    public func patchCompany(
+        path: Operations.PatchCompany.Input.Path,
+        headers: Operations.PatchCompany.Input.Headers = .init(),
+        body: Operations.PatchCompany.Input.Body
+    ) async throws -> Operations.PatchCompany.Output {
+        try await patchCompany(Operations.PatchCompany.Input(
+            path: path,
+            headers: headers,
+            body: body
         ))
     }
     /// Update company
