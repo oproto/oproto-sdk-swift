@@ -28490,28 +28490,8 @@ public enum Operations {
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/GET/responses/200/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/GET/responses/200/content/json/ItemsPayload`.
-                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
-                            /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/GET/responses/200/content/json/ItemsPayload/value1`.
-                            public var value1: Components.Schemas.Vendor
-                            /// Creates a new `ItemsPayloadPayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - value1:
-                            public init(value1: Components.Schemas.Vendor) {
-                                self.value1 = value1
-                            }
-                            public init(from decoder: any Swift.Decoder) throws {
-                                self.value1 = try .init(from: decoder)
-                            }
-                            public func encode(to encoder: any Swift.Encoder) throws {
-                                try self.value1.encode(to: encoder)
-                            }
-                        }
                         /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/GET/responses/200/content/json/Items`.
-                        public typealias ItemsPayload = [Operations.ListVendors.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
-                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/GET/responses/200/content/json/Items`.
-                        public var items: Operations.ListVendors.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        public var items: [Components.Schemas.Vendor]?
                         /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/GET/responses/200/content/json/PaginationToken`.
                         public var paginationToken: Swift.String?
                         /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/GET/responses/200/content/json/TotalCount`.
@@ -28523,7 +28503,7 @@ public enum Operations {
                         ///   - paginationToken:
                         ///   - totalCount:
                         public init(
-                            items: Operations.ListVendors.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            items: [Components.Schemas.Vendor]? = nil,
                             paginationToken: Swift.String? = nil,
                             totalCount: Swift.Int? = nil
                         ) {
@@ -29380,6 +29360,391 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.CreateVendor.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Get vendors by IDs
+    ///
+    /// Retrieves up to 100 vendors of a company by ID. Found vendors are returned in request order; IDs that are malformed or belong to no vendor of the company (including other companies or tenants) are listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/batch`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)`.
+    public enum BatchGetVendors {
+        public static let id: Swift.String = "BatchGetVendors"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/path/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var path: Operations.BatchGetVendors.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BatchGetVendors.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BatchGetVendors.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.BatchGetVendors.Input.Headers
+            /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/requestBody/json/Ids`.
+                    public var ids: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - ids:
+                    public init(ids: [Swift.String]? = nil) {
+                        self.ids = ids
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case ids = "Ids"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/requestBody/content/application\/json`.
+                case json(Operations.BatchGetVendors.Input.Body.JsonPayload)
+            }
+            public var body: Operations.BatchGetVendors.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.BatchGetVendors.Input.Path,
+                headers: Operations.BatchGetVendors.Input.Headers = .init(),
+                body: Operations.BatchGetVendors.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/200/content/json/ItemsPayload/value1`.
+                            public var value1: Components.Schemas.Vendor
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.Vendor) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.BatchGetVendors.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/200/content/json/Items`.
+                        public var items: Operations.BatchGetVendors.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/200/content/json/NotFound`.
+                        public var notFound: [Swift.String]?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        ///   - notFound:
+                        public init(
+                            items: Operations.BatchGetVendors.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            notFound: [Swift.String]? = nil
+                        ) {
+                            self.items = items
+                            self.notFound = notFound
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case notFound = "NotFound"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/200/content/application\/json`.
+                    case json(Operations.BatchGetVendors.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.BatchGetVendors.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchGetVendors.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchGetVendors.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Vendors found and IDs not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.BatchGetVendors.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.BatchGetVendors.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchGetVendors.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchGetVendors.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Invalid request
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.BatchGetVendors.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.BatchGetVendors.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchGetVendors.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchGetVendors.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.BatchGetVendors.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.BatchGetVendors.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/vendors/batch/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchGetVendors.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchGetVendors.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.BatchGetVendors.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.BatchGetVendors.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.BatchGetVendors.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.BatchGetVendors.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -36318,28 +36683,8 @@ public enum Operations {
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/ItemsPayload`.
-                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
-                            /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/ItemsPayload/value1`.
-                            public var value1: Components.Schemas.Customer
-                            /// Creates a new `ItemsPayloadPayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - value1:
-                            public init(value1: Components.Schemas.Customer) {
-                                self.value1 = value1
-                            }
-                            public init(from decoder: any Swift.Decoder) throws {
-                                self.value1 = try .init(from: decoder)
-                            }
-                            public func encode(to encoder: any Swift.Encoder) throws {
-                                try self.value1.encode(to: encoder)
-                            }
-                        }
                         /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/Items`.
-                        public typealias ItemsPayload = [Operations.ListCustomers.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
-                        /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/Items`.
-                        public var items: Operations.ListCustomers.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        public var items: [Components.Schemas.Customer]?
                         /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/PaginationToken`.
                         public var paginationToken: Swift.String?
                         /// - Remark: Generated from `#/paths/customers/GET/responses/200/content/json/HasMorePages`.
@@ -36351,7 +36696,7 @@ public enum Operations {
                         ///   - paginationToken:
                         ///   - hasMorePages:
                         public init(
-                            items: Operations.ListCustomers.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            items: [Components.Schemas.Customer]? = nil,
                             paginationToken: Swift.String? = nil,
                             hasMorePages: Swift.Bool? = nil
                         ) {
@@ -37106,6 +37451,345 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.CreateCustomer.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Get several customers by ID
+    ///
+    /// Returns the customers with the given IDs (1 to 100, duplicates collapsed) in request order, and lists the IDs that were not found: unknown, malformed, or of another company. Contacts are not loaded; the contacts list of each customer is empty.
+    ///
+    /// - Remark: HTTP `POST /customers/batch`.
+    /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)`.
+    public enum BatchGetCustomers {
+        public static let id: Swift.String = "BatchGetCustomers"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/customers/batch/POST/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/customers/batch/POST/query/companyId`.
+                public var companyId: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String? = nil) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.BatchGetCustomers.Input.Query
+            /// - Remark: Generated from `#/paths/customers/batch/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BatchGetCustomers.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BatchGetCustomers.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.BatchGetCustomers.Input.Headers
+            /// - Remark: Generated from `#/paths/customers/batch/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/batch/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/customers/batch/POST/requestBody/json/Ids`.
+                    public var ids: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - ids:
+                    public init(ids: [Swift.String]? = nil) {
+                        self.ids = ids
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case ids = "Ids"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/customers/batch/POST/requestBody/content/application\/json`.
+                case json(Operations.BatchGetCustomers.Input.Body.JsonPayload)
+            }
+            public var body: Operations.BatchGetCustomers.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                query: Operations.BatchGetCustomers.Input.Query = .init(),
+                headers: Operations.BatchGetCustomers.Input.Headers = .init(),
+                body: Operations.BatchGetCustomers.Input.Body
+            ) {
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/customers/batch/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/customers/batch/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/customers/batch/POST/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/customers/batch/POST/responses/200/content/json/ItemsPayload/value1`.
+                            public var value1: Components.Schemas.Customer
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.Customer) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/customers/batch/POST/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.BatchGetCustomers.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/customers/batch/POST/responses/200/content/json/Items`.
+                        public var items: Operations.BatchGetCustomers.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/customers/batch/POST/responses/200/content/json/NotFound`.
+                        public var notFound: [Swift.String]?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        ///   - notFound:
+                        public init(
+                            items: Operations.BatchGetCustomers.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            notFound: [Swift.String]? = nil
+                        ) {
+                            self.items = items
+                            self.notFound = notFound
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case notFound = "NotFound"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/customers/batch/POST/responses/200/content/application\/json`.
+                    case json(Operations.BatchGetCustomers.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.BatchGetCustomers.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchGetCustomers.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchGetCustomers.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Customers found and IDs not found
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.BatchGetCustomers.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.BatchGetCustomers.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.BatchGetCustomers.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.BatchGetCustomers.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.BatchGetCustomers.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.BatchGetCustomers.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.BatchGetCustomers.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.BatchGetCustomers.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.BatchGetCustomers.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.BatchGetCustomers.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):

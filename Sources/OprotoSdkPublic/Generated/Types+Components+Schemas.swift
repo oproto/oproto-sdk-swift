@@ -1222,6 +1222,64 @@ extension Components {
                 case resources = "Resources"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BatchGetCustomersQuery`.
+        public struct BatchGetCustomersQuery: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchGetCustomersQuery/Ids`.
+            public var ids: [Swift.String]?
+            /// Creates a new `BatchGetCustomersQuery`.
+            ///
+            /// - Parameters:
+            ///   - ids:
+            public init(ids: [Swift.String]? = nil) {
+                self.ids = ids
+            }
+            public enum CodingKeys: String, CodingKey {
+                case ids = "Ids"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BatchGetCustomersResponse`.
+        public struct BatchGetCustomersResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchGetCustomersResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BatchGetCustomersResponse/ItemsPayload/value1`.
+                public var value1: Components.Schemas.Customer
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Customer) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BatchGetCustomersResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.BatchGetCustomersResponse.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/BatchGetCustomersResponse/Items`.
+            public var items: Components.Schemas.BatchGetCustomersResponse.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/BatchGetCustomersResponse/NotFound`.
+            public var notFound: [Swift.String]?
+            /// Creates a new `BatchGetCustomersResponse`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - notFound:
+            public init(
+                items: Components.Schemas.BatchGetCustomersResponse.ItemsPayload? = nil,
+                notFound: [Swift.String]? = nil
+            ) {
+                self.items = items
+                self.notFound = notFound
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case notFound = "NotFound"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/BatchGetResourceTagsRequest`.
         public struct BatchGetResourceTagsRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BatchGetResourceTagsRequest/ResourceRefs`.
@@ -1235,6 +1293,64 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case resourceRefs = "ResourceRefs"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BatchGetVendorsApiRequest`.
+        public struct BatchGetVendorsApiRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchGetVendorsApiRequest/Ids`.
+            public var ids: [Swift.String]?
+            /// Creates a new `BatchGetVendorsApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - ids:
+            public init(ids: [Swift.String]? = nil) {
+                self.ids = ids
+            }
+            public enum CodingKeys: String, CodingKey {
+                case ids = "Ids"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BatchGetVendorsResponse`.
+        public struct BatchGetVendorsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchGetVendorsResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BatchGetVendorsResponse/ItemsPayload/value1`.
+                public var value1: Components.Schemas.Vendor
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Vendor) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BatchGetVendorsResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.BatchGetVendorsResponse.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/BatchGetVendorsResponse/Items`.
+            public var items: Components.Schemas.BatchGetVendorsResponse.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/BatchGetVendorsResponse/NotFound`.
+            public var notFound: [Swift.String]?
+            /// Creates a new `BatchGetVendorsResponse`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - notFound:
+            public init(
+                items: Components.Schemas.BatchGetVendorsResponse.ItemsPayload? = nil,
+                notFound: [Swift.String]? = nil
+            ) {
+                self.items = items
+                self.notFound = notFound
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case notFound = "NotFound"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BatchLedgerAllocationResponse`.
@@ -24191,28 +24307,8 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/VendorListResponse`.
         public struct VendorListResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/VendorListResponse/ItemsPayload`.
-            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/VendorListResponse/ItemsPayload/value1`.
-                public var value1: Components.Schemas.Vendor
-                /// Creates a new `ItemsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Vendor) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
             /// - Remark: Generated from `#/components/schemas/VendorListResponse/Items`.
-            public typealias ItemsPayload = [Components.Schemas.VendorListResponse.ItemsPayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/VendorListResponse/Items`.
-            public var items: Components.Schemas.VendorListResponse.ItemsPayload?
+            public var items: [Components.Schemas.Vendor]?
             /// - Remark: Generated from `#/components/schemas/VendorListResponse/PaginationToken`.
             public var paginationToken: Swift.String?
             /// - Remark: Generated from `#/components/schemas/VendorListResponse/TotalCount`.
@@ -24224,7 +24320,7 @@ extension Components {
             ///   - paginationToken:
             ///   - totalCount:
             public init(
-                items: Components.Schemas.VendorListResponse.ItemsPayload? = nil,
+                items: [Components.Schemas.Vendor]? = nil,
                 paginationToken: Swift.String? = nil,
                 totalCount: Swift.Int? = nil
             ) {

@@ -500,6 +500,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /companies/{companyId}/vendors`.
     /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/post(CreateVendor)`.
     func createVendor(_ input: Operations.CreateVendor.Input) async throws -> Operations.CreateVendor.Output
+    /// Get vendors by IDs
+    ///
+    /// Retrieves up to 100 vendors of a company by ID. Found vendors are returned in request order; IDs that are malformed or belong to no vendor of the company (including other companies or tenants) are listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/batch`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)`.
+    func batchGetVendors(_ input: Operations.BatchGetVendors.Input) async throws -> Operations.BatchGetVendors.Output
     /// Get vendor
     ///
     /// Retrieves a vendor by ID.
@@ -629,6 +636,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /customers`.
     /// - Remark: Generated from `#/paths//customers/post(CreateCustomer)`.
     func createCustomer(_ input: Operations.CreateCustomer.Input) async throws -> Operations.CreateCustomer.Output
+    /// Get several customers by ID
+    ///
+    /// Returns the customers with the given IDs (1 to 100, duplicates collapsed) in request order, and lists the IDs that were not found: unknown, malformed, or of another company. Contacts are not loaded; the contacts list of each customer is empty.
+    ///
+    /// - Remark: HTTP `POST /customers/batch`.
+    /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)`.
+    func batchGetCustomers(_ input: Operations.BatchGetCustomers.Input) async throws -> Operations.BatchGetCustomers.Output
     /// Get a customer by ID
     ///
     /// - Remark: HTTP `GET /customers/{customerId}`.
@@ -3420,6 +3434,23 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Get vendors by IDs
+    ///
+    /// Retrieves up to 100 vendors of a company by ID. Found vendors are returned in request order; IDs that are malformed or belong to no vendor of the company (including other companies or tenants) are listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/vendors/batch`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/vendors/batch/post(BatchGetVendors)`.
+    public func batchGetVendors(
+        path: Operations.BatchGetVendors.Input.Path,
+        headers: Operations.BatchGetVendors.Input.Headers = .init(),
+        body: Operations.BatchGetVendors.Input.Body
+    ) async throws -> Operations.BatchGetVendors.Output {
+        try await batchGetVendors(Operations.BatchGetVendors.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
     /// Get vendor
     ///
     /// Retrieves a vendor by ID.
@@ -3711,6 +3742,23 @@ extension APIProtocol {
         body: Operations.CreateCustomer.Input.Body
     ) async throws -> Operations.CreateCustomer.Output {
         try await createCustomer(Operations.CreateCustomer.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get several customers by ID
+    ///
+    /// Returns the customers with the given IDs (1 to 100, duplicates collapsed) in request order, and lists the IDs that were not found: unknown, malformed, or of another company. Contacts are not loaded; the contacts list of each customer is empty.
+    ///
+    /// - Remark: HTTP `POST /customers/batch`.
+    /// - Remark: Generated from `#/paths//customers/batch/post(BatchGetCustomers)`.
+    public func batchGetCustomers(
+        query: Operations.BatchGetCustomers.Input.Query = .init(),
+        headers: Operations.BatchGetCustomers.Input.Headers = .init(),
+        body: Operations.BatchGetCustomers.Input.Body
+    ) async throws -> Operations.BatchGetCustomers.Output {
+        try await batchGetCustomers(Operations.BatchGetCustomers.Input(
+            query: query,
             headers: headers,
             body: body
         ))
