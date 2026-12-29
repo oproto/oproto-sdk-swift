@@ -941,6 +941,21 @@ extension Components {
                 case roleName = "RoleName"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BatchGetResourceTagsRequest`.
+        public struct BatchGetResourceTagsRequest: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchGetResourceTagsRequest/ResourceRefs`.
+            public var resourceRefs: [Swift.String]?
+            /// Creates a new `BatchGetResourceTagsRequest`.
+            ///
+            /// - Parameters:
+            ///   - resourceRefs:
+            public init(resourceRefs: [Swift.String]? = nil) {
+                self.resourceRefs = resourceRefs
+            }
+            public enum CodingKeys: String, CodingKey {
+                case resourceRefs = "ResourceRefs"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/BatchLedgerAllocationResponse`.
         public struct BatchLedgerAllocationResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BatchLedgerAllocationResponse/AllocatedChunkIdsPayload`.
@@ -1148,6 +1163,89 @@ extension Components {
                 case targetTimeEnd = "TargetTimeEnd"
                 case targetTimeStart = "TargetTimeStart"
                 case tenantId = "TenantId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse`.
+        public struct BatchResourceTagsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/ResourceRef`.
+                public var resourceRef: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/TagsPayload`.
+                public struct TagsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/TagsPayload/AttachedAt`.
+                    public var attachedAt: Foundation.Date?
+                    /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/TagsPayload/AttachedBy`.
+                    public var attachedBy: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/TagsPayload/CompanyId`.
+                    public var companyId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/TagsPayload/ResourceRef`.
+                    public var resourceRef: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/TagsPayload/TagId`.
+                    public var tagId: Swift.String?
+                    /// Creates a new `TagsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - attachedAt:
+                    ///   - attachedBy:
+                    ///   - companyId:
+                    ///   - resourceRef:
+                    ///   - tagId:
+                    public init(
+                        attachedAt: Foundation.Date? = nil,
+                        attachedBy: Swift.String? = nil,
+                        companyId: Swift.String? = nil,
+                        resourceRef: Swift.String? = nil,
+                        tagId: Swift.String? = nil
+                    ) {
+                        self.attachedAt = attachedAt
+                        self.attachedBy = attachedBy
+                        self.companyId = companyId
+                        self.resourceRef = resourceRef
+                        self.tagId = tagId
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case attachedAt = "AttachedAt"
+                        case attachedBy = "AttachedBy"
+                        case companyId = "CompanyId"
+                        case resourceRef = "ResourceRef"
+                        case tagId = "TagId"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/Tags`.
+                public typealias TagsPayload = [Components.Schemas.BatchResourceTagsResponse.ItemsPayloadPayload.TagsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/ItemsPayload/Tags`.
+                public var tags: Components.Schemas.BatchResourceTagsResponse.ItemsPayloadPayload.TagsPayload?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - resourceRef:
+                ///   - tags:
+                public init(
+                    resourceRef: Swift.String? = nil,
+                    tags: Components.Schemas.BatchResourceTagsResponse.ItemsPayloadPayload.TagsPayload? = nil
+                ) {
+                    self.resourceRef = resourceRef
+                    self.tags = tags
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case resourceRef = "ResourceRef"
+                    case tags = "Tags"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.BatchResourceTagsResponse.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/BatchResourceTagsResponse/Items`.
+            public var items: Components.Schemas.BatchResourceTagsResponse.ItemsPayload?
+            /// Creates a new `BatchResourceTagsResponse`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            public init(items: Components.Schemas.BatchResourceTagsResponse.ItemsPayload? = nil) {
+                self.items = items
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BillPaymentApiModel`.
@@ -10399,6 +10497,29 @@ extension Components {
                 case _type = "Type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/DeleteTagResponse`.
+        public struct DeleteTagResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DeleteTagResponse/AttachmentsRemoved`.
+            public var attachmentsRemoved: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/DeleteTagResponse/Completed`.
+            public var completed: Swift.Bool?
+            /// Creates a new `DeleteTagResponse`.
+            ///
+            /// - Parameters:
+            ///   - attachmentsRemoved:
+            ///   - completed:
+            public init(
+                attachmentsRemoved: Swift.Int? = nil,
+                completed: Swift.Bool? = nil
+            ) {
+                self.attachmentsRemoved = attachmentsRemoved
+                self.completed = completed
+            }
+            public enum CodingKeys: String, CodingKey {
+                case attachmentsRemoved = "AttachmentsRemoved"
+                case completed = "Completed"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/DepositApiModel`.
         public struct DepositApiModel: Codable, Hashable, Sendable {
             /// Bank account identifier
@@ -17421,6 +17542,78 @@ extension Components {
                 case nextToken = "NextToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ResourceListResponse`.
+        public struct ResourceListResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload/AttachedAt`.
+                public var attachedAt: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload/AttachedBy`.
+                public var attachedBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload/CompanyId`.
+                public var companyId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload/ResourceId`.
+                public var resourceId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload/ResourceRef`.
+                public var resourceRef: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload/ResourceType`.
+                public var resourceType: Swift.String?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - attachedAt:
+                ///   - attachedBy:
+                ///   - companyId:
+                ///   - resourceId:
+                ///   - resourceRef:
+                ///   - resourceType:
+                public init(
+                    attachedAt: Foundation.Date? = nil,
+                    attachedBy: Swift.String? = nil,
+                    companyId: Swift.String? = nil,
+                    resourceId: Swift.String? = nil,
+                    resourceRef: Swift.String? = nil,
+                    resourceType: Swift.String? = nil
+                ) {
+                    self.attachedAt = attachedAt
+                    self.attachedBy = attachedBy
+                    self.companyId = companyId
+                    self.resourceId = resourceId
+                    self.resourceRef = resourceRef
+                    self.resourceType = resourceType
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case attachedAt = "AttachedAt"
+                    case attachedBy = "AttachedBy"
+                    case companyId = "CompanyId"
+                    case resourceId = "ResourceId"
+                    case resourceRef = "ResourceRef"
+                    case resourceType = "ResourceType"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ResourceListResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.ResourceListResponse.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ResourceListResponse/Items`.
+            public var items: Components.Schemas.ResourceListResponse.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/ResourceListResponse/NextToken`.
+            public var nextToken: Swift.String?
+            /// Creates a new `ResourceListResponse`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - nextToken:
+            public init(
+                items: Components.Schemas.ResourceListResponse.ItemsPayload? = nil,
+                nextToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.nextToken = nextToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case nextToken = "NextToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ResourceShareResponse`.
         public struct ResourceShareResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ResourceShareResponse/ExpiresAt`.
@@ -17496,6 +17689,149 @@ extension Components {
                 case shareId = "ShareId"
                 case sharedAt = "SharedAt"
                 case tenantId = "TenantId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ResourceTag`.
+        public struct ResourceTag: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/AttachedAt`.
+            public var attachedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/AttachedBy`.
+            public var attachedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/CreatedAt`.
+            public var createdAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/Description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/Id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/Scope`.
+            public var scope: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTag/UpdatedAt`.
+            public var updatedAt: Foundation.Date?
+            /// Creates a new `ResourceTag`.
+            ///
+            /// - Parameters:
+            ///   - attachedAt:
+            ///   - attachedBy:
+            ///   - color:
+            ///   - companyId:
+            ///   - createdAt:
+            ///   - description:
+            ///   - id:
+            ///   - name:
+            ///   - resourceRef:
+            ///   - scope:
+            ///   - updatedAt:
+            public init(
+                attachedAt: Foundation.Date? = nil,
+                attachedBy: Swift.String? = nil,
+                color: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                createdAt: Foundation.Date? = nil,
+                description: Swift.String? = nil,
+                id: Swift.String? = nil,
+                name: Swift.String? = nil,
+                resourceRef: Swift.String? = nil,
+                scope: Swift.String? = nil,
+                updatedAt: Foundation.Date? = nil
+            ) {
+                self.attachedAt = attachedAt
+                self.attachedBy = attachedBy
+                self.color = color
+                self.companyId = companyId
+                self.createdAt = createdAt
+                self.description = description
+                self.id = id
+                self.name = name
+                self.resourceRef = resourceRef
+                self.scope = scope
+                self.updatedAt = updatedAt
+            }
+            public enum CodingKeys: String, CodingKey {
+                case attachedAt = "AttachedAt"
+                case attachedBy = "AttachedBy"
+                case color = "Color"
+                case companyId = "CompanyId"
+                case createdAt = "CreatedAt"
+                case description = "Description"
+                case id = "Id"
+                case name = "Name"
+                case resourceRef = "ResourceRef"
+                case scope = "Scope"
+                case updatedAt = "UpdatedAt"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ResourceTagsItem`.
+        public struct ResourceTagsItem: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/TagsPayload`.
+            public struct TagsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/TagsPayload/AttachedAt`.
+                public var attachedAt: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/TagsPayload/AttachedBy`.
+                public var attachedBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/TagsPayload/CompanyId`.
+                public var companyId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/TagsPayload/ResourceRef`.
+                public var resourceRef: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/TagsPayload/TagId`.
+                public var tagId: Swift.String?
+                /// Creates a new `TagsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - attachedAt:
+                ///   - attachedBy:
+                ///   - companyId:
+                ///   - resourceRef:
+                ///   - tagId:
+                public init(
+                    attachedAt: Foundation.Date? = nil,
+                    attachedBy: Swift.String? = nil,
+                    companyId: Swift.String? = nil,
+                    resourceRef: Swift.String? = nil,
+                    tagId: Swift.String? = nil
+                ) {
+                    self.attachedAt = attachedAt
+                    self.attachedBy = attachedBy
+                    self.companyId = companyId
+                    self.resourceRef = resourceRef
+                    self.tagId = tagId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case attachedAt = "AttachedAt"
+                    case attachedBy = "AttachedBy"
+                    case companyId = "CompanyId"
+                    case resourceRef = "ResourceRef"
+                    case tagId = "TagId"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/Tags`.
+            public typealias TagsPayload = [Components.Schemas.ResourceTagsItem.TagsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ResourceTagsItem/Tags`.
+            public var tags: Components.Schemas.ResourceTagsItem.TagsPayload?
+            /// Creates a new `ResourceTagsItem`.
+            ///
+            /// - Parameters:
+            ///   - resourceRef:
+            ///   - tags:
+            public init(
+                resourceRef: Swift.String? = nil,
+                tags: Components.Schemas.ResourceTagsItem.TagsPayload? = nil
+            ) {
+                self.resourceRef = resourceRef
+                self.tags = tags
+            }
+            public enum CodingKeys: String, CodingKey {
+                case resourceRef = "ResourceRef"
+                case tags = "Tags"
             }
         }
         /// - Remark: Generated from `#/components/schemas/RoleAssignment`.
@@ -18553,6 +18889,241 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case targetUserId = "TargetUserId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/Tag`.
+        public struct Tag: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/Tag/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Tag/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Tag/CreatedAt`.
+            public var createdAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Tag/Description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Tag/Id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Tag/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Tag/Scope`.
+            public var scope: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/Tag/UpdatedAt`.
+            public var updatedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/Tag/UsageByType`.
+            public struct UsageByTypePayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.Int]
+                /// Creates a new `UsageByTypePayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.Int] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/Tag/UsageByType`.
+            public var usageByType: Components.Schemas.Tag.UsageByTypePayload?
+            /// - Remark: Generated from `#/components/schemas/Tag/UsageCount`.
+            public var usageCount: Swift.Int?
+            /// Creates a new `Tag`.
+            ///
+            /// - Parameters:
+            ///   - color:
+            ///   - companyId:
+            ///   - createdAt:
+            ///   - description:
+            ///   - id:
+            ///   - name:
+            ///   - scope:
+            ///   - updatedAt:
+            ///   - usageByType:
+            ///   - usageCount:
+            public init(
+                color: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                createdAt: Foundation.Date? = nil,
+                description: Swift.String? = nil,
+                id: Swift.String? = nil,
+                name: Swift.String? = nil,
+                scope: Swift.String? = nil,
+                updatedAt: Foundation.Date? = nil,
+                usageByType: Components.Schemas.Tag.UsageByTypePayload? = nil,
+                usageCount: Swift.Int? = nil
+            ) {
+                self.color = color
+                self.companyId = companyId
+                self.createdAt = createdAt
+                self.description = description
+                self.id = id
+                self.name = name
+                self.scope = scope
+                self.updatedAt = updatedAt
+                self.usageByType = usageByType
+                self.usageCount = usageCount
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case companyId = "CompanyId"
+                case createdAt = "CreatedAt"
+                case description = "Description"
+                case id = "Id"
+                case name = "Name"
+                case scope = "Scope"
+                case updatedAt = "UpdatedAt"
+                case usageByType = "UsageByType"
+                case usageCount = "UsageCount"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TagAttachment`.
+        public struct TagAttachment: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TagAttachment/AttachedAt`.
+            public var attachedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TagAttachment/AttachedBy`.
+            public var attachedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TagAttachment/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TagAttachment/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TagAttachment/TagId`.
+            public var tagId: Swift.String?
+            /// Creates a new `TagAttachment`.
+            ///
+            /// - Parameters:
+            ///   - attachedAt:
+            ///   - attachedBy:
+            ///   - companyId:
+            ///   - resourceRef:
+            ///   - tagId:
+            public init(
+                attachedAt: Foundation.Date? = nil,
+                attachedBy: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                resourceRef: Swift.String? = nil,
+                tagId: Swift.String? = nil
+            ) {
+                self.attachedAt = attachedAt
+                self.attachedBy = attachedBy
+                self.companyId = companyId
+                self.resourceRef = resourceRef
+                self.tagId = tagId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case attachedAt = "AttachedAt"
+                case attachedBy = "AttachedBy"
+                case companyId = "CompanyId"
+                case resourceRef = "ResourceRef"
+                case tagId = "TagId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TagCreatedResponse`.
+        public struct TagCreatedResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TagCreatedResponse/Id`.
+            public var id: Swift.String?
+            /// Creates a new `TagCreatedResponse`.
+            ///
+            /// - Parameters:
+            ///   - id:
+            public init(id: Swift.String? = nil) {
+                self.id = id
+            }
+            public enum CodingKeys: String, CodingKey {
+                case id = "Id"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TagListResponse`.
+        public struct TagListResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TagListResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/TagListResponse/ItemsPayload/value1`.
+                public var value1: Components.Schemas.Tag
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Tag) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/TagListResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.TagListResponse.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/TagListResponse/Items`.
+            public var items: Components.Schemas.TagListResponse.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/TagListResponse/NextToken`.
+            public var nextToken: Swift.String?
+            /// Creates a new `TagListResponse`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - nextToken:
+            public init(
+                items: Components.Schemas.TagListResponse.ItemsPayload? = nil,
+                nextToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.nextToken = nextToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case nextToken = "NextToken"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TaggedResource`.
+        public struct TaggedResource: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TaggedResource/AttachedAt`.
+            public var attachedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/TaggedResource/AttachedBy`.
+            public var attachedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TaggedResource/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TaggedResource/ResourceId`.
+            public var resourceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TaggedResource/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TaggedResource/ResourceType`.
+            public var resourceType: Swift.String?
+            /// Creates a new `TaggedResource`.
+            ///
+            /// - Parameters:
+            ///   - attachedAt:
+            ///   - attachedBy:
+            ///   - companyId:
+            ///   - resourceId:
+            ///   - resourceRef:
+            ///   - resourceType:
+            public init(
+                attachedAt: Foundation.Date? = nil,
+                attachedBy: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                resourceId: Swift.String? = nil,
+                resourceRef: Swift.String? = nil,
+                resourceType: Swift.String? = nil
+            ) {
+                self.attachedAt = attachedAt
+                self.attachedBy = attachedBy
+                self.companyId = companyId
+                self.resourceId = resourceId
+                self.resourceRef = resourceRef
+                self.resourceType = resourceType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case attachedAt = "AttachedAt"
+                case attachedBy = "AttachedBy"
+                case companyId = "CompanyId"
+                case resourceId = "ResourceId"
+                case resourceRef = "ResourceRef"
+                case resourceType = "ResourceType"
             }
         }
         /// - Remark: Generated from `#/components/schemas/TemplateLineItemApiModel`.

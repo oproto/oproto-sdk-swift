@@ -1377,7 +1377,16 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /recurring-templates/{id}/generate`.
     /// - Remark: Generated from `#/paths//recurring-templates/{id}/generate/post(GenerateFromTemplate)`.
     func generateFromTemplate(_ input: Operations.GenerateFromTemplate.Input) async throws -> Operations.GenerateFromTemplate.Output
-    /// GET GetTagsForResource
+    /// Get tags of several resources
+    ///
+    /// Returns the attachments of up to 100 resources. Every requested resource has an item, with an empty list when it has no tags.
+    ///
+    /// - Remark: HTTP `POST /resources/tags/batch`.
+    /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)`.
+    func batchGetResourceTags(_ input: Operations.BatchGetResourceTags.Input) async throws -> Operations.BatchGetResourceTags.Output
+    /// Get tags of a resource
+    ///
+    /// Lists the tags attached to a resource, with who attached them and when.
     ///
     /// - Remark: HTTP `GET /resources/{resourceRef}/tags`.
     /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)`.
@@ -1641,52 +1650,72 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /support-sessions/{sessionId}`.
     /// - Remark: Generated from `#/paths//support-sessions/{sessionId}/delete(revokeSupportSession)`.
     func revokeSupportSession(_ input: Operations.RevokeSupportSession.Input) async throws -> Operations.RevokeSupportSession.Output
-    /// GET ListTags
+    /// List tags
+    ///
+    /// Lists tag definitions of a scope (global, or one company) with usage counts and pagination.
     ///
     /// - Remark: HTTP `GET /tags`.
     /// - Remark: Generated from `#/paths//tags/get(ListTags)`.
     func listTags(_ input: Operations.ListTags.Input) async throws -> Operations.ListTags.Output
-    /// POST CreateTag
+    /// Create tag
+    ///
+    /// Creates a tag definition, global or scoped to a company. Names are unique within their scope.
     ///
     /// - Remark: HTTP `POST /tags`.
     /// - Remark: Generated from `#/paths//tags/post(CreateTag)`.
     func createTag(_ input: Operations.CreateTag.Input) async throws -> Operations.CreateTag.Output
-    /// POST BulkAttachTags
+    /// Attach several tags
+    ///
+    /// Attaches up to 25 tags to one resource. Fails with 404 and attaches nothing when a tag does not exist.
     ///
     /// - Remark: HTTP `POST /tags/bulk-attach`.
     /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)`.
     func bulkAttachTags(_ input: Operations.BulkAttachTags.Input) async throws -> Operations.BulkAttachTags.Output
-    /// POST BulkDetachTags
+    /// Detach several tags
+    ///
+    /// Detaches up to 25 tags from one resource.
     ///
     /// - Remark: HTTP `POST /tags/bulk-detach`.
     /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)`.
     func bulkDetachTags(_ input: Operations.BulkDetachTags.Input) async throws -> Operations.BulkDetachTags.Output
-    /// GET GetTag
+    /// Get tag
+    ///
+    /// Gets a tag definition with its usage counts.
     ///
     /// - Remark: HTTP `GET /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/get(GetTag)`.
     func getTag(_ input: Operations.GetTag.Input) async throws -> Operations.GetTag.Output
-    /// PUT UpdateTag
+    /// Update tag
+    ///
+    /// Updates the name, description or color of a tag.
     ///
     /// - Remark: HTTP `PUT /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)`.
     func updateTag(_ input: Operations.UpdateTag.Input) async throws -> Operations.UpdateTag.Output
-    /// DELETE DeleteTag
+    /// Delete tag
+    ///
+    /// Deletes a tag and all its attachments. When the response says the delete is not completed, repeat the request.
     ///
     /// - Remark: HTTP `DELETE /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/delete(DeleteTag)`.
     func deleteTag(_ input: Operations.DeleteTag.Input) async throws -> Operations.DeleteTag.Output
-    /// POST AttachTag
+    /// Attach tag
+    ///
+    /// Attaches a tag to a resource. Attaching an existing attachment succeeds and changes nothing.
     ///
     /// - Remark: HTTP `POST /tags/{tagId}/attach`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)`.
     func attachTag(_ input: Operations.AttachTag.Input) async throws -> Operations.AttachTag.Output
-    /// POST DetachTag
+    /// Detach tag
+    ///
+    /// Detaches a tag from a resource. Detaching a tag that is not attached succeeds and changes nothing.
     ///
     /// - Remark: HTTP `POST /tags/{tagId}/detach`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)`.
     func detachTag(_ input: Operations.DetachTag.Input) async throws -> Operations.DetachTag.Output
-    /// GET GetResourcesForTag
+    /// Get resources of a tag
+    ///
+    /// Lists the resources a tag is attached to, optionally of one resource type or company, with pagination.
     ///
     /// - Remark: HTTP `GET /tags/{tagId}/resources`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)`.
@@ -5402,12 +5431,35 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// GET GetTagsForResource
+    /// Get tags of several resources
+    ///
+    /// Returns the attachments of up to 100 resources. Every requested resource has an item, with an empty list when it has no tags.
+    ///
+    /// - Remark: HTTP `POST /resources/tags/batch`.
+    /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)`.
+    public func batchGetResourceTags(
+        headers: Operations.BatchGetResourceTags.Input.Headers = .init(),
+        body: Operations.BatchGetResourceTags.Input.Body
+    ) async throws -> Operations.BatchGetResourceTags.Output {
+        try await batchGetResourceTags(Operations.BatchGetResourceTags.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get tags of a resource
+    ///
+    /// Lists the tags attached to a resource, with who attached them and when.
     ///
     /// - Remark: HTTP `GET /resources/{resourceRef}/tags`.
     /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)`.
-    public func getTagsForResource(path: Operations.GetTagsForResource.Input.Path) async throws -> Operations.GetTagsForResource.Output {
-        try await getTagsForResource(Operations.GetTagsForResource.Input(path: path))
+    public func getTagsForResource(
+        path: Operations.GetTagsForResource.Input.Path,
+        headers: Operations.GetTagsForResource.Input.Headers = .init()
+    ) async throws -> Operations.GetTagsForResource.Output {
+        try await getTagsForResource(Operations.GetTagsForResource.Input(
+            path: path,
+            headers: headers
+        ))
     }
     /// List attachments
     ///
@@ -5970,98 +6022,162 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// GET ListTags
+    /// List tags
+    ///
+    /// Lists tag definitions of a scope (global, or one company) with usage counts and pagination.
     ///
     /// - Remark: HTTP `GET /tags`.
     /// - Remark: Generated from `#/paths//tags/get(ListTags)`.
-    public func listTags(query: Operations.ListTags.Input.Query = .init()) async throws -> Operations.ListTags.Output {
-        try await listTags(Operations.ListTags.Input(query: query))
+    public func listTags(
+        query: Operations.ListTags.Input.Query = .init(),
+        headers: Operations.ListTags.Input.Headers = .init()
+    ) async throws -> Operations.ListTags.Output {
+        try await listTags(Operations.ListTags.Input(
+            query: query,
+            headers: headers
+        ))
     }
-    /// POST CreateTag
+    /// Create tag
+    ///
+    /// Creates a tag definition, global or scoped to a company. Names are unique within their scope.
     ///
     /// - Remark: HTTP `POST /tags`.
     /// - Remark: Generated from `#/paths//tags/post(CreateTag)`.
-    public func createTag(body: Operations.CreateTag.Input.Body) async throws -> Operations.CreateTag.Output {
-        try await createTag(Operations.CreateTag.Input(body: body))
+    public func createTag(
+        headers: Operations.CreateTag.Input.Headers = .init(),
+        body: Operations.CreateTag.Input.Body
+    ) async throws -> Operations.CreateTag.Output {
+        try await createTag(Operations.CreateTag.Input(
+            headers: headers,
+            body: body
+        ))
     }
-    /// POST BulkAttachTags
+    /// Attach several tags
+    ///
+    /// Attaches up to 25 tags to one resource. Fails with 404 and attaches nothing when a tag does not exist.
     ///
     /// - Remark: HTTP `POST /tags/bulk-attach`.
     /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)`.
-    public func bulkAttachTags(body: Operations.BulkAttachTags.Input.Body) async throws -> Operations.BulkAttachTags.Output {
-        try await bulkAttachTags(Operations.BulkAttachTags.Input(body: body))
+    public func bulkAttachTags(
+        headers: Operations.BulkAttachTags.Input.Headers = .init(),
+        body: Operations.BulkAttachTags.Input.Body
+    ) async throws -> Operations.BulkAttachTags.Output {
+        try await bulkAttachTags(Operations.BulkAttachTags.Input(
+            headers: headers,
+            body: body
+        ))
     }
-    /// POST BulkDetachTags
+    /// Detach several tags
+    ///
+    /// Detaches up to 25 tags from one resource.
     ///
     /// - Remark: HTTP `POST /tags/bulk-detach`.
     /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)`.
-    public func bulkDetachTags(body: Operations.BulkDetachTags.Input.Body) async throws -> Operations.BulkDetachTags.Output {
-        try await bulkDetachTags(Operations.BulkDetachTags.Input(body: body))
+    public func bulkDetachTags(
+        headers: Operations.BulkDetachTags.Input.Headers = .init(),
+        body: Operations.BulkDetachTags.Input.Body
+    ) async throws -> Operations.BulkDetachTags.Output {
+        try await bulkDetachTags(Operations.BulkDetachTags.Input(
+            headers: headers,
+            body: body
+        ))
     }
-    /// GET GetTag
+    /// Get tag
+    ///
+    /// Gets a tag definition with its usage counts.
     ///
     /// - Remark: HTTP `GET /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/get(GetTag)`.
-    public func getTag(path: Operations.GetTag.Input.Path) async throws -> Operations.GetTag.Output {
-        try await getTag(Operations.GetTag.Input(path: path))
+    public func getTag(
+        path: Operations.GetTag.Input.Path,
+        headers: Operations.GetTag.Input.Headers = .init()
+    ) async throws -> Operations.GetTag.Output {
+        try await getTag(Operations.GetTag.Input(
+            path: path,
+            headers: headers
+        ))
     }
-    /// PUT UpdateTag
+    /// Update tag
+    ///
+    /// Updates the name, description or color of a tag.
     ///
     /// - Remark: HTTP `PUT /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)`.
     public func updateTag(
         path: Operations.UpdateTag.Input.Path,
+        headers: Operations.UpdateTag.Input.Headers = .init(),
         body: Operations.UpdateTag.Input.Body
     ) async throws -> Operations.UpdateTag.Output {
         try await updateTag(Operations.UpdateTag.Input(
             path: path,
+            headers: headers,
             body: body
         ))
     }
-    /// DELETE DeleteTag
+    /// Delete tag
+    ///
+    /// Deletes a tag and all its attachments. When the response says the delete is not completed, repeat the request.
     ///
     /// - Remark: HTTP `DELETE /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/delete(DeleteTag)`.
-    public func deleteTag(path: Operations.DeleteTag.Input.Path) async throws -> Operations.DeleteTag.Output {
-        try await deleteTag(Operations.DeleteTag.Input(path: path))
+    public func deleteTag(
+        path: Operations.DeleteTag.Input.Path,
+        headers: Operations.DeleteTag.Input.Headers = .init()
+    ) async throws -> Operations.DeleteTag.Output {
+        try await deleteTag(Operations.DeleteTag.Input(
+            path: path,
+            headers: headers
+        ))
     }
-    /// POST AttachTag
+    /// Attach tag
+    ///
+    /// Attaches a tag to a resource. Attaching an existing attachment succeeds and changes nothing.
     ///
     /// - Remark: HTTP `POST /tags/{tagId}/attach`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)`.
     public func attachTag(
         path: Operations.AttachTag.Input.Path,
+        headers: Operations.AttachTag.Input.Headers = .init(),
         body: Operations.AttachTag.Input.Body
     ) async throws -> Operations.AttachTag.Output {
         try await attachTag(Operations.AttachTag.Input(
             path: path,
+            headers: headers,
             body: body
         ))
     }
-    /// POST DetachTag
+    /// Detach tag
+    ///
+    /// Detaches a tag from a resource. Detaching a tag that is not attached succeeds and changes nothing.
     ///
     /// - Remark: HTTP `POST /tags/{tagId}/detach`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)`.
     public func detachTag(
         path: Operations.DetachTag.Input.Path,
+        headers: Operations.DetachTag.Input.Headers = .init(),
         body: Operations.DetachTag.Input.Body
     ) async throws -> Operations.DetachTag.Output {
         try await detachTag(Operations.DetachTag.Input(
             path: path,
+            headers: headers,
             body: body
         ))
     }
-    /// GET GetResourcesForTag
+    /// Get resources of a tag
+    ///
+    /// Lists the resources a tag is attached to, optionally of one resource type or company, with pagination.
     ///
     /// - Remark: HTTP `GET /tags/{tagId}/resources`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)`.
     public func getResourcesForTag(
         path: Operations.GetResourcesForTag.Input.Path,
-        query: Operations.GetResourcesForTag.Input.Query = .init()
+        query: Operations.GetResourcesForTag.Input.Query = .init(),
+        headers: Operations.GetResourcesForTag.Input.Headers = .init()
     ) async throws -> Operations.GetResourcesForTag.Output {
         try await getResourcesForTag(Operations.GetResourcesForTag.Input(
             path: path,
-            query: query
+            query: query,
+            headers: headers
         ))
     }
     /// Get current tenant

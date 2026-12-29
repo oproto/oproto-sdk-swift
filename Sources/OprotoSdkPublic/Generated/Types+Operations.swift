@@ -80489,7 +80489,386 @@ public enum Operations {
             }
         }
     }
-    /// GET GetTagsForResource
+    /// Get tags of several resources
+    ///
+    /// Returns the attachments of up to 100 resources. Every requested resource has an item, with an empty list when it has no tags.
+    ///
+    /// - Remark: HTTP `POST /resources/tags/batch`.
+    /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)`.
+    public enum BatchGetResourceTags {
+        public static let id: Swift.String = "BatchGetResourceTags"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/resources/tags/batch/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BatchGetResourceTags.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BatchGetResourceTags.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.BatchGetResourceTags.Input.Headers
+            /// - Remark: Generated from `#/paths/resources/tags/batch/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/resources/tags/batch/POST/requestBody/json/ResourceRefs`.
+                    public var resourceRefs: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - resourceRefs:
+                    public init(resourceRefs: [Swift.String]? = nil) {
+                        self.resourceRefs = resourceRefs
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case resourceRefs = "ResourceRefs"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/requestBody/content/application\/json`.
+                case json(Operations.BatchGetResourceTags.Input.Body.JsonPayload)
+            }
+            public var body: Operations.BatchGetResourceTags.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.BatchGetResourceTags.Input.Headers = .init(),
+                body: Operations.BatchGetResourceTags.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/ResourceRef`.
+                            public var resourceRef: Swift.String?
+                            /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/TagsPayload`.
+                            public struct TagsPayloadPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/TagsPayload/AttachedAt`.
+                                public var attachedAt: Foundation.Date?
+                                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/TagsPayload/AttachedBy`.
+                                public var attachedBy: Swift.String?
+                                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/TagsPayload/CompanyId`.
+                                public var companyId: Swift.String?
+                                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/TagsPayload/ResourceRef`.
+                                public var resourceRef: Swift.String?
+                                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/TagsPayload/TagId`.
+                                public var tagId: Swift.String?
+                                /// Creates a new `TagsPayloadPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - attachedAt:
+                                ///   - attachedBy:
+                                ///   - companyId:
+                                ///   - resourceRef:
+                                ///   - tagId:
+                                public init(
+                                    attachedAt: Foundation.Date? = nil,
+                                    attachedBy: Swift.String? = nil,
+                                    companyId: Swift.String? = nil,
+                                    resourceRef: Swift.String? = nil,
+                                    tagId: Swift.String? = nil
+                                ) {
+                                    self.attachedAt = attachedAt
+                                    self.attachedBy = attachedBy
+                                    self.companyId = companyId
+                                    self.resourceRef = resourceRef
+                                    self.tagId = tagId
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case attachedAt = "AttachedAt"
+                                    case attachedBy = "AttachedBy"
+                                    case companyId = "CompanyId"
+                                    case resourceRef = "ResourceRef"
+                                    case tagId = "TagId"
+                                }
+                            }
+                            /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/Tags`.
+                            public typealias TagsPayload = [Operations.BatchGetResourceTags.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.TagsPayloadPayload]
+                            /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/ItemsPayload/Tags`.
+                            public var tags: Operations.BatchGetResourceTags.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.TagsPayload?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - resourceRef:
+                            ///   - tags:
+                            public init(
+                                resourceRef: Swift.String? = nil,
+                                tags: Operations.BatchGetResourceTags.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.TagsPayload? = nil
+                            ) {
+                                self.resourceRef = resourceRef
+                                self.tags = tags
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case resourceRef = "ResourceRef"
+                                case tags = "Tags"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.BatchGetResourceTags.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/json/Items`.
+                        public var items: Operations.BatchGetResourceTags.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        public init(items: Operations.BatchGetResourceTags.Output.Ok.Body.JsonPayload.ItemsPayload? = nil) {
+                            self.items = items
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/200/content/application\/json`.
+                    case json(Operations.BatchGetResourceTags.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.BatchGetResourceTags.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchGetResourceTags.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchGetResourceTags.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Attachments per resource
+            ///
+            /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.BatchGetResourceTags.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.BatchGetResourceTags.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/tags/batch/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchGetResourceTags.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchGetResourceTags.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error
+            ///
+            /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.BatchGetResourceTags.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.BatchGetResourceTags.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.BatchGetResourceTags.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.BatchGetResourceTags.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.BatchGetResourceTags.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.BatchGetResourceTags.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.BatchGetResourceTags.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//resources/tags/batch/post(BatchGetResourceTags)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.BatchGetResourceTags.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Get tags of a resource
+    ///
+    /// Lists the tags attached to a resource, with who attached them and when.
     ///
     /// - Remark: HTTP `GET /resources/{resourceRef}/tags`.
     /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)`.
@@ -80509,33 +80888,145 @@ public enum Operations {
                 }
             }
             public var path: Operations.GetTagsForResource.Input.Path
+            /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetTagsForResource.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetTagsForResource.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetTagsForResource.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.GetTagsForResource.Input.Path) {
+            ///   - headers:
+            public init(
+                path: Operations.GetTagsForResource.Input.Path,
+                headers: Operations.GetTagsForResource.Input.Headers = .init()
+            ) {
                 self.path = path
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload`.
+                    public struct JsonPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/AttachedAt`.
+                        public var attachedAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/AttachedBy`.
+                        public var attachedBy: Swift.String?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/Color`.
+                        public var color: Swift.String?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/CompanyId`.
+                        public var companyId: Swift.String?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/CreatedAt`.
+                        public var createdAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/Description`.
+                        public var description: Swift.String?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/Id`.
+                        public var id: Swift.String?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/Name`.
+                        public var name: Swift.String?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/ResourceRef`.
+                        public var resourceRef: Swift.String?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/Scope`.
+                        public var scope: Swift.String?
+                        /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/JsonPayload/UpdatedAt`.
+                        public var updatedAt: Foundation.Date?
+                        /// Creates a new `JsonPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - attachedAt:
+                        ///   - attachedBy:
+                        ///   - color:
+                        ///   - companyId:
+                        ///   - createdAt:
+                        ///   - description:
+                        ///   - id:
+                        ///   - name:
+                        ///   - resourceRef:
+                        ///   - scope:
+                        ///   - updatedAt:
+                        public init(
+                            attachedAt: Foundation.Date? = nil,
+                            attachedBy: Swift.String? = nil,
+                            color: Swift.String? = nil,
+                            companyId: Swift.String? = nil,
+                            createdAt: Foundation.Date? = nil,
+                            description: Swift.String? = nil,
+                            id: Swift.String? = nil,
+                            name: Swift.String? = nil,
+                            resourceRef: Swift.String? = nil,
+                            scope: Swift.String? = nil,
+                            updatedAt: Foundation.Date? = nil
+                        ) {
+                            self.attachedAt = attachedAt
+                            self.attachedBy = attachedBy
+                            self.color = color
+                            self.companyId = companyId
+                            self.createdAt = createdAt
+                            self.description = description
+                            self.id = id
+                            self.name = name
+                            self.resourceRef = resourceRef
+                            self.scope = scope
+                            self.updatedAt = updatedAt
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case attachedAt = "AttachedAt"
+                            case attachedBy = "AttachedBy"
+                            case color = "Color"
+                            case companyId = "CompanyId"
+                            case createdAt = "CreatedAt"
+                            case description = "Description"
+                            case id = "Id"
+                            case name = "Name"
+                            case resourceRef = "ResourceRef"
+                            case scope = "Scope"
+                            case updatedAt = "UpdatedAt"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/json`.
+                    public typealias JsonPayload = [Operations.GetTagsForResource.Output.Ok.Body.JsonPayloadPayload]
+                    /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetTagsForResource.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetTagsForResource.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetTagsForResource.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetTagsForResource.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tags of the resource
             ///
             /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.GetTagsForResource.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -80554,23 +81045,39 @@ public enum Operations {
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/{resourceRef}/tags/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetTagsForResource.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetTagsForResource.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.GetTagsForResource.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//resources/{resourceRef}/tags/get(GetTagsForResource)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -80697,6 +81204,31 @@ public enum Operations {
             ///
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
         }
     }
     /// List attachments
@@ -94367,7 +94899,9 @@ public enum Operations {
             }
         }
     }
-    /// GET ListTags
+    /// List tags
+    ///
+    /// Lists tag definitions of a scope (global, or one company) with usage counts and pagination.
     ///
     /// - Remark: HTTP `GET /tags`.
     /// - Remark: Generated from `#/paths//tags/get(ListTags)`.
@@ -94405,33 +94939,109 @@ public enum Operations {
                 }
             }
             public var query: Operations.ListTags.Input.Query
+            /// - Remark: Generated from `#/paths/tags/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListTags.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListTags.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListTags.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - query:
-            public init(query: Operations.ListTags.Input.Query = .init()) {
+            ///   - headers:
+            public init(
+                query: Operations.ListTags.Input.Query = .init(),
+                headers: Operations.ListTags.Input.Headers = .init()
+            ) {
                 self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/tags/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/tags/GET/responses/200/content/json/ItemsPayload/value1`.
+                            public var value1: Components.Schemas.Tag
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.Tag) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/tags/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.ListTags.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/tags/GET/responses/200/content/json/Items`.
+                        public var items: Operations.ListTags.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/tags/GET/responses/200/content/json/NextToken`.
+                        public var nextToken: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        ///   - nextToken:
+                        public init(
+                            items: Operations.ListTags.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            nextToken: Swift.String? = nil
+                        ) {
+                            self.items = items
+                            self.nextToken = nextToken
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case nextToken = "NextToken"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/tags/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListTags.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListTags.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListTags.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListTags.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tags
             ///
             /// - Remark: Generated from `#/paths//tags/get(ListTags)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.ListTags.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//tags/get(ListTags)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -94450,23 +95060,39 @@ public enum Operations {
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListTags.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListTags.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//tags/get(ListTags)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.ListTags.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//tags/get(ListTags)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -94594,14 +95220,53 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// POST CreateTag
+    /// Create tag
+    ///
+    /// Creates a tag definition, global or scoped to a company. Names are unique within their scope.
     ///
     /// - Remark: HTTP `POST /tags`.
     /// - Remark: Generated from `#/paths//tags/post(CreateTag)`.
     public enum CreateTag {
         public static let id: Swift.String = "CreateTag"
         public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/tags/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateTag.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateTag.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateTag.Input.Headers
             /// - Remark: Generated from `#/paths/tags/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/tags/POST/requestBody/json`.
@@ -94646,30 +95311,66 @@ public enum Operations {
             /// Creates a new `Input`.
             ///
             /// - Parameters:
+            ///   - headers:
             ///   - body:
-            public init(body: Operations.CreateTag.Input.Body) {
+            public init(
+                headers: Operations.CreateTag.Input.Headers = .init(),
+                body: Operations.CreateTag.Input.Body
+            ) {
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/tags/POST/responses/200/content/json/Id`.
+                        public var id: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        public init(id: Swift.String? = nil) {
+                            self.id = id
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case id = "Id"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/tags/POST/responses/200/content/application\/json`.
+                    case json(Operations.CreateTag.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.CreateTag.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateTag.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateTag.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tag created
             ///
             /// - Remark: Generated from `#/paths//tags/post(CreateTag)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.CreateTag.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//tags/post(CreateTag)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -94688,23 +95389,39 @@ public enum Operations {
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateTag.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateTag.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//tags/post(CreateTag)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.CreateTag.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//tags/post(CreateTag)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -94832,14 +95549,53 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// POST BulkAttachTags
+    /// Attach several tags
+    ///
+    /// Attaches up to 25 tags to one resource. Fails with 404 and attaches nothing when a tag does not exist.
     ///
     /// - Remark: HTTP `POST /tags/bulk-attach`.
     /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)`.
     public enum BulkAttachTags {
         public static let id: Swift.String = "BulkAttachTags"
         public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BulkAttachTags.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BulkAttachTags.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.BulkAttachTags.Input.Headers
             /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/requestBody/json`.
@@ -94878,65 +95634,102 @@ public enum Operations {
             /// Creates a new `Input`.
             ///
             /// - Parameters:
+            ///   - headers:
             ///   - body:
-            public init(body: Operations.BulkAttachTags.Input.Body) {
+            public init(
+                headers: Operations.BulkAttachTags.Input.Headers = .init(),
+                body: Operations.BulkAttachTags.Input.Body
+            ) {
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
-            public struct Ok: Sendable, Hashable {
-                /// Creates a new `Ok`.
-                public init() {}
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/responses/204/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BulkAttachTags.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BulkAttachTags.Output.NoContent.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tags attached
             ///
-            /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)/responses/200`.
+            /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)/responses/204`.
             ///
-            /// HTTP response code: `200 ok`.
-            case ok(Operations.BulkAttachTags.Output.Ok)
-            /// Success
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.BulkAttachTags.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
             ///
-            /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
-            /// The associated value of the enum case if `self` is `.ok`.
-            ///
-            /// - Throws: An error if `self` is not `.ok`.
-            /// - SeeAlso: `.ok`.
-            public var ok: Operations.BulkAttachTags.Output.Ok {
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.BulkAttachTags.Output.NoContent {
                 get throws {
                     switch self {
-                    case let .ok(response):
+                    case let .noContent(response):
                         return response
                     default:
                         try throwUnexpectedResponseStatus(
-                            expectedStatus: "ok",
+                            expectedStatus: "noContent",
                             response: self
                         )
                     }
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BulkAttachTags.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BulkAttachTags.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.BulkAttachTags.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -95024,6 +95817,57 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/bulk-attach/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BulkAttachTags.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BulkAttachTags.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// A tag was not found
+            ///
+            /// - Remark: Generated from `#/paths//tags/bulk-attach/post(BulkAttachTags)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.BulkAttachTags.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.BulkAttachTags.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -95064,14 +95908,53 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// POST BulkDetachTags
+    /// Detach several tags
+    ///
+    /// Detaches up to 25 tags from one resource.
     ///
     /// - Remark: HTTP `POST /tags/bulk-detach`.
     /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)`.
     public enum BulkDetachTags {
         public static let id: Swift.String = "BulkDetachTags"
         public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/tags/bulk-detach/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BulkDetachTags.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BulkDetachTags.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.BulkDetachTags.Input.Headers
             /// - Remark: Generated from `#/paths/tags/bulk-detach/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/tags/bulk-detach/POST/requestBody/json`.
@@ -95104,65 +95987,102 @@ public enum Operations {
             /// Creates a new `Input`.
             ///
             /// - Parameters:
+            ///   - headers:
             ///   - body:
-            public init(body: Operations.BulkDetachTags.Input.Body) {
+            public init(
+                headers: Operations.BulkDetachTags.Input.Headers = .init(),
+                body: Operations.BulkDetachTags.Input.Body
+            ) {
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
-            public struct Ok: Sendable, Hashable {
-                /// Creates a new `Ok`.
-                public init() {}
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/bulk-detach/POST/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/bulk-detach/POST/responses/204/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BulkDetachTags.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BulkDetachTags.Output.NoContent.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tags detached
             ///
-            /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)/responses/200`.
+            /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)/responses/204`.
             ///
-            /// HTTP response code: `200 ok`.
-            case ok(Operations.BulkDetachTags.Output.Ok)
-            /// Success
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.BulkDetachTags.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
             ///
-            /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
-            /// The associated value of the enum case if `self` is `.ok`.
-            ///
-            /// - Throws: An error if `self` is not `.ok`.
-            /// - SeeAlso: `.ok`.
-            public var ok: Operations.BulkDetachTags.Output.Ok {
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.BulkDetachTags.Output.NoContent {
                 get throws {
                     switch self {
-                    case let .ok(response):
+                    case let .noContent(response):
                         return response
                     default:
                         try throwUnexpectedResponseStatus(
-                            expectedStatus: "ok",
+                            expectedStatus: "noContent",
                             response: self
                         )
                     }
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/bulk-detach/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/bulk-detach/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BulkDetachTags.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BulkDetachTags.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.BulkDetachTags.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//tags/bulk-detach/post(BulkDetachTags)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -95290,8 +96210,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// GET GetTag
+    /// Get tag
+    ///
+    /// Gets a tag definition with its usage counts.
     ///
     /// - Remark: HTTP `GET /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/get(GetTag)`.
@@ -95311,33 +96258,155 @@ public enum Operations {
                 }
             }
             public var path: Operations.GetTag.Input.Path
+            /// - Remark: Generated from `#/paths/tags/{tagId}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetTag.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetTag.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetTag.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.GetTag.Input.Path) {
+            ///   - headers:
+            public init(
+                path: Operations.GetTag.Input.Path,
+                headers: Operations.GetTag.Input.Headers = .init()
+            ) {
                 self.path = path
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/Id`.
+                        public var id: Swift.String?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/Name`.
+                        public var name: Swift.String?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/Description`.
+                        public var description: Swift.String?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/Color`.
+                        public var color: Swift.String?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/Scope`.
+                        public var scope: Swift.String?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/CompanyId`.
+                        public var companyId: Swift.String?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/CreatedAt`.
+                        public var createdAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/UpdatedAt`.
+                        public var updatedAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/UsageCount`.
+                        public var usageCount: Swift.Int?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/UsageByType`.
+                        public struct UsageByTypePayload: Codable, Hashable, Sendable {
+                            /// A container of undocumented properties.
+                            public var additionalProperties: [String: Swift.Int]
+                            /// Creates a new `UsageByTypePayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - additionalProperties: A container of undocumented properties.
+                            public init(additionalProperties: [String: Swift.Int] = .init()) {
+                                self.additionalProperties = additionalProperties
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try encoder.encodeAdditionalProperties(additionalProperties)
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/json/UsageByType`.
+                        public var usageByType: Operations.GetTag.Output.Ok.Body.JsonPayload.UsageByTypePayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - id:
+                        ///   - name:
+                        ///   - description:
+                        ///   - color:
+                        ///   - scope:
+                        ///   - companyId:
+                        ///   - createdAt:
+                        ///   - updatedAt:
+                        ///   - usageCount:
+                        ///   - usageByType:
+                        public init(
+                            id: Swift.String? = nil,
+                            name: Swift.String? = nil,
+                            description: Swift.String? = nil,
+                            color: Swift.String? = nil,
+                            scope: Swift.String? = nil,
+                            companyId: Swift.String? = nil,
+                            createdAt: Foundation.Date? = nil,
+                            updatedAt: Foundation.Date? = nil,
+                            usageCount: Swift.Int? = nil,
+                            usageByType: Operations.GetTag.Output.Ok.Body.JsonPayload.UsageByTypePayload? = nil
+                        ) {
+                            self.id = id
+                            self.name = name
+                            self.description = description
+                            self.color = color
+                            self.scope = scope
+                            self.companyId = companyId
+                            self.createdAt = createdAt
+                            self.updatedAt = updatedAt
+                            self.usageCount = usageCount
+                            self.usageByType = usageByType
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case id = "Id"
+                            case name = "Name"
+                            case description = "Description"
+                            case color = "Color"
+                            case scope = "Scope"
+                            case companyId = "CompanyId"
+                            case createdAt = "CreatedAt"
+                            case updatedAt = "UpdatedAt"
+                            case usageCount = "UsageCount"
+                            case usageByType = "UsageByType"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetTag.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetTag.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetTag.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetTag.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tag found
             ///
             /// - Remark: Generated from `#/paths//tags/{tagId}/get(GetTag)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.GetTag.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/get(GetTag)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -95460,6 +96529,57 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetTag.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetTag.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Tag not found
+            ///
+            /// - Remark: Generated from `#/paths//tags/{tagId}/get(GetTag)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetTag.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetTag.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -95500,8 +96620,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// PUT UpdateTag
+    /// Update tag
+    ///
+    /// Updates the name, description or color of a tag.
     ///
     /// - Remark: HTTP `PUT /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)`.
@@ -95521,6 +96668,18 @@ public enum Operations {
                 }
             }
             public var path: Operations.UpdateTag.Input.Path
+            /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateTag.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateTag.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.UpdateTag.Input.Headers
             /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/requestBody/json`.
@@ -95566,69 +96725,104 @@ public enum Operations {
             ///
             /// - Parameters:
             ///   - path:
+            ///   - headers:
             ///   - body:
             public init(
                 path: Operations.UpdateTag.Input.Path,
+                headers: Operations.UpdateTag.Input.Headers = .init(),
                 body: Operations.UpdateTag.Input.Body
             ) {
                 self.path = path
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
-            public struct Ok: Sendable, Hashable {
-                /// Creates a new `Ok`.
-                public init() {}
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/responses/204/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateTag.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateTag.Output.NoContent.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tag updated
             ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)/responses/200`.
+            /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)/responses/204`.
             ///
-            /// HTTP response code: `200 ok`.
-            case ok(Operations.UpdateTag.Output.Ok)
-            /// Success
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.UpdateTag.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
             ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
-            /// The associated value of the enum case if `self` is `.ok`.
-            ///
-            /// - Throws: An error if `self` is not `.ok`.
-            /// - SeeAlso: `.ok`.
-            public var ok: Operations.UpdateTag.Output.Ok {
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.UpdateTag.Output.NoContent {
                 get throws {
                     switch self {
-                    case let .ok(response):
+                    case let .noContent(response):
                         return response
                     default:
                         try throwUnexpectedResponseStatus(
-                            expectedStatus: "ok",
+                            expectedStatus: "noContent",
                             response: self
                         )
                     }
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateTag.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateTag.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.UpdateTag.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -95716,6 +96910,57 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/PUT/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateTag.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateTag.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Tag not found
+            ///
+            /// - Remark: Generated from `#/paths//tags/{tagId}/put(UpdateTag)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.UpdateTag.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.UpdateTag.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -95756,8 +97001,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// DELETE DeleteTag
+    /// Delete tag
+    ///
+    /// Deletes a tag and all its attachments. When the response says the delete is not completed, repeat the request.
     ///
     /// - Remark: HTTP `DELETE /tags/{tagId}`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/delete(DeleteTag)`.
@@ -95777,33 +97049,89 @@ public enum Operations {
                 }
             }
             public var path: Operations.DeleteTag.Input.Path
+            /// - Remark: Generated from `#/paths/tags/{tagId}/DELETE/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteTag.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteTag.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DeleteTag.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.DeleteTag.Input.Path) {
+            ///   - headers:
+            public init(
+                path: Operations.DeleteTag.Input.Path,
+                headers: Operations.DeleteTag.Input.Headers = .init()
+            ) {
                 self.path = path
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/DELETE/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/DELETE/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/DELETE/responses/200/content/json/AttachmentsRemoved`.
+                        public var attachmentsRemoved: Swift.Int?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/DELETE/responses/200/content/json/Completed`.
+                        public var completed: Swift.Bool?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - attachmentsRemoved:
+                        ///   - completed:
+                        public init(
+                            attachmentsRemoved: Swift.Int? = nil,
+                            completed: Swift.Bool? = nil
+                        ) {
+                            self.attachmentsRemoved = attachmentsRemoved
+                            self.completed = completed
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case attachmentsRemoved = "AttachmentsRemoved"
+                            case completed = "Completed"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/DELETE/responses/200/content/application\/json`.
+                    case json(Operations.DeleteTag.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.DeleteTag.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteTag.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteTag.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Result of the delete
             ///
             /// - Remark: Generated from `#/paths//tags/{tagId}/delete(DeleteTag)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.DeleteTag.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/delete(DeleteTag)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -95926,6 +97254,57 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/DELETE/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/DELETE/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteTag.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteTag.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Tag not found
+            ///
+            /// - Remark: Generated from `#/paths//tags/{tagId}/delete(DeleteTag)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.DeleteTag.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.DeleteTag.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -95966,8 +97345,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// POST AttachTag
+    /// Attach tag
+    ///
+    /// Attaches a tag to a resource. Attaching an existing attachment succeeds and changes nothing.
     ///
     /// - Remark: HTTP `POST /tags/{tagId}/attach`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)`.
@@ -95987,6 +97393,18 @@ public enum Operations {
                 }
             }
             public var path: Operations.AttachTag.Input.Path
+            /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AttachTag.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AttachTag.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.AttachTag.Input.Headers
             /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/requestBody/json`.
@@ -96026,69 +97444,121 @@ public enum Operations {
             ///
             /// - Parameters:
             ///   - path:
+            ///   - headers:
             ///   - body:
             public init(
                 path: Operations.AttachTag.Input.Path,
+                headers: Operations.AttachTag.Input.Headers = .init(),
                 body: Operations.AttachTag.Input.Body
             ) {
                 self.path = path
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
-            public struct Ok: Sendable, Hashable {
-                /// Creates a new `Ok`.
-                public init() {}
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/204/content/application\/json`.
+                    case json(OpenAPIRuntime.OpenAPIObjectContainer)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: OpenAPIRuntime.OpenAPIObjectContainer {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.AttachTag.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AttachTag.Output.NoContent.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tag attached
             ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)/responses/200`.
+            /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)/responses/204`.
             ///
-            /// HTTP response code: `200 ok`.
-            case ok(Operations.AttachTag.Output.Ok)
-            /// Success
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.AttachTag.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
             ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
-            /// The associated value of the enum case if `self` is `.ok`.
-            ///
-            /// - Throws: An error if `self` is not `.ok`.
-            /// - SeeAlso: `.ok`.
-            public var ok: Operations.AttachTag.Output.Ok {
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.AttachTag.Output.NoContent {
                 get throws {
                     switch self {
-                    case let .ok(response):
+                    case let .noContent(response):
                         return response
                     default:
                         try throwUnexpectedResponseStatus(
-                            expectedStatus: "ok",
+                            expectedStatus: "noContent",
                             response: self
                         )
                     }
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/400/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// Error message describing what went wrong
+                        ///
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/400/content/json/Message`.
+                        public var message: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - message: Error message describing what went wrong
+                        public init(message: Swift.String? = nil) {
+                            self.message = message
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case message = "Message"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/400/content/application\/json`.
+                    case json(Operations.AttachTag.Output.BadRequest.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.AttachTag.Output.BadRequest.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.AttachTag.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AttachTag.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.AttachTag.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -96176,6 +97646,75 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/404/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/404/content/json/value1`.
+                        public var value1: Components.Schemas.ErrorResponse
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.ErrorResponse) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/attach/POST/responses/404/content/application\/json`.
+                    case json(Operations.AttachTag.Output.NotFound.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.AttachTag.Output.NotFound.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.AttachTag.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AttachTag.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Tag not found
+            ///
+            /// - Remark: Generated from `#/paths//tags/{tagId}/attach/post(AttachTag)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.AttachTag.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.AttachTag.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -96216,8 +97755,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// POST DetachTag
+    /// Detach tag
+    ///
+    /// Detaches a tag from a resource. Detaching a tag that is not attached succeeds and changes nothing.
     ///
     /// - Remark: HTTP `POST /tags/{tagId}/detach`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)`.
@@ -96237,6 +97803,18 @@ public enum Operations {
                 }
             }
             public var path: Operations.DetachTag.Input.Path
+            /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DetachTag.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DetachTag.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DetachTag.Input.Headers
             /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/requestBody/json`.
@@ -96270,69 +97848,122 @@ public enum Operations {
             ///
             /// - Parameters:
             ///   - path:
+            ///   - headers:
             ///   - body:
             public init(
                 path: Operations.DetachTag.Input.Path,
+                headers: Operations.DetachTag.Input.Headers = .init(),
                 body: Operations.DetachTag.Input.Body
             ) {
                 self.path = path
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
-            public struct Ok: Sendable, Hashable {
-                /// Creates a new `Ok`.
-                public init() {}
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/responses/204/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/responses/204/content/json/value1`.
+                        public var value1: Components.Schemas.Void
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.Void) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/responses/204/content/application\/json`.
+                    case json(Operations.DetachTag.Output.NoContent.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.DetachTag.Output.NoContent.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DetachTag.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DetachTag.Output.NoContent.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Tag detached
             ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)/responses/200`.
+            /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)/responses/204`.
             ///
-            /// HTTP response code: `200 ok`.
-            case ok(Operations.DetachTag.Output.Ok)
-            /// Success
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.DetachTag.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
             ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
-            /// The associated value of the enum case if `self` is `.ok`.
-            ///
-            /// - Throws: An error if `self` is not `.ok`.
-            /// - SeeAlso: `.ok`.
-            public var ok: Operations.DetachTag.Output.Ok {
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.DetachTag.Output.NoContent {
                 get throws {
                     switch self {
-                    case let .ok(response):
+                    case let .noContent(response):
                         return response
                     default:
                         try throwUnexpectedResponseStatus(
-                            expectedStatus: "ok",
+                            expectedStatus: "noContent",
                             response: self
                         )
                     }
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/detach/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DetachTag.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DetachTag.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.DetachTag.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/detach/post(DetachTag)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -96460,8 +98091,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
-    /// GET GetResourcesForTag
+    /// Get resources of a tag
+    ///
+    /// Lists the resources a tag is attached to, optionally of one resource type or company, with pagination.
     ///
     /// - Remark: HTTP `GET /tags/{tagId}/resources`.
     /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)`.
@@ -96485,6 +98143,14 @@ public enum Operations {
             public struct Query: Sendable, Hashable {
                 ///
                 ///
+                /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/query/resourceType`.
+                public var resourceType: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/query/companyId`.
+                public var companyId: Swift.String?
+                ///
+                ///
                 /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/query/pageSize`.
                 public var pageSize: Swift.Int?
                 ///
@@ -96494,49 +98160,158 @@ public enum Operations {
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
+                ///   - resourceType:
+                ///   - companyId:
                 ///   - pageSize:
                 ///   - nextToken:
                 public init(
+                    resourceType: Swift.String? = nil,
+                    companyId: Swift.String? = nil,
                     pageSize: Swift.Int? = nil,
                     nextToken: Swift.String? = nil
                 ) {
+                    self.resourceType = resourceType
+                    self.companyId = companyId
                     self.pageSize = pageSize
                     self.nextToken = nextToken
                 }
             }
             public var query: Operations.GetResourcesForTag.Input.Query
+            /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetResourcesForTag.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetResourcesForTag.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetResourcesForTag.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - query:
+            ///   - headers:
             public init(
                 path: Operations.GetResourcesForTag.Input.Path,
-                query: Operations.GetResourcesForTag.Input.Query = .init()
+                query: Operations.GetResourcesForTag.Input.Query = .init(),
+                headers: Operations.GetResourcesForTag.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/ItemsPayload/AttachedAt`.
+                            public var attachedAt: Foundation.Date?
+                            /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/ItemsPayload/AttachedBy`.
+                            public var attachedBy: Swift.String?
+                            /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/ItemsPayload/CompanyId`.
+                            public var companyId: Swift.String?
+                            /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/ItemsPayload/ResourceId`.
+                            public var resourceId: Swift.String?
+                            /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/ItemsPayload/ResourceRef`.
+                            public var resourceRef: Swift.String?
+                            /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/ItemsPayload/ResourceType`.
+                            public var resourceType: Swift.String?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - attachedAt:
+                            ///   - attachedBy:
+                            ///   - companyId:
+                            ///   - resourceId:
+                            ///   - resourceRef:
+                            ///   - resourceType:
+                            public init(
+                                attachedAt: Foundation.Date? = nil,
+                                attachedBy: Swift.String? = nil,
+                                companyId: Swift.String? = nil,
+                                resourceId: Swift.String? = nil,
+                                resourceRef: Swift.String? = nil,
+                                resourceType: Swift.String? = nil
+                            ) {
+                                self.attachedAt = attachedAt
+                                self.attachedBy = attachedBy
+                                self.companyId = companyId
+                                self.resourceId = resourceId
+                                self.resourceRef = resourceRef
+                                self.resourceType = resourceType
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case attachedAt = "AttachedAt"
+                                case attachedBy = "AttachedBy"
+                                case companyId = "CompanyId"
+                                case resourceId = "ResourceId"
+                                case resourceRef = "ResourceRef"
+                                case resourceType = "ResourceType"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.GetResourcesForTag.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/Items`.
+                        public var items: Operations.GetResourcesForTag.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/json/NextToken`.
+                        public var nextToken: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        ///   - nextToken:
+                        public init(
+                            items: Operations.GetResourcesForTag.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            nextToken: Swift.String? = nil
+                        ) {
+                            self.items = items
+                            self.nextToken = nextToken
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case nextToken = "NextToken"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetResourcesForTag.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetResourcesForTag.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetResourcesForTag.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetResourcesForTag.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Resources the tag is attached to
             ///
             /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.GetResourcesForTag.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -96555,23 +98330,39 @@ public enum Operations {
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/tags/{tagId}/resources/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetResourcesForTag.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetResourcesForTag.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.GetResourcesForTag.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//tags/{tagId}/resources/get(GetResourcesForTag)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -96698,6 +98489,31 @@ public enum Operations {
             ///
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
         }
     }
     /// Get current tenant
