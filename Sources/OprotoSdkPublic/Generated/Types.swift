@@ -423,6 +423,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /companies/{companyId}/locations/{locationId}/reactivate`.
     /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/reactivate/post(ReactivateLocation)`.
     func reactivateLocation(_ input: Operations.ReactivateLocation.Input) async throws -> Operations.ReactivateLocation.Output
+    /// Set default location
+    ///
+    /// Makes an active location the company's default and clears the flag on the other locations, so exactly one location is the default. Does nothing when the location is already the default.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/locations/{locationId}/set-default`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)`.
+    func setDefaultLocation(_ input: Operations.SetDefaultLocation.Input) async throws -> Operations.SetDefaultLocation.Output
     /// Reactivate company
     ///
     /// Reactivates a previously deactivated company.
@@ -3119,6 +3126,21 @@ extension APIProtocol {
         headers: Operations.ReactivateLocation.Input.Headers = .init()
     ) async throws -> Operations.ReactivateLocation.Output {
         try await reactivateLocation(Operations.ReactivateLocation.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Set default location
+    ///
+    /// Makes an active location the company's default and clears the flag on the other locations, so exactly one location is the default. Does nothing when the location is already the default.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/locations/{locationId}/set-default`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)`.
+    public func setDefaultLocation(
+        path: Operations.SetDefaultLocation.Input.Path,
+        headers: Operations.SetDefaultLocation.Input.Headers = .init()
+    ) async throws -> Operations.SetDefaultLocation.Output {
+        try await setDefaultLocation(Operations.SetDefaultLocation.Input(
             path: path,
             headers: headers
         ))

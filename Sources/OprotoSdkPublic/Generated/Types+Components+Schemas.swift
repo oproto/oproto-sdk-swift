@@ -2776,6 +2776,10 @@ extension Components {
             public var parentCompanyId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/Company/PhysicalAddress`.
             public var physicalAddress: Components.Schemas.Address?
+            /// Tax year start month (1-12). Null means the tax year starts with the fiscal year
+            ///
+            /// - Remark: Generated from `#/components/schemas/Company/TaxYearStartMonth`.
+            public var taxYearStartMonth: Swift.Int?
             /// Business-type template the company started from; null for companies created before templates
             ///
             /// - Remark: Generated from `#/components/schemas/Company/TemplateId`.
@@ -2812,6 +2816,7 @@ extension Components {
             ///   - observesDst: Whether the company observes daylight saving time
             ///   - parentCompanyId: Parent company identifier for subsidiary relationships
             ///   - physicalAddress:
+            ///   - taxYearStartMonth: Tax year start month (1-12). Null means the tax year starts with the fiscal year
             ///   - templateId: Business-type template the company started from; null for companies created before templates
             ///   - timezone: IANA timezone identifier
             ///   - websiteUrl: Company website URL
@@ -2837,6 +2842,7 @@ extension Components {
                 observesDst: Swift.Bool? = nil,
                 parentCompanyId: Swift.String? = nil,
                 physicalAddress: Components.Schemas.Address? = nil,
+                taxYearStartMonth: Swift.Int? = nil,
                 templateId: Swift.String? = nil,
                 timezone: Swift.String? = nil,
                 websiteUrl: Swift.String? = nil
@@ -2862,6 +2868,7 @@ extension Components {
                 self.observesDst = observesDst
                 self.parentCompanyId = parentCompanyId
                 self.physicalAddress = physicalAddress
+                self.taxYearStartMonth = taxYearStartMonth
                 self.templateId = templateId
                 self.timezone = timezone
                 self.websiteUrl = websiteUrl
@@ -2888,6 +2895,7 @@ extension Components {
                 case observesDst = "ObservesDst"
                 case parentCompanyId = "ParentCompanyId"
                 case physicalAddress = "PhysicalAddress"
+                case taxYearStartMonth = "TaxYearStartMonth"
                 case templateId = "TemplateId"
                 case timezone = "Timezone"
                 case websiteUrl = "WebsiteUrl"
@@ -4780,6 +4788,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateCompanyApiRequest/PhysicalAddress`.
             public var physicalAddress: Components.Schemas.CreateCompanyApiRequest.PhysicalAddressPayload?
+            /// Tax year start month (1-12). Omit or null for the same start as the fiscal year
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyApiRequest/TaxYearStartMonth`.
+            public var taxYearStartMonth: Swift.Int?
             /// IANA timezone identifier
             ///
             /// - Remark: Generated from `#/components/schemas/CreateCompanyApiRequest/Timezone`.
@@ -4806,6 +4818,7 @@ extension Components {
             ///   - observesDst: Whether the company observes daylight saving time
             ///   - parentCompanyId: Parent company ID for subsidiary relationships
             ///   - physicalAddress: Company physical address
+            ///   - taxYearStartMonth: Tax year start month (1-12). Omit or null for the same start as the fiscal year
             ///   - timezone: IANA timezone identifier
             ///   - websiteUrl: Company website URL
             public init(
@@ -4824,6 +4837,7 @@ extension Components {
                 observesDst: Swift.Bool? = nil,
                 parentCompanyId: Swift.String? = nil,
                 physicalAddress: Components.Schemas.CreateCompanyApiRequest.PhysicalAddressPayload? = nil,
+                taxYearStartMonth: Swift.Int? = nil,
                 timezone: Swift.String? = nil,
                 websiteUrl: Swift.String? = nil
             ) {
@@ -4842,6 +4856,7 @@ extension Components {
                 self.observesDst = observesDst
                 self.parentCompanyId = parentCompanyId
                 self.physicalAddress = physicalAddress
+                self.taxYearStartMonth = taxYearStartMonth
                 self.timezone = timezone
                 self.websiteUrl = websiteUrl
             }
@@ -4861,6 +4876,7 @@ extension Components {
                 case observesDst = "ObservesDst"
                 case parentCompanyId = "ParentCompanyId"
                 case physicalAddress = "PhysicalAddress"
+                case taxYearStartMonth = "TaxYearStartMonth"
                 case timezone = "Timezone"
                 case websiteUrl = "WebsiteUrl"
             }
@@ -20417,6 +20433,10 @@ extension Components {
             public var observesDst: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/UpdateCompanyApiRequest/PhysicalAddress`.
             public var physicalAddress: Components.Schemas.Address?
+            /// Tax year start month (1-12). Omitted means unchanged
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyApiRequest/TaxYearStartMonth`.
+            public var taxYearStartMonth: Swift.Int?
             /// IANA timezone identifier
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateCompanyApiRequest/Timezone`.
@@ -20443,6 +20463,7 @@ extension Components {
             ///   - mailingAddress:
             ///   - observesDst: Whether the company observes DST
             ///   - physicalAddress:
+            ///   - taxYearStartMonth: Tax year start month (1-12). Omitted means unchanged
             ///   - timezone: IANA timezone identifier
             ///   - websiteUrl: Company website URL
             public init(
@@ -20461,6 +20482,7 @@ extension Components {
                 mailingAddress: Components.Schemas.Address? = nil,
                 observesDst: Swift.Bool? = nil,
                 physicalAddress: Components.Schemas.Address? = nil,
+                taxYearStartMonth: Swift.Int? = nil,
                 timezone: Swift.String? = nil,
                 websiteUrl: Swift.String? = nil
             ) {
@@ -20479,6 +20501,7 @@ extension Components {
                 self.mailingAddress = mailingAddress
                 self.observesDst = observesDst
                 self.physicalAddress = physicalAddress
+                self.taxYearStartMonth = taxYearStartMonth
                 self.timezone = timezone
                 self.websiteUrl = websiteUrl
             }
@@ -20498,6 +20521,7 @@ extension Components {
                 case mailingAddress = "MailingAddress"
                 case observesDst = "ObservesDst"
                 case physicalAddress = "PhysicalAddress"
+                case taxYearStartMonth = "TaxYearStartMonth"
                 case timezone = "Timezone"
                 case websiteUrl = "WebsiteUrl"
             }

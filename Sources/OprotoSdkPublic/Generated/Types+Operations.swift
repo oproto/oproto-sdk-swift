@@ -16835,6 +16835,10 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/companies/POST/requestBody/json/PhysicalAddress`.
                     public var physicalAddress: Operations.CreateCompany.Input.Body.JsonPayload.PhysicalAddressPayload?
+                    /// Tax year start month (1-12). Omit or null for the same start as the fiscal year
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/POST/requestBody/json/TaxYearStartMonth`.
+                    public var taxYearStartMonth: Swift.Int?
                     /// IANA timezone identifier
                     ///
                     /// - Remark: Generated from `#/paths/companies/POST/requestBody/json/Timezone`.
@@ -16861,6 +16865,7 @@ public enum Operations {
                     ///   - observesDst: Whether the company observes daylight saving time
                     ///   - parentCompanyId: Parent company ID for subsidiary relationships
                     ///   - physicalAddress: Company physical address
+                    ///   - taxYearStartMonth: Tax year start month (1-12). Omit or null for the same start as the fiscal year
                     ///   - timezone: IANA timezone identifier
                     ///   - websiteUrl: Company website URL
                     public init(
@@ -16879,6 +16884,7 @@ public enum Operations {
                         observesDst: Swift.Bool? = nil,
                         parentCompanyId: Swift.String? = nil,
                         physicalAddress: Operations.CreateCompany.Input.Body.JsonPayload.PhysicalAddressPayload? = nil,
+                        taxYearStartMonth: Swift.Int? = nil,
                         timezone: Swift.String? = nil,
                         websiteUrl: Swift.String? = nil
                     ) {
@@ -16897,6 +16903,7 @@ public enum Operations {
                         self.observesDst = observesDst
                         self.parentCompanyId = parentCompanyId
                         self.physicalAddress = physicalAddress
+                        self.taxYearStartMonth = taxYearStartMonth
                         self.timezone = timezone
                         self.websiteUrl = websiteUrl
                     }
@@ -16916,6 +16923,7 @@ public enum Operations {
                         case observesDst = "ObservesDst"
                         case parentCompanyId = "ParentCompanyId"
                         case physicalAddress = "PhysicalAddress"
+                        case taxYearStartMonth = "TaxYearStartMonth"
                         case timezone = "Timezone"
                         case websiteUrl = "WebsiteUrl"
                     }
@@ -17307,6 +17315,10 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/FiscalYearStartMonth`.
                         public var fiscalYearStartMonth: Swift.Int?
+                        /// Tax year start month (1-12). Null means the tax year starts with the fiscal year
+                        ///
+                        /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/TaxYearStartMonth`.
+                        public var taxYearStartMonth: Swift.Int?
                         /// Fiscal year end month (1-12)
                         ///
                         /// - Remark: Generated from `#/paths/companies/{companyId}/GET/responses/200/content/json/FiscalYearEndMonth`.
@@ -17595,6 +17607,7 @@ public enum Operations {
                         ///   - corporationType: Corporation type (SoleProprietorship, Partnership, LLC, SCorp, CCorp, NonProfit, Ltd, GmbH, SA, etc.)
                         ///   - accountingMethod: Accounting method
                         ///   - fiscalYearStartMonth: Fiscal year start month (1-12)
+                        ///   - taxYearStartMonth: Tax year start month (1-12). Null means the tax year starts with the fiscal year
                         ///   - fiscalYearEndMonth: Fiscal year end month (1-12)
                         ///   - defaultCurrency: Default currency code (ISO 4217)
                         ///   - enabledCurrencies: List of enabled currency codes for multi-currency transactions
@@ -17620,6 +17633,7 @@ public enum Operations {
                             corporationType: Swift.String? = nil,
                             accountingMethod: Swift.String? = nil,
                             fiscalYearStartMonth: Swift.Int? = nil,
+                            taxYearStartMonth: Swift.Int? = nil,
                             fiscalYearEndMonth: Swift.Int? = nil,
                             defaultCurrency: Swift.String? = nil,
                             enabledCurrencies: [Swift.String]? = nil,
@@ -17645,6 +17659,7 @@ public enum Operations {
                             self.corporationType = corporationType
                             self.accountingMethod = accountingMethod
                             self.fiscalYearStartMonth = fiscalYearStartMonth
+                            self.taxYearStartMonth = taxYearStartMonth
                             self.fiscalYearEndMonth = fiscalYearEndMonth
                             self.defaultCurrency = defaultCurrency
                             self.enabledCurrencies = enabledCurrencies
@@ -17671,6 +17686,7 @@ public enum Operations {
                             case corporationType = "CorporationType"
                             case accountingMethod = "AccountingMethod"
                             case fiscalYearStartMonth = "FiscalYearStartMonth"
+                            case taxYearStartMonth = "TaxYearStartMonth"
                             case fiscalYearEndMonth = "FiscalYearEndMonth"
                             case defaultCurrency = "DefaultCurrency"
                             case enabledCurrencies = "EnabledCurrencies"
@@ -18068,6 +18084,10 @@ public enum Operations {
                     public var observesDst: Swift.Bool?
                     /// - Remark: Generated from `#/paths/companies/{companyId}/PUT/requestBody/json/PhysicalAddress`.
                     public var physicalAddress: Components.Schemas.Address?
+                    /// Tax year start month (1-12). Omitted means unchanged
+                    ///
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/PUT/requestBody/json/TaxYearStartMonth`.
+                    public var taxYearStartMonth: Swift.Int?
                     /// IANA timezone identifier
                     ///
                     /// - Remark: Generated from `#/paths/companies/{companyId}/PUT/requestBody/json/Timezone`.
@@ -18094,6 +18114,7 @@ public enum Operations {
                     ///   - mailingAddress:
                     ///   - observesDst: Whether the company observes DST
                     ///   - physicalAddress:
+                    ///   - taxYearStartMonth: Tax year start month (1-12). Omitted means unchanged
                     ///   - timezone: IANA timezone identifier
                     ///   - websiteUrl: Company website URL
                     public init(
@@ -18112,6 +18133,7 @@ public enum Operations {
                         mailingAddress: Components.Schemas.Address? = nil,
                         observesDst: Swift.Bool? = nil,
                         physicalAddress: Components.Schemas.Address? = nil,
+                        taxYearStartMonth: Swift.Int? = nil,
                         timezone: Swift.String? = nil,
                         websiteUrl: Swift.String? = nil
                     ) {
@@ -18130,6 +18152,7 @@ public enum Operations {
                         self.mailingAddress = mailingAddress
                         self.observesDst = observesDst
                         self.physicalAddress = physicalAddress
+                        self.taxYearStartMonth = taxYearStartMonth
                         self.timezone = timezone
                         self.websiteUrl = websiteUrl
                     }
@@ -18149,6 +18172,7 @@ public enum Operations {
                         case mailingAddress = "MailingAddress"
                         case observesDst = "ObservesDst"
                         case physicalAddress = "PhysicalAddress"
+                        case taxYearStartMonth = "TaxYearStartMonth"
                         case timezone = "Timezone"
                         case websiteUrl = "WebsiteUrl"
                     }
@@ -23764,6 +23788,350 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.ReactivateLocation.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Set default location
+    ///
+    /// Makes an active location the company's default and clears the flag on the other locations, so exactly one location is the default. Does nothing when the location is already the default.
+    ///
+    /// - Remark: HTTP `POST /companies/{companyId}/locations/{locationId}/set-default`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)`.
+    public enum SetDefaultLocation {
+        public static let id: Swift.String = "SetDefaultLocation"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/path/companyId`.
+                public var companyId: Swift.String
+                /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/path/locationId`.
+                public var locationId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                ///   - locationId:
+                public init(
+                    companyId: Swift.String,
+                    locationId: Swift.String
+                ) {
+                    self.companyId = companyId
+                    self.locationId = locationId
+                }
+            }
+            public var path: Operations.SetDefaultLocation.Input.Path
+            /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.SetDefaultLocation.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.SetDefaultLocation.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.SetDefaultLocation.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.SetDefaultLocation.Input.Path,
+                headers: Operations.SetDefaultLocation.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/responses/204/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.SetDefaultLocation.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.SetDefaultLocation.Output.NoContent.Body) {
+                    self.body = body
+                }
+            }
+            /// Location is now the default
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/204`.
+            ///
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.SetDefaultLocation.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
+            ///
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.SetDefaultLocation.Output.NoContent {
+                get throws {
+                    switch self {
+                    case let .noContent(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "noContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.SetDefaultLocation.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.SetDefaultLocation.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Location is inactive, or the locations changed concurrently
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.SetDefaultLocation.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.SetDefaultLocation.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.SetDefaultLocation.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.SetDefaultLocation.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.SetDefaultLocation.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.SetDefaultLocation.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/companies/{companyId}/locations/{locationId}/set-default/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.SetDefaultLocation.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.SetDefaultLocation.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Location not found
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.SetDefaultLocation.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.SetDefaultLocation.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.SetDefaultLocation.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//companies/{companyId}/locations/{locationId}/set-default/post(SetDefaultLocation)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.SetDefaultLocation.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
