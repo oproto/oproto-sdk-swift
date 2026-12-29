@@ -40,28 +40,28 @@ public protocol APIProtocol: Sendable {
     func getAttachment(_ input: Operations.GetAttachment.Input) async throws -> Operations.GetAttachment.Output
     /// Update attachment
     ///
-    /// Updates attachment metadata (display name and/or category).
+    /// Updates attachment metadata (display name and/or category) as a JSON Merge Patch: omitted fields are not changed. Neither field can be set to null.
     ///
     /// - Remark: HTTP `PATCH /attachments/{attachmentId}`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)`.
     func updateAttachment(_ input: Operations.UpdateAttachment.Input) async throws -> Operations.UpdateAttachment.Output
     /// Delete attachment
     ///
-    /// Deletes an attachment (soft delete).
+    /// Deletes an attachment (soft delete) and removes its file. Deleting a deleted attachment succeeds without change.
     ///
     /// - Remark: HTTP `DELETE /attachments/{attachmentId}`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)`.
     func deleteAttachment(_ input: Operations.DeleteAttachment.Input) async throws -> Operations.DeleteAttachment.Output
     /// Confirm upload
     ///
-    /// Confirms that a file upload completed successfully and validates the checksum.
+    /// Confirms that a file upload completed successfully and validates the checksum and size. Confirming an available attachment again succeeds without change.
     ///
     /// - Remark: HTTP `POST /attachments/{attachmentId}/confirm`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)`.
     func confirmUpload(_ input: Operations.ConfirmUpload.Input) async throws -> Operations.ConfirmUpload.Output
     /// Get download URL
     ///
-    /// Generates a presigned download URL for an attachment.
+    /// Generates a presigned download URL (valid 15 minutes) for an available attachment. The URL serves the file with the display name as file name and the stored content type. Use disposition=inline to show images and PDFs in the browser; other content types are always served as a download.
     ///
     /// - Remark: HTTP `GET /attachments/{attachmentId}/download`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)`.
@@ -1377,6 +1377,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /recurring-templates/{id}/generate`.
     /// - Remark: Generated from `#/paths//recurring-templates/{id}/generate/post(GenerateFromTemplate)`.
     func generateFromTemplate(_ input: Operations.GenerateFromTemplate.Input) async throws -> Operations.GenerateFromTemplate.Output
+    /// Count attachments of several resources
+    ///
+    /// Returns the number of available attachments of up to 100 resources. Every distinct requested resource has an item, with count 0 when it has no attachments.
+    ///
+    /// - Remark: HTTP `POST /resources/attachments/counts`.
+    /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)`.
+    func getAttachmentCounts(_ input: Operations.GetAttachmentCounts.Input) async throws -> Operations.GetAttachmentCounts.Output
     /// Get tags of several resources
     ///
     /// Returns the attachments of up to 100 resources. Every requested resource has an item, with an empty list when it has no tags.
@@ -1393,7 +1400,7 @@ public protocol APIProtocol: Sendable {
     func getTagsForResource(_ input: Operations.GetTagsForResource.Input) async throws -> Operations.GetTagsForResource.Output
     /// List attachments
     ///
-    /// Lists all attachments for a specific resource with optional filtering.
+    /// Lists the attachments of a resource, newest first. Only available attachments are listed unless status is given. TotalCount is the number of attachments matching the filters across all pages.
     ///
     /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/attachments`.
     /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)`.
@@ -2306,8 +2313,14 @@ extension APIProtocol {
     ///
     /// - Remark: HTTP `POST /attachments`.
     /// - Remark: Generated from `#/paths//attachments/post(CreateAttachment)`.
-    public func createAttachment(body: Operations.CreateAttachment.Input.Body) async throws -> Operations.CreateAttachment.Output {
-        try await createAttachment(Operations.CreateAttachment.Input(body: body))
+    public func createAttachment(
+        headers: Operations.CreateAttachment.Input.Headers = .init(),
+        body: Operations.CreateAttachment.Input.Body
+    ) async throws -> Operations.CreateAttachment.Output {
+        try await createAttachment(Operations.CreateAttachment.Input(
+            headers: headers,
+            body: body
+        ))
     }
     /// Get attachment
     ///
@@ -2315,44 +2328,78 @@ extension APIProtocol {
     ///
     /// - Remark: HTTP `GET /attachments/{attachmentId}`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/get(GetAttachment)`.
-    public func getAttachment(path: Operations.GetAttachment.Input.Path) async throws -> Operations.GetAttachment.Output {
-        try await getAttachment(Operations.GetAttachment.Input(path: path))
+    public func getAttachment(
+        path: Operations.GetAttachment.Input.Path,
+        headers: Operations.GetAttachment.Input.Headers = .init()
+    ) async throws -> Operations.GetAttachment.Output {
+        try await getAttachment(Operations.GetAttachment.Input(
+            path: path,
+            headers: headers
+        ))
     }
     /// Update attachment
     ///
-    /// Updates attachment metadata (display name and/or category).
+    /// Updates attachment metadata (display name and/or category) as a JSON Merge Patch: omitted fields are not changed. Neither field can be set to null.
     ///
     /// - Remark: HTTP `PATCH /attachments/{attachmentId}`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)`.
-    public func updateAttachment(path: Operations.UpdateAttachment.Input.Path) async throws -> Operations.UpdateAttachment.Output {
-        try await updateAttachment(Operations.UpdateAttachment.Input(path: path))
+    public func updateAttachment(
+        path: Operations.UpdateAttachment.Input.Path,
+        headers: Operations.UpdateAttachment.Input.Headers = .init(),
+        body: Operations.UpdateAttachment.Input.Body
+    ) async throws -> Operations.UpdateAttachment.Output {
+        try await updateAttachment(Operations.UpdateAttachment.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
     }
     /// Delete attachment
     ///
-    /// Deletes an attachment (soft delete).
+    /// Deletes an attachment (soft delete) and removes its file. Deleting a deleted attachment succeeds without change.
     ///
     /// - Remark: HTTP `DELETE /attachments/{attachmentId}`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)`.
-    public func deleteAttachment(path: Operations.DeleteAttachment.Input.Path) async throws -> Operations.DeleteAttachment.Output {
-        try await deleteAttachment(Operations.DeleteAttachment.Input(path: path))
+    public func deleteAttachment(
+        path: Operations.DeleteAttachment.Input.Path,
+        headers: Operations.DeleteAttachment.Input.Headers = .init()
+    ) async throws -> Operations.DeleteAttachment.Output {
+        try await deleteAttachment(Operations.DeleteAttachment.Input(
+            path: path,
+            headers: headers
+        ))
     }
     /// Confirm upload
     ///
-    /// Confirms that a file upload completed successfully and validates the checksum.
+    /// Confirms that a file upload completed successfully and validates the checksum and size. Confirming an available attachment again succeeds without change.
     ///
     /// - Remark: HTTP `POST /attachments/{attachmentId}/confirm`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)`.
-    public func confirmUpload(path: Operations.ConfirmUpload.Input.Path) async throws -> Operations.ConfirmUpload.Output {
-        try await confirmUpload(Operations.ConfirmUpload.Input(path: path))
+    public func confirmUpload(
+        path: Operations.ConfirmUpload.Input.Path,
+        headers: Operations.ConfirmUpload.Input.Headers = .init()
+    ) async throws -> Operations.ConfirmUpload.Output {
+        try await confirmUpload(Operations.ConfirmUpload.Input(
+            path: path,
+            headers: headers
+        ))
     }
     /// Get download URL
     ///
-    /// Generates a presigned download URL for an attachment.
+    /// Generates a presigned download URL (valid 15 minutes) for an available attachment. The URL serves the file with the display name as file name and the stored content type. Use disposition=inline to show images and PDFs in the browser; other content types are always served as a download.
     ///
     /// - Remark: HTTP `GET /attachments/{attachmentId}/download`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)`.
-    public func getDownloadUrl(path: Operations.GetDownloadUrl.Input.Path) async throws -> Operations.GetDownloadUrl.Output {
-        try await getDownloadUrl(Operations.GetDownloadUrl.Input(path: path))
+    public func getDownloadUrl(
+        path: Operations.GetDownloadUrl.Input.Path,
+        query: Operations.GetDownloadUrl.Input.Query = .init(),
+        headers: Operations.GetDownloadUrl.Input.Headers = .init()
+    ) async throws -> Operations.GetDownloadUrl.Output {
+        try await getDownloadUrl(Operations.GetDownloadUrl.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
     }
     /// Get tenant authorization settings
     ///
@@ -5431,6 +5478,21 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Count attachments of several resources
+    ///
+    /// Returns the number of available attachments of up to 100 resources. Every distinct requested resource has an item, with count 0 when it has no attachments.
+    ///
+    /// - Remark: HTTP `POST /resources/attachments/counts`.
+    /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)`.
+    public func getAttachmentCounts(
+        headers: Operations.GetAttachmentCounts.Input.Headers = .init(),
+        body: Operations.GetAttachmentCounts.Input.Body
+    ) async throws -> Operations.GetAttachmentCounts.Output {
+        try await getAttachmentCounts(Operations.GetAttachmentCounts.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Get tags of several resources
     ///
     /// Returns the attachments of up to 100 resources. Every requested resource has an item, with an empty list when it has no tags.
@@ -5463,17 +5525,19 @@ extension APIProtocol {
     }
     /// List attachments
     ///
-    /// Lists all attachments for a specific resource with optional filtering.
+    /// Lists the attachments of a resource, newest first. Only available attachments are listed unless status is given. TotalCount is the number of attachments matching the filters across all pages.
     ///
     /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/attachments`.
     /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)`.
     public func listAttachments(
         path: Operations.ListAttachments.Input.Path,
-        query: Operations.ListAttachments.Input.Query = .init()
+        query: Operations.ListAttachments.Input.Query = .init(),
+        headers: Operations.ListAttachments.Input.Headers = .init()
     ) async throws -> Operations.ListAttachments.Output {
         try await listAttachments(Operations.ListAttachments.Input(
             path: path,
-            query: query
+            query: query,
+            headers: headers
         ))
     }
     /// List roles

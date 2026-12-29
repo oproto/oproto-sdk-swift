@@ -358,34 +358,60 @@ public enum Operations {
     public enum CreateAttachment {
         public static let id: Swift.String = "CreateAttachment"
         public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/attachments/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateAttachment.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateAttachment.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateAttachment.Input.Headers
             /// - Remark: Generated from `#/paths/attachments/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/attachments/POST/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Category classification (e.g., 'invoice', 'receipt', 'contract').
+                    ///
                     /// - Remark: Generated from `#/paths/attachments/POST/requestBody/json/Category`.
                     public var category: Swift.String?
+                    /// SHA-256 checksum of the file content (64-character hex string).
+                    ///
                     /// - Remark: Generated from `#/paths/attachments/POST/requestBody/json/Checksum`.
                     public var checksum: Swift.String?
+                    /// MIME content type of the file.
+                    ///
                     /// - Remark: Generated from `#/paths/attachments/POST/requestBody/json/ContentType`.
                     public var contentType: Swift.String?
+                    /// User-friendly display name for the attachment.
+                    ///
                     /// - Remark: Generated from `#/paths/attachments/POST/requestBody/json/DisplayName`.
                     public var displayName: Swift.String?
+                    /// File size in bytes.
+                    ///
                     /// - Remark: Generated from `#/paths/attachments/POST/requestBody/json/FileSize`.
                     public var fileSize: Swift.Int64?
+                    /// Identifier of the parent resource.
+                    ///
                     /// - Remark: Generated from `#/paths/attachments/POST/requestBody/json/ResourceId`.
                     public var resourceId: Swift.String?
+                    /// Type of the parent resource (e.g., 'invoice', 'company').
+                    ///
                     /// - Remark: Generated from `#/paths/attachments/POST/requestBody/json/ResourceType`.
                     public var resourceType: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
-                    ///   - category:
-                    ///   - checksum:
-                    ///   - contentType:
-                    ///   - displayName:
-                    ///   - fileSize:
-                    ///   - resourceId:
-                    ///   - resourceType:
+                    ///   - category: Category classification (e.g., 'invoice', 'receipt', 'contract').
+                    ///   - checksum: SHA-256 checksum of the file content (64-character hex string).
+                    ///   - contentType: MIME content type of the file.
+                    ///   - displayName: User-friendly display name for the attachment.
+                    ///   - fileSize: File size in bytes.
+                    ///   - resourceId: Identifier of the parent resource.
+                    ///   - resourceType: Type of the parent resource (e.g., 'invoice', 'company').
                     public init(
                         category: Swift.String? = nil,
                         checksum: Swift.String? = nil,
@@ -420,30 +446,114 @@ public enum Operations {
             /// Creates a new `Input`.
             ///
             /// - Parameters:
+            ///   - headers:
             ///   - body:
-            public init(body: Operations.CreateAttachment.Input.Body) {
+            public init(
+                headers: Operations.CreateAttachment.Input.Headers = .init(),
+                body: Operations.CreateAttachment.Input.Body
+            ) {
+                self.headers = headers
                 self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// The unique attachment ID (ULID format).
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/POST/responses/200/content/json/AttachmentId`.
+                        public var attachmentId: Swift.String?
+                        /// Headers the upload request must send exactly as given (they are part of the URL signature):'Content-Type' and 'x-amz-checksum-sha256' (the base64 SHA-256 of the file). Use the HTTP method PUT.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/POST/responses/200/content/json/UploadHeaders`.
+                        public struct UploadHeadersPayload: Codable, Hashable, Sendable {
+                            /// A container of undocumented properties.
+                            public var additionalProperties: [String: Swift.String]
+                            /// Creates a new `UploadHeadersPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - additionalProperties: A container of undocumented properties.
+                            public init(additionalProperties: [String: Swift.String] = .init()) {
+                                self.additionalProperties = additionalProperties
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try encoder.encodeAdditionalProperties(additionalProperties)
+                            }
+                        }
+                        /// Headers the upload request must send exactly as given (they are part of the URL signature):'Content-Type' and 'x-amz-checksum-sha256' (the base64 SHA-256 of the file). Use the HTTP method PUT.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/POST/responses/200/content/json/UploadHeaders`.
+                        public var uploadHeaders: Operations.CreateAttachment.Output.Ok.Body.JsonPayload.UploadHeadersPayload?
+                        /// Presigned URL for uploading the file to S3.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/POST/responses/200/content/json/UploadUrl`.
+                        public var uploadUrl: Swift.String?
+                        /// When the upload URL expires.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/POST/responses/200/content/json/UploadUrlExpiresAt`.
+                        public var uploadUrlExpiresAt: Foundation.Date?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - attachmentId: The unique attachment ID (ULID format).
+                        ///   - uploadHeaders: Headers the upload request must send exactly as given (they are part of the URL signature):'Content-Type' and 'x-amz-checksum-sha256' (the base64 SHA-256 of the file). Use the HTTP method PUT.
+                        ///   - uploadUrl: Presigned URL for uploading the file to S3.
+                        ///   - uploadUrlExpiresAt: When the upload URL expires.
+                        public init(
+                            attachmentId: Swift.String? = nil,
+                            uploadHeaders: Operations.CreateAttachment.Output.Ok.Body.JsonPayload.UploadHeadersPayload? = nil,
+                            uploadUrl: Swift.String? = nil,
+                            uploadUrlExpiresAt: Foundation.Date? = nil
+                        ) {
+                            self.attachmentId = attachmentId
+                            self.uploadHeaders = uploadHeaders
+                            self.uploadUrl = uploadUrl
+                            self.uploadUrlExpiresAt = uploadUrlExpiresAt
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case attachmentId = "AttachmentId"
+                            case uploadHeaders = "UploadHeaders"
+                            case uploadUrl = "UploadUrl"
+                            case uploadUrlExpiresAt = "UploadUrlExpiresAt"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/attachments/POST/responses/200/content/application\/json`.
+                    case json(Operations.CreateAttachment.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.CreateAttachment.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateAttachment.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateAttachment.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Attachment created; upload the file to UploadUrl, then confirm
             ///
             /// - Remark: Generated from `#/paths//attachments/post(CreateAttachment)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.CreateAttachment.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//attachments/post(CreateAttachment)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -462,23 +572,56 @@ public enum Operations {
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/POST/responses/400/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// Error message describing what went wrong
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/POST/responses/400/content/json/Message`.
+                        public var message: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - message: Error message describing what went wrong
+                        public init(message: Swift.String? = nil) {
+                            self.message = message
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case message = "Message"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/attachments/POST/responses/400/content/application\/json`.
+                    case json(Operations.CreateAttachment.Output.BadRequest.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.CreateAttachment.Output.BadRequest.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateAttachment.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateAttachment.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//attachments/post(CreateAttachment)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.CreateAttachment.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//attachments/post(CreateAttachment)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -606,6 +749,31 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Get attachment
     ///
@@ -629,33 +797,181 @@ public enum Operations {
                 }
             }
             public var path: Operations.GetAttachment.Input.Path
+            /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetAttachment.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetAttachment.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetAttachment.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.GetAttachment.Input.Path) {
+            ///   - headers:
+            public init(
+                path: Operations.GetAttachment.Input.Path,
+                headers: Operations.GetAttachment.Input.Headers = .init()
+            ) {
                 self.path = path
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// Unique identifier for the attachment (ULID format).
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/AttachmentId`.
+                        public var attachmentId: Swift.String?
+                        /// Type of the parent resource.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/ResourceType`.
+                        public var resourceType: Swift.String?
+                        /// Identifier of the parent resource.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/ResourceId`.
+                        public var resourceId: Swift.String?
+                        /// User-friendly display name.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/DisplayName`.
+                        public var displayName: Swift.String?
+                        /// Category classification.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/Category`.
+                        public var category: Swift.String?
+                        /// MIME content type of the file.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/ContentType`.
+                        public var contentType: Swift.String?
+                        /// File size in bytes.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/FileSize`.
+                        public var fileSize: Swift.Int64?
+                        /// Current status of the attachment.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/Status`.
+                        public var status: Swift.String?
+                        /// Whether the attachment is under legal hold.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/HasLegalHold`.
+                        public var hasLegalHold: Swift.Bool?
+                        /// When the attachment was created.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/CreateDate`.
+                        public var createDate: Foundation.Date?
+                        /// Who created the attachment, as an actor reference (for example 'user:01HQ3K5P7X8Y9Z0A1B2C3D4E5F').
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/CreatedBy`.
+                        public var createdBy: Swift.String?
+                        /// When the attachment was last updated.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/LastUpdatedDate`.
+                        public var lastUpdatedDate: Foundation.Date?
+                        /// Who last updated the attachment, as an actor reference.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/json/LastUpdatedBy`.
+                        public var lastUpdatedBy: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - attachmentId: Unique identifier for the attachment (ULID format).
+                        ///   - resourceType: Type of the parent resource.
+                        ///   - resourceId: Identifier of the parent resource.
+                        ///   - displayName: User-friendly display name.
+                        ///   - category: Category classification.
+                        ///   - contentType: MIME content type of the file.
+                        ///   - fileSize: File size in bytes.
+                        ///   - status: Current status of the attachment.
+                        ///   - hasLegalHold: Whether the attachment is under legal hold.
+                        ///   - createDate: When the attachment was created.
+                        ///   - createdBy: Who created the attachment, as an actor reference (for example 'user:01HQ3K5P7X8Y9Z0A1B2C3D4E5F').
+                        ///   - lastUpdatedDate: When the attachment was last updated.
+                        ///   - lastUpdatedBy: Who last updated the attachment, as an actor reference.
+                        public init(
+                            attachmentId: Swift.String? = nil,
+                            resourceType: Swift.String? = nil,
+                            resourceId: Swift.String? = nil,
+                            displayName: Swift.String? = nil,
+                            category: Swift.String? = nil,
+                            contentType: Swift.String? = nil,
+                            fileSize: Swift.Int64? = nil,
+                            status: Swift.String? = nil,
+                            hasLegalHold: Swift.Bool? = nil,
+                            createDate: Foundation.Date? = nil,
+                            createdBy: Swift.String? = nil,
+                            lastUpdatedDate: Foundation.Date? = nil,
+                            lastUpdatedBy: Swift.String? = nil
+                        ) {
+                            self.attachmentId = attachmentId
+                            self.resourceType = resourceType
+                            self.resourceId = resourceId
+                            self.displayName = displayName
+                            self.category = category
+                            self.contentType = contentType
+                            self.fileSize = fileSize
+                            self.status = status
+                            self.hasLegalHold = hasLegalHold
+                            self.createDate = createDate
+                            self.createdBy = createdBy
+                            self.lastUpdatedDate = lastUpdatedDate
+                            self.lastUpdatedBy = lastUpdatedBy
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case attachmentId = "AttachmentId"
+                            case resourceType = "ResourceType"
+                            case resourceId = "ResourceId"
+                            case displayName = "DisplayName"
+                            case category = "Category"
+                            case contentType = "ContentType"
+                            case fileSize = "FileSize"
+                            case status = "Status"
+                            case hasLegalHold = "HasLegalHold"
+                            case createDate = "CreateDate"
+                            case createdBy = "CreatedBy"
+                            case lastUpdatedDate = "LastUpdatedDate"
+                            case lastUpdatedBy = "LastUpdatedBy"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetAttachment.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetAttachment.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetAttachment.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetAttachment.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Attachment found
             ///
             /// - Remark: Generated from `#/paths//attachments/{attachmentId}/get(GetAttachment)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.GetAttachment.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/get(GetAttachment)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -778,6 +1094,57 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetAttachment.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetAttachment.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Attachment not found
+            ///
+            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/get(GetAttachment)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetAttachment.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetAttachment.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -818,10 +1185,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Update attachment
     ///
-    /// Updates attachment metadata (display name and/or category).
+    /// Updates attachment metadata (display name and/or category) as a JSON Merge Patch: omitted fields are not changed. Neither field can be set to null.
     ///
     /// - Remark: HTTP `PATCH /attachments/{attachmentId}`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)`.
@@ -841,68 +1233,171 @@ public enum Operations {
                 }
             }
             public var path: Operations.UpdateAttachment.Input.Path
+            /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateAttachment.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateAttachment.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.UpdateAttachment.Input.Headers
+            /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// New category; omit to keep
+                    ///
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/requestBody/json/Category`.
+                    public var category: Swift.String?
+                    /// New display name (at most 255 characters); omit to keep
+                    ///
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/requestBody/json/DisplayName`.
+                    public var displayName: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - category: New category; omit to keep
+                    ///   - displayName: New display name (at most 255 characters); omit to keep
+                    public init(
+                        category: Swift.String? = nil,
+                        displayName: Swift.String? = nil
+                    ) {
+                        self.category = category
+                        self.displayName = displayName
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case category = "Category"
+                        case displayName = "DisplayName"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/requestBody/content/application\/json`.
+                case json(Operations.UpdateAttachment.Input.Body.JsonPayload)
+            }
+            public var body: Operations.UpdateAttachment.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.UpdateAttachment.Input.Path) {
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.UpdateAttachment.Input.Path,
+                headers: Operations.UpdateAttachment.Input.Headers = .init(),
+                body: Operations.UpdateAttachment.Input.Body
+            ) {
                 self.path = path
+                self.headers = headers
+                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
-            public struct Ok: Sendable, Hashable {
-                /// Creates a new `Ok`.
-                public init() {}
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/responses/204/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/responses/204/content/json/value1`.
+                        public var value1: Components.Schemas.Void
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.Void) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/responses/204/content/application\/json`.
+                    case json(Operations.UpdateAttachment.Output.NoContent.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.UpdateAttachment.Output.NoContent.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateAttachment.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateAttachment.Output.NoContent.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Attachment updated
             ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)/responses/200`.
+            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)/responses/204`.
             ///
-            /// HTTP response code: `200 ok`.
-            case ok(Operations.UpdateAttachment.Output.Ok)
-            /// Success
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.UpdateAttachment.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
             ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
-            /// The associated value of the enum case if `self` is `.ok`.
-            ///
-            /// - Throws: An error if `self` is not `.ok`.
-            /// - SeeAlso: `.ok`.
-            public var ok: Operations.UpdateAttachment.Output.Ok {
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.UpdateAttachment.Output.NoContent {
                 get throws {
                     switch self {
-                    case let .ok(response):
+                    case let .noContent(response):
                         return response
                     default:
                         try throwUnexpectedResponseStatus(
-                            expectedStatus: "ok",
+                            expectedStatus: "noContent",
                             response: self
                         )
                     }
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateAttachment.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateAttachment.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Validation error
             ///
             /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.UpdateAttachment.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -990,6 +1485,57 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateAttachment.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateAttachment.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Attachment not found
+            ///
+            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/patch(UpdateAttachment)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.UpdateAttachment.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.UpdateAttachment.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -1030,10 +1576,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Delete attachment
     ///
-    /// Deletes an attachment (soft delete).
+    /// Deletes an attachment (soft delete) and removes its file. Deleting a deleted attachment succeeds without change.
     ///
     /// - Remark: HTTP `DELETE /attachments/{attachmentId}`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)`.
@@ -1053,45 +1624,78 @@ public enum Operations {
                 }
             }
             public var path: Operations.DeleteAttachment.Input.Path
+            /// - Remark: Generated from `#/paths/attachments/{attachmentId}/DELETE/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteAttachment.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteAttachment.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DeleteAttachment.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.DeleteAttachment.Input.Path) {
+            ///   - headers:
+            public init(
+                path: Operations.DeleteAttachment.Input.Path,
+                headers: Operations.DeleteAttachment.Input.Headers = .init()
+            ) {
                 self.path = path
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
-            public struct Ok: Sendable, Hashable {
-                /// Creates a new `Ok`.
-                public init() {}
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/DELETE/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/DELETE/responses/204/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteAttachment.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteAttachment.Output.NoContent.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Attachment deleted
             ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)/responses/200`.
+            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)/responses/204`.
             ///
-            /// HTTP response code: `200 ok`.
-            case ok(Operations.DeleteAttachment.Output.Ok)
-            /// Success
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.DeleteAttachment.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
             ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
-            /// The associated value of the enum case if `self` is `.ok`.
-            ///
-            /// - Throws: An error if `self` is not `.ok`.
-            /// - SeeAlso: `.ok`.
-            public var ok: Operations.DeleteAttachment.Output.Ok {
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.DeleteAttachment.Output.NoContent {
                 get throws {
                     switch self {
-                    case let .ok(response):
+                    case let .noContent(response):
                         return response
                     default:
                         try throwUnexpectedResponseStatus(
-                            expectedStatus: "ok",
+                            expectedStatus: "noContent",
                             response: self
                         )
                     }
@@ -1168,23 +1772,39 @@ public enum Operations {
                 }
             }
             public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/DELETE/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/DELETE/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteAttachment.Output.Forbidden.Body
                 /// Creates a new `Forbidden`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteAttachment.Output.Forbidden.Body) {
+                    self.body = body
+                }
             }
-            /// Forbidden
+            /// The attachment is under legal hold
             ///
             /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)/responses/403`.
             ///
             /// HTTP response code: `403 forbidden`.
             case forbidden(Operations.DeleteAttachment.Output.Forbidden)
-            /// Forbidden
-            ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)/responses/403`.
-            ///
-            /// HTTP response code: `403 forbidden`.
-            public static var forbidden: Self {
-                .forbidden(.init())
-            }
             /// The associated value of the enum case if `self` is `.forbidden`.
             ///
             /// - Throws: An error if `self` is not `.forbidden`.
@@ -1197,6 +1817,57 @@ public enum Operations {
                     default:
                         try throwUnexpectedResponseStatus(
                             expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/DELETE/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/DELETE/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteAttachment.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteAttachment.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Attachment not found
+            ///
+            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/delete(DeleteAttachment)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.DeleteAttachment.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.DeleteAttachment.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
                             response: self
                         )
                     }
@@ -1242,10 +1913,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Confirm upload
     ///
-    /// Confirms that a file upload completed successfully and validates the checksum.
+    /// Confirms that a file upload completed successfully and validates the checksum and size. Confirming an available attachment again succeeds without change.
     ///
     /// - Remark: HTTP `POST /attachments/{attachmentId}/confirm`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)`.
@@ -1265,68 +1961,135 @@ public enum Operations {
                 }
             }
             public var path: Operations.ConfirmUpload.Input.Path
+            /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ConfirmUpload.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ConfirmUpload.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ConfirmUpload.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.ConfirmUpload.Input.Path) {
+            ///   - headers:
+            public init(
+                path: Operations.ConfirmUpload.Input.Path,
+                headers: Operations.ConfirmUpload.Input.Headers = .init()
+            ) {
                 self.path = path
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
-            public struct Ok: Sendable, Hashable {
-                /// Creates a new `Ok`.
-                public init() {}
+            public struct NoContent: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/responses/204/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/responses/204/content/application\/json`.
+                    case json(OpenAPIRuntime.OpenAPIObjectContainer)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: OpenAPIRuntime.OpenAPIObjectContainer {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ConfirmUpload.Output.NoContent.Body
+                /// Creates a new `NoContent`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ConfirmUpload.Output.NoContent.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Upload confirmed; the attachment is available
             ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)/responses/200`.
+            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)/responses/204`.
             ///
-            /// HTTP response code: `200 ok`.
-            case ok(Operations.ConfirmUpload.Output.Ok)
-            /// Success
+            /// HTTP response code: `204 noContent`.
+            case noContent(Operations.ConfirmUpload.Output.NoContent)
+            /// The associated value of the enum case if `self` is `.noContent`.
             ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
-            /// The associated value of the enum case if `self` is `.ok`.
-            ///
-            /// - Throws: An error if `self` is not `.ok`.
-            /// - SeeAlso: `.ok`.
-            public var ok: Operations.ConfirmUpload.Output.Ok {
+            /// - Throws: An error if `self` is not `.noContent`.
+            /// - SeeAlso: `.noContent`.
+            public var noContent: Operations.ConfirmUpload.Output.NoContent {
                 get throws {
                     switch self {
-                    case let .ok(response):
+                    case let .noContent(response):
                         return response
                     default:
                         try throwUnexpectedResponseStatus(
-                            expectedStatus: "ok",
+                            expectedStatus: "noContent",
                             response: self
                         )
                     }
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/responses/400/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/responses/400/content/json/value1`.
+                        public var value1: Components.Schemas.ErrorResponse
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.ErrorResponse) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/responses/400/content/application\/json`.
+                    case json(Operations.ConfirmUpload.Output.BadRequest.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ConfirmUpload.Output.BadRequest.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ConfirmUpload.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ConfirmUpload.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Size or checksum of the uploaded object does not match; the attachment is marked validation_failed
             ///
             /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.ConfirmUpload.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -1414,6 +2177,57 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/confirm/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ConfirmUpload.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ConfirmUpload.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Attachment not found, no longer pending (deleted, failed, expired), or the file was not uploaded
+            ///
+            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/confirm/post(ConfirmUpload)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.ConfirmUpload.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.ConfirmUpload.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -1454,10 +2268,35 @@ public enum Operations {
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
         }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
     }
     /// Get download URL
     ///
-    /// Generates a presigned download URL for an attachment.
+    /// Generates a presigned download URL (valid 15 minutes) for an available attachment. The URL serves the file with the display name as file name and the stored content type. Use disposition=inline to show images and PDFs in the browser; other content types are always served as a download.
     ///
     /// - Remark: HTTP `GET /attachments/{attachmentId}/download`.
     /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)`.
@@ -1477,33 +2316,119 @@ public enum Operations {
                 }
             }
             public var path: Operations.GetDownloadUrl.Input.Path
+            /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/query/disposition`.
+                public var disposition: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - disposition:
+                public init(disposition: Swift.String? = nil) {
+                    self.disposition = disposition
+                }
+            }
+            public var query: Operations.GetDownloadUrl.Input.Query
+            /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetDownloadUrl.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetDownloadUrl.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetDownloadUrl.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
-            public init(path: Operations.GetDownloadUrl.Input.Path) {
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.GetDownloadUrl.Input.Path,
+                query: Operations.GetDownloadUrl.Input.Query = .init(),
+                headers: Operations.GetDownloadUrl.Input.Headers = .init()
+            ) {
                 self.path = path
+                self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// The disposition the URL serves the file with: 'attachment' (save as a file) or 'inline' (show in the browser).An 'inline' request for a content type that is not safe to render (anything but images and PDF) is served as 'attachment'.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/200/content/json/Disposition`.
+                        public var disposition: Swift.String?
+                        /// Presigned URL for downloading the file from S3.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/200/content/json/DownloadUrl`.
+                        public var downloadUrl: Swift.String?
+                        /// When the download URL expires.
+                        ///
+                        /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/200/content/json/DownloadUrlExpiresAt`.
+                        public var downloadUrlExpiresAt: Foundation.Date?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - disposition: The disposition the URL serves the file with: 'attachment' (save as a file) or 'inline' (show in the browser).An 'inline' request for a content type that is not safe to render (anything but images and PDF) is served as 'attachment'.
+                        ///   - downloadUrl: Presigned URL for downloading the file from S3.
+                        ///   - downloadUrlExpiresAt: When the download URL expires.
+                        public init(
+                            disposition: Swift.String? = nil,
+                            downloadUrl: Swift.String? = nil,
+                            downloadUrlExpiresAt: Foundation.Date? = nil
+                        ) {
+                            self.disposition = disposition
+                            self.downloadUrl = downloadUrl
+                            self.downloadUrlExpiresAt = downloadUrlExpiresAt
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case disposition = "Disposition"
+                            case downloadUrl = "DownloadUrl"
+                            case downloadUrlExpiresAt = "DownloadUrlExpiresAt"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetDownloadUrl.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetDownloadUrl.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetDownloadUrl.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetDownloadUrl.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// Download URL
             ///
             /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.GetDownloadUrl.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -1522,23 +2447,39 @@ public enum Operations {
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetDownloadUrl.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetDownloadUrl.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Invalid disposition, or the attachment is not available
             ///
             /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.GetDownloadUrl.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -1626,6 +2567,57 @@ public enum Operations {
                     }
                 }
             }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/attachments/{attachmentId}/download/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetDownloadUrl.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetDownloadUrl.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Attachment not found
+            ///
+            /// - Remark: Generated from `#/paths//attachments/{attachmentId}/download/get(GetDownloadUrl)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetDownloadUrl.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetDownloadUrl.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -1665,6 +2657,31 @@ public enum Operations {
             ///
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
         }
     }
     /// Get tenant authorization settings
@@ -80489,6 +81506,389 @@ public enum Operations {
             }
         }
     }
+    /// Count attachments of several resources
+    ///
+    /// Returns the number of available attachments of up to 100 resources. Every distinct requested resource has an item, with count 0 when it has no attachments.
+    ///
+    /// - Remark: HTTP `POST /resources/attachments/counts`.
+    /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)`.
+    public enum GetAttachmentCounts {
+        public static let id: Swift.String = "GetAttachmentCounts"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetAttachmentCounts.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetAttachmentCounts.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetAttachmentCounts.Input.Headers
+            /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/requestBody/json/ResourcesPayload`.
+                    public struct ResourcesPayloadPayload: Codable, Hashable, Sendable {
+                        /// Identifier of the parent resource.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/requestBody/json/ResourcesPayload/ResourceId`.
+                        public var resourceId: Swift.String?
+                        /// Type of the parent resource (for example 'company').
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/requestBody/json/ResourcesPayload/ResourceType`.
+                        public var resourceType: Swift.String?
+                        /// Creates a new `ResourcesPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - resourceId: Identifier of the parent resource.
+                        ///   - resourceType: Type of the parent resource (for example 'company').
+                        public init(
+                            resourceId: Swift.String? = nil,
+                            resourceType: Swift.String? = nil
+                        ) {
+                            self.resourceId = resourceId
+                            self.resourceType = resourceType
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case resourceId = "ResourceId"
+                            case resourceType = "ResourceType"
+                        }
+                    }
+                    /// The resources to count attachments for (1 to 100). A resource listed twice is counted once.
+                    ///
+                    /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/requestBody/json/Resources`.
+                    public typealias ResourcesPayload = [Operations.GetAttachmentCounts.Input.Body.JsonPayload.ResourcesPayloadPayload]
+                    /// The resources to count attachments for (1 to 100). A resource listed twice is counted once.
+                    ///
+                    /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/requestBody/json/Resources`.
+                    public var resources: Operations.GetAttachmentCounts.Input.Body.JsonPayload.ResourcesPayload?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - resources: The resources to count attachments for (1 to 100). A resource listed twice is counted once.
+                    public init(resources: Operations.GetAttachmentCounts.Input.Body.JsonPayload.ResourcesPayload? = nil) {
+                        self.resources = resources
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case resources = "Resources"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/requestBody/content/application\/json`.
+                case json(Operations.GetAttachmentCounts.Input.Body.JsonPayload)
+            }
+            public var body: Operations.GetAttachmentCounts.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.GetAttachmentCounts.Input.Headers = .init(),
+                body: Operations.GetAttachmentCounts.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// Number of attachments with status 'available'.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content/json/ItemsPayload/Count`.
+                            public var count: Swift.Int?
+                            /// Identifier of the parent resource.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content/json/ItemsPayload/ResourceId`.
+                            public var resourceId: Swift.String?
+                            /// Type of the parent resource.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content/json/ItemsPayload/ResourceType`.
+                            public var resourceType: Swift.String?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - count: Number of attachments with status 'available'.
+                            ///   - resourceId: Identifier of the parent resource.
+                            ///   - resourceType: Type of the parent resource.
+                            public init(
+                                count: Swift.Int? = nil,
+                                resourceId: Swift.String? = nil,
+                                resourceType: Swift.String? = nil
+                            ) {
+                                self.count = count
+                                self.resourceId = resourceId
+                                self.resourceType = resourceType
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case count = "Count"
+                                case resourceId = "ResourceId"
+                                case resourceType = "ResourceType"
+                            }
+                        }
+                        /// One item per distinct requested resource, in request order. A resource without attachments has count 0.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.GetAttachmentCounts.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// One item per distinct requested resource, in request order. A resource without attachments has count 0.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content/json/Items`.
+                        public var items: Operations.GetAttachmentCounts.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items: One item per distinct requested resource, in request order. A resource without attachments has count 0.
+                        public init(items: Operations.GetAttachmentCounts.Output.Ok.Body.JsonPayload.ItemsPayload? = nil) {
+                            self.items = items
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/200/content/application\/json`.
+                    case json(Operations.GetAttachmentCounts.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetAttachmentCounts.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetAttachmentCounts.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetAttachmentCounts.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Attachment counts per resource
+            ///
+            /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetAttachmentCounts.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetAttachmentCounts.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/attachments/counts/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetAttachmentCounts.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetAttachmentCounts.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error (no resources, more than 100, or an empty type or id)
+            ///
+            /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetAttachmentCounts.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetAttachmentCounts.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetAttachmentCounts.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetAttachmentCounts.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetAttachmentCounts.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetAttachmentCounts.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetAttachmentCounts.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetAttachmentCounts.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Get tags of several resources
     ///
     /// Returns the attachments of up to 100 resources. Every requested resource has an item, with an empty list when it has no tags.
@@ -81233,7 +82633,7 @@ public enum Operations {
     }
     /// List attachments
     ///
-    /// Lists all attachments for a specific resource with optional filtering.
+    /// Lists the attachments of a resource, newest first. Only available attachments are listed unless status is given. TotalCount is the number of attachments matching the filters across all pages.
     ///
     /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/attachments`.
     /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)`.
@@ -81298,38 +82698,126 @@ public enum Operations {
                 }
             }
             public var query: Operations.ListAttachments.Input.Query
+            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListAttachments.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListAttachments.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListAttachments.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - query:
+            ///   - headers:
             public init(
                 path: Operations.ListAttachments.Input.Path,
-                query: Operations.ListAttachments.Input.Query = .init()
+                query: Operations.ListAttachments.Input.Query = .init(),
+                headers: Operations.ListAttachments.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
+                self.headers = headers
             }
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content/json/ItemsPayload/value1`.
+                            public var value1: Components.Schemas.AttachmentDto
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.AttachmentDto) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// The attachments in the current page.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.ListAttachments.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// The attachments in the current page.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content/json/Items`.
+                        public var items: Operations.ListAttachments.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// Pagination token for the next page, or null if no more pages.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content/json/PaginationToken`.
+                        public var paginationToken: Swift.String?
+                        /// Total count of matching attachments.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content/json/TotalCount`.
+                        public var totalCount: Swift.Int?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items: The attachments in the current page.
+                        ///   - paginationToken: Pagination token for the next page, or null if no more pages.
+                        ///   - totalCount: Total count of matching attachments.
+                        public init(
+                            items: Operations.ListAttachments.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            paginationToken: Swift.String? = nil,
+                            totalCount: Swift.Int? = nil
+                        ) {
+                            self.items = items
+                            self.paginationToken = paginationToken
+                            self.totalCount = totalCount
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case paginationToken = "PaginationToken"
+                            case totalCount = "TotalCount"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListAttachments.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListAttachments.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListAttachments.Output.Ok.Body
                 /// Creates a new `Ok`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListAttachments.Output.Ok.Body) {
+                    self.body = body
+                }
             }
-            /// Success
+            /// A page of attachments
             ///
             /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
             case ok(Operations.ListAttachments.Output.Ok)
-            /// Success
-            ///
-            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)/responses/200`.
-            ///
-            /// HTTP response code: `200 ok`.
-            public static var ok: Self {
-                .ok(.init())
-            }
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
@@ -81348,23 +82836,39 @@ public enum Operations {
                 }
             }
             public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/attachments/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListAttachments.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
-                public init() {}
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListAttachments.Output.BadRequest.Body) {
+                    self.body = body
+                }
             }
-            /// Bad Request
+            /// Invalid status or page size
             ///
             /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
             case badRequest(Operations.ListAttachments.Output.BadRequest)
-            /// Bad Request
-            ///
-            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)/responses/400`.
-            ///
-            /// HTTP response code: `400 badRequest`.
-            public static var badRequest: Self {
-                .badRequest(.init())
-            }
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
@@ -81491,6 +82995,31 @@ public enum Operations {
             ///
             /// A response with a code that is not documented in the OpenAPI document.
             case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
         }
     }
     /// List roles

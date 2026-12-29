@@ -888,6 +888,239 @@ extension Components {
                 case tagId = "TagId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/AttachmentCountItem`.
+        public struct AttachmentCountItem: Codable, Hashable, Sendable {
+            /// Number of attachments with status 'available'.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentCountItem/Count`.
+            public var count: Swift.Int?
+            /// Identifier of the parent resource.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentCountItem/ResourceId`.
+            public var resourceId: Swift.String?
+            /// Type of the parent resource.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentCountItem/ResourceType`.
+            public var resourceType: Swift.String?
+            /// Creates a new `AttachmentCountItem`.
+            ///
+            /// - Parameters:
+            ///   - count: Number of attachments with status 'available'.
+            ///   - resourceId: Identifier of the parent resource.
+            ///   - resourceType: Type of the parent resource.
+            public init(
+                count: Swift.Int? = nil,
+                resourceId: Swift.String? = nil,
+                resourceType: Swift.String? = nil
+            ) {
+                self.count = count
+                self.resourceId = resourceId
+                self.resourceType = resourceType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case count = "Count"
+                case resourceId = "ResourceId"
+                case resourceType = "ResourceType"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AttachmentCountsResponse`.
+        public struct AttachmentCountsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AttachmentCountsResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// Number of attachments with status 'available'.
+                ///
+                /// - Remark: Generated from `#/components/schemas/AttachmentCountsResponse/ItemsPayload/Count`.
+                public var count: Swift.Int?
+                /// Identifier of the parent resource.
+                ///
+                /// - Remark: Generated from `#/components/schemas/AttachmentCountsResponse/ItemsPayload/ResourceId`.
+                public var resourceId: Swift.String?
+                /// Type of the parent resource.
+                ///
+                /// - Remark: Generated from `#/components/schemas/AttachmentCountsResponse/ItemsPayload/ResourceType`.
+                public var resourceType: Swift.String?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - count: Number of attachments with status 'available'.
+                ///   - resourceId: Identifier of the parent resource.
+                ///   - resourceType: Type of the parent resource.
+                public init(
+                    count: Swift.Int? = nil,
+                    resourceId: Swift.String? = nil,
+                    resourceType: Swift.String? = nil
+                ) {
+                    self.count = count
+                    self.resourceId = resourceId
+                    self.resourceType = resourceType
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case count = "Count"
+                    case resourceId = "ResourceId"
+                    case resourceType = "ResourceType"
+                }
+            }
+            /// One item per distinct requested resource, in request order. A resource without attachments has count 0.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentCountsResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.AttachmentCountsResponse.ItemsPayloadPayload]
+            /// One item per distinct requested resource, in request order. A resource without attachments has count 0.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentCountsResponse/Items`.
+            public var items: Components.Schemas.AttachmentCountsResponse.ItemsPayload?
+            /// Creates a new `AttachmentCountsResponse`.
+            ///
+            /// - Parameters:
+            ///   - items: One item per distinct requested resource, in request order. A resource without attachments has count 0.
+            public init(items: Components.Schemas.AttachmentCountsResponse.ItemsPayload? = nil) {
+                self.items = items
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AttachmentDto`.
+        public struct AttachmentDto: Codable, Hashable, Sendable {
+            /// Unique identifier for the attachment (ULID format).
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/AttachmentId`.
+            public var attachmentId: Swift.String?
+            /// Category classification.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/Category`.
+            public var category: Swift.String?
+            /// MIME content type of the file.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/ContentType`.
+            public var contentType: Swift.String?
+            /// When the attachment was created.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// Who created the attachment, as an actor reference (for example 'user:01HQ3K5P7X8Y9Z0A1B2C3D4E5F').
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// User-friendly display name.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/DisplayName`.
+            public var displayName: Swift.String?
+            /// File size in bytes.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/FileSize`.
+            public var fileSize: Swift.Int64?
+            /// Whether the attachment is under legal hold.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/HasLegalHold`.
+            public var hasLegalHold: Swift.Bool?
+            /// Who last updated the attachment, as an actor reference.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// When the attachment was last updated.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// Identifier of the parent resource.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/ResourceId`.
+            public var resourceId: Swift.String?
+            /// Type of the parent resource.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/ResourceType`.
+            public var resourceType: Swift.String?
+            /// Current status of the attachment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentDto/Status`.
+            public var status: Swift.String?
+            /// Creates a new `AttachmentDto`.
+            ///
+            /// - Parameters:
+            ///   - attachmentId: Unique identifier for the attachment (ULID format).
+            ///   - category: Category classification.
+            ///   - contentType: MIME content type of the file.
+            ///   - createDate: When the attachment was created.
+            ///   - createdBy: Who created the attachment, as an actor reference (for example 'user:01HQ3K5P7X8Y9Z0A1B2C3D4E5F').
+            ///   - displayName: User-friendly display name.
+            ///   - fileSize: File size in bytes.
+            ///   - hasLegalHold: Whether the attachment is under legal hold.
+            ///   - lastUpdatedBy: Who last updated the attachment, as an actor reference.
+            ///   - lastUpdatedDate: When the attachment was last updated.
+            ///   - resourceId: Identifier of the parent resource.
+            ///   - resourceType: Type of the parent resource.
+            ///   - status: Current status of the attachment.
+            public init(
+                attachmentId: Swift.String? = nil,
+                category: Swift.String? = nil,
+                contentType: Swift.String? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                fileSize: Swift.Int64? = nil,
+                hasLegalHold: Swift.Bool? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                resourceId: Swift.String? = nil,
+                resourceType: Swift.String? = nil,
+                status: Swift.String? = nil
+            ) {
+                self.attachmentId = attachmentId
+                self.category = category
+                self.contentType = contentType
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.displayName = displayName
+                self.fileSize = fileSize
+                self.hasLegalHold = hasLegalHold
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.resourceId = resourceId
+                self.resourceType = resourceType
+                self.status = status
+            }
+            public enum CodingKeys: String, CodingKey {
+                case attachmentId = "AttachmentId"
+                case category = "Category"
+                case contentType = "ContentType"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case displayName = "DisplayName"
+                case fileSize = "FileSize"
+                case hasLegalHold = "HasLegalHold"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case resourceId = "ResourceId"
+                case resourceType = "ResourceType"
+                case status = "Status"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/AttachmentResourceRef`.
+        public struct AttachmentResourceRef: Codable, Hashable, Sendable {
+            /// Identifier of the parent resource.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentResourceRef/ResourceId`.
+            public var resourceId: Swift.String?
+            /// Type of the parent resource (for example 'company').
+            ///
+            /// - Remark: Generated from `#/components/schemas/AttachmentResourceRef/ResourceType`.
+            public var resourceType: Swift.String?
+            /// Creates a new `AttachmentResourceRef`.
+            ///
+            /// - Parameters:
+            ///   - resourceId: Identifier of the parent resource.
+            ///   - resourceType: Type of the parent resource (for example 'company').
+            public init(
+                resourceId: Swift.String? = nil,
+                resourceType: Swift.String? = nil
+            ) {
+                self.resourceId = resourceId
+                self.resourceType = resourceType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case resourceId = "ResourceId"
+                case resourceType = "ResourceType"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/AvailablePlatformRoleResponse`.
         public struct AvailablePlatformRoleResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/AvailablePlatformRoleResponse/Capabilities`.
@@ -939,6 +1172,54 @@ extension Components {
                 case platformRoleId = "PlatformRoleId"
                 case referenceRoleId = "ReferenceRoleId"
                 case roleName = "RoleName"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BatchAttachmentCountsQuery`.
+        public struct BatchAttachmentCountsQuery: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchAttachmentCountsQuery/ResourcesPayload`.
+            public struct ResourcesPayloadPayload: Codable, Hashable, Sendable {
+                /// Identifier of the parent resource.
+                ///
+                /// - Remark: Generated from `#/components/schemas/BatchAttachmentCountsQuery/ResourcesPayload/ResourceId`.
+                public var resourceId: Swift.String?
+                /// Type of the parent resource (for example 'company').
+                ///
+                /// - Remark: Generated from `#/components/schemas/BatchAttachmentCountsQuery/ResourcesPayload/ResourceType`.
+                public var resourceType: Swift.String?
+                /// Creates a new `ResourcesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - resourceId: Identifier of the parent resource.
+                ///   - resourceType: Type of the parent resource (for example 'company').
+                public init(
+                    resourceId: Swift.String? = nil,
+                    resourceType: Swift.String? = nil
+                ) {
+                    self.resourceId = resourceId
+                    self.resourceType = resourceType
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case resourceId = "ResourceId"
+                    case resourceType = "ResourceType"
+                }
+            }
+            /// The resources to count attachments for (1 to 100). A resource listed twice is counted once.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BatchAttachmentCountsQuery/Resources`.
+            public typealias ResourcesPayload = [Components.Schemas.BatchAttachmentCountsQuery.ResourcesPayloadPayload]
+            /// The resources to count attachments for (1 to 100). A resource listed twice is counted once.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BatchAttachmentCountsQuery/Resources`.
+            public var resources: Components.Schemas.BatchAttachmentCountsQuery.ResourcesPayload?
+            /// Creates a new `BatchAttachmentCountsQuery`.
+            ///
+            /// - Parameters:
+            ///   - resources: The resources to count attachments for (1 to 100). A resource listed twice is counted once.
+            public init(resources: Components.Schemas.BatchAttachmentCountsQuery.ResourcesPayload? = nil) {
+                self.resources = resources
+            }
+            public enum CodingKeys: String, CodingKey {
+                case resources = "Resources"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BatchGetResourceTagsRequest`.
@@ -4058,30 +4339,44 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand`.
         public struct CreateAttachmentCommand: Codable, Hashable, Sendable {
+            /// Category classification (e.g., 'invoice', 'receipt', 'contract').
+            ///
             /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/Category`.
             public var category: Swift.String?
+            /// SHA-256 checksum of the file content (64-character hex string).
+            ///
             /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/Checksum`.
             public var checksum: Swift.String?
+            /// MIME content type of the file.
+            ///
             /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/ContentType`.
             public var contentType: Swift.String?
+            /// User-friendly display name for the attachment.
+            ///
             /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/DisplayName`.
             public var displayName: Swift.String?
+            /// File size in bytes.
+            ///
             /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/FileSize`.
             public var fileSize: Swift.Int64?
+            /// Identifier of the parent resource.
+            ///
             /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/ResourceId`.
             public var resourceId: Swift.String?
+            /// Type of the parent resource (e.g., 'invoice', 'company').
+            ///
             /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand/ResourceType`.
             public var resourceType: Swift.String?
             /// Creates a new `CreateAttachmentCommand`.
             ///
             /// - Parameters:
-            ///   - category:
-            ///   - checksum:
-            ///   - contentType:
-            ///   - displayName:
-            ///   - fileSize:
-            ///   - resourceId:
-            ///   - resourceType:
+            ///   - category: Category classification (e.g., 'invoice', 'receipt', 'contract').
+            ///   - checksum: SHA-256 checksum of the file content (64-character hex string).
+            ///   - contentType: MIME content type of the file.
+            ///   - displayName: User-friendly display name for the attachment.
+            ///   - fileSize: File size in bytes.
+            ///   - resourceId: Identifier of the parent resource.
+            ///   - resourceType: Type of the parent resource (e.g., 'invoice', 'company').
             public init(
                 category: Swift.String? = nil,
                 checksum: Swift.String? = nil,
@@ -4107,6 +4402,69 @@ extension Components {
                 case fileSize = "FileSize"
                 case resourceId = "ResourceId"
                 case resourceType = "ResourceType"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateAttachmentResponse`.
+        public struct CreateAttachmentResponse: Codable, Hashable, Sendable {
+            /// The unique attachment ID (ULID format).
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentResponse/AttachmentId`.
+            public var attachmentId: Swift.String?
+            /// Headers the upload request must send exactly as given (they are part of the URL signature):'Content-Type' and 'x-amz-checksum-sha256' (the base64 SHA-256 of the file). Use the HTTP method PUT.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentResponse/UploadHeaders`.
+            public struct UploadHeadersPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `UploadHeadersPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Headers the upload request must send exactly as given (they are part of the URL signature):'Content-Type' and 'x-amz-checksum-sha256' (the base64 SHA-256 of the file). Use the HTTP method PUT.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentResponse/UploadHeaders`.
+            public var uploadHeaders: Components.Schemas.CreateAttachmentResponse.UploadHeadersPayload?
+            /// Presigned URL for uploading the file to S3.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentResponse/UploadUrl`.
+            public var uploadUrl: Swift.String?
+            /// When the upload URL expires.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateAttachmentResponse/UploadUrlExpiresAt`.
+            public var uploadUrlExpiresAt: Foundation.Date?
+            /// Creates a new `CreateAttachmentResponse`.
+            ///
+            /// - Parameters:
+            ///   - attachmentId: The unique attachment ID (ULID format).
+            ///   - uploadHeaders: Headers the upload request must send exactly as given (they are part of the URL signature):'Content-Type' and 'x-amz-checksum-sha256' (the base64 SHA-256 of the file). Use the HTTP method PUT.
+            ///   - uploadUrl: Presigned URL for uploading the file to S3.
+            ///   - uploadUrlExpiresAt: When the upload URL expires.
+            public init(
+                attachmentId: Swift.String? = nil,
+                uploadHeaders: Components.Schemas.CreateAttachmentResponse.UploadHeadersPayload? = nil,
+                uploadUrl: Swift.String? = nil,
+                uploadUrlExpiresAt: Foundation.Date? = nil
+            ) {
+                self.attachmentId = attachmentId
+                self.uploadHeaders = uploadHeaders
+                self.uploadUrl = uploadUrl
+                self.uploadUrlExpiresAt = uploadUrlExpiresAt
+            }
+            public enum CodingKeys: String, CodingKey {
+                case attachmentId = "AttachmentId"
+                case uploadHeaders = "UploadHeaders"
+                case uploadUrl = "UploadUrl"
+                case uploadUrlExpiresAt = "UploadUrlExpiresAt"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateBatchReservationCommand`.
@@ -13267,6 +13625,41 @@ extension Components {
                 case paginationToken = "PaginationToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/GetDownloadUrlResponse`.
+        public struct GetDownloadUrlResponse: Codable, Hashable, Sendable {
+            /// The disposition the URL serves the file with: 'attachment' (save as a file) or 'inline' (show in the browser).An 'inline' request for a content type that is not safe to render (anything but images and PDF) is served as 'attachment'.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GetDownloadUrlResponse/Disposition`.
+            public var disposition: Swift.String?
+            /// Presigned URL for downloading the file from S3.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GetDownloadUrlResponse/DownloadUrl`.
+            public var downloadUrl: Swift.String?
+            /// When the download URL expires.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GetDownloadUrlResponse/DownloadUrlExpiresAt`.
+            public var downloadUrlExpiresAt: Foundation.Date?
+            /// Creates a new `GetDownloadUrlResponse`.
+            ///
+            /// - Parameters:
+            ///   - disposition: The disposition the URL serves the file with: 'attachment' (save as a file) or 'inline' (show in the browser).An 'inline' request for a content type that is not safe to render (anything but images and PDF) is served as 'attachment'.
+            ///   - downloadUrl: Presigned URL for downloading the file from S3.
+            ///   - downloadUrlExpiresAt: When the download URL expires.
+            public init(
+                disposition: Swift.String? = nil,
+                downloadUrl: Swift.String? = nil,
+                downloadUrlExpiresAt: Foundation.Date? = nil
+            ) {
+                self.disposition = disposition
+                self.downloadUrl = downloadUrl
+                self.downloadUrlExpiresAt = downloadUrlExpiresAt
+            }
+            public enum CodingKeys: String, CodingKey {
+                case disposition = "Disposition"
+                case downloadUrl = "DownloadUrl"
+                case downloadUrlExpiresAt = "DownloadUrlExpiresAt"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/GetLedgerBalanceQuery`.
         public struct GetLedgerBalanceQuery: Codable, Hashable, Sendable {
             /// The type of balance to retrieve: Final (committed only) or Current (committed + draft)
@@ -14971,6 +15364,63 @@ extension Components {
                 case companyId = "CompanyId"
                 case employeeId = "EmployeeId"
                 case tenantUserId = "TenantUserId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ListAttachmentsResponse`.
+        public struct ListAttachmentsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ListAttachmentsResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ListAttachmentsResponse/ItemsPayload/value1`.
+                public var value1: Components.Schemas.AttachmentDto
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AttachmentDto) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The attachments in the current page.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListAttachmentsResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.ListAttachmentsResponse.ItemsPayloadPayload]
+            /// The attachments in the current page.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListAttachmentsResponse/Items`.
+            public var items: Components.Schemas.ListAttachmentsResponse.ItemsPayload?
+            /// Pagination token for the next page, or null if no more pages.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListAttachmentsResponse/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Total count of matching attachments.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListAttachmentsResponse/TotalCount`.
+            public var totalCount: Swift.Int?
+            /// Creates a new `ListAttachmentsResponse`.
+            ///
+            /// - Parameters:
+            ///   - items: The attachments in the current page.
+            ///   - paginationToken: Pagination token for the next page, or null if no more pages.
+            ///   - totalCount: Total count of matching attachments.
+            public init(
+                items: Components.Schemas.ListAttachmentsResponse.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil,
+                totalCount: Swift.Int? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+                self.totalCount = totalCount
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+                case totalCount = "TotalCount"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ListAvailablePlatformRolesResponse`.
@@ -20950,6 +21400,33 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case targetUserId = "TargetUserId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateAttachmentApiRequest`.
+        public struct UpdateAttachmentApiRequest: Codable, Hashable, Sendable {
+            /// New category; omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateAttachmentApiRequest/Category`.
+            public var category: Swift.String?
+            /// New display name (at most 255 characters); omit to keep
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateAttachmentApiRequest/DisplayName`.
+            public var displayName: Swift.String?
+            /// Creates a new `UpdateAttachmentApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - category: New category; omit to keep
+            ///   - displayName: New display name (at most 255 characters); omit to keep
+            public init(
+                category: Swift.String? = nil,
+                displayName: Swift.String? = nil
+            ) {
+                self.category = category
+                self.displayName = displayName
+            }
+            public enum CodingKeys: String, CodingKey {
+                case category = "Category"
+                case displayName = "DisplayName"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateCompanyApiRequest`.
