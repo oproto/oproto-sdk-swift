@@ -9579,7 +9579,7 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/Customer/BccEmails`.
             public var bccEmails: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/Customer/BillingAddress`.
-            public var billingAddress: Components.Schemas.Address?
+            public var billingAddress: Components.Schemas.CustomersAddress?
             /// - Remark: Generated from `#/components/schemas/Customer/CcEmails`.
             public var ccEmails: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/Customer/CompanyId`.
@@ -9587,7 +9587,7 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/Customer/CompanyName`.
             public var companyName: Swift.String?
             /// - Remark: Generated from `#/components/schemas/Customer/Contacts`.
-            public var contacts: [Components.Schemas.Contact]?
+            public var contacts: [Components.Schemas.CustomersContact]?
             /// - Remark: Generated from `#/components/schemas/Customer/CreateDate`.
             public var createDate: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/Customer/CreatedBy`.
@@ -9663,7 +9663,7 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/Customer/SalesRepUserId`.
             public var salesRepUserId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/Customer/ShippingAddress`.
-            public var shippingAddress: Components.Schemas.Address?
+            public var shippingAddress: Components.Schemas.CustomersAddress?
             /// - Remark: Generated from `#/components/schemas/Customer/TaxExempt`.
             public var taxExempt: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/Customer/TaxExemptionNotes`.
@@ -9730,11 +9730,11 @@ extension Components {
             public init(
                 accountStatus: Swift.String? = nil,
                 bccEmails: [Swift.String]? = nil,
-                billingAddress: Components.Schemas.Address? = nil,
+                billingAddress: Components.Schemas.CustomersAddress? = nil,
                 ccEmails: [Swift.String]? = nil,
                 companyId: Swift.String? = nil,
                 companyName: Swift.String? = nil,
-                contacts: [Components.Schemas.Contact]? = nil,
+                contacts: [Components.Schemas.CustomersContact]? = nil,
                 createDate: Foundation.Date? = nil,
                 createdBy: Swift.String? = nil,
                 creditLimit: Swift.Double? = nil,
@@ -9772,7 +9772,7 @@ extension Components {
                 reactivatedAt: Foundation.Date? = nil,
                 reactivatedBy: Swift.String? = nil,
                 salesRepUserId: Swift.String? = nil,
-                shippingAddress: Components.Schemas.Address? = nil,
+                shippingAddress: Components.Schemas.CustomersAddress? = nil,
                 taxExempt: Swift.Bool? = nil,
                 taxExemptionNotes: Swift.String? = nil,
                 taxExemptionReason: Swift.String? = nil,
@@ -23297,12 +23297,159 @@ extension Components {
             }
         }
         /// - Remark: Generated from `#/components/schemas/customers_Address`.
-        public typealias CustomersAddress = Components.Schemas.Address
+        public struct CustomersAddress: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/customers_Address/City`.
+            public var city: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Address/Country`.
+            public var country: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Address/Line1`.
+            public var line1: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Address/Line2`.
+            public var line2: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Address/PostalCode`.
+            public var postalCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Address/State`.
+            public var state: Swift.String?
+            /// Creates a new `CustomersAddress`.
+            ///
+            /// - Parameters:
+            ///   - city:
+            ///   - country:
+            ///   - line1:
+            ///   - line2:
+            ///   - postalCode:
+            ///   - state:
+            public init(
+                city: Swift.String? = nil,
+                country: Swift.String? = nil,
+                line1: Swift.String? = nil,
+                line2: Swift.String? = nil,
+                postalCode: Swift.String? = nil,
+                state: Swift.String? = nil
+            ) {
+                self.city = city
+                self.country = country
+                self.line1 = line1
+                self.line2 = line2
+                self.postalCode = postalCode
+                self.state = state
+            }
+            public enum CodingKeys: String, CodingKey {
+                case city = "City"
+                case country = "Country"
+                case line1 = "Line1"
+                case line2 = "Line2"
+                case postalCode = "PostalCode"
+                case state = "State"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/customers_Contact`.
-        public typealias CustomersContact = Components.Schemas.Contact
+        public struct CustomersContact: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/ContactId`.
+            public var contactId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/ContactType`.
+            public var contactType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/CreateDate`.
+            public var createDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/CustomerId`.
+            public var customerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/Email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/Mobile`.
+            public var mobile: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/Phone`.
+            public var phone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/customers_Contact/Title`.
+            public var title: Swift.String?
+            /// Creates a new `CustomersContact`.
+            ///
+            /// - Parameters:
+            ///   - contactId:
+            ///   - contactType:
+            ///   - createDate:
+            ///   - createdBy:
+            ///   - customerId:
+            ///   - email:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - mobile:
+            ///   - name:
+            ///   - phone:
+            ///   - title:
+            public init(
+                contactId: Swift.String? = nil,
+                contactType: Swift.String? = nil,
+                createDate: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                customerId: Swift.String? = nil,
+                email: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                mobile: Swift.String? = nil,
+                name: Swift.String? = nil,
+                phone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.contactId = contactId
+                self.contactType = contactType
+                self.createDate = createDate
+                self.createdBy = createdBy
+                self.customerId = customerId
+                self.email = email
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.mobile = mobile
+                self.name = name
+                self.phone = phone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case contactId = "ContactId"
+                case contactType = "ContactType"
+                case createDate = "CreateDate"
+                case createdBy = "CreatedBy"
+                case customerId = "CustomerId"
+                case email = "Email"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case mobile = "Mobile"
+                case name = "Name"
+                case phone = "Phone"
+                case title = "Title"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/vehicles_PaginatedResponse`.
-        public typealias VehiclesPaginatedResponse = Components.Schemas.PaginatedResponse
+        public struct VehiclesPaginatedResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/vehicles_PaginatedResponse/Items`.
+            public var items: [Components.Schemas.VehicleModel]?
+            /// - Remark: Generated from `#/components/schemas/vehicles_PaginatedResponse/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `VehiclesPaginatedResponse`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: [Components.Schemas.VehicleModel]? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/workflows_Object`.
-        public typealias WorkflowsObject = Components.Schemas.Object
+        public typealias WorkflowsObject = OpenAPIRuntime.OpenAPIObjectContainer
     }
 }
