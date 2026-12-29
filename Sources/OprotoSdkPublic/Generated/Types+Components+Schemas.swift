@@ -9983,6 +9983,8 @@ extension Components {
             public var name: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/RunAsActor`.
             public var runAsActor: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/Status`.
+            public var status: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/TenantId`.
             public var tenantId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateWorkflowRequest/UserId`.
@@ -9996,6 +9998,7 @@ extension Components {
             ///   - description:
             ///   - name:
             ///   - runAsActor:
+            ///   - status:
             ///   - tenantId:
             ///   - userId:
             public init(
@@ -10005,6 +10008,7 @@ extension Components {
                 description: Swift.String? = nil,
                 name: Swift.String? = nil,
                 runAsActor: Swift.String? = nil,
+                status: Swift.String? = nil,
                 tenantId: Swift.String? = nil,
                 userId: Swift.String? = nil
             ) {
@@ -10014,6 +10018,7 @@ extension Components {
                 self.description = description
                 self.name = name
                 self.runAsActor = runAsActor
+                self.status = status
                 self.tenantId = tenantId
                 self.userId = userId
             }
@@ -10024,6 +10029,7 @@ extension Components {
                 case description = "Description"
                 case name = "Name"
                 case runAsActor = "RunAsActor"
+                case status = "Status"
                 case tenantId = "TenantId"
                 case userId = "UserId"
             }
@@ -13013,6 +13019,8 @@ extension Components {
             public var error: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ExecutionResponse/ExecutionId`.
             public var executionId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/FailedStepId`.
+            public var failedStepId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StartedAt`.
             public var startedAt: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/ExecutionResponse/Status`.
@@ -13027,6 +13035,28 @@ extension Components {
                     public var error: Swift.String?
                     /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/ExecutedAt`.
                     public var executedAt: Foundation.Date?
+                    /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/Input`.
+                    public struct InputPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/Input/value1`.
+                        public var value1: Components.Schemas.Object
+                        /// Creates a new `InputPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.Object) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/Input`.
+                    public var input: Components.Schemas.ExecutionResponse.StepResultsPayload.AdditionalPropertiesPayload.InputPayload?
+                    /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/InputTruncated`.
+                    public var inputTruncated: Swift.Bool?
                     /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/Output`.
                     public var output: OpenAPIRuntime.OpenAPIObjectContainer?
                     /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults/additionalProperties/Status`.
@@ -13037,18 +13067,24 @@ extension Components {
                     ///   - durationMs:
                     ///   - error:
                     ///   - executedAt:
+                    ///   - input:
+                    ///   - inputTruncated:
                     ///   - output:
                     ///   - status:
                     public init(
                         durationMs: Swift.Int64? = nil,
                         error: Swift.String? = nil,
                         executedAt: Foundation.Date? = nil,
+                        input: Components.Schemas.ExecutionResponse.StepResultsPayload.AdditionalPropertiesPayload.InputPayload? = nil,
+                        inputTruncated: Swift.Bool? = nil,
                         output: OpenAPIRuntime.OpenAPIObjectContainer? = nil,
                         status: Swift.String? = nil
                     ) {
                         self.durationMs = durationMs
                         self.error = error
                         self.executedAt = executedAt
+                        self.input = input
+                        self.inputTruncated = inputTruncated
                         self.output = output
                         self.status = status
                     }
@@ -13056,6 +13092,8 @@ extension Components {
                         case durationMs = "DurationMs"
                         case error = "Error"
                         case executedAt = "ExecutedAt"
+                        case input = "Input"
+                        case inputTruncated = "InputTruncated"
                         case output = "Output"
                         case status = "Status"
                     }
@@ -13078,6 +13116,8 @@ extension Components {
             }
             /// - Remark: Generated from `#/components/schemas/ExecutionResponse/StepResults`.
             public var stepResults: Components.Schemas.ExecutionResponse.StepResultsPayload?
+            /// - Remark: Generated from `#/components/schemas/ExecutionResponse/Trigger`.
+            public var trigger: Components.Schemas.ExecutionTriggerResponse?
             /// - Remark: Generated from `#/components/schemas/ExecutionResponse/WorkflowId`.
             public var workflowId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ExecutionResponse/WorkflowVersion`.
@@ -13092,9 +13132,11 @@ extension Components {
             ///   - currentStepId:
             ///   - error:
             ///   - executionId:
+            ///   - failedStepId:
             ///   - startedAt:
             ///   - status:
             ///   - stepResults:
+            ///   - trigger:
             ///   - workflowId:
             ///   - workflowVersion:
             public init(
@@ -13105,9 +13147,11 @@ extension Components {
                 currentStepId: Swift.String? = nil,
                 error: Swift.String? = nil,
                 executionId: Swift.String? = nil,
+                failedStepId: Swift.String? = nil,
                 startedAt: Foundation.Date? = nil,
                 status: Swift.String? = nil,
                 stepResults: Components.Schemas.ExecutionResponse.StepResultsPayload? = nil,
+                trigger: Components.Schemas.ExecutionTriggerResponse? = nil,
                 workflowId: Swift.String? = nil,
                 workflowVersion: Swift.Int? = nil
             ) {
@@ -13118,9 +13162,11 @@ extension Components {
                 self.currentStepId = currentStepId
                 self.error = error
                 self.executionId = executionId
+                self.failedStepId = failedStepId
                 self.startedAt = startedAt
                 self.status = status
                 self.stepResults = stepResults
+                self.trigger = trigger
                 self.workflowId = workflowId
                 self.workflowVersion = workflowVersion
             }
@@ -13132,9 +13178,11 @@ extension Components {
                 case currentStepId = "CurrentStepId"
                 case error = "Error"
                 case executionId = "ExecutionId"
+                case failedStepId = "FailedStepId"
                 case startedAt = "StartedAt"
                 case status = "Status"
                 case stepResults = "StepResults"
+                case trigger = "Trigger"
                 case workflowId = "WorkflowId"
                 case workflowVersion = "WorkflowVersion"
             }
@@ -13143,14 +13191,42 @@ extension Components {
         public struct ExecutionSummaryResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/CompletedAt`.
             public var completedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/CorrelationId`.
+            public var correlationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/CurrentStepId`.
+            public var currentStepId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/DurationMs`.
             public var durationMs: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/Error`.
+            public var error: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/ExecutionId`.
             public var executionId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/FailedStepId`.
+            public var failedStepId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/StartedAt`.
             public var startedAt: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/Status`.
             public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/Trigger`.
+            public struct TriggerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/Trigger/value1`.
+                public var value1: Components.Schemas.ExecutionTriggerResponse
+                /// Creates a new `TriggerPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ExecutionTriggerResponse) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/Trigger`.
+            public var trigger: Components.Schemas.ExecutionSummaryResponse.TriggerPayload?
             /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/WorkflowId`.
             public var workflowId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ExecutionSummaryResponse/WorkflowVersion`.
@@ -13159,37 +13235,104 @@ extension Components {
             ///
             /// - Parameters:
             ///   - completedAt:
+            ///   - correlationId:
+            ///   - currentStepId:
             ///   - durationMs:
+            ///   - error:
             ///   - executionId:
+            ///   - failedStepId:
             ///   - startedAt:
             ///   - status:
+            ///   - trigger:
             ///   - workflowId:
             ///   - workflowVersion:
             public init(
                 completedAt: Foundation.Date? = nil,
+                correlationId: Swift.String? = nil,
+                currentStepId: Swift.String? = nil,
                 durationMs: Swift.Int64? = nil,
+                error: Swift.String? = nil,
                 executionId: Swift.String? = nil,
+                failedStepId: Swift.String? = nil,
                 startedAt: Foundation.Date? = nil,
                 status: Swift.String? = nil,
+                trigger: Components.Schemas.ExecutionSummaryResponse.TriggerPayload? = nil,
                 workflowId: Swift.String? = nil,
                 workflowVersion: Swift.Int? = nil
             ) {
                 self.completedAt = completedAt
+                self.correlationId = correlationId
+                self.currentStepId = currentStepId
                 self.durationMs = durationMs
+                self.error = error
                 self.executionId = executionId
+                self.failedStepId = failedStepId
                 self.startedAt = startedAt
                 self.status = status
+                self.trigger = trigger
                 self.workflowId = workflowId
                 self.workflowVersion = workflowVersion
             }
             public enum CodingKeys: String, CodingKey {
                 case completedAt = "CompletedAt"
+                case correlationId = "CorrelationId"
+                case currentStepId = "CurrentStepId"
                 case durationMs = "DurationMs"
+                case error = "Error"
                 case executionId = "ExecutionId"
+                case failedStepId = "FailedStepId"
                 case startedAt = "StartedAt"
                 case status = "Status"
+                case trigger = "Trigger"
                 case workflowId = "WorkflowId"
                 case workflowVersion = "WorkflowVersion"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ExecutionTriggerResponse`.
+        public struct ExecutionTriggerResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ExecutionTriggerResponse/EventId`.
+            public var eventId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionTriggerResponse/EventSource`.
+            public var eventSource: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionTriggerResponse/EventType`.
+            public var eventType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionTriggerResponse/ResourceRef`.
+            public var resourceRef: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionTriggerResponse/StartedBy`.
+            public var startedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ExecutionTriggerResponse/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `ExecutionTriggerResponse`.
+            ///
+            /// - Parameters:
+            ///   - eventId:
+            ///   - eventSource:
+            ///   - eventType:
+            ///   - resourceRef:
+            ///   - startedBy:
+            ///   - _type:
+            public init(
+                eventId: Swift.String? = nil,
+                eventSource: Swift.String? = nil,
+                eventType: Swift.String? = nil,
+                resourceRef: Swift.String? = nil,
+                startedBy: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.eventId = eventId
+                self.eventSource = eventSource
+                self.eventType = eventType
+                self.resourceRef = resourceRef
+                self.startedBy = startedBy
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case eventId = "EventId"
+                case eventSource = "EventSource"
+                case eventType = "EventType"
+                case resourceRef = "ResourceRef"
+                case startedBy = "StartedBy"
+                case _type = "Type"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ExternalAccessGrantResponse`.
@@ -16181,6 +16324,66 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case actions = "Actions"
                 case nextCursor = "NextCursor"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse`.
+        public struct ListWorkflowVersionsResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse/ContinuationToken`.
+            public var continuationToken: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse/VersionsPayload`.
+            public struct VersionsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse/VersionsPayload/CreatedAt`.
+                public var createdAt: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse/VersionsPayload/CreatedBy`.
+                public var createdBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse/VersionsPayload/RunAsActor`.
+                public var runAsActor: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse/VersionsPayload/Version`.
+                public var version: Swift.Int?
+                /// Creates a new `VersionsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - createdAt:
+                ///   - createdBy:
+                ///   - runAsActor:
+                ///   - version:
+                public init(
+                    createdAt: Foundation.Date? = nil,
+                    createdBy: Swift.String? = nil,
+                    runAsActor: Swift.String? = nil,
+                    version: Swift.Int? = nil
+                ) {
+                    self.createdAt = createdAt
+                    self.createdBy = createdBy
+                    self.runAsActor = runAsActor
+                    self.version = version
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case createdAt = "CreatedAt"
+                    case createdBy = "CreatedBy"
+                    case runAsActor = "RunAsActor"
+                    case version = "Version"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse/Versions`.
+            public typealias VersionsPayload = [Components.Schemas.ListWorkflowVersionsResponse.VersionsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ListWorkflowVersionsResponse/Versions`.
+            public var versions: Components.Schemas.ListWorkflowVersionsResponse.VersionsPayload?
+            /// Creates a new `ListWorkflowVersionsResponse`.
+            ///
+            /// - Parameters:
+            ///   - continuationToken:
+            ///   - versions:
+            public init(
+                continuationToken: Swift.String? = nil,
+                versions: Components.Schemas.ListWorkflowVersionsResponse.VersionsPayload? = nil
+            ) {
+                self.continuationToken = continuationToken
+                self.versions = versions
+            }
+            public enum CodingKeys: String, CodingKey {
+                case continuationToken = "ContinuationToken"
+                case versions = "Versions"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ListWorkflowsResponse`.
@@ -19214,6 +19417,28 @@ extension Components {
             public var error: Swift.String?
             /// - Remark: Generated from `#/components/schemas/StepResultResponse/ExecutedAt`.
             public var executedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/StepResultResponse/Input`.
+            public struct InputPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/StepResultResponse/Input/value1`.
+                public var value1: Components.Schemas.Object
+                /// Creates a new `InputPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Object) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/StepResultResponse/Input`.
+            public var input: Components.Schemas.StepResultResponse.InputPayload?
+            /// - Remark: Generated from `#/components/schemas/StepResultResponse/InputTruncated`.
+            public var inputTruncated: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/StepResultResponse/Output`.
             public var output: OpenAPIRuntime.OpenAPIObjectContainer?
             /// - Remark: Generated from `#/components/schemas/StepResultResponse/Status`.
@@ -19224,18 +19449,24 @@ extension Components {
             ///   - durationMs:
             ///   - error:
             ///   - executedAt:
+            ///   - input:
+            ///   - inputTruncated:
             ///   - output:
             ///   - status:
             public init(
                 durationMs: Swift.Int64? = nil,
                 error: Swift.String? = nil,
                 executedAt: Foundation.Date? = nil,
+                input: Components.Schemas.StepResultResponse.InputPayload? = nil,
+                inputTruncated: Swift.Bool? = nil,
                 output: OpenAPIRuntime.OpenAPIObjectContainer? = nil,
                 status: Swift.String? = nil
             ) {
                 self.durationMs = durationMs
                 self.error = error
                 self.executedAt = executedAt
+                self.input = input
+                self.inputTruncated = inputTruncated
                 self.output = output
                 self.status = status
             }
@@ -19243,6 +19474,8 @@ extension Components {
                 case durationMs = "DurationMs"
                 case error = "Error"
                 case executedAt = "ExecutedAt"
+                case input = "Input"
+                case inputTruncated = "InputTruncated"
                 case output = "Output"
                 case status = "Status"
             }
@@ -23513,50 +23746,36 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/CompanyId`.
             public var companyId: Swift.String?
+            /// Updated JSON workflow definition
+            ///
             /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Definition`.
-            public var definition: Components.Schemas.Optional?
+            public var definition: Swift.String?
+            /// Updated workflow description (max 1000 characters)
+            ///
             /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Description`.
-            public var description: Components.Schemas.Optional?
+            public var description: Swift.String?
             /// Updated workflow name (max 200 characters)
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Name`.
-            public struct NamePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Name/value1`.
-                public var value1: Components.Schemas.Optional
-                /// Creates a new `NamePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Optional) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Updated workflow name (max 200 characters)
+            public var name: Swift.String?
+            /// Updated actor reference for workflow execution
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/Name`.
-            public var name: Components.Schemas.UpdateWorkflowApiRequest.NamePayload?
             /// - Remark: Generated from `#/components/schemas/UpdateWorkflowApiRequest/RunAsActor`.
-            public var runAsActor: Components.Schemas.Optional?
+            public var runAsActor: Swift.String?
             /// Creates a new `UpdateWorkflowApiRequest`.
             ///
             /// - Parameters:
             ///   - companyId: Company identifier
-            ///   - definition:
-            ///   - description:
+            ///   - definition: Updated JSON workflow definition
+            ///   - description: Updated workflow description (max 1000 characters)
             ///   - name: Updated workflow name (max 200 characters)
-            ///   - runAsActor:
+            ///   - runAsActor: Updated actor reference for workflow execution
             public init(
                 companyId: Swift.String? = nil,
-                definition: Components.Schemas.Optional? = nil,
-                description: Components.Schemas.Optional? = nil,
-                name: Components.Schemas.UpdateWorkflowApiRequest.NamePayload? = nil,
-                runAsActor: Components.Schemas.Optional? = nil
+                definition: Swift.String? = nil,
+                description: Swift.String? = nil,
+                name: Swift.String? = nil,
+                runAsActor: Swift.String? = nil
             ) {
                 self.companyId = companyId
                 self.definition = definition
@@ -24202,6 +24421,47 @@ extension Components {
                 case serviceName = "ServiceName"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/WorkflowLastExecutionResponse`.
+        public struct WorkflowLastExecutionResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WorkflowLastExecutionResponse/CompletedAt`.
+            public var completedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/WorkflowLastExecutionResponse/CurrentStepId`.
+            public var currentStepId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowLastExecutionResponse/ExecutionId`.
+            public var executionId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowLastExecutionResponse/StartedAt`.
+            public var startedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/WorkflowLastExecutionResponse/Status`.
+            public var status: Swift.String?
+            /// Creates a new `WorkflowLastExecutionResponse`.
+            ///
+            /// - Parameters:
+            ///   - completedAt:
+            ///   - currentStepId:
+            ///   - executionId:
+            ///   - startedAt:
+            ///   - status:
+            public init(
+                completedAt: Foundation.Date? = nil,
+                currentStepId: Swift.String? = nil,
+                executionId: Swift.String? = nil,
+                startedAt: Foundation.Date? = nil,
+                status: Swift.String? = nil
+            ) {
+                self.completedAt = completedAt
+                self.currentStepId = currentStepId
+                self.executionId = executionId
+                self.startedAt = startedAt
+                self.status = status
+            }
+            public enum CodingKeys: String, CodingKey {
+                case completedAt = "CompletedAt"
+                case currentStepId = "CurrentStepId"
+                case executionId = "ExecutionId"
+                case startedAt = "StartedAt"
+                case status = "Status"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/WorkflowResponse`.
         public struct WorkflowResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/CompanyId`.
@@ -24214,18 +24474,60 @@ extension Components {
             public var currentVersion: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Description`.
             public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/LastExecution`.
+            public struct LastExecutionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/WorkflowResponse/LastExecution/value1`.
+                public var value1: Components.Schemas.WorkflowLastExecutionResponse
+                /// Creates a new `LastExecutionPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.WorkflowLastExecutionResponse) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/LastExecution`.
+            public var lastExecution: Components.Schemas.WorkflowResponse.LastExecutionPayload?
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/LastModifiedAt`.
             public var lastModifiedAt: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/LastModifiedBy`.
             public var lastModifiedBy: Swift.String?
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Name`.
             public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/RecentRunCount`.
+            public var recentRunCount: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/RunAsActor`.
             public var runAsActor: Swift.String?
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Status`.
             public var status: Swift.String?
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/TenantId`.
             public var tenantId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Trigger`.
+            public struct TriggerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Trigger/value1`.
+                public var value1: Components.Schemas.WorkflowTriggerSummaryResponse
+                /// Creates a new `TriggerPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.WorkflowTriggerSummaryResponse) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/WorkflowResponse/Trigger`.
+            public var trigger: Components.Schemas.WorkflowResponse.TriggerPayload?
             /// - Remark: Generated from `#/components/schemas/WorkflowResponse/WorkflowId`.
             public var workflowId: Swift.String?
             /// Creates a new `WorkflowResponse`.
@@ -24236,12 +24538,15 @@ extension Components {
             ///   - createdBy:
             ///   - currentVersion:
             ///   - description:
+            ///   - lastExecution:
             ///   - lastModifiedAt:
             ///   - lastModifiedBy:
             ///   - name:
+            ///   - recentRunCount:
             ///   - runAsActor:
             ///   - status:
             ///   - tenantId:
+            ///   - trigger:
             ///   - workflowId:
             public init(
                 companyId: Swift.String? = nil,
@@ -24249,12 +24554,15 @@ extension Components {
                 createdBy: Swift.String? = nil,
                 currentVersion: Swift.Int? = nil,
                 description: Swift.String? = nil,
+                lastExecution: Components.Schemas.WorkflowResponse.LastExecutionPayload? = nil,
                 lastModifiedAt: Foundation.Date? = nil,
                 lastModifiedBy: Swift.String? = nil,
                 name: Swift.String? = nil,
+                recentRunCount: Swift.Int? = nil,
                 runAsActor: Swift.String? = nil,
                 status: Swift.String? = nil,
                 tenantId: Swift.String? = nil,
+                trigger: Components.Schemas.WorkflowResponse.TriggerPayload? = nil,
                 workflowId: Swift.String? = nil
             ) {
                 self.companyId = companyId
@@ -24262,12 +24570,15 @@ extension Components {
                 self.createdBy = createdBy
                 self.currentVersion = currentVersion
                 self.description = description
+                self.lastExecution = lastExecution
                 self.lastModifiedAt = lastModifiedAt
                 self.lastModifiedBy = lastModifiedBy
                 self.name = name
+                self.recentRunCount = recentRunCount
                 self.runAsActor = runAsActor
                 self.status = status
                 self.tenantId = tenantId
+                self.trigger = trigger
                 self.workflowId = workflowId
             }
             public enum CodingKeys: String, CodingKey {
@@ -24276,13 +24587,51 @@ extension Components {
                 case createdBy = "CreatedBy"
                 case currentVersion = "CurrentVersion"
                 case description = "Description"
+                case lastExecution = "LastExecution"
                 case lastModifiedAt = "LastModifiedAt"
                 case lastModifiedBy = "LastModifiedBy"
                 case name = "Name"
+                case recentRunCount = "RecentRunCount"
                 case runAsActor = "RunAsActor"
                 case status = "Status"
                 case tenantId = "TenantId"
+                case trigger = "Trigger"
                 case workflowId = "WorkflowId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/WorkflowTriggerSummaryResponse`.
+        public struct WorkflowTriggerSummaryResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WorkflowTriggerSummaryResponse/EventSource`.
+            public var eventSource: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowTriggerSummaryResponse/EventType`.
+            public var eventType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowTriggerSummaryResponse/ScheduleExpression`.
+            public var scheduleExpression: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowTriggerSummaryResponse/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `WorkflowTriggerSummaryResponse`.
+            ///
+            /// - Parameters:
+            ///   - eventSource:
+            ///   - eventType:
+            ///   - scheduleExpression:
+            ///   - _type:
+            public init(
+                eventSource: Swift.String? = nil,
+                eventType: Swift.String? = nil,
+                scheduleExpression: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.eventSource = eventSource
+                self.eventType = eventType
+                self.scheduleExpression = scheduleExpression
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case eventSource = "EventSource"
+                case eventType = "EventType"
+                case scheduleExpression = "ScheduleExpression"
+                case _type = "Type"
             }
         }
         /// - Remark: Generated from `#/components/schemas/WorkflowVersionResponse`.
@@ -24342,6 +24691,41 @@ extension Components {
                 case tenantId = "TenantId"
                 case version = "Version"
                 case workflowId = "WorkflowId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/WorkflowVersionSummaryResponse`.
+        public struct WorkflowVersionSummaryResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WorkflowVersionSummaryResponse/CreatedAt`.
+            public var createdAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/WorkflowVersionSummaryResponse/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowVersionSummaryResponse/RunAsActor`.
+            public var runAsActor: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WorkflowVersionSummaryResponse/Version`.
+            public var version: Swift.Int?
+            /// Creates a new `WorkflowVersionSummaryResponse`.
+            ///
+            /// - Parameters:
+            ///   - createdAt:
+            ///   - createdBy:
+            ///   - runAsActor:
+            ///   - version:
+            public init(
+                createdAt: Foundation.Date? = nil,
+                createdBy: Swift.String? = nil,
+                runAsActor: Swift.String? = nil,
+                version: Swift.Int? = nil
+            ) {
+                self.createdAt = createdAt
+                self.createdBy = createdBy
+                self.runAsActor = runAsActor
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case createdAt = "CreatedAt"
+                case createdBy = "CreatedBy"
+                case runAsActor = "RunAsActor"
+                case version = "Version"
             }
         }
         /// - Remark: Generated from `#/components/schemas/customers_Address`.
@@ -24497,7 +24881,5 @@ extension Components {
                 case paginationToken = "PaginationToken"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/workflows_Object`.
-        public typealias WorkflowsObject = OpenAPIRuntime.OpenAPIObjectContainer
     }
 }

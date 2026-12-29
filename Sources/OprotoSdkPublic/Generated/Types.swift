@@ -2259,6 +2259,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /workflows/{workflowId}`.
     /// - Remark: Generated from `#/paths//workflows/{workflowId}/get(GetWorkflow)`.
     func getWorkflow(_ input: Operations.GetWorkflow.Input) async throws -> Operations.GetWorkflow.Output
+    /// Update workflow (partial)
+    ///
+    /// Partial update with JSON Merge Patch (ADR-0002): an omitted property is unchanged, null clears a nullable property (Description), a value sets it. Creates a new version. Same behavior as PUT, which stays for existing clients.
+    ///
+    /// - Remark: HTTP `PATCH /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)`.
+    func patchWorkflow(_ input: Operations.PatchWorkflow.Input) async throws -> Operations.PatchWorkflow.Output
     /// Update workflow
     ///
     /// Updates a workflow definition and creates a new version.
@@ -2273,6 +2280,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /workflows/{workflowId}`.
     /// - Remark: Generated from `#/paths//workflows/{workflowId}/delete(DeleteWorkflow)`.
     func deleteWorkflow(_ input: Operations.DeleteWorkflow.Input) async throws -> Operations.DeleteWorkflow.Output
+    /// Activate workflow
+    ///
+    /// Changes a draft workflow to active. From then on its trigger starts executions. Fails with 400 when the workflow is not a draft.
+    ///
+    /// - Remark: HTTP `POST /workflows/{workflowId}/activate`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)`.
+    func activateWorkflow(_ input: Operations.ActivateWorkflow.Input) async throws -> Operations.ActivateWorkflow.Output
     /// Archive workflow
     ///
     /// Archives a workflow by changing its status to 'archived'.
@@ -2287,6 +2301,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /workflows/{workflowId}/executions`.
     /// - Remark: Generated from `#/paths//workflows/{workflowId}/executions/get(ListWorkflowExecutions)`.
     func listWorkflowExecutions(_ input: Operations.ListWorkflowExecutions.Input) async throws -> Operations.ListWorkflowExecutions.Output
+    /// List workflow versions
+    ///
+    /// Lists the versions of a workflow, newest first, with who created each and when. The definition is not included; get it with the version endpoint.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}/versions`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)`.
+    func listWorkflowVersions(_ input: Operations.ListWorkflowVersions.Input) async throws -> Operations.ListWorkflowVersions.Output
     /// Get workflow version
     ///
     /// Retrieves a specific version of a workflow definition.
@@ -7484,6 +7505,23 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// Update workflow (partial)
+    ///
+    /// Partial update with JSON Merge Patch (ADR-0002): an omitted property is unchanged, null clears a nullable property (Description), a value sets it. Creates a new version. Same behavior as PUT, which stays for existing clients.
+    ///
+    /// - Remark: HTTP `PATCH /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)`.
+    public func patchWorkflow(
+        path: Operations.PatchWorkflow.Input.Path,
+        headers: Operations.PatchWorkflow.Input.Headers = .init(),
+        body: Operations.PatchWorkflow.Input.Body
+    ) async throws -> Operations.PatchWorkflow.Output {
+        try await patchWorkflow(Operations.PatchWorkflow.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
     /// Update workflow
     ///
     /// Updates a workflow definition and creates a new version.
@@ -7518,6 +7556,23 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// Activate workflow
+    ///
+    /// Changes a draft workflow to active. From then on its trigger starts executions. Fails with 400 when the workflow is not a draft.
+    ///
+    /// - Remark: HTTP `POST /workflows/{workflowId}/activate`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)`.
+    public func activateWorkflow(
+        path: Operations.ActivateWorkflow.Input.Path,
+        query: Operations.ActivateWorkflow.Input.Query = .init(),
+        headers: Operations.ActivateWorkflow.Input.Headers = .init()
+    ) async throws -> Operations.ActivateWorkflow.Output {
+        try await activateWorkflow(Operations.ActivateWorkflow.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
     /// Archive workflow
     ///
     /// Archives a workflow by changing its status to 'archived'.
@@ -7547,6 +7602,23 @@ extension APIProtocol {
         headers: Operations.ListWorkflowExecutions.Input.Headers = .init()
     ) async throws -> Operations.ListWorkflowExecutions.Output {
         try await listWorkflowExecutions(Operations.ListWorkflowExecutions.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List workflow versions
+    ///
+    /// Lists the versions of a workflow, newest first, with who created each and when. The definition is not included; get it with the version endpoint.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}/versions`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)`.
+    public func listWorkflowVersions(
+        path: Operations.ListWorkflowVersions.Input.Path,
+        query: Operations.ListWorkflowVersions.Input.Query = .init(),
+        headers: Operations.ListWorkflowVersions.Input.Headers = .init()
+    ) async throws -> Operations.ListWorkflowVersions.Output {
+        try await listWorkflowVersions(Operations.ListWorkflowVersions.Input(
             path: path,
             query: query,
             headers: headers

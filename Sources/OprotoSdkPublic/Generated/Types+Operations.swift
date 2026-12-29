@@ -128135,6 +128135,8 @@ public enum Operations {
                     public var name: Swift.String?
                     /// - Remark: Generated from `#/paths/workflows/POST/requestBody/json/RunAsActor`.
                     public var runAsActor: Swift.String?
+                    /// - Remark: Generated from `#/paths/workflows/POST/requestBody/json/Status`.
+                    public var status: Swift.String?
                     /// - Remark: Generated from `#/paths/workflows/POST/requestBody/json/TenantId`.
                     public var tenantId: Swift.String?
                     /// - Remark: Generated from `#/paths/workflows/POST/requestBody/json/UserId`.
@@ -128148,6 +128150,7 @@ public enum Operations {
                     ///   - description:
                     ///   - name:
                     ///   - runAsActor:
+                    ///   - status:
                     ///   - tenantId:
                     ///   - userId:
                     public init(
@@ -128157,6 +128160,7 @@ public enum Operations {
                         description: Swift.String? = nil,
                         name: Swift.String? = nil,
                         runAsActor: Swift.String? = nil,
+                        status: Swift.String? = nil,
                         tenantId: Swift.String? = nil,
                         userId: Swift.String? = nil
                     ) {
@@ -128166,6 +128170,7 @@ public enum Operations {
                         self.description = description
                         self.name = name
                         self.runAsActor = runAsActor
+                        self.status = status
                         self.tenantId = tenantId
                         self.userId = userId
                     }
@@ -128176,6 +128181,7 @@ public enum Operations {
                         case description = "Description"
                         case name = "Name"
                         case runAsActor = "RunAsActor"
+                        case status = "Status"
                         case tenantId = "TenantId"
                         case userId = "UserId"
                     }
@@ -128227,6 +128233,88 @@ public enum Operations {
                         public var lastModifiedBy: Swift.String?
                         /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/LastModifiedAt`.
                         public var lastModifiedAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/Trigger`.
+                        public struct TriggerPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/Trigger/Type`.
+                            public var _type: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/Trigger/EventSource`.
+                            public var eventSource: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/Trigger/EventType`.
+                            public var eventType: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/Trigger/ScheduleExpression`.
+                            public var scheduleExpression: Swift.String?
+                            /// Creates a new `TriggerPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - _type:
+                            ///   - eventSource:
+                            ///   - eventType:
+                            ///   - scheduleExpression:
+                            public init(
+                                _type: Swift.String? = nil,
+                                eventSource: Swift.String? = nil,
+                                eventType: Swift.String? = nil,
+                                scheduleExpression: Swift.String? = nil
+                            ) {
+                                self._type = _type
+                                self.eventSource = eventSource
+                                self.eventType = eventType
+                                self.scheduleExpression = scheduleExpression
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case _type = "Type"
+                                case eventSource = "EventSource"
+                                case eventType = "EventType"
+                                case scheduleExpression = "ScheduleExpression"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/Trigger`.
+                        public var trigger: Operations.CreateWorkflow.Output.Ok.Body.JsonPayload.TriggerPayload?
+                        /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/LastExecution`.
+                        public struct LastExecutionPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/LastExecution/ExecutionId`.
+                            public var executionId: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/LastExecution/Status`.
+                            public var status: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/LastExecution/StartedAt`.
+                            public var startedAt: Foundation.Date?
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/LastExecution/CompletedAt`.
+                            public var completedAt: Foundation.Date?
+                            /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/LastExecution/CurrentStepId`.
+                            public var currentStepId: Swift.String?
+                            /// Creates a new `LastExecutionPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - executionId:
+                            ///   - status:
+                            ///   - startedAt:
+                            ///   - completedAt:
+                            ///   - currentStepId:
+                            public init(
+                                executionId: Swift.String? = nil,
+                                status: Swift.String? = nil,
+                                startedAt: Foundation.Date? = nil,
+                                completedAt: Foundation.Date? = nil,
+                                currentStepId: Swift.String? = nil
+                            ) {
+                                self.executionId = executionId
+                                self.status = status
+                                self.startedAt = startedAt
+                                self.completedAt = completedAt
+                                self.currentStepId = currentStepId
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case executionId = "ExecutionId"
+                                case status = "Status"
+                                case startedAt = "StartedAt"
+                                case completedAt = "CompletedAt"
+                                case currentStepId = "CurrentStepId"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/LastExecution`.
+                        public var lastExecution: Operations.CreateWorkflow.Output.Ok.Body.JsonPayload.LastExecutionPayload?
+                        /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/json/RecentRunCount`.
+                        public var recentRunCount: Swift.Int?
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
@@ -128242,6 +128330,9 @@ public enum Operations {
                         ///   - createdAt:
                         ///   - lastModifiedBy:
                         ///   - lastModifiedAt:
+                        ///   - trigger:
+                        ///   - lastExecution:
+                        ///   - recentRunCount:
                         public init(
                             workflowId: Swift.String? = nil,
                             tenantId: Swift.String? = nil,
@@ -128254,7 +128345,10 @@ public enum Operations {
                             createdBy: Swift.String? = nil,
                             createdAt: Foundation.Date? = nil,
                             lastModifiedBy: Swift.String? = nil,
-                            lastModifiedAt: Foundation.Date? = nil
+                            lastModifiedAt: Foundation.Date? = nil,
+                            trigger: Operations.CreateWorkflow.Output.Ok.Body.JsonPayload.TriggerPayload? = nil,
+                            lastExecution: Operations.CreateWorkflow.Output.Ok.Body.JsonPayload.LastExecutionPayload? = nil,
+                            recentRunCount: Swift.Int? = nil
                         ) {
                             self.workflowId = workflowId
                             self.tenantId = tenantId
@@ -128268,6 +128362,9 @@ public enum Operations {
                             self.createdAt = createdAt
                             self.lastModifiedBy = lastModifiedBy
                             self.lastModifiedAt = lastModifiedAt
+                            self.trigger = trigger
+                            self.lastExecution = lastExecution
+                            self.recentRunCount = recentRunCount
                         }
                         public enum CodingKeys: String, CodingKey {
                             case workflowId = "WorkflowId"
@@ -128282,6 +128379,9 @@ public enum Operations {
                             case createdAt = "CreatedAt"
                             case lastModifiedBy = "LastModifiedBy"
                             case lastModifiedAt = "LastModifiedAt"
+                            case trigger = "Trigger"
+                            case lastExecution = "LastExecution"
+                            case recentRunCount = "RecentRunCount"
                         }
                     }
                     /// - Remark: Generated from `#/paths/workflows/POST/responses/200/content/application\/json`.
@@ -129519,6 +129619,63 @@ public enum Operations {
                             public var completedAt: Foundation.Date?
                             /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/DurationMs`.
                             public var durationMs: Swift.Int64?
+                            /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/CurrentStepId`.
+                            public var currentStepId: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/FailedStepId`.
+                            public var failedStepId: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Error`.
+                            public var error: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/CorrelationId`.
+                            public var correlationId: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Trigger`.
+                            public struct TriggerPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Trigger/Type`.
+                                public var _type: Swift.String?
+                                /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Trigger/EventSource`.
+                                public var eventSource: Swift.String?
+                                /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Trigger/EventType`.
+                                public var eventType: Swift.String?
+                                /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Trigger/EventId`.
+                                public var eventId: Swift.String?
+                                /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Trigger/ResourceRef`.
+                                public var resourceRef: Swift.String?
+                                /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Trigger/StartedBy`.
+                                public var startedBy: Swift.String?
+                                /// Creates a new `TriggerPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - _type:
+                                ///   - eventSource:
+                                ///   - eventType:
+                                ///   - eventId:
+                                ///   - resourceRef:
+                                ///   - startedBy:
+                                public init(
+                                    _type: Swift.String? = nil,
+                                    eventSource: Swift.String? = nil,
+                                    eventType: Swift.String? = nil,
+                                    eventId: Swift.String? = nil,
+                                    resourceRef: Swift.String? = nil,
+                                    startedBy: Swift.String? = nil
+                                ) {
+                                    self._type = _type
+                                    self.eventSource = eventSource
+                                    self.eventType = eventType
+                                    self.eventId = eventId
+                                    self.resourceRef = resourceRef
+                                    self.startedBy = startedBy
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case _type = "Type"
+                                    case eventSource = "EventSource"
+                                    case eventType = "EventType"
+                                    case eventId = "EventId"
+                                    case resourceRef = "ResourceRef"
+                                    case startedBy = "StartedBy"
+                                }
+                            }
+                            /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/ExecutionsPayload/Trigger`.
+                            public var trigger: Operations.ListExecutions.Output.Ok.Body.JsonPayload.ExecutionsPayloadPayload.TriggerPayload?
                             /// Creates a new `ExecutionsPayloadPayload`.
                             ///
                             /// - Parameters:
@@ -129529,6 +129686,11 @@ public enum Operations {
                             ///   - startedAt:
                             ///   - completedAt:
                             ///   - durationMs:
+                            ///   - currentStepId:
+                            ///   - failedStepId:
+                            ///   - error:
+                            ///   - correlationId:
+                            ///   - trigger:
                             public init(
                                 executionId: Swift.String? = nil,
                                 workflowId: Swift.String? = nil,
@@ -129536,7 +129698,12 @@ public enum Operations {
                                 status: Swift.String? = nil,
                                 startedAt: Foundation.Date? = nil,
                                 completedAt: Foundation.Date? = nil,
-                                durationMs: Swift.Int64? = nil
+                                durationMs: Swift.Int64? = nil,
+                                currentStepId: Swift.String? = nil,
+                                failedStepId: Swift.String? = nil,
+                                error: Swift.String? = nil,
+                                correlationId: Swift.String? = nil,
+                                trigger: Operations.ListExecutions.Output.Ok.Body.JsonPayload.ExecutionsPayloadPayload.TriggerPayload? = nil
                             ) {
                                 self.executionId = executionId
                                 self.workflowId = workflowId
@@ -129545,6 +129712,11 @@ public enum Operations {
                                 self.startedAt = startedAt
                                 self.completedAt = completedAt
                                 self.durationMs = durationMs
+                                self.currentStepId = currentStepId
+                                self.failedStepId = failedStepId
+                                self.error = error
+                                self.correlationId = correlationId
+                                self.trigger = trigger
                             }
                             public enum CodingKeys: String, CodingKey {
                                 case executionId = "ExecutionId"
@@ -129554,6 +129726,11 @@ public enum Operations {
                                 case startedAt = "StartedAt"
                                 case completedAt = "CompletedAt"
                                 case durationMs = "DurationMs"
+                                case currentStepId = "CurrentStepId"
+                                case failedStepId = "FailedStepId"
+                                case error = "Error"
+                                case correlationId = "CorrelationId"
+                                case trigger = "Trigger"
                             }
                         }
                         /// - Remark: Generated from `#/paths/workflows/executions/GET/responses/200/content/json/Executions`.
@@ -129899,6 +130076,8 @@ public enum Operations {
                         public var error: Swift.String?
                         /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/ExecutionId`.
                         public var executionId: Swift.String?
+                        /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/FailedStepId`.
+                        public var failedStepId: Swift.String?
                         /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StartedAt`.
                         public var startedAt: Foundation.Date?
                         /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/Status`.
@@ -129913,6 +130092,28 @@ public enum Operations {
                                 public var error: Swift.String?
                                 /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StepResults/additionalProperties/ExecutedAt`.
                                 public var executedAt: Foundation.Date?
+                                /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StepResults/additionalProperties/Input`.
+                                public struct InputPayload: Codable, Hashable, Sendable {
+                                    /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StepResults/additionalProperties/Input/value1`.
+                                    public var value1: Components.Schemas.Object
+                                    /// Creates a new `InputPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - value1:
+                                    public init(value1: Components.Schemas.Object) {
+                                        self.value1 = value1
+                                    }
+                                    public init(from decoder: any Swift.Decoder) throws {
+                                        self.value1 = try .init(from: decoder)
+                                    }
+                                    public func encode(to encoder: any Swift.Encoder) throws {
+                                        try self.value1.encode(to: encoder)
+                                    }
+                                }
+                                /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StepResults/additionalProperties/Input`.
+                                public var input: Operations.GetExecution.Output.Ok.Body.JsonPayload.StepResultsPayload.AdditionalPropertiesPayload.InputPayload?
+                                /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StepResults/additionalProperties/InputTruncated`.
+                                public var inputTruncated: Swift.Bool?
                                 /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StepResults/additionalProperties/Output`.
                                 public var output: OpenAPIRuntime.OpenAPIObjectContainer?
                                 /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StepResults/additionalProperties/Status`.
@@ -129923,18 +130124,24 @@ public enum Operations {
                                 ///   - durationMs:
                                 ///   - error:
                                 ///   - executedAt:
+                                ///   - input:
+                                ///   - inputTruncated:
                                 ///   - output:
                                 ///   - status:
                                 public init(
                                     durationMs: Swift.Int64? = nil,
                                     error: Swift.String? = nil,
                                     executedAt: Foundation.Date? = nil,
+                                    input: Operations.GetExecution.Output.Ok.Body.JsonPayload.StepResultsPayload.AdditionalPropertiesPayload.InputPayload? = nil,
+                                    inputTruncated: Swift.Bool? = nil,
                                     output: OpenAPIRuntime.OpenAPIObjectContainer? = nil,
                                     status: Swift.String? = nil
                                 ) {
                                     self.durationMs = durationMs
                                     self.error = error
                                     self.executedAt = executedAt
+                                    self.input = input
+                                    self.inputTruncated = inputTruncated
                                     self.output = output
                                     self.status = status
                                 }
@@ -129942,6 +130149,8 @@ public enum Operations {
                                     case durationMs = "DurationMs"
                                     case error = "Error"
                                     case executedAt = "ExecutedAt"
+                                    case input = "Input"
+                                    case inputTruncated = "InputTruncated"
                                     case output = "Output"
                                     case status = "Status"
                                 }
@@ -129964,6 +130173,8 @@ public enum Operations {
                         }
                         /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/StepResults`.
                         public var stepResults: Operations.GetExecution.Output.Ok.Body.JsonPayload.StepResultsPayload?
+                        /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/Trigger`.
+                        public var trigger: Components.Schemas.ExecutionTriggerResponse?
                         /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/WorkflowId`.
                         public var workflowId: Swift.String?
                         /// - Remark: Generated from `#/paths/workflows/executions/{executionId}/GET/responses/200/content/json/WorkflowVersion`.
@@ -129978,9 +130189,11 @@ public enum Operations {
                         ///   - currentStepId:
                         ///   - error:
                         ///   - executionId:
+                        ///   - failedStepId:
                         ///   - startedAt:
                         ///   - status:
                         ///   - stepResults:
+                        ///   - trigger:
                         ///   - workflowId:
                         ///   - workflowVersion:
                         public init(
@@ -129991,9 +130204,11 @@ public enum Operations {
                             currentStepId: Swift.String? = nil,
                             error: Swift.String? = nil,
                             executionId: Swift.String? = nil,
+                            failedStepId: Swift.String? = nil,
                             startedAt: Foundation.Date? = nil,
                             status: Swift.String? = nil,
                             stepResults: Operations.GetExecution.Output.Ok.Body.JsonPayload.StepResultsPayload? = nil,
+                            trigger: Components.Schemas.ExecutionTriggerResponse? = nil,
                             workflowId: Swift.String? = nil,
                             workflowVersion: Swift.Int? = nil
                         ) {
@@ -130004,9 +130219,11 @@ public enum Operations {
                             self.currentStepId = currentStepId
                             self.error = error
                             self.executionId = executionId
+                            self.failedStepId = failedStepId
                             self.startedAt = startedAt
                             self.status = status
                             self.stepResults = stepResults
+                            self.trigger = trigger
                             self.workflowId = workflowId
                             self.workflowVersion = workflowVersion
                         }
@@ -130018,9 +130235,11 @@ public enum Operations {
                             case currentStepId = "CurrentStepId"
                             case error = "Error"
                             case executionId = "ExecutionId"
+                            case failedStepId = "FailedStepId"
                             case startedAt = "StartedAt"
                             case status = "Status"
                             case stepResults = "StepResults"
+                            case trigger = "Trigger"
                             case workflowId = "WorkflowId"
                             case workflowVersion = "WorkflowVersion"
                         }
@@ -131084,6 +131303,386 @@ public enum Operations {
             }
         }
     }
+    /// Update workflow (partial)
+    ///
+    /// Partial update with JSON Merge Patch (ADR-0002): an omitted property is unchanged, null clears a nullable property (Description), a value sets it. Creates a new version. Same behavior as PUT, which stays for existing clients.
+    ///
+    /// - Remark: HTTP `PATCH /workflows/{workflowId}`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)`.
+    public enum PatchWorkflow {
+        public static let id: Swift.String = "PatchWorkflow"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/path/workflowId`.
+                public var workflowId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - workflowId:
+                public init(workflowId: Swift.String) {
+                    self.workflowId = workflowId
+                }
+            }
+            public var path: Operations.PatchWorkflow.Input.Path
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PatchWorkflow.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PatchWorkflow.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.PatchWorkflow.Input.Headers
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/requestBody/json/value1`.
+                    public var value1: Components.Schemas.UpdateWorkflowApiRequest
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.UpdateWorkflowApiRequest) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/requestBody/content/application\/json`.
+                case json(Operations.PatchWorkflow.Input.Body.JsonPayload)
+            }
+            public var body: Operations.PatchWorkflow.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.PatchWorkflow.Input.Path,
+                headers: Operations.PatchWorkflow.Input.Headers = .init(),
+                body: Operations.PatchWorkflow.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/responses/200/content/application\/json`.
+                    case json(Components.Schemas.WorkflowResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.WorkflowResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchWorkflow.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchWorkflow.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Workflow updated successfully
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.PatchWorkflow.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.PatchWorkflow.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchWorkflow.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchWorkflow.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Invalid request
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.PatchWorkflow.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.PatchWorkflow.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.PatchWorkflow.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.PatchWorkflow.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchWorkflow.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchWorkflow.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden - missing required capability
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.PatchWorkflow.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.PatchWorkflow.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PatchWorkflow.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PatchWorkflow.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Workflow not found
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.PatchWorkflow.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.PatchWorkflow.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.PatchWorkflow.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/patch(PatchWorkflow)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.PatchWorkflow.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Update workflow
     ///
     /// Updates a workflow definition and creates a new version.
@@ -131126,62 +131725,48 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/CompanyId`.
                     public var companyId: Swift.String?
-                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/Definition`.
-                    public var definition: Components.Schemas.Optional?
+                    /// Updated workflow name (max 200 characters)
+                    ///
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/Name`.
+                    public var name: Swift.String?
+                    /// Updated workflow description (max 1000 characters)
+                    ///
                     /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/Description`.
-                    public var description: Components.Schemas.Optional?
-                    /// Updated workflow name (max 200 characters)
+                    public var description: Swift.String?
+                    /// Updated JSON workflow definition
                     ///
-                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/Name`.
-                    public struct NamePayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/Name/value1`.
-                        public var value1: Components.Schemas.Optional
-                        /// Creates a new `NamePayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.Optional) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// Updated workflow name (max 200 characters)
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/Definition`.
+                    public var definition: Swift.String?
+                    /// Updated actor reference for workflow execution
                     ///
-                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/Name`.
-                    public var name: Operations.UpdateWorkflow.Input.Body.JsonPayload.NamePayload?
                     /// - Remark: Generated from `#/paths/workflows/{workflowId}/PUT/requestBody/json/RunAsActor`.
-                    public var runAsActor: Components.Schemas.Optional?
+                    public var runAsActor: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - companyId: Company identifier
-                    ///   - definition:
-                    ///   - description:
                     ///   - name: Updated workflow name (max 200 characters)
-                    ///   - runAsActor:
+                    ///   - description: Updated workflow description (max 1000 characters)
+                    ///   - definition: Updated JSON workflow definition
+                    ///   - runAsActor: Updated actor reference for workflow execution
                     public init(
                         companyId: Swift.String? = nil,
-                        definition: Components.Schemas.Optional? = nil,
-                        description: Components.Schemas.Optional? = nil,
-                        name: Operations.UpdateWorkflow.Input.Body.JsonPayload.NamePayload? = nil,
-                        runAsActor: Components.Schemas.Optional? = nil
+                        name: Swift.String? = nil,
+                        description: Swift.String? = nil,
+                        definition: Swift.String? = nil,
+                        runAsActor: Swift.String? = nil
                     ) {
                         self.companyId = companyId
-                        self.definition = definition
-                        self.description = description
                         self.name = name
+                        self.description = description
+                        self.definition = definition
                         self.runAsActor = runAsActor
                     }
                     public enum CodingKeys: String, CodingKey {
                         case companyId = "CompanyId"
-                        case definition = "Definition"
-                        case description = "Description"
                         case name = "Name"
+                        case description = "Description"
+                        case definition = "Definition"
                         case runAsActor = "RunAsActor"
                     }
                 }
@@ -131823,6 +132408,377 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.DeleteWorkflow.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Activate workflow
+    ///
+    /// Changes a draft workflow to active. From then on its trigger starts executions. Fails with 400 when the workflow is not a draft.
+    ///
+    /// - Remark: HTTP `POST /workflows/{workflowId}/activate`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)`.
+    public enum ActivateWorkflow {
+        public static let id: Swift.String = "ActivateWorkflow"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/path/workflowId`.
+                public var workflowId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - workflowId:
+                public init(workflowId: Swift.String) {
+                    self.workflowId = workflowId
+                }
+            }
+            public var path: Operations.ActivateWorkflow.Input.Path
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/query/companyId`.
+                public var companyId: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String? = nil) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.ActivateWorkflow.Input.Query
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ActivateWorkflow.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ActivateWorkflow.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ActivateWorkflow.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.ActivateWorkflow.Input.Path,
+                query: Operations.ActivateWorkflow.Input.Query = .init(),
+                headers: Operations.ActivateWorkflow.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.WorkflowResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.WorkflowResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ActivateWorkflow.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ActivateWorkflow.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Workflow activated
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.ActivateWorkflow.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.ActivateWorkflow.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ActivateWorkflow.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ActivateWorkflow.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// The workflow is not a draft
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.ActivateWorkflow.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.ActivateWorkflow.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.ActivateWorkflow.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.ActivateWorkflow.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ActivateWorkflow.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ActivateWorkflow.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden - missing required capability
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.ActivateWorkflow.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.ActivateWorkflow.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/activate/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ActivateWorkflow.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ActivateWorkflow.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Workflow not found
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.ActivateWorkflow.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.ActivateWorkflow.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.ActivateWorkflow.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/activate/post(ActivateWorkflow)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.ActivateWorkflow.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -132523,6 +133479,437 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.ListWorkflowExecutions.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// List workflow versions
+    ///
+    /// Lists the versions of a workflow, newest first, with who created each and when. The definition is not included; get it with the version endpoint.
+    ///
+    /// - Remark: HTTP `GET /workflows/{workflowId}/versions`.
+    /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)`.
+    public enum ListWorkflowVersions {
+        public static let id: Swift.String = "ListWorkflowVersions"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/path/workflowId`.
+                public var workflowId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - workflowId:
+                public init(workflowId: Swift.String) {
+                    self.workflowId = workflowId
+                }
+            }
+            public var path: Operations.ListWorkflowVersions.Input.Path
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/query/companyId`.
+                public var companyId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/query/pageSize`.
+                public var pageSize: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/query/continuationToken`.
+                public var continuationToken: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                ///   - pageSize:
+                ///   - continuationToken:
+                public init(
+                    companyId: Swift.String? = nil,
+                    pageSize: Swift.Int? = nil,
+                    continuationToken: Swift.String? = nil
+                ) {
+                    self.companyId = companyId
+                    self.pageSize = pageSize
+                    self.continuationToken = continuationToken
+                }
+            }
+            public var query: Operations.ListWorkflowVersions.Input.Query
+            /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListWorkflowVersions.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListWorkflowVersions.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListWorkflowVersions.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.ListWorkflowVersions.Input.Path,
+                query: Operations.ListWorkflowVersions.Input.Query = .init(),
+                headers: Operations.ListWorkflowVersions.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json/ContinuationToken`.
+                        public var continuationToken: Swift.String?
+                        /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json/VersionsPayload`.
+                        public struct VersionsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json/VersionsPayload/CreatedAt`.
+                            public var createdAt: Foundation.Date?
+                            /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json/VersionsPayload/CreatedBy`.
+                            public var createdBy: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json/VersionsPayload/RunAsActor`.
+                            public var runAsActor: Swift.String?
+                            /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json/VersionsPayload/Version`.
+                            public var version: Swift.Int?
+                            /// Creates a new `VersionsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - createdAt:
+                            ///   - createdBy:
+                            ///   - runAsActor:
+                            ///   - version:
+                            public init(
+                                createdAt: Foundation.Date? = nil,
+                                createdBy: Swift.String? = nil,
+                                runAsActor: Swift.String? = nil,
+                                version: Swift.Int? = nil
+                            ) {
+                                self.createdAt = createdAt
+                                self.createdBy = createdBy
+                                self.runAsActor = runAsActor
+                                self.version = version
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case createdAt = "CreatedAt"
+                                case createdBy = "CreatedBy"
+                                case runAsActor = "RunAsActor"
+                                case version = "Version"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json/Versions`.
+                        public typealias VersionsPayload = [Operations.ListWorkflowVersions.Output.Ok.Body.JsonPayload.VersionsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/json/Versions`.
+                        public var versions: Operations.ListWorkflowVersions.Output.Ok.Body.JsonPayload.VersionsPayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - continuationToken:
+                        ///   - versions:
+                        public init(
+                            continuationToken: Swift.String? = nil,
+                            versions: Operations.ListWorkflowVersions.Output.Ok.Body.JsonPayload.VersionsPayload? = nil
+                        ) {
+                            self.continuationToken = continuationToken
+                            self.versions = versions
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case continuationToken = "ContinuationToken"
+                            case versions = "Versions"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListWorkflowVersions.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListWorkflowVersions.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListWorkflowVersions.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListWorkflowVersions.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Paginated list of versions
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.ListWorkflowVersions.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.ListWorkflowVersions.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// Creates a new `BadRequest`.
+                public init() {}
+            }
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.ListWorkflowVersions.Output.BadRequest)
+            /// Bad Request
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            public static var badRequest: Self {
+                .badRequest(.init())
+            }
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.ListWorkflowVersions.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.ListWorkflowVersions.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.ListWorkflowVersions.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListWorkflowVersions.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListWorkflowVersions.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden - missing required capability
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.ListWorkflowVersions.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.ListWorkflowVersions.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/workflows/{workflowId}/versions/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListWorkflowVersions.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListWorkflowVersions.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Workflow not found
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.ListWorkflowVersions.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.ListWorkflowVersions.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.ListWorkflowVersions.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//workflows/{workflowId}/versions/get(ListWorkflowVersions)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.ListWorkflowVersions.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
