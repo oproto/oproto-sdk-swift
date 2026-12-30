@@ -2171,6 +2171,383 @@ extension Components {
                 case tagIds = "TagIds"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CalendarDetailModel`.
+        public struct CalendarDetailModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Archived`.
+            public var archived: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// Colour as #RRGGBB
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// The user the calendar belongs to. Not checked against the Tenants service.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/LinkedUserId`.
+            public var linkedUserId: Swift.String?
+            /// A company location. Not checked against the Companies service.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/LocationId`.
+            public var locationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload`.
+            public struct OverridesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload/Closed`.
+                public var closed: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload/CreatedBy`.
+                public var createdBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload/CreatedDate`.
+                public var createdDate: Foundation.Date?
+                /// The date as yyyy-MM-dd
+                ///
+                /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload/Date`.
+                public var date: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload/Hours`.
+                public var hours: [Components.Schemas.TimeRangeModel]?
+                /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload/LastUpdatedBy`.
+                public var lastUpdatedBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload/LastUpdatedDate`.
+                public var lastUpdatedDate: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/OverridesPayload/Note`.
+                public var note: Swift.String?
+                /// Creates a new `OverridesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - closed:
+                ///   - createdBy:
+                ///   - createdDate:
+                ///   - date: The date as yyyy-MM-dd
+                ///   - hours:
+                ///   - lastUpdatedBy:
+                ///   - lastUpdatedDate:
+                ///   - note:
+                public init(
+                    closed: Swift.Bool? = nil,
+                    createdBy: Swift.String? = nil,
+                    createdDate: Foundation.Date? = nil,
+                    date: Swift.String? = nil,
+                    hours: [Components.Schemas.TimeRangeModel]? = nil,
+                    lastUpdatedBy: Swift.String? = nil,
+                    lastUpdatedDate: Foundation.Date? = nil,
+                    note: Swift.String? = nil
+                ) {
+                    self.closed = closed
+                    self.createdBy = createdBy
+                    self.createdDate = createdDate
+                    self.date = date
+                    self.hours = hours
+                    self.lastUpdatedBy = lastUpdatedBy
+                    self.lastUpdatedDate = lastUpdatedDate
+                    self.note = note
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case closed = "Closed"
+                    case createdBy = "CreatedBy"
+                    case createdDate = "CreatedDate"
+                    case date = "Date"
+                    case hours = "Hours"
+                    case lastUpdatedBy = "LastUpdatedBy"
+                    case lastUpdatedDate = "LastUpdatedDate"
+                    case note = "Note"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Overrides`.
+            public typealias OverridesPayload = [Components.Schemas.CalendarDetailModel.OverridesPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Overrides`.
+            public var overrides: Components.Schemas.CalendarDetailModel.OverridesPayload?
+            /// person, room, resource or general
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Version`.
+            public var version: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/WeeklyHours`.
+            public var weeklyHours: Components.Schemas.WeeklyHoursModel?
+            /// Creates a new `CalendarDetailModel`.
+            ///
+            /// - Parameters:
+            ///   - archived:
+            ///   - calendarId:
+            ///   - color: Colour as #RRGGBB
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - linkedUserId: The user the calendar belongs to. Not checked against the Tenants service.
+            ///   - locationId: A company location. Not checked against the Companies service.
+            ///   - name:
+            ///   - overrides:
+            ///   - _type: person, room, resource or general
+            ///   - version:
+            ///   - weeklyHours:
+            public init(
+                archived: Swift.Bool? = nil,
+                calendarId: Swift.String? = nil,
+                color: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                linkedUserId: Swift.String? = nil,
+                locationId: Swift.String? = nil,
+                name: Swift.String? = nil,
+                overrides: Components.Schemas.CalendarDetailModel.OverridesPayload? = nil,
+                _type: Swift.String? = nil,
+                version: Swift.Int64? = nil,
+                weeklyHours: Components.Schemas.WeeklyHoursModel? = nil
+            ) {
+                self.archived = archived
+                self.calendarId = calendarId
+                self.color = color
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.linkedUserId = linkedUserId
+                self.locationId = locationId
+                self.name = name
+                self.overrides = overrides
+                self._type = _type
+                self.version = version
+                self.weeklyHours = weeklyHours
+            }
+            public enum CodingKeys: String, CodingKey {
+                case archived = "Archived"
+                case calendarId = "CalendarId"
+                case color = "Color"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case linkedUserId = "LinkedUserId"
+                case locationId = "LocationId"
+                case name = "Name"
+                case overrides = "Overrides"
+                case _type = "Type"
+                case version = "Version"
+                case weeklyHours = "WeeklyHours"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CalendarModel`.
+        public struct CalendarModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/Archived`.
+            public var archived: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// Colour as #RRGGBB
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// The user the calendar belongs to. Not checked against the Tenants service.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/LinkedUserId`.
+            public var linkedUserId: Swift.String?
+            /// A company location. Not checked against the Companies service.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/LocationId`.
+            public var locationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/Name`.
+            public var name: Swift.String?
+            /// person, room, resource or general
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/Type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/Version`.
+            public var version: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/WeeklyHours`.
+            public struct WeeklyHoursPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CalendarModel/WeeklyHours/value1`.
+                public var value1: Components.Schemas.WeeklyHoursModel
+                /// Creates a new `WeeklyHoursPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.WeeklyHoursModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/WeeklyHours`.
+            public var weeklyHours: Components.Schemas.CalendarModel.WeeklyHoursPayload?
+            /// Creates a new `CalendarModel`.
+            ///
+            /// - Parameters:
+            ///   - archived:
+            ///   - calendarId:
+            ///   - color: Colour as #RRGGBB
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - linkedUserId: The user the calendar belongs to. Not checked against the Tenants service.
+            ///   - locationId: A company location. Not checked against the Companies service.
+            ///   - name:
+            ///   - _type: person, room, resource or general
+            ///   - version:
+            ///   - weeklyHours:
+            public init(
+                archived: Swift.Bool? = nil,
+                calendarId: Swift.String? = nil,
+                color: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                linkedUserId: Swift.String? = nil,
+                locationId: Swift.String? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil,
+                version: Swift.Int64? = nil,
+                weeklyHours: Components.Schemas.CalendarModel.WeeklyHoursPayload? = nil
+            ) {
+                self.archived = archived
+                self.calendarId = calendarId
+                self.color = color
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.linkedUserId = linkedUserId
+                self.locationId = locationId
+                self.name = name
+                self._type = _type
+                self.version = version
+                self.weeklyHours = weeklyHours
+            }
+            public enum CodingKeys: String, CodingKey {
+                case archived = "Archived"
+                case calendarId = "CalendarId"
+                case color = "Color"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case linkedUserId = "LinkedUserId"
+                case locationId = "LocationId"
+                case name = "Name"
+                case _type = "Type"
+                case version = "Version"
+                case weeklyHours = "WeeklyHours"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel`.
+        public struct CalendarOverrideModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel/Closed`.
+            public var closed: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// The date as yyyy-MM-dd
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel/Date`.
+            public var date: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel/Hours`.
+            public var hours: [Components.Schemas.TimeRangeModel]?
+            /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CalendarOverrideModel/Note`.
+            public var note: Swift.String?
+            /// Creates a new `CalendarOverrideModel`.
+            ///
+            /// - Parameters:
+            ///   - closed:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - date: The date as yyyy-MM-dd
+            ///   - hours:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - note:
+            public init(
+                closed: Swift.Bool? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                date: Swift.String? = nil,
+                hours: [Components.Schemas.TimeRangeModel]? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                note: Swift.String? = nil
+            ) {
+                self.closed = closed
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.date = date
+                self.hours = hours
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.note = note
+            }
+            public enum CodingKeys: String, CodingKey {
+                case closed = "Closed"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case date = "Date"
+                case hours = "Hours"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case note = "Note"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CalendarScheduleModel`.
+        public struct CalendarScheduleModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CalendarScheduleModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarScheduleModel/Items`.
+            public var items: [Components.Schemas.ScheduleItemModel]?
+            /// Creates a new `CalendarScheduleModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - items:
+            public init(
+                calendarId: Swift.String? = nil,
+                items: [Components.Schemas.ScheduleItemModel]? = nil
+            ) {
+                self.calendarId = calendarId
+                self.items = items
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case items = "Items"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CallbackRequest`.
         public struct CallbackRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CallbackRequest/Error`.
@@ -4578,6 +4955,61 @@ extension Components {
                 case labels = "Labels"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ConflictModel`.
+        public struct ConflictModel: Codable, Hashable, Sendable {
+            /// item_changed, schedule_conflict, calendar_busy or item_deleted
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
+            public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload`.
+            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload/value1`.
+                public var value1: Components.Schemas.ItemConflictModel
+                /// Creates a new `ConflictsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ItemConflictModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
+            public typealias ConflictsPayload = [Components.Schemas.ConflictModel.ConflictsPayloadPayload]
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
+            public var conflicts: Components.Schemas.ConflictModel.ConflictsPayload?
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/Message`.
+            public var message: Swift.String?
+            /// Creates a new `ConflictModel`.
+            ///
+            /// - Parameters:
+            ///   - code: item_changed, schedule_conflict, calendar_busy or item_deleted
+            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///   - message:
+            public init(
+                code: Swift.String? = nil,
+                conflicts: Components.Schemas.ConflictModel.ConflictsPayload? = nil,
+                message: Swift.String? = nil
+            ) {
+                self.code = code
+                self.conflicts = conflicts
+                self.message = message
+            }
+            public enum CodingKeys: String, CodingKey {
+                case code = "Code"
+                case conflicts = "Conflicts"
+                case message = "Message"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/Contact`.
         public struct Contact: Codable, Hashable, Sendable {
             /// Contact identifier (ULID)
@@ -5366,6 +5798,159 @@ extension Components {
                 case referenceNumber = "ReferenceNumber"
                 case vendorId = "VendorId"
                 case vendorName = "VendorName"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand`.
+        public struct CreateCalendarCommand: Codable, Hashable, Sendable {
+            /// Colour as #RRGGBB
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/LinkedUserId`.
+            public var linkedUserId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/LocationId`.
+            public var locationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Name`.
+            public var name: Swift.String?
+            /// person, room, resource or general
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours`.
+            public struct WeeklyHoursPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Friday`.
+                public var friday: [Components.Schemas.TimeRangeInput]?
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/MondayPayload`.
+                public struct MondayPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/MondayPayload/value1`.
+                    public var value1: Components.Schemas.TimeRangeInput
+                    /// Creates a new `MondayPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.TimeRangeInput) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Monday`.
+                public typealias MondayPayload = [Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload.MondayPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Monday`.
+                public var monday: Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload.MondayPayload?
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Saturday`.
+                public var saturday: [Components.Schemas.TimeRangeInput]?
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/SundayPayload`.
+                public struct SundayPayloadPayload: Codable, Hashable, Sendable {
+                    /// Start of the range as HH:mm
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/SundayPayload/From`.
+                    public var from: Swift.String?
+                    /// End of the range as HH:mm, after the start; 24:00 is the end of the day
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/SundayPayload/To`.
+                    public var to: Swift.String?
+                    /// Creates a new `SundayPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - from: Start of the range as HH:mm
+                    ///   - to: End of the range as HH:mm, after the start; 24:00 is the end of the day
+                    public init(
+                        from: Swift.String? = nil,
+                        to: Swift.String? = nil
+                    ) {
+                        self.from = from
+                        self.to = to
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case from = "From"
+                        case to = "To"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Sunday`.
+                public typealias SundayPayload = [Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload.SundayPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Sunday`.
+                public var sunday: Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload.SundayPayload?
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Thursday`.
+                public var thursday: [Components.Schemas.TimeRangeInput]?
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Tuesday`.
+                public var tuesday: [Components.Schemas.TimeRangeInput]?
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours/Wednesday`.
+                public var wednesday: [Components.Schemas.TimeRangeInput]?
+                /// Creates a new `WeeklyHoursPayload`.
+                ///
+                /// - Parameters:
+                ///   - friday:
+                ///   - monday:
+                ///   - saturday:
+                ///   - sunday:
+                ///   - thursday:
+                ///   - tuesday:
+                ///   - wednesday:
+                public init(
+                    friday: [Components.Schemas.TimeRangeInput]? = nil,
+                    monday: Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload.MondayPayload? = nil,
+                    saturday: [Components.Schemas.TimeRangeInput]? = nil,
+                    sunday: Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload.SundayPayload? = nil,
+                    thursday: [Components.Schemas.TimeRangeInput]? = nil,
+                    tuesday: [Components.Schemas.TimeRangeInput]? = nil,
+                    wednesday: [Components.Schemas.TimeRangeInput]? = nil
+                ) {
+                    self.friday = friday
+                    self.monday = monday
+                    self.saturday = saturday
+                    self.sunday = sunday
+                    self.thursday = thursday
+                    self.tuesday = tuesday
+                    self.wednesday = wednesday
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case friday = "Friday"
+                    case monday = "Monday"
+                    case saturday = "Saturday"
+                    case sunday = "Sunday"
+                    case thursday = "Thursday"
+                    case tuesday = "Tuesday"
+                    case wednesday = "Wednesday"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/WeeklyHours`.
+            public var weeklyHours: Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload?
+            /// Creates a new `CreateCalendarCommand`.
+            ///
+            /// - Parameters:
+            ///   - color: Colour as #RRGGBB
+            ///   - linkedUserId:
+            ///   - locationId:
+            ///   - name:
+            ///   - _type: person, room, resource or general
+            ///   - weeklyHours:
+            public init(
+                color: Swift.String? = nil,
+                linkedUserId: Swift.String? = nil,
+                locationId: Swift.String? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil,
+                weeklyHours: Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload? = nil
+            ) {
+                self.color = color
+                self.linkedUserId = linkedUserId
+                self.locationId = locationId
+                self.name = name
+                self._type = _type
+                self.weeklyHours = weeklyHours
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case linkedUserId = "LinkedUserId"
+                case locationId = "LocationId"
+                case name = "Name"
+                case _type = "Type"
+                case weeklyHours = "WeeklyHours"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateCheckCommand`.
@@ -7526,6 +8111,176 @@ extension Components {
                 case messageToRecipient = "MessageToRecipient"
                 case termsId = "TermsId"
                 case termsName = "TermsName"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateItemCommand`.
+        public struct CreateItemCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Address`.
+            public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/AllowConflicts`.
+            public var allowConflicts: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer`.
+            public struct CustomerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer/Detail`.
+                public var detail: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer/Id`.
+                public var id: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer/Name`.
+                public var name: Swift.String?
+                /// customer, vendor, employee, contractor or external
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer/Type`.
+                public var _type: Swift.String?
+                /// Creates a new `CustomerPayload`.
+                ///
+                /// - Parameters:
+                ///   - detail:
+                ///   - id:
+                ///   - name:
+                ///   - _type: customer, vendor, employee, contractor or external
+                public init(
+                    detail: Swift.String? = nil,
+                    id: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    _type: Swift.String? = nil
+                ) {
+                    self.detail = detail
+                    self.id = id
+                    self.name = name
+                    self._type = _type
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case detail = "Detail"
+                    case id = "Id"
+                    case name = "Name"
+                    case _type = "Type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer`.
+            public var customer: Components.Schemas.CreateItemCommand.CustomerPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/ItemId`.
+            public var itemId: Swift.String?
+            /// appointment, meeting, busy, blocked or class
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/PeoplePayload`.
+            public struct PeoplePayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/PeoplePayload/value1`.
+                public var value1: Components.Schemas.PartyInput
+                /// Creates a new `PeoplePayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PartyInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/People`.
+            public typealias PeoplePayload = [Components.Schemas.CreateItemCommand.PeoplePayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/People`.
+            public var people: Components.Schemas.CreateItemCommand.PeoplePayload?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Start`.
+            public var start: Swift.String?
+            /// IANA time zone of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `CreateItemCommand`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - allowConflicts:
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - customer:
+            ///   - itemId:
+            ///   - kind: appointment, meeting, busy, blocked or class
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - people:
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
+            ///   - timeZone: IANA time zone of the start
+            ///   - title:
+            public init(
+                address: Swift.String? = nil,
+                allowConflicts: Swift.Bool? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                customer: Components.Schemas.CreateItemCommand.CustomerPayload? = nil,
+                itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                people: Components.Schemas.CreateItemCommand.PeoplePayload? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.address = address
+                self.allowConflicts = allowConflicts
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.customer = customer
+                self.itemId = itemId
+                self.kind = kind
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.people = people
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case allowConflicts = "AllowConflicts"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case customer = "Customer"
+                case itemId = "ItemId"
+                case kind = "Kind"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case people = "People"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case timeZone = "TimeZone"
+                case title = "Title"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateJournalEntryCommand`.
@@ -15713,6 +16468,305 @@ extension Components {
                 case policyNumber = "PolicyNumber"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ItemConflictModel`.
+        public struct ItemConflictModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ItemConflictModel/Item`.
+            public struct ItemPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ItemConflictModel/Item/value1`.
+                public var value1: Components.Schemas.ScheduleItemModel
+                /// Creates a new `ItemPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ScheduleItemModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ItemConflictModel/Item`.
+            public var item: Components.Schemas.ItemConflictModel.ItemPayload?
+            /// hard: the appointment times overlap. buffer: a setup or cleanup is covered and does not allow it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemConflictModel/Severity`.
+            public var severity: Swift.String?
+            /// Creates a new `ItemConflictModel`.
+            ///
+            /// - Parameters:
+            ///   - item:
+            ///   - severity: hard: the appointment times overlap. buffer: a setup or cleanup is covered and does not allow it.
+            public init(
+                item: Components.Schemas.ItemConflictModel.ItemPayload? = nil,
+                severity: Swift.String? = nil
+            ) {
+                self.item = item
+                self.severity = severity
+            }
+            public enum CodingKeys: String, CodingKey {
+                case item = "Item"
+                case severity = "Severity"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ItemModel`.
+        public struct ItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Address`.
+            public var address: Swift.String?
+            /// The calendars the item is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Customer`.
+            public var customer: Components.Schemas.PartyModel?
+            /// The value for If-Match: the version in quotes
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/ETag`.
+            public var eTag: Swift.String?
+            /// The end of the appointment as an instant (UTC), without setup and cleanup
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/ItemId`.
+            public var itemId: Swift.String?
+            /// appointment, meeting, busy, blocked or class
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Notes`.
+            public var notes: Swift.String?
+            /// Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceId`.
+            public var occurrenceId: Swift.String?
+            /// The local date of the start when the item was created. It does not change when the item moves.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/OriginalDate`.
+            public var originalDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/People`.
+            public var people: [Components.Schemas.PartyModel]?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Start`.
+            public var start: Swift.String?
+            /// The start as an instant (UTC)
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// scheduled or cancelled
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Status`.
+            public var status: Swift.String?
+            /// IANA time zone of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Title`.
+            public var title: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Version`.
+            public var version: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/WarningsPayload`.
+            public struct WarningsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ItemModel/WarningsPayload/value1`.
+                public var value1: Components.Schemas.ItemWarningModel
+                /// Creates a new `WarningsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ItemWarningModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// What the save that returned the item has to say. Empty on a read.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Warnings`.
+            public typealias WarningsPayload = [Components.Schemas.ItemModel.WarningsPayloadPayload]
+            /// What the save that returned the item has to say. Empty on a read.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Warnings`.
+            public var warnings: Components.Schemas.ItemModel.WarningsPayload?
+            /// Creates a new `ItemModel`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - calendarIds: The calendars the item is on
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - customer:
+            ///   - eTag: The value for If-Match: the version in quotes
+            ///   - endUtc: The end of the appointment as an instant (UTC), without setup and cleanup
+            ///   - itemId:
+            ///   - kind: appointment, meeting, busy, blocked or class
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///   - originalDate: The local date of the start when the item was created. It does not change when the item moves.
+            ///   - people:
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///   - startUtc: The start as an instant (UTC)
+            ///   - status: scheduled or cancelled
+            ///   - timeZone: IANA time zone of the start
+            ///   - title:
+            ///   - version:
+            ///   - warnings: What the save that returned the item has to say. Empty on a read.
+            public init(
+                address: Swift.String? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                customer: Components.Schemas.PartyModel? = nil,
+                eTag: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                occurrenceId: Swift.String? = nil,
+                originalDate: Swift.String? = nil,
+                people: [Components.Schemas.PartyModel]? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                status: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil,
+                version: Swift.Int64? = nil,
+                warnings: Components.Schemas.ItemModel.WarningsPayload? = nil
+            ) {
+                self.address = address
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.customer = customer
+                self.eTag = eTag
+                self.endUtc = endUtc
+                self.itemId = itemId
+                self.kind = kind
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.occurrenceId = occurrenceId
+                self.originalDate = originalDate
+                self.people = people
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.startUtc = startUtc
+                self.status = status
+                self.timeZone = timeZone
+                self.title = title
+                self.version = version
+                self.warnings = warnings
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case customer = "Customer"
+                case eTag = "ETag"
+                case endUtc = "EndUtc"
+                case itemId = "ItemId"
+                case kind = "Kind"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case occurrenceId = "OccurrenceId"
+                case originalDate = "OriginalDate"
+                case people = "People"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case startUtc = "StartUtc"
+                case status = "Status"
+                case timeZone = "TimeZone"
+                case title = "Title"
+                case version = "Version"
+                case warnings = "Warnings"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ItemWarningModel`.
+        public struct ItemWarningModel: Codable, Hashable, Sendable {
+            /// The calendar the warning is about, when it is about one
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemWarningModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// outside_working_hours, start_moved_forward or start_ambiguous
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemWarningModel/Code`.
+            public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemWarningModel/Message`.
+            public var message: Swift.String?
+            /// Creates a new `ItemWarningModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId: The calendar the warning is about, when it is about one
+            ///   - code: outside_working_hours, start_moved_forward or start_ambiguous
+            ///   - message:
+            public init(
+                calendarId: Swift.String? = nil,
+                code: Swift.String? = nil,
+                message: Swift.String? = nil
+            ) {
+                self.calendarId = calendarId
+                self.code = code
+                self.message = message
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case code = "Code"
+                case message = "Message"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/JournalEntryLineApiRequest`.
         public struct JournalEntryLineApiRequest: Codable, Hashable, Sendable {
             /// Class identifier for dimensional reporting
@@ -18445,6 +19499,49 @@ extension Components {
                 case items = "Items"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarModel`.
+        public struct PaginatedResponseOfCalendarModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarModel/ItemsPayload/value1`.
+                public var value1: Components.Schemas.CalendarModel
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CalendarModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PaginatedResponseOfCalendarModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarModel/Items`.
+            public var items: Components.Schemas.PaginatedResponseOfCalendarModel.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfCalendarModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: Components.Schemas.PaginatedResponseOfCalendarModel.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel`.
         public struct PaginatedResponseOfCompanyLegModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload`.
@@ -18740,6 +19837,84 @@ extension Components {
                 case hasMorePages = "HasMorePages"
                 case items = "Items"
                 case paginationToken = "PaginationToken"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PartyInput`.
+        public struct PartyInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PartyInput/Detail`.
+            public var detail: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyInput/Id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyInput/Name`.
+            public var name: Swift.String?
+            /// customer, vendor, employee, contractor or external
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyInput/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `PartyInput`.
+            ///
+            /// - Parameters:
+            ///   - detail:
+            ///   - id:
+            ///   - name:
+            ///   - _type: customer, vendor, employee, contractor or external
+            public init(
+                detail: Swift.String? = nil,
+                id: Swift.String? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.detail = detail
+                self.id = id
+                self.name = name
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case detail = "Detail"
+                case id = "Id"
+                case name = "Name"
+                case _type = "Type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PartyModel`.
+        public struct PartyModel: Codable, Hashable, Sendable {
+            /// Email or phone
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyModel/Detail`.
+            public var detail: Swift.String?
+            /// The id in the service that owns the person. For an external person an id the scheduling service made up.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyModel/Id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyModel/Name`.
+            public var name: Swift.String?
+            /// customer, vendor, employee, contractor or external
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyModel/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `PartyModel`.
+            ///
+            /// - Parameters:
+            ///   - detail: Email or phone
+            ///   - id: The id in the service that owns the person. For an external person an id the scheduling service made up.
+            ///   - name:
+            ///   - _type: customer, vendor, employee, contractor or external
+            public init(
+                detail: Swift.String? = nil,
+                id: Swift.String? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.detail = detail
+                self.id = id
+                self.name = name
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case detail = "Detail"
+                case id = "Id"
+                case name = "Name"
+                case _type = "Type"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PartyReferenceApiModel`.
@@ -20754,6 +21929,21 @@ extension Components {
                 case tags = "Tags"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/RestoreItemCommand`.
+        public struct RestoreItemCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RestoreItemCommand/AllowConflicts`.
+            public var allowConflicts: Swift.Bool?
+            /// Creates a new `RestoreItemCommand`.
+            ///
+            /// - Parameters:
+            ///   - allowConflicts:
+            public init(allowConflicts: Swift.Bool? = nil) {
+                self.allowConflicts = allowConflicts
+            }
+            public enum CodingKeys: String, CodingKey {
+                case allowConflicts = "AllowConflicts"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ReviewCompanyLegCommand`.
         public struct ReviewCompanyLegCommand: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ReviewCompanyLegCommand/Note`.
@@ -21046,6 +22236,171 @@ extension Components {
                 case pointCount = "PointCount"
                 case polyline = "Polyline"
                 case tripId = "TripId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ScheduleItemModel`.
+        public struct ScheduleItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/CustomerName`.
+            public var customerName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/ItemId`.
+            public var itemId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Kind`.
+            public var kind: Swift.String?
+            /// Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/OccurrenceId`.
+            public var occurrenceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/OriginalDate`.
+            public var originalDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Title`.
+            public var title: Swift.String?
+            /// Creates a new `ScheduleItemModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - customerName:
+            ///   - endUtc:
+            ///   - itemId:
+            ///   - kind:
+            ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///   - originalDate:
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///   - startUtc:
+            ///   - status:
+            ///   - timeZone:
+            ///   - title:
+            public init(
+                calendarId: Swift.String? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                customerName: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                occurrenceId: Swift.String? = nil,
+                originalDate: Swift.String? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                status: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.calendarId = calendarId
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.customerName = customerName
+                self.endUtc = endUtc
+                self.itemId = itemId
+                self.kind = kind
+                self.occurrenceId = occurrenceId
+                self.originalDate = originalDate
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.startUtc = startUtc
+                self.status = status
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case customerName = "CustomerName"
+                case endUtc = "EndUtc"
+                case itemId = "ItemId"
+                case kind = "Kind"
+                case occurrenceId = "OccurrenceId"
+                case originalDate = "OriginalDate"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case startUtc = "StartUtc"
+                case status = "Status"
+                case timeZone = "TimeZone"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ScheduleModel`.
+        public struct ScheduleModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ScheduleModel/CalendarsPayload`.
+            public struct CalendarsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ScheduleModel/CalendarsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ScheduleModel/CalendarsPayload/Items`.
+                public var items: [Components.Schemas.ScheduleItemModel]?
+                /// Creates a new `CalendarsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId:
+                ///   - items:
+                public init(
+                    calendarId: Swift.String? = nil,
+                    items: [Components.Schemas.ScheduleItemModel]? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.items = items
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case items = "Items"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ScheduleModel/Calendars`.
+            public typealias CalendarsPayload = [Components.Schemas.ScheduleModel.CalendarsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ScheduleModel/Calendars`.
+            public var calendars: Components.Schemas.ScheduleModel.CalendarsPayload?
+            /// - Remark: Generated from `#/components/schemas/ScheduleModel/From`.
+            public var from: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ScheduleModel/To`.
+            public var to: Foundation.Date?
+            /// Creates a new `ScheduleModel`.
+            ///
+            /// - Parameters:
+            ///   - calendars:
+            ///   - from:
+            ///   - to:
+            public init(
+                calendars: Components.Schemas.ScheduleModel.CalendarsPayload? = nil,
+                from: Foundation.Date? = nil,
+                to: Foundation.Date? = nil
+            ) {
+                self.calendars = calendars
+                self.from = from
+                self.to = to
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendars = "Calendars"
+                case from = "From"
+                case to = "To"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ScheduleTenantDeletionWithTrackingApiCommand`.
@@ -21445,6 +22800,35 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case capabilityIds = "CapabilityIds"
                 case serviceId = "ServiceId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SetCalendarOverrideCommand`.
+        public struct SetCalendarOverrideCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SetCalendarOverrideCommand/Closed`.
+            public var closed: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/SetCalendarOverrideCommand/Hours`.
+            public var hours: [Components.Schemas.TimeRangeInput]?
+            /// - Remark: Generated from `#/components/schemas/SetCalendarOverrideCommand/Note`.
+            public var note: Swift.String?
+            /// Creates a new `SetCalendarOverrideCommand`.
+            ///
+            /// - Parameters:
+            ///   - closed:
+            ///   - hours:
+            ///   - note:
+            public init(
+                closed: Swift.Bool? = nil,
+                hours: [Components.Schemas.TimeRangeInput]? = nil,
+                note: Swift.String? = nil
+            ) {
+                self.closed = closed
+                self.hours = hours
+                self.note = note
+            }
+            public enum CodingKeys: String, CodingKey {
+                case closed = "Closed"
+                case hours = "Hours"
+                case note = "Note"
             }
         }
         /// - Remark: Generated from `#/components/schemas/SetOperatingHoursApiRequest`.
@@ -22930,6 +24314,60 @@ extension Components {
                 case spansMidnight = "SpansMidnight"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/TimeRangeInput`.
+        public struct TimeRangeInput: Codable, Hashable, Sendable {
+            /// Start of the range as HH:mm
+            ///
+            /// - Remark: Generated from `#/components/schemas/TimeRangeInput/From`.
+            public var from: Swift.String?
+            /// End of the range as HH:mm, after the start; 24:00 is the end of the day
+            ///
+            /// - Remark: Generated from `#/components/schemas/TimeRangeInput/To`.
+            public var to: Swift.String?
+            /// Creates a new `TimeRangeInput`.
+            ///
+            /// - Parameters:
+            ///   - from: Start of the range as HH:mm
+            ///   - to: End of the range as HH:mm, after the start; 24:00 is the end of the day
+            public init(
+                from: Swift.String? = nil,
+                to: Swift.String? = nil
+            ) {
+                self.from = from
+                self.to = to
+            }
+            public enum CodingKeys: String, CodingKey {
+                case from = "From"
+                case to = "To"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TimeRangeModel`.
+        public struct TimeRangeModel: Codable, Hashable, Sendable {
+            /// Start of the range as HH:mm
+            ///
+            /// - Remark: Generated from `#/components/schemas/TimeRangeModel/From`.
+            public var from: Swift.String?
+            /// End of the range as HH:mm; 24:00 is the end of the day
+            ///
+            /// - Remark: Generated from `#/components/schemas/TimeRangeModel/To`.
+            public var to: Swift.String?
+            /// Creates a new `TimeRangeModel`.
+            ///
+            /// - Parameters:
+            ///   - from: Start of the range as HH:mm
+            ///   - to: End of the range as HH:mm; 24:00 is the end of the day
+            public init(
+                from: Swift.String? = nil,
+                to: Swift.String? = nil
+            ) {
+                self.from = from
+                self.to = to
+            }
+            public enum CodingKeys: String, CodingKey {
+                case from = "From"
+                case to = "To"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/TimeSpan`.
         public struct TimeSpan: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/TimeSpan/Days`.
@@ -23929,6 +25367,77 @@ extension Components {
                 case displayName = "DisplayName"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand`.
+        public struct UpdateCalendarCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Archived`.
+            public var archived: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/LinkedUserId`.
+            public var linkedUserId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/LocationId`.
+            public var locationId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/WeeklyHours`.
+            public struct WeeklyHoursPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/WeeklyHours/value1`.
+                public var value1: Components.Schemas.WeeklyHoursInput
+                /// Creates a new `WeeklyHoursPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.WeeklyHoursInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/WeeklyHours`.
+            public var weeklyHours: Components.Schemas.UpdateCalendarCommand.WeeklyHoursPayload?
+            /// Creates a new `UpdateCalendarCommand`.
+            ///
+            /// - Parameters:
+            ///   - archived:
+            ///   - color:
+            ///   - linkedUserId:
+            ///   - locationId:
+            ///   - name:
+            ///   - _type:
+            ///   - weeklyHours:
+            public init(
+                archived: Swift.Bool? = nil,
+                color: Swift.String? = nil,
+                linkedUserId: Swift.String? = nil,
+                locationId: Swift.String? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil,
+                weeklyHours: Components.Schemas.UpdateCalendarCommand.WeeklyHoursPayload? = nil
+            ) {
+                self.archived = archived
+                self.color = color
+                self.linkedUserId = linkedUserId
+                self.locationId = locationId
+                self.name = name
+                self._type = _type
+                self.weeklyHours = weeklyHours
+            }
+            public enum CodingKeys: String, CodingKey {
+                case archived = "Archived"
+                case color = "Color"
+                case linkedUserId = "LinkedUserId"
+                case locationId = "LocationId"
+                case name = "Name"
+                case _type = "Type"
+                case weeklyHours = "WeeklyHours"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateCompanyApiRequest`.
         public struct UpdateCompanyApiRequest: Codable, Hashable, Sendable {
             /// Accounting method
@@ -24918,6 +26427,125 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case lineUpdates = "LineUpdates"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateItemCommand`.
+        public struct UpdateItemCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Address`.
+            public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/AllowConflicts`.
+            public var allowConflicts: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer`.
+            public struct CustomerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer/value1`.
+                public var value1: Components.Schemas.PartyInput
+                /// Creates a new `CustomerPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PartyInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer`.
+            public var customer: Components.Schemas.UpdateItemCommand.CustomerPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/People`.
+            public var people: [Components.Schemas.PartyInput]?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `UpdateItemCommand`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - allowConflicts:
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - customer:
+            ///   - kind:
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - people:
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start:
+            ///   - timeZone:
+            ///   - title:
+            public init(
+                address: Swift.String? = nil,
+                allowConflicts: Swift.Bool? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                customer: Components.Schemas.UpdateItemCommand.CustomerPayload? = nil,
+                kind: Swift.String? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                people: [Components.Schemas.PartyInput]? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.address = address
+                self.allowConflicts = allowConflicts
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.customer = customer
+                self.kind = kind
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.people = people
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case allowConflicts = "AllowConflicts"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case customer = "Customer"
+                case kind = "Kind"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case people = "People"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case timeZone = "TimeZone"
+                case title = "Title"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateJournalEntryCommand`.
@@ -26957,6 +28585,112 @@ extension Components {
                 case status = "Status"
                 case subscriptionId = "SubscriptionId"
                 case updatedAt = "UpdatedAt"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/WeeklyHoursInput`.
+        public struct WeeklyHoursInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursInput/Friday`.
+            public var friday: [Components.Schemas.TimeRangeInput]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursInput/Monday`.
+            public var monday: [Components.Schemas.TimeRangeInput]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursInput/Saturday`.
+            public var saturday: [Components.Schemas.TimeRangeInput]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursInput/Sunday`.
+            public var sunday: [Components.Schemas.TimeRangeInput]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursInput/Thursday`.
+            public var thursday: [Components.Schemas.TimeRangeInput]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursInput/Tuesday`.
+            public var tuesday: [Components.Schemas.TimeRangeInput]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursInput/Wednesday`.
+            public var wednesday: [Components.Schemas.TimeRangeInput]?
+            /// Creates a new `WeeklyHoursInput`.
+            ///
+            /// - Parameters:
+            ///   - friday:
+            ///   - monday:
+            ///   - saturday:
+            ///   - sunday:
+            ///   - thursday:
+            ///   - tuesday:
+            ///   - wednesday:
+            public init(
+                friday: [Components.Schemas.TimeRangeInput]? = nil,
+                monday: [Components.Schemas.TimeRangeInput]? = nil,
+                saturday: [Components.Schemas.TimeRangeInput]? = nil,
+                sunday: [Components.Schemas.TimeRangeInput]? = nil,
+                thursday: [Components.Schemas.TimeRangeInput]? = nil,
+                tuesday: [Components.Schemas.TimeRangeInput]? = nil,
+                wednesday: [Components.Schemas.TimeRangeInput]? = nil
+            ) {
+                self.friday = friday
+                self.monday = monday
+                self.saturday = saturday
+                self.sunday = sunday
+                self.thursday = thursday
+                self.tuesday = tuesday
+                self.wednesday = wednesday
+            }
+            public enum CodingKeys: String, CodingKey {
+                case friday = "Friday"
+                case monday = "Monday"
+                case saturday = "Saturday"
+                case sunday = "Sunday"
+                case thursday = "Thursday"
+                case tuesday = "Tuesday"
+                case wednesday = "Wednesday"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/WeeklyHoursModel`.
+        public struct WeeklyHoursModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursModel/Friday`.
+            public var friday: [Components.Schemas.TimeRangeModel]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursModel/Monday`.
+            public var monday: [Components.Schemas.TimeRangeModel]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursModel/Saturday`.
+            public var saturday: [Components.Schemas.TimeRangeModel]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursModel/Sunday`.
+            public var sunday: [Components.Schemas.TimeRangeModel]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursModel/Thursday`.
+            public var thursday: [Components.Schemas.TimeRangeModel]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursModel/Tuesday`.
+            public var tuesday: [Components.Schemas.TimeRangeModel]?
+            /// - Remark: Generated from `#/components/schemas/WeeklyHoursModel/Wednesday`.
+            public var wednesday: [Components.Schemas.TimeRangeModel]?
+            /// Creates a new `WeeklyHoursModel`.
+            ///
+            /// - Parameters:
+            ///   - friday:
+            ///   - monday:
+            ///   - saturday:
+            ///   - sunday:
+            ///   - thursday:
+            ///   - tuesday:
+            ///   - wednesday:
+            public init(
+                friday: [Components.Schemas.TimeRangeModel]? = nil,
+                monday: [Components.Schemas.TimeRangeModel]? = nil,
+                saturday: [Components.Schemas.TimeRangeModel]? = nil,
+                sunday: [Components.Schemas.TimeRangeModel]? = nil,
+                thursday: [Components.Schemas.TimeRangeModel]? = nil,
+                tuesday: [Components.Schemas.TimeRangeModel]? = nil,
+                wednesday: [Components.Schemas.TimeRangeModel]? = nil
+            ) {
+                self.friday = friday
+                self.monday = monday
+                self.saturday = saturday
+                self.sunday = sunday
+                self.thursday = thursday
+                self.tuesday = tuesday
+                self.wednesday = wednesday
+            }
+            public enum CodingKeys: String, CodingKey {
+                case friday = "Friday"
+                case monday = "Monday"
+                case saturday = "Saturday"
+                case sunday = "Sunday"
+                case thursday = "Thursday"
+                case tuesday = "Tuesday"
+                case wednesday = "Wednesday"
             }
         }
         /// - Remark: Generated from `#/components/schemas/WorkflowActionDto`.

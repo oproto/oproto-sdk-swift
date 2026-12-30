@@ -1566,6 +1566,97 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /sales-orders/{id}/fulfillment`.
     /// - Remark: Generated from `#/paths//sales-orders/{id}/fulfillment/post(UpdateSalesOrderFulfillment)`.
     func updateSalesOrderFulfillment(_ input: Operations.UpdateSalesOrderFulfillment.Input) async throws -> Operations.UpdateSalesOrderFulfillment.Output
+    /// Items on calendars in a range
+    ///
+    /// The items on 1 to 30 calendars (calendarIds, comma separated) whose time, with setup and cleanup, overlaps the range from to to (at most 93 days). from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). One list per calendar, in the order asked for, each in time order. An item on several calendars is listed under each. Cancelled items are included with their status.
+    ///
+    /// - Remark: HTTP `GET /scheduling/agenda`.
+    /// - Remark: Generated from `#/paths//scheduling/agenda/get(GetSchedule)`.
+    func getSchedule(_ input: Operations.GetSchedule.Input) async throws -> Operations.GetSchedule.Output
+    /// List calendars
+    ///
+    /// Returns a page of the company's calendars, archived ones included, ordered by calendar id. Date overrides are not included; read one calendar for them.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendars`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/get(ListCalendars)`.
+    func listCalendars(_ input: Operations.ListCalendars.Input) async throws -> Operations.ListCalendars.Output
+    /// Create a calendar
+    ///
+    /// Creates a calendar of the company given by the companyId query parameter: a person's, a room, a resource or a general one. Weekly hours left out or null are unset, so the calendar follows the hours of its location.
+    ///
+    /// - Remark: HTTP `POST /scheduling/calendars`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/post(CreateCalendar)`.
+    func createCalendar(_ input: Operations.CreateCalendar.Input) async throws -> Operations.CreateCalendar.Output
+    /// Get a calendar
+    ///
+    /// Returns a calendar with its date overrides from overridesFrom to overridesTo (yyyy-MM-dd). Without them the window starts yesterday (UTC) and lasts 366 days; a window is at most 366 days.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendars/{calendarId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/get(GetCalendar)`.
+    func getCalendar(_ input: Operations.GetCalendar.Input) async throws -> Operations.GetCalendar.Output
+    /// Change or archive a calendar
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (locationId, linkedUserId, weeklyHours). weeklyHours is replaced as a whole. Set archived to true to archive the calendar and to false to restore it; an archived calendar keeps its items.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/calendars/{calendarId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/patch(UpdateCalendar)`.
+    func updateCalendar(_ input: Operations.UpdateCalendar.Input) async throws -> Operations.UpdateCalendar.Output
+    /// Set the override of a date
+    ///
+    /// Closes the calendar on the date (closed true, no hours) or gives it special hours (closed false, 1 to 5 ranges) that replace the weekly hours of that day, including on a day the weekly hours leave off. Replaces an earlier override of the same date.
+    ///
+    /// - Remark: HTTP `PUT /scheduling/calendars/{calendarId}/overrides/{date}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/overrides/{date}/put(SetCalendarOverride)`.
+    func setCalendarOverride(_ input: Operations.SetCalendarOverride.Input) async throws -> Operations.SetCalendarOverride.Output
+    /// Remove the override of a date
+    ///
+    /// The date goes back to the weekly hours.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/calendars/{calendarId}/overrides/{date}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/overrides/{date}/delete(DeleteCalendarOverride)`.
+    func deleteCalendarOverride(_ input: Operations.DeleteCalendarOverride.Input) async throws -> Operations.DeleteCalendarOverride.Output
+    /// Create an item
+    ///
+    /// Creates an item that does not repeat on 1 to 10 calendars of the company. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
+    ///
+    /// - Remark: HTTP `POST /scheduling/items`.
+    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
+    func createItem(_ input: Operations.CreateItem.Input) async throws -> Operations.CreateItem.Output
+    /// Get an item
+    ///
+    /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match.
+    ///
+    /// - Remark: HTTP `GET /scheduling/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)`.
+    func getItem(_ input: Operations.GetItem.Input) async throws -> Operations.GetItem.Output
+    /// Change an item
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
+    func updateItem(_ input: Operations.UpdateItem.Input) async throws -> Operations.UpdateItem.Output
+    /// Delete an item
+    ///
+    /// Removes the item and frees its time. A tombstone stays for 90 days. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
+    func deleteItem(_ input: Operations.DeleteItem.Input) async throws -> Operations.DeleteItem.Output
+    /// Cancel an item
+    ///
+    /// The item stays and its time is free. Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing.
+    ///
+    /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
+    func cancelItem(_ input: Operations.CancelItem.Input) async throws -> Operations.CancelItem.Output
+    /// Restore a cancelled item
+    ///
+    /// The item takes its time again, so it is checked like a new item. Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
+    func restoreItem(_ input: Operations.RestoreItem.Input) async throws -> Operations.RestoreItem.Output
     /// List service accounts
     ///
     /// Retrieves all service accounts for the authenticated tenant with total count. Secrets are never returned in list operations.
@@ -6101,6 +6192,231 @@ extension APIProtocol {
         body: Operations.UpdateSalesOrderFulfillment.Input.Body
     ) async throws -> Operations.UpdateSalesOrderFulfillment.Output {
         try await updateSalesOrderFulfillment(Operations.UpdateSalesOrderFulfillment.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Items on calendars in a range
+    ///
+    /// The items on 1 to 30 calendars (calendarIds, comma separated) whose time, with setup and cleanup, overlaps the range from to to (at most 93 days). from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). One list per calendar, in the order asked for, each in time order. An item on several calendars is listed under each. Cancelled items are included with their status.
+    ///
+    /// - Remark: HTTP `GET /scheduling/agenda`.
+    /// - Remark: Generated from `#/paths//scheduling/agenda/get(GetSchedule)`.
+    public func getSchedule(
+        query: Operations.GetSchedule.Input.Query,
+        headers: Operations.GetSchedule.Input.Headers = .init()
+    ) async throws -> Operations.GetSchedule.Output {
+        try await getSchedule(Operations.GetSchedule.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List calendars
+    ///
+    /// Returns a page of the company's calendars, archived ones included, ordered by calendar id. Date overrides are not included; read one calendar for them.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendars`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/get(ListCalendars)`.
+    public func listCalendars(
+        query: Operations.ListCalendars.Input.Query,
+        headers: Operations.ListCalendars.Input.Headers = .init()
+    ) async throws -> Operations.ListCalendars.Output {
+        try await listCalendars(Operations.ListCalendars.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create a calendar
+    ///
+    /// Creates a calendar of the company given by the companyId query parameter: a person's, a room, a resource or a general one. Weekly hours left out or null are unset, so the calendar follows the hours of its location.
+    ///
+    /// - Remark: HTTP `POST /scheduling/calendars`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/post(CreateCalendar)`.
+    public func createCalendar(
+        query: Operations.CreateCalendar.Input.Query,
+        headers: Operations.CreateCalendar.Input.Headers = .init(),
+        body: Operations.CreateCalendar.Input.Body
+    ) async throws -> Operations.CreateCalendar.Output {
+        try await createCalendar(Operations.CreateCalendar.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get a calendar
+    ///
+    /// Returns a calendar with its date overrides from overridesFrom to overridesTo (yyyy-MM-dd). Without them the window starts yesterday (UTC) and lasts 366 days; a window is at most 366 days.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendars/{calendarId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/get(GetCalendar)`.
+    public func getCalendar(
+        path: Operations.GetCalendar.Input.Path,
+        query: Operations.GetCalendar.Input.Query,
+        headers: Operations.GetCalendar.Input.Headers = .init()
+    ) async throws -> Operations.GetCalendar.Output {
+        try await getCalendar(Operations.GetCalendar.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Change or archive a calendar
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (locationId, linkedUserId, weeklyHours). weeklyHours is replaced as a whole. Set archived to true to archive the calendar and to false to restore it; an archived calendar keeps its items.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/calendars/{calendarId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/patch(UpdateCalendar)`.
+    public func updateCalendar(
+        path: Operations.UpdateCalendar.Input.Path,
+        query: Operations.UpdateCalendar.Input.Query,
+        headers: Operations.UpdateCalendar.Input.Headers = .init(),
+        body: Operations.UpdateCalendar.Input.Body
+    ) async throws -> Operations.UpdateCalendar.Output {
+        try await updateCalendar(Operations.UpdateCalendar.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Set the override of a date
+    ///
+    /// Closes the calendar on the date (closed true, no hours) or gives it special hours (closed false, 1 to 5 ranges) that replace the weekly hours of that day, including on a day the weekly hours leave off. Replaces an earlier override of the same date.
+    ///
+    /// - Remark: HTTP `PUT /scheduling/calendars/{calendarId}/overrides/{date}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/overrides/{date}/put(SetCalendarOverride)`.
+    public func setCalendarOverride(
+        path: Operations.SetCalendarOverride.Input.Path,
+        query: Operations.SetCalendarOverride.Input.Query,
+        headers: Operations.SetCalendarOverride.Input.Headers = .init(),
+        body: Operations.SetCalendarOverride.Input.Body
+    ) async throws -> Operations.SetCalendarOverride.Output {
+        try await setCalendarOverride(Operations.SetCalendarOverride.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Remove the override of a date
+    ///
+    /// The date goes back to the weekly hours.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/calendars/{calendarId}/overrides/{date}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/overrides/{date}/delete(DeleteCalendarOverride)`.
+    public func deleteCalendarOverride(
+        path: Operations.DeleteCalendarOverride.Input.Path,
+        query: Operations.DeleteCalendarOverride.Input.Query,
+        headers: Operations.DeleteCalendarOverride.Input.Headers = .init()
+    ) async throws -> Operations.DeleteCalendarOverride.Output {
+        try await deleteCalendarOverride(Operations.DeleteCalendarOverride.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create an item
+    ///
+    /// Creates an item that does not repeat on 1 to 10 calendars of the company. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
+    ///
+    /// - Remark: HTTP `POST /scheduling/items`.
+    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
+    public func createItem(
+        query: Operations.CreateItem.Input.Query,
+        headers: Operations.CreateItem.Input.Headers = .init(),
+        body: Operations.CreateItem.Input.Body
+    ) async throws -> Operations.CreateItem.Output {
+        try await createItem(Operations.CreateItem.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get an item
+    ///
+    /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match.
+    ///
+    /// - Remark: HTTP `GET /scheduling/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)`.
+    public func getItem(
+        path: Operations.GetItem.Input.Path,
+        query: Operations.GetItem.Input.Query,
+        headers: Operations.GetItem.Input.Headers = .init()
+    ) async throws -> Operations.GetItem.Output {
+        try await getItem(Operations.GetItem.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Change an item
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
+    public func updateItem(
+        path: Operations.UpdateItem.Input.Path,
+        query: Operations.UpdateItem.Input.Query,
+        headers: Operations.UpdateItem.Input.Headers = .init(),
+        body: Operations.UpdateItem.Input.Body
+    ) async throws -> Operations.UpdateItem.Output {
+        try await updateItem(Operations.UpdateItem.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete an item
+    ///
+    /// Removes the item and frees its time. A tombstone stays for 90 days. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
+    public func deleteItem(
+        path: Operations.DeleteItem.Input.Path,
+        query: Operations.DeleteItem.Input.Query,
+        headers: Operations.DeleteItem.Input.Headers = .init()
+    ) async throws -> Operations.DeleteItem.Output {
+        try await deleteItem(Operations.DeleteItem.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Cancel an item
+    ///
+    /// The item stays and its time is free. Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing.
+    ///
+    /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
+    public func cancelItem(
+        path: Operations.CancelItem.Input.Path,
+        query: Operations.CancelItem.Input.Query,
+        headers: Operations.CancelItem.Input.Headers = .init()
+    ) async throws -> Operations.CancelItem.Output {
+        try await cancelItem(Operations.CancelItem.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Restore a cancelled item
+    ///
+    /// The item takes its time again, so it is checked like a new item. Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
+    public func restoreItem(
+        path: Operations.RestoreItem.Input.Path,
+        query: Operations.RestoreItem.Input.Query,
+        headers: Operations.RestoreItem.Input.Headers = .init(),
+        body: Operations.RestoreItem.Input.Body
+    ) async throws -> Operations.RestoreItem.Output {
+        try await restoreItem(Operations.RestoreItem.Input(
             path: path,
             query: query,
             headers: headers,
