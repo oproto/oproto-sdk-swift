@@ -2009,7 +2009,7 @@ public protocol APIProtocol: Sendable {
     func commitTransfer(_ input: Operations.CommitTransfer.Input) async throws -> Operations.CommitTransfer.Output
     /// List company trip legs
     ///
-    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from, to (UTC), status, vehicleId, userId (the driver).
+    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from and to (ISO 8601 leg start, UTC when no offset is given), status (Pending, Approved, Rejected or Unassigned), vehicleId and userId (the driver, ULIDs). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /trip-legs`.
     /// - Remark: Generated from `#/paths//trip-legs/get(ListCompanyTripLegs)`.
@@ -2084,7 +2084,7 @@ public protocol APIProtocol: Sendable {
     func assignMyLegs(_ input: Operations.AssignMyLegs.Input) async throws -> Operations.AssignMyLegs.Output
     /// List my trips
     ///
-    /// Returns a page of the caller's trips, newest first, without legs. Filter by from and to (ISO 8601), vehicleId and classification.
+    /// Returns a page of the caller's trips, newest first, without legs. Filters: from and to (ISO 8601 trip start, UTC when no offset is given), vehicleId (ULID) and classification (Personal, Work or Unknown). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /users/me/trips`.
     /// - Remark: Generated from `#/paths//users/me/trips/get(ListMyTrips)`.
@@ -2103,6 +2103,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /users/me/trips/import`.
     /// - Remark: Generated from `#/paths//users/me/trips/import/post(ImportMyTrips)`.
     func importMyTrips(_ input: Operations.ImportMyTrips.Input) async throws -> Operations.ImportMyTrips.Output
+    /// Enter a manual trip
+    ///
+    /// Enters a trip afterwards as a mileage claim: a date (clock times optional), a time zone, an optional vehicle and 1 to 24 legs with plain-text locations. No route and no coordinates. DistanceUnit (Mile or Kilometer) applies to the odometer readings (whole units) and to each leg's Distance (at most two decimals). The distance comes from the odometer readings (a single leg without a distance takes their difference; several legs each carry a distance and together must not exceed it) or, without readings, from the distance entered on every leg. Stored and returned distances are meters. A Work leg needs a purpose and a destination. A leg with a company is Work and Pending for that company's review. The service sets Source to Manual and DistanceSource to Odometer or EnteredDistance.
+    ///
+    /// - Remark: HTTP `POST /users/me/trips/manual`.
+    /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)`.
+    func createMyManualTrip(_ input: Operations.CreateMyManualTrip.Input) async throws -> Operations.CreateMyManualTrip.Output
     /// Get my trip
     ///
     /// Returns one of the caller's trips with its legs.
@@ -2112,7 +2119,7 @@ public protocol APIProtocol: Sendable {
     func getMyTrip(_ input: Operations.GetMyTrip.Input) async throws -> Operations.GetMyTrip.Output
     /// Change my trip
     ///
-    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field.
+    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field. The odometer readings of a manual trip cannot be changed.
     ///
     /// - Remark: HTTP `PATCH /users/me/trips/{tripId}`.
     /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/patch(UpdateMyTrip)`.
@@ -2140,7 +2147,7 @@ public protocol APIProtocol: Sendable {
     func getMyLegRoute(_ input: Operations.GetMyLegRoute.Input) async throws -> Operations.GetMyLegRoute.Output
     /// List my vehicles
     ///
-    /// Returns a page of the caller's vehicles, each with its reminders.
+    /// Returns a page of the caller's vehicles, each with its reminders. Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /users/me/vehicles`.
     /// - Remark: Generated from `#/paths//users/me/vehicles/get(ListMyVehicles)`.
@@ -2264,7 +2271,7 @@ public protocol APIProtocol: Sendable {
     func usersUnsuspend(_ input: Operations.UsersUnsuspend.Input) async throws -> Operations.UsersUnsuspend.Output
     /// List company vehicles
     ///
-    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them.
+    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them. Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /vehicles`.
     /// - Remark: Generated from `#/paths//vehicles/get(ListCompanyVehicles)`.
@@ -7099,7 +7106,7 @@ extension APIProtocol {
     }
     /// List company trip legs
     ///
-    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from, to (UTC), status, vehicleId, userId (the driver).
+    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from and to (ISO 8601 leg start, UTC when no offset is given), status (Pending, Approved, Rejected or Unassigned), vehicleId and userId (the driver, ULIDs). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /trip-legs`.
     /// - Remark: Generated from `#/paths//trip-legs/get(ListCompanyTripLegs)`.
@@ -7278,12 +7285,18 @@ extension APIProtocol {
     }
     /// List my trips
     ///
-    /// Returns a page of the caller's trips, newest first, without legs. Filter by from and to (ISO 8601), vehicleId and classification.
+    /// Returns a page of the caller's trips, newest first, without legs. Filters: from and to (ISO 8601 trip start, UTC when no offset is given), vehicleId (ULID) and classification (Personal, Work or Unknown). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /users/me/trips`.
     /// - Remark: Generated from `#/paths//users/me/trips/get(ListMyTrips)`.
-    public func listMyTrips(headers: Operations.ListMyTrips.Input.Headers = .init()) async throws -> Operations.ListMyTrips.Output {
-        try await listMyTrips(Operations.ListMyTrips.Input(headers: headers))
+    public func listMyTrips(
+        query: Operations.ListMyTrips.Input.Query = .init(),
+        headers: Operations.ListMyTrips.Input.Headers = .init()
+    ) async throws -> Operations.ListMyTrips.Output {
+        try await listMyTrips(Operations.ListMyTrips.Input(
+            query: query,
+            headers: headers
+        ))
     }
     /// Record my trip
     ///
@@ -7315,6 +7328,21 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Enter a manual trip
+    ///
+    /// Enters a trip afterwards as a mileage claim: a date (clock times optional), a time zone, an optional vehicle and 1 to 24 legs with plain-text locations. No route and no coordinates. DistanceUnit (Mile or Kilometer) applies to the odometer readings (whole units) and to each leg's Distance (at most two decimals). The distance comes from the odometer readings (a single leg without a distance takes their difference; several legs each carry a distance and together must not exceed it) or, without readings, from the distance entered on every leg. Stored and returned distances are meters. A Work leg needs a purpose and a destination. A leg with a company is Work and Pending for that company's review. The service sets Source to Manual and DistanceSource to Odometer or EnteredDistance.
+    ///
+    /// - Remark: HTTP `POST /users/me/trips/manual`.
+    /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)`.
+    public func createMyManualTrip(
+        headers: Operations.CreateMyManualTrip.Input.Headers = .init(),
+        body: Operations.CreateMyManualTrip.Input.Body
+    ) async throws -> Operations.CreateMyManualTrip.Output {
+        try await createMyManualTrip(Operations.CreateMyManualTrip.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Get my trip
     ///
     /// Returns one of the caller's trips with its legs.
@@ -7332,7 +7360,7 @@ extension APIProtocol {
     }
     /// Change my trip
     ///
-    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field.
+    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field. The odometer readings of a manual trip cannot be changed.
     ///
     /// - Remark: HTTP `PATCH /users/me/trips/{tripId}`.
     /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/patch(UpdateMyTrip)`.
@@ -7396,12 +7424,18 @@ extension APIProtocol {
     }
     /// List my vehicles
     ///
-    /// Returns a page of the caller's vehicles, each with its reminders.
+    /// Returns a page of the caller's vehicles, each with its reminders. Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /users/me/vehicles`.
     /// - Remark: Generated from `#/paths//users/me/vehicles/get(ListMyVehicles)`.
-    public func listMyVehicles(headers: Operations.ListMyVehicles.Input.Headers = .init()) async throws -> Operations.ListMyVehicles.Output {
-        try await listMyVehicles(Operations.ListMyVehicles.Input(headers: headers))
+    public func listMyVehicles(
+        query: Operations.ListMyVehicles.Input.Query = .init(),
+        headers: Operations.ListMyVehicles.Input.Headers = .init()
+    ) async throws -> Operations.ListMyVehicles.Output {
+        try await listMyVehicles(Operations.ListMyVehicles.Input(
+            query: query,
+            headers: headers
+        ))
     }
     /// Create my vehicle
     ///
@@ -7676,7 +7710,7 @@ extension APIProtocol {
     }
     /// List company vehicles
     ///
-    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them.
+    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them. Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /vehicles`.
     /// - Remark: Generated from `#/paths//vehicles/get(ListCompanyVehicles)`.

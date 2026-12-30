@@ -116859,7 +116859,7 @@ public enum Operations {
     }
     /// List company trip legs
     ///
-    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from, to (UTC), status, vehicleId, userId (the driver).
+    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from and to (ISO 8601 leg start, UTC when no offset is given), status (Pending, Approved, Rejected or Unassigned), vehicleId and userId (the driver, ULIDs). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /trip-legs`.
     /// - Remark: Generated from `#/paths//trip-legs/get(ListCompanyTripLegs)`.
@@ -116872,12 +116872,63 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/trip-legs/GET/query/companyId`.
                 public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/trip-legs/GET/query/from`.
+                public var from: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/trip-legs/GET/query/to`.
+                public var to: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/trip-legs/GET/query/status`.
+                public var status: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/trip-legs/GET/query/vehicleId`.
+                public var vehicleId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/trip-legs/GET/query/userId`.
+                public var userId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/trip-legs/GET/query/pageSize`.
+                public var pageSize: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/trip-legs/GET/query/paginationToken`.
+                public var paginationToken: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
                 ///   - companyId:
-                public init(companyId: Swift.String) {
+                ///   - from:
+                ///   - to:
+                ///   - status:
+                ///   - vehicleId:
+                ///   - userId:
+                ///   - pageSize:
+                ///   - paginationToken:
+                public init(
+                    companyId: Swift.String,
+                    from: Swift.String? = nil,
+                    to: Swift.String? = nil,
+                    status: Swift.String? = nil,
+                    vehicleId: Swift.String? = nil,
+                    userId: Swift.String? = nil,
+                    pageSize: Swift.Int? = nil,
+                    paginationToken: Swift.String? = nil
+                ) {
                     self.companyId = companyId
+                    self.from = from
+                    self.to = to
+                    self.status = status
+                    self.vehicleId = vehicleId
+                    self.userId = userId
+                    self.pageSize = pageSize
+                    self.paginationToken = paginationToken
                 }
             }
             public var query: Operations.ListCompanyTripLegs.Input.Query
@@ -116928,6 +116979,8 @@ public enum Operations {
                             public var customerId: Swift.String?
                             /// - Remark: Generated from `#/paths/trip-legs/GET/responses/200/content/json/ItemsPayload/DistanceMeters`.
                             public var distanceMeters: Swift.Int64?
+                            /// - Remark: Generated from `#/paths/trip-legs/GET/responses/200/content/json/ItemsPayload/DistanceSource`.
+                            public var distanceSource: Swift.String?
                             /// - Remark: Generated from `#/paths/trip-legs/GET/responses/200/content/json/ItemsPayload/DistanceUnit`.
                             public var distanceUnit: Swift.String?
                             /// - Remark: Generated from `#/paths/trip-legs/GET/responses/200/content/json/ItemsPayload/ETag`.
@@ -116958,6 +117011,8 @@ public enum Operations {
                             public var reviewedBy: Swift.String?
                             /// - Remark: Generated from `#/paths/trip-legs/GET/responses/200/content/json/ItemsPayload/ReviewedDate`.
                             public var reviewedDate: Foundation.Date?
+                            /// - Remark: Generated from `#/paths/trip-legs/GET/responses/200/content/json/ItemsPayload/Source`.
+                            public var source: Swift.String?
                             /// - Remark: Generated from `#/paths/trip-legs/GET/responses/200/content/json/ItemsPayload/StartAddress`.
                             public var startAddress: Swift.String?
                             /// - Remark: Generated from `#/paths/trip-legs/GET/responses/200/content/json/ItemsPayload/StartUtc`.
@@ -116982,6 +117037,7 @@ public enum Operations {
                             ///   - currency:
                             ///   - customerId:
                             ///   - distanceMeters:
+                            ///   - distanceSource:
                             ///   - distanceUnit:
                             ///   - eTag:
                             ///   - endAddress:
@@ -116997,6 +117053,7 @@ public enum Operations {
                             ///   - reviewNote:
                             ///   - reviewedBy:
                             ///   - reviewedDate:
+                            ///   - source:
                             ///   - startAddress:
                             ///   - startUtc:
                             ///   - status:
@@ -117012,6 +117069,7 @@ public enum Operations {
                                 currency: Swift.String? = nil,
                                 customerId: Swift.String? = nil,
                                 distanceMeters: Swift.Int64? = nil,
+                                distanceSource: Swift.String? = nil,
                                 distanceUnit: Swift.String? = nil,
                                 eTag: Swift.String? = nil,
                                 endAddress: Swift.String? = nil,
@@ -117027,6 +117085,7 @@ public enum Operations {
                                 reviewNote: Swift.String? = nil,
                                 reviewedBy: Swift.String? = nil,
                                 reviewedDate: Foundation.Date? = nil,
+                                source: Swift.String? = nil,
                                 startAddress: Swift.String? = nil,
                                 startUtc: Foundation.Date? = nil,
                                 status: Swift.String? = nil,
@@ -117042,6 +117101,7 @@ public enum Operations {
                                 self.currency = currency
                                 self.customerId = customerId
                                 self.distanceMeters = distanceMeters
+                                self.distanceSource = distanceSource
                                 self.distanceUnit = distanceUnit
                                 self.eTag = eTag
                                 self.endAddress = endAddress
@@ -117057,6 +117117,7 @@ public enum Operations {
                                 self.reviewNote = reviewNote
                                 self.reviewedBy = reviewedBy
                                 self.reviewedDate = reviewedDate
+                                self.source = source
                                 self.startAddress = startAddress
                                 self.startUtc = startUtc
                                 self.status = status
@@ -117073,6 +117134,7 @@ public enum Operations {
                                 case currency = "Currency"
                                 case customerId = "CustomerId"
                                 case distanceMeters = "DistanceMeters"
+                                case distanceSource = "DistanceSource"
                                 case distanceUnit = "DistanceUnit"
                                 case eTag = "ETag"
                                 case endAddress = "EndAddress"
@@ -117088,6 +117150,7 @@ public enum Operations {
                                 case reviewNote = "ReviewNote"
                                 case reviewedBy = "ReviewedBy"
                                 case reviewedDate = "ReviewedDate"
+                                case source = "Source"
                                 case startAddress = "StartAddress"
                                 case startUtc = "StartUtc"
                                 case status = "Status"
@@ -121238,13 +121301,65 @@ public enum Operations {
     }
     /// List my trips
     ///
-    /// Returns a page of the caller's trips, newest first, without legs. Filter by from and to (ISO 8601), vehicleId and classification.
+    /// Returns a page of the caller's trips, newest first, without legs. Filters: from and to (ISO 8601 trip start, UTC when no offset is given), vehicleId (ULID) and classification (Personal, Work or Unknown). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /users/me/trips`.
     /// - Remark: Generated from `#/paths//users/me/trips/get(ListMyTrips)`.
     public enum ListMyTrips {
         public static let id: Swift.String = "ListMyTrips"
         public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/users/me/trips/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/users/me/trips/GET/query/from`.
+                public var from: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/users/me/trips/GET/query/to`.
+                public var to: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/users/me/trips/GET/query/vehicleId`.
+                public var vehicleId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/users/me/trips/GET/query/classification`.
+                public var classification: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/users/me/trips/GET/query/pageSize`.
+                public var pageSize: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/users/me/trips/GET/query/paginationToken`.
+                public var paginationToken: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - from:
+                ///   - to:
+                ///   - vehicleId:
+                ///   - classification:
+                ///   - pageSize:
+                ///   - paginationToken:
+                public init(
+                    from: Swift.String? = nil,
+                    to: Swift.String? = nil,
+                    vehicleId: Swift.String? = nil,
+                    classification: Swift.String? = nil,
+                    pageSize: Swift.Int? = nil,
+                    paginationToken: Swift.String? = nil
+                ) {
+                    self.from = from
+                    self.to = to
+                    self.vehicleId = vehicleId
+                    self.classification = classification
+                    self.pageSize = pageSize
+                    self.paginationToken = paginationToken
+                }
+            }
+            public var query: Operations.ListMyTrips.Input.Query
             /// - Remark: Generated from `#/paths/users/me/trips/GET/header`.
             public struct Headers: Sendable, Hashable {
                 public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListMyTrips.AcceptableContentType>]
@@ -121260,8 +121375,13 @@ public enum Operations {
             /// Creates a new `Input`.
             ///
             /// - Parameters:
+            ///   - query:
             ///   - headers:
-            public init(headers: Operations.ListMyTrips.Input.Headers = .init()) {
+            public init(
+                query: Operations.ListMyTrips.Input.Query = .init(),
+                headers: Operations.ListMyTrips.Input.Headers = .init()
+            ) {
+                self.query = query
                 self.headers = headers
             }
         }
@@ -121767,6 +121887,14 @@ public enum Operations {
                         public var startOdometer: Swift.Int64?
                         /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/EndOdometer`.
                         public var endOdometer: Swift.Int64?
+                        /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/OdometerUnit`.
+                        public var odometerUnit: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/Source`.
+                        public var source: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/DistanceSource`.
+                        public var distanceSource: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/TimesEntered`.
+                        public var timesEntered: Swift.Bool?
                         /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/LegCount`.
                         public var legCount: Swift.Int?
                         /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/DistancePersonalMeters`.
@@ -121805,6 +121933,10 @@ public enum Operations {
                             public var endLongitude: Swift.Double?
                             /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/LegsPayload/DistanceMeters`.
                             public var distanceMeters: Swift.Int64?
+                            /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/LegsPayload/Source`.
+                            public var source: Swift.String?
+                            /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/LegsPayload/DistanceSource`.
+                            public var distanceSource: Swift.String?
                             /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/LegsPayload/Classification`.
                             public var classification: Swift.String?
                             /// - Remark: Generated from `#/paths/users/me/trips/POST/responses/200/content/json/LegsPayload/Status`.
@@ -121843,6 +121975,8 @@ public enum Operations {
                             ///   - endLatitude:
                             ///   - endLongitude:
                             ///   - distanceMeters:
+                            ///   - source:
+                            ///   - distanceSource:
                             ///   - classification:
                             ///   - status:
                             ///   - companyId:
@@ -121867,6 +122001,8 @@ public enum Operations {
                                 endLatitude: Swift.Double? = nil,
                                 endLongitude: Swift.Double? = nil,
                                 distanceMeters: Swift.Int64? = nil,
+                                source: Swift.String? = nil,
+                                distanceSource: Swift.String? = nil,
                                 classification: Swift.String? = nil,
                                 status: Swift.String? = nil,
                                 companyId: Swift.String? = nil,
@@ -121891,6 +122027,8 @@ public enum Operations {
                                 self.endLatitude = endLatitude
                                 self.endLongitude = endLongitude
                                 self.distanceMeters = distanceMeters
+                                self.source = source
+                                self.distanceSource = distanceSource
                                 self.classification = classification
                                 self.status = status
                                 self.companyId = companyId
@@ -121916,6 +122054,8 @@ public enum Operations {
                                 case endLatitude = "EndLatitude"
                                 case endLongitude = "EndLongitude"
                                 case distanceMeters = "DistanceMeters"
+                                case source = "Source"
+                                case distanceSource = "DistanceSource"
                                 case classification = "Classification"
                                 case status = "Status"
                                 case companyId = "CompanyId"
@@ -121956,6 +122096,10 @@ public enum Operations {
                         ///   - timeZone:
                         ///   - startOdometer:
                         ///   - endOdometer:
+                        ///   - odometerUnit:
+                        ///   - source:
+                        ///   - distanceSource:
+                        ///   - timesEntered:
                         ///   - legCount:
                         ///   - distancePersonalMeters:
                         ///   - distanceWorkMeters:
@@ -121979,6 +122123,10 @@ public enum Operations {
                             timeZone: Swift.String? = nil,
                             startOdometer: Swift.Int64? = nil,
                             endOdometer: Swift.Int64? = nil,
+                            odometerUnit: Swift.String? = nil,
+                            source: Swift.String? = nil,
+                            distanceSource: Swift.String? = nil,
+                            timesEntered: Swift.Bool? = nil,
                             legCount: Swift.Int? = nil,
                             distancePersonalMeters: Swift.Int64? = nil,
                             distanceWorkMeters: Swift.Int64? = nil,
@@ -122002,6 +122150,10 @@ public enum Operations {
                             self.timeZone = timeZone
                             self.startOdometer = startOdometer
                             self.endOdometer = endOdometer
+                            self.odometerUnit = odometerUnit
+                            self.source = source
+                            self.distanceSource = distanceSource
+                            self.timesEntered = timesEntered
                             self.legCount = legCount
                             self.distancePersonalMeters = distancePersonalMeters
                             self.distanceWorkMeters = distanceWorkMeters
@@ -122026,6 +122178,10 @@ public enum Operations {
                             case timeZone = "TimeZone"
                             case startOdometer = "StartOdometer"
                             case endOdometer = "EndOdometer"
+                            case odometerUnit = "OdometerUnit"
+                            case source = "Source"
+                            case distanceSource = "DistanceSource"
+                            case timesEntered = "TimesEntered"
                             case legCount = "LegCount"
                             case distancePersonalMeters = "DistancePersonalMeters"
                             case distanceWorkMeters = "DistanceWorkMeters"
@@ -122829,6 +122985,518 @@ public enum Operations {
             }
         }
     }
+    /// Enter a manual trip
+    ///
+    /// Enters a trip afterwards as a mileage claim: a date (clock times optional), a time zone, an optional vehicle and 1 to 24 legs with plain-text locations. No route and no coordinates. DistanceUnit (Mile or Kilometer) applies to the odometer readings (whole units) and to each leg's Distance (at most two decimals). The distance comes from the odometer readings (a single leg without a distance takes their difference; several legs each carry a distance and together must not exceed it) or, without readings, from the distance entered on every leg. Stored and returned distances are meters. A Work leg needs a purpose and a destination. A leg with a company is Work and Pending for that company's review. The service sets Source to Manual and DistanceSource to Odometer or EnteredDistance.
+    ///
+    /// - Remark: HTTP `POST /users/me/trips/manual`.
+    /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)`.
+    public enum CreateMyManualTrip {
+        public static let id: Swift.String = "CreateMyManualTrip"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateMyManualTrip.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateMyManualTrip.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateMyManualTrip.Input.Headers
+            /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/Date`.
+                    public var date: Swift.String?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/DistanceUnit`.
+                    public var distanceUnit: Swift.String?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/EndOdometer`.
+                    public var endOdometer: Swift.Int64?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/EndTime`.
+                    public var endTime: Swift.String?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload`.
+                    public struct LegsPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload/Classification`.
+                        public var classification: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload/CompanyId`.
+                        public var companyId: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload/CustomerId`.
+                        public var customerId: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload/Destination`.
+                        public var destination: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload/Distance`.
+                        public var distance: Swift.Double?
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload/ProjectId`.
+                        public var projectId: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload/Purpose`.
+                        public var purpose: Swift.String?
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/LegsPayload/StartLocation`.
+                        public var startLocation: Swift.String?
+                        /// Creates a new `LegsPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - classification:
+                        ///   - companyId:
+                        ///   - customerId:
+                        ///   - destination:
+                        ///   - distance:
+                        ///   - projectId:
+                        ///   - purpose:
+                        ///   - startLocation:
+                        public init(
+                            classification: Swift.String? = nil,
+                            companyId: Swift.String? = nil,
+                            customerId: Swift.String? = nil,
+                            destination: Swift.String? = nil,
+                            distance: Swift.Double? = nil,
+                            projectId: Swift.String? = nil,
+                            purpose: Swift.String? = nil,
+                            startLocation: Swift.String? = nil
+                        ) {
+                            self.classification = classification
+                            self.companyId = companyId
+                            self.customerId = customerId
+                            self.destination = destination
+                            self.distance = distance
+                            self.projectId = projectId
+                            self.purpose = purpose
+                            self.startLocation = startLocation
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case classification = "Classification"
+                            case companyId = "CompanyId"
+                            case customerId = "CustomerId"
+                            case destination = "Destination"
+                            case distance = "Distance"
+                            case projectId = "ProjectId"
+                            case purpose = "Purpose"
+                            case startLocation = "StartLocation"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/Legs`.
+                    public typealias LegsPayload = [Operations.CreateMyManualTrip.Input.Body.JsonPayload.LegsPayloadPayload]
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/Legs`.
+                    public var legs: Operations.CreateMyManualTrip.Input.Body.JsonPayload.LegsPayload?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/StartOdometer`.
+                    public var startOdometer: Swift.Int64?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/StartTime`.
+                    public var startTime: Swift.String?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/TimeZone`.
+                    public var timeZone: Swift.String?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/VehicleCompanyId`.
+                    public var vehicleCompanyId: Swift.String?
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/json/VehicleId`.
+                    public var vehicleId: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - date:
+                    ///   - distanceUnit:
+                    ///   - endOdometer:
+                    ///   - endTime:
+                    ///   - legs:
+                    ///   - startOdometer:
+                    ///   - startTime:
+                    ///   - timeZone:
+                    ///   - vehicleCompanyId:
+                    ///   - vehicleId:
+                    public init(
+                        date: Swift.String? = nil,
+                        distanceUnit: Swift.String? = nil,
+                        endOdometer: Swift.Int64? = nil,
+                        endTime: Swift.String? = nil,
+                        legs: Operations.CreateMyManualTrip.Input.Body.JsonPayload.LegsPayload? = nil,
+                        startOdometer: Swift.Int64? = nil,
+                        startTime: Swift.String? = nil,
+                        timeZone: Swift.String? = nil,
+                        vehicleCompanyId: Swift.String? = nil,
+                        vehicleId: Swift.String? = nil
+                    ) {
+                        self.date = date
+                        self.distanceUnit = distanceUnit
+                        self.endOdometer = endOdometer
+                        self.endTime = endTime
+                        self.legs = legs
+                        self.startOdometer = startOdometer
+                        self.startTime = startTime
+                        self.timeZone = timeZone
+                        self.vehicleCompanyId = vehicleCompanyId
+                        self.vehicleId = vehicleId
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case date = "Date"
+                        case distanceUnit = "DistanceUnit"
+                        case endOdometer = "EndOdometer"
+                        case endTime = "EndTime"
+                        case legs = "Legs"
+                        case startOdometer = "StartOdometer"
+                        case startTime = "StartTime"
+                        case timeZone = "TimeZone"
+                        case vehicleCompanyId = "VehicleCompanyId"
+                        case vehicleId = "VehicleId"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/requestBody/content/application\/json`.
+                case json(Operations.CreateMyManualTrip.Input.Body.JsonPayload)
+            }
+            public var body: Operations.CreateMyManualTrip.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.CreateMyManualTrip.Input.Headers = .init(),
+                body: Operations.CreateMyManualTrip.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/200/content/json/value1`.
+                        public var value1: Components.Schemas.PersonalTripModel
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.PersonalTripModel) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/200/content/application\/json`.
+                    case json(Operations.CreateMyManualTrip.Output.Ok.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.CreateMyManualTrip.Output.Ok.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateMyManualTrip.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateMyManualTrip.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Trip entered
+            ///
+            /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.CreateMyManualTrip.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.CreateMyManualTrip.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateMyManualTrip.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateMyManualTrip.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error
+            ///
+            /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.CreateMyManualTrip.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.CreateMyManualTrip.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateMyManualTrip.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateMyManualTrip.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.CreateMyManualTrip.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.CreateMyManualTrip.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateMyManualTrip.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateMyManualTrip.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.CreateMyManualTrip.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.CreateMyManualTrip.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/users/me/trips/manual/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateMyManualTrip.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateMyManualTrip.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Vehicle not found
+            ///
+            /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.CreateMyManualTrip.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.CreateMyManualTrip.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.CreateMyManualTrip.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.CreateMyManualTrip.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Get my trip
     ///
     /// Returns one of the caller's trips with its legs.
@@ -122880,31 +123548,13 @@ public enum Operations {
             public struct Ok: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/users/me/trips/{tripId}/GET/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/users/me/trips/{tripId}/GET/responses/200/content/json`.
-                    public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/users/me/trips/{tripId}/GET/responses/200/content/json/value1`.
-                        public var value1: Components.Schemas.PersonalTripModel
-                        /// Creates a new `JsonPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.PersonalTripModel) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
                     /// - Remark: Generated from `#/paths/users/me/trips/{tripId}/GET/responses/200/content/application\/json`.
-                    case json(Operations.GetMyTrip.Output.Ok.Body.JsonPayload?)
+                    case json(Components.Schemas.PersonalTripModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.GetMyTrip.Output.Ok.Body.JsonPayload? {
+                    public var json: Components.Schemas.PersonalTripModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -123218,7 +123868,7 @@ public enum Operations {
     }
     /// Change my trip
     ///
-    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field.
+    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field. The odometer readings of a manual trip cannot be changed.
     ///
     /// - Remark: HTTP `PATCH /users/me/trips/{tripId}`.
     /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/patch(UpdateMyTrip)`.
@@ -124820,13 +125470,37 @@ public enum Operations {
     }
     /// List my vehicles
     ///
-    /// Returns a page of the caller's vehicles, each with its reminders.
+    /// Returns a page of the caller's vehicles, each with its reminders. Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /users/me/vehicles`.
     /// - Remark: Generated from `#/paths//users/me/vehicles/get(ListMyVehicles)`.
     public enum ListMyVehicles {
         public static let id: Swift.String = "ListMyVehicles"
         public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/users/me/vehicles/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/users/me/vehicles/GET/query/pageSize`.
+                public var pageSize: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/users/me/vehicles/GET/query/paginationToken`.
+                public var paginationToken: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - pageSize:
+                ///   - paginationToken:
+                public init(
+                    pageSize: Swift.Int? = nil,
+                    paginationToken: Swift.String? = nil
+                ) {
+                    self.pageSize = pageSize
+                    self.paginationToken = paginationToken
+                }
+            }
+            public var query: Operations.ListMyVehicles.Input.Query
             /// - Remark: Generated from `#/paths/users/me/vehicles/GET/header`.
             public struct Headers: Sendable, Hashable {
                 public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListMyVehicles.AcceptableContentType>]
@@ -124842,8 +125516,13 @@ public enum Operations {
             /// Creates a new `Input`.
             ///
             /// - Parameters:
+            ///   - query:
             ///   - headers:
-            public init(headers: Operations.ListMyVehicles.Input.Headers = .init()) {
+            public init(
+                query: Operations.ListMyVehicles.Input.Query = .init(),
+                headers: Operations.ListMyVehicles.Input.Headers = .init()
+            ) {
+                self.query = query
                 self.headers = headers
             }
         }
@@ -131646,7 +132325,7 @@ public enum Operations {
     }
     /// List company vehicles
     ///
-    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them.
+    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them. Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /vehicles`.
     /// - Remark: Generated from `#/paths//vehicles/get(ListCompanyVehicles)`.
@@ -131659,12 +132338,28 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/vehicles/GET/query/companyId`.
                 public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/vehicles/GET/query/pageSize`.
+                public var pageSize: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/vehicles/GET/query/paginationToken`.
+                public var paginationToken: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
                 ///   - companyId:
-                public init(companyId: Swift.String) {
+                ///   - pageSize:
+                ///   - paginationToken:
+                public init(
+                    companyId: Swift.String,
+                    pageSize: Swift.Int? = nil,
+                    paginationToken: Swift.String? = nil
+                ) {
                     self.companyId = companyId
+                    self.pageSize = pageSize
+                    self.paginationToken = paginationToken
                 }
             }
             public var query: Operations.ListCompanyVehicles.Input.Query

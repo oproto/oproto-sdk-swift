@@ -36332,7 +36332,7 @@ public struct Client: APIProtocol {
     }
     /// List company trip legs
     ///
-    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from, to (UTC), status, vehicleId, userId (the driver).
+    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from and to (ISO 8601 leg start, UTC when no offset is given), status (Pending, Approved, Rejected or Unassigned), vehicleId and userId (the driver, ULIDs). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /trip-legs`.
     /// - Remark: Generated from `#/paths//trip-legs/get(ListCompanyTripLegs)`.
@@ -36356,6 +36356,55 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "companyId",
                     value: input.query.companyId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "from",
+                    value: input.query.from
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "to",
+                    value: input.query.to
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "status",
+                    value: input.query.status
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "vehicleId",
+                    value: input.query.vehicleId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "userId",
+                    value: input.query.userId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "pageSize",
+                    value: input.query.pageSize
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "paginationToken",
+                    value: input.query.paginationToken
                 )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
@@ -37774,7 +37823,7 @@ public struct Client: APIProtocol {
     }
     /// List my trips
     ///
-    /// Returns a page of the caller's trips, newest first, without legs. Filter by from and to (ISO 8601), vehicleId and classification.
+    /// Returns a page of the caller's trips, newest first, without legs. Filters: from and to (ISO 8601 trip start, UTC when no offset is given), vehicleId (ULID) and classification (Personal, Work or Unknown). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /users/me/trips`.
     /// - Remark: Generated from `#/paths//users/me/trips/get(ListMyTrips)`.
@@ -37792,6 +37841,48 @@ public struct Client: APIProtocol {
                     method: .get
                 )
                 suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "from",
+                    value: input.query.from
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "to",
+                    value: input.query.to
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "vehicleId",
+                    value: input.query.vehicleId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "classification",
+                    value: input.query.classification
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "pageSize",
+                    value: input.query.pageSize
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "paginationToken",
+                    value: input.query.paginationToken
+                )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
@@ -38202,6 +38293,167 @@ public struct Client: APIProtocol {
             }
         )
     }
+    /// Enter a manual trip
+    ///
+    /// Enters a trip afterwards as a mileage claim: a date (clock times optional), a time zone, an optional vehicle and 1 to 24 legs with plain-text locations. No route and no coordinates. DistanceUnit (Mile or Kilometer) applies to the odometer readings (whole units) and to each leg's Distance (at most two decimals). The distance comes from the odometer readings (a single leg without a distance takes their difference; several legs each carry a distance and together must not exceed it) or, without readings, from the distance entered on every leg. Stored and returned distances are meters. A Work leg needs a purpose and a destination. A leg with a company is Work and Pending for that company's review. The service sets Source to Manual and DistanceSource to Odometer or EnteredDistance.
+    ///
+    /// - Remark: HTTP `POST /users/me/trips/manual`.
+    /// - Remark: Generated from `#/paths//users/me/trips/manual/post(CreateMyManualTrip)`.
+    public func createMyManualTrip(_ input: Operations.CreateMyManualTrip.Input) async throws -> Operations.CreateMyManualTrip.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.CreateMyManualTrip.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/users/me/trips/manual",
+                    parameters: []
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case let .json(value):
+                    body = try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateMyManualTrip.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Operations.CreateMyManualTrip.Output.Ok.Body.JsonPayload?.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                case 400:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateMyManualTrip.Output.BadRequest.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.Void.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .badRequest(.init(body: body))
+                case 401:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateMyManualTrip.Output.Unauthorized.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.Void.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .unauthorized(.init(body: body))
+                case 403:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateMyManualTrip.Output.Forbidden.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.Void.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .forbidden(.init(body: body))
+                case 404:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateMyManualTrip.Output.NotFound.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.Void.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .notFound(.init(body: body))
+                case 500:
+                    return .internalServerError(.init())
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody
+                        )
+                    )
+                }
+            }
+        )
+    }
     /// Get my trip
     ///
     /// Returns one of the caller's trips with its legs.
@@ -38244,7 +38496,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Operations.GetMyTrip.Output.Ok.Body.JsonPayload?.self,
+                            Components.Schemas.PersonalTripModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -38358,7 +38610,7 @@ public struct Client: APIProtocol {
     }
     /// Change my trip
     ///
-    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field.
+    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field. The odometer readings of a manual trip cannot be changed.
     ///
     /// - Remark: HTTP `PATCH /users/me/trips/{tripId}`.
     /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/patch(UpdateMyTrip)`.
@@ -38994,7 +39246,7 @@ public struct Client: APIProtocol {
     }
     /// List my vehicles
     ///
-    /// Returns a page of the caller's vehicles, each with its reminders.
+    /// Returns a page of the caller's vehicles, each with its reminders. Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /users/me/vehicles`.
     /// - Remark: Generated from `#/paths//users/me/vehicles/get(ListMyVehicles)`.
@@ -39012,6 +39264,20 @@ public struct Client: APIProtocol {
                     method: .get
                 )
                 suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "pageSize",
+                    value: input.query.pageSize
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "paginationToken",
+                    value: input.query.paginationToken
+                )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
@@ -41429,7 +41695,7 @@ public struct Client: APIProtocol {
     }
     /// List company vehicles
     ///
-    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them.
+    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them. Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
     ///
     /// - Remark: HTTP `GET /vehicles`.
     /// - Remark: Generated from `#/paths//vehicles/get(ListCompanyVehicles)`.
@@ -41453,6 +41719,20 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "companyId",
                     value: input.query.companyId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "pageSize",
+                    value: input.query.pageSize
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "paginationToken",
+                    value: input.query.paginationToken
                 )
                 converter.setAcceptHeader(
                     in: &request.headerFields,

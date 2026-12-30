@@ -4141,6 +4141,8 @@ extension Components {
             public var customerId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CompanyLegModel/DistanceMeters`.
             public var distanceMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/DistanceSource`.
+            public var distanceSource: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CompanyLegModel/DistanceUnit`.
             public var distanceUnit: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CompanyLegModel/ETag`.
@@ -4171,6 +4173,8 @@ extension Components {
             public var reviewedBy: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CompanyLegModel/ReviewedDate`.
             public var reviewedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/Source`.
+            public var source: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CompanyLegModel/StartAddress`.
             public var startAddress: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CompanyLegModel/StartUtc`.
@@ -4195,6 +4199,7 @@ extension Components {
             ///   - currency:
             ///   - customerId:
             ///   - distanceMeters:
+            ///   - distanceSource:
             ///   - distanceUnit:
             ///   - eTag:
             ///   - endAddress:
@@ -4210,6 +4215,7 @@ extension Components {
             ///   - reviewNote:
             ///   - reviewedBy:
             ///   - reviewedDate:
+            ///   - source:
             ///   - startAddress:
             ///   - startUtc:
             ///   - status:
@@ -4225,6 +4231,7 @@ extension Components {
                 currency: Swift.String? = nil,
                 customerId: Swift.String? = nil,
                 distanceMeters: Swift.Int64? = nil,
+                distanceSource: Swift.String? = nil,
                 distanceUnit: Swift.String? = nil,
                 eTag: Swift.String? = nil,
                 endAddress: Swift.String? = nil,
@@ -4240,6 +4247,7 @@ extension Components {
                 reviewNote: Swift.String? = nil,
                 reviewedBy: Swift.String? = nil,
                 reviewedDate: Foundation.Date? = nil,
+                source: Swift.String? = nil,
                 startAddress: Swift.String? = nil,
                 startUtc: Foundation.Date? = nil,
                 status: Swift.String? = nil,
@@ -4255,6 +4263,7 @@ extension Components {
                 self.currency = currency
                 self.customerId = customerId
                 self.distanceMeters = distanceMeters
+                self.distanceSource = distanceSource
                 self.distanceUnit = distanceUnit
                 self.eTag = eTag
                 self.endAddress = endAddress
@@ -4270,6 +4279,7 @@ extension Components {
                 self.reviewNote = reviewNote
                 self.reviewedBy = reviewedBy
                 self.reviewedDate = reviewedDate
+                self.source = source
                 self.startAddress = startAddress
                 self.startUtc = startUtc
                 self.status = status
@@ -4286,6 +4296,7 @@ extension Components {
                 case currency = "Currency"
                 case customerId = "CustomerId"
                 case distanceMeters = "DistanceMeters"
+                case distanceSource = "DistanceSource"
                 case distanceUnit = "DistanceUnit"
                 case eTag = "ETag"
                 case endAddress = "EndAddress"
@@ -4301,6 +4312,7 @@ extension Components {
                 case reviewNote = "ReviewNote"
                 case reviewedBy = "ReviewedBy"
                 case reviewedDate = "ReviewedDate"
+                case source = "Source"
                 case startAddress = "StartAddress"
                 case startUtc = "StartUtc"
                 case status = "Status"
@@ -7949,6 +7961,138 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case locationId = "LocationId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand`.
+        public struct CreateMyManualTripCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/Date`.
+            public var date: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/DistanceUnit`.
+            public var distanceUnit: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/EndOdometer`.
+            public var endOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/EndTime`.
+            public var endTime: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload`.
+            public struct LegsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload/Classification`.
+                public var classification: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload/CompanyId`.
+                public var companyId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload/CustomerId`.
+                public var customerId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload/Destination`.
+                public var destination: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload/Distance`.
+                public var distance: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload/ProjectId`.
+                public var projectId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload/Purpose`.
+                public var purpose: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/LegsPayload/StartLocation`.
+                public var startLocation: Swift.String?
+                /// Creates a new `LegsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - classification:
+                ///   - companyId:
+                ///   - customerId:
+                ///   - destination:
+                ///   - distance:
+                ///   - projectId:
+                ///   - purpose:
+                ///   - startLocation:
+                public init(
+                    classification: Swift.String? = nil,
+                    companyId: Swift.String? = nil,
+                    customerId: Swift.String? = nil,
+                    destination: Swift.String? = nil,
+                    distance: Swift.Double? = nil,
+                    projectId: Swift.String? = nil,
+                    purpose: Swift.String? = nil,
+                    startLocation: Swift.String? = nil
+                ) {
+                    self.classification = classification
+                    self.companyId = companyId
+                    self.customerId = customerId
+                    self.destination = destination
+                    self.distance = distance
+                    self.projectId = projectId
+                    self.purpose = purpose
+                    self.startLocation = startLocation
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case classification = "Classification"
+                    case companyId = "CompanyId"
+                    case customerId = "CustomerId"
+                    case destination = "Destination"
+                    case distance = "Distance"
+                    case projectId = "ProjectId"
+                    case purpose = "Purpose"
+                    case startLocation = "StartLocation"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/Legs`.
+            public typealias LegsPayload = [Components.Schemas.CreateMyManualTripCommand.LegsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/Legs`.
+            public var legs: Components.Schemas.CreateMyManualTripCommand.LegsPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/StartOdometer`.
+            public var startOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/StartTime`.
+            public var startTime: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/VehicleCompanyId`.
+            public var vehicleCompanyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// Creates a new `CreateMyManualTripCommand`.
+            ///
+            /// - Parameters:
+            ///   - date:
+            ///   - distanceUnit:
+            ///   - endOdometer:
+            ///   - endTime:
+            ///   - legs:
+            ///   - startOdometer:
+            ///   - startTime:
+            ///   - timeZone:
+            ///   - vehicleCompanyId:
+            ///   - vehicleId:
+            public init(
+                date: Swift.String? = nil,
+                distanceUnit: Swift.String? = nil,
+                endOdometer: Swift.Int64? = nil,
+                endTime: Swift.String? = nil,
+                legs: Components.Schemas.CreateMyManualTripCommand.LegsPayload? = nil,
+                startOdometer: Swift.Int64? = nil,
+                startTime: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                vehicleCompanyId: Swift.String? = nil,
+                vehicleId: Swift.String? = nil
+            ) {
+                self.date = date
+                self.distanceUnit = distanceUnit
+                self.endOdometer = endOdometer
+                self.endTime = endTime
+                self.legs = legs
+                self.startOdometer = startOdometer
+                self.startTime = startTime
+                self.timeZone = timeZone
+                self.vehicleCompanyId = vehicleCompanyId
+                self.vehicleId = vehicleId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case date = "Date"
+                case distanceUnit = "DistanceUnit"
+                case endOdometer = "EndOdometer"
+                case endTime = "EndTime"
+                case legs = "Legs"
+                case startOdometer = "StartOdometer"
+                case startTime = "StartTime"
+                case timeZone = "TimeZone"
+                case vehicleCompanyId = "VehicleCompanyId"
+                case vehicleId = "VehicleId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateMyReminderCommand`.
@@ -17786,6 +17930,65 @@ extension Components {
                 case operatingHours = "OperatingHours"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ManualLegInput`.
+        public struct ManualLegInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ManualLegInput/Classification`.
+            public var classification: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ManualLegInput/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ManualLegInput/CustomerId`.
+            public var customerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ManualLegInput/Destination`.
+            public var destination: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ManualLegInput/Distance`.
+            public var distance: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/ManualLegInput/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ManualLegInput/Purpose`.
+            public var purpose: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ManualLegInput/StartLocation`.
+            public var startLocation: Swift.String?
+            /// Creates a new `ManualLegInput`.
+            ///
+            /// - Parameters:
+            ///   - classification:
+            ///   - companyId:
+            ///   - customerId:
+            ///   - destination:
+            ///   - distance:
+            ///   - projectId:
+            ///   - purpose:
+            ///   - startLocation:
+            public init(
+                classification: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                customerId: Swift.String? = nil,
+                destination: Swift.String? = nil,
+                distance: Swift.Double? = nil,
+                projectId: Swift.String? = nil,
+                purpose: Swift.String? = nil,
+                startLocation: Swift.String? = nil
+            ) {
+                self.classification = classification
+                self.companyId = companyId
+                self.customerId = customerId
+                self.destination = destination
+                self.distance = distance
+                self.projectId = projectId
+                self.purpose = purpose
+                self.startLocation = startLocation
+            }
+            public enum CodingKeys: String, CodingKey {
+                case classification = "Classification"
+                case companyId = "CompanyId"
+                case customerId = "CustomerId"
+                case destination = "Destination"
+                case distance = "Distance"
+                case projectId = "ProjectId"
+                case purpose = "Purpose"
+                case startLocation = "StartLocation"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/MarkShippedApiRequest`.
         public struct MarkShippedApiRequest: Codable, Hashable, Sendable {
             /// Shipped date
@@ -18260,6 +18463,8 @@ extension Components {
                 public var customerId: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/DistanceMeters`.
                 public var distanceMeters: Swift.Int64?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/DistanceSource`.
+                public var distanceSource: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/DistanceUnit`.
                 public var distanceUnit: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/ETag`.
@@ -18290,6 +18495,8 @@ extension Components {
                 public var reviewedBy: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/ReviewedDate`.
                 public var reviewedDate: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/Source`.
+                public var source: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/StartAddress`.
                 public var startAddress: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/StartUtc`.
@@ -18314,6 +18521,7 @@ extension Components {
                 ///   - currency:
                 ///   - customerId:
                 ///   - distanceMeters:
+                ///   - distanceSource:
                 ///   - distanceUnit:
                 ///   - eTag:
                 ///   - endAddress:
@@ -18329,6 +18537,7 @@ extension Components {
                 ///   - reviewNote:
                 ///   - reviewedBy:
                 ///   - reviewedDate:
+                ///   - source:
                 ///   - startAddress:
                 ///   - startUtc:
                 ///   - status:
@@ -18344,6 +18553,7 @@ extension Components {
                     currency: Swift.String? = nil,
                     customerId: Swift.String? = nil,
                     distanceMeters: Swift.Int64? = nil,
+                    distanceSource: Swift.String? = nil,
                     distanceUnit: Swift.String? = nil,
                     eTag: Swift.String? = nil,
                     endAddress: Swift.String? = nil,
@@ -18359,6 +18569,7 @@ extension Components {
                     reviewNote: Swift.String? = nil,
                     reviewedBy: Swift.String? = nil,
                     reviewedDate: Foundation.Date? = nil,
+                    source: Swift.String? = nil,
                     startAddress: Swift.String? = nil,
                     startUtc: Foundation.Date? = nil,
                     status: Swift.String? = nil,
@@ -18374,6 +18585,7 @@ extension Components {
                     self.currency = currency
                     self.customerId = customerId
                     self.distanceMeters = distanceMeters
+                    self.distanceSource = distanceSource
                     self.distanceUnit = distanceUnit
                     self.eTag = eTag
                     self.endAddress = endAddress
@@ -18389,6 +18601,7 @@ extension Components {
                     self.reviewNote = reviewNote
                     self.reviewedBy = reviewedBy
                     self.reviewedDate = reviewedDate
+                    self.source = source
                     self.startAddress = startAddress
                     self.startUtc = startUtc
                     self.status = status
@@ -18405,6 +18618,7 @@ extension Components {
                     case currency = "Currency"
                     case customerId = "CustomerId"
                     case distanceMeters = "DistanceMeters"
+                    case distanceSource = "DistanceSource"
                     case distanceUnit = "DistanceUnit"
                     case eTag = "ETag"
                     case endAddress = "EndAddress"
@@ -18420,6 +18634,7 @@ extension Components {
                     case reviewNote = "ReviewNote"
                     case reviewedBy = "ReviewedBy"
                     case reviewedDate = "ReviewedDate"
+                    case source = "Source"
                     case startAddress = "StartAddress"
                     case startUtc = "StartUtc"
                     case status = "Status"
@@ -19213,6 +19428,8 @@ extension Components {
             public var customerId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalLegModel/DistanceMeters`.
             public var distanceMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/DistanceSource`.
+            public var distanceSource: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalLegModel/EndAddress`.
             public var endAddress: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalLegModel/EndLatitude`.
@@ -19233,6 +19450,8 @@ extension Components {
             public var projectId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalLegModel/Purpose`.
             public var purpose: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/Source`.
+            public var source: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalLegModel/StartAddress`.
             public var startAddress: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalLegModel/StartLatitude`.
@@ -19256,6 +19475,7 @@ extension Components {
             ///   - createdDate:
             ///   - customerId:
             ///   - distanceMeters:
+            ///   - distanceSource:
             ///   - endAddress:
             ///   - endLatitude:
             ///   - endLongitude:
@@ -19266,6 +19486,7 @@ extension Components {
             ///   - legId:
             ///   - projectId:
             ///   - purpose:
+            ///   - source:
             ///   - startAddress:
             ///   - startLatitude:
             ///   - startLongitude:
@@ -19280,6 +19501,7 @@ extension Components {
                 createdDate: Foundation.Date? = nil,
                 customerId: Swift.String? = nil,
                 distanceMeters: Swift.Int64? = nil,
+                distanceSource: Swift.String? = nil,
                 endAddress: Swift.String? = nil,
                 endLatitude: Swift.Double? = nil,
                 endLongitude: Swift.Double? = nil,
@@ -19290,6 +19512,7 @@ extension Components {
                 legId: Swift.String? = nil,
                 projectId: Swift.String? = nil,
                 purpose: Swift.String? = nil,
+                source: Swift.String? = nil,
                 startAddress: Swift.String? = nil,
                 startLatitude: Swift.Double? = nil,
                 startLongitude: Swift.Double? = nil,
@@ -19304,6 +19527,7 @@ extension Components {
                 self.createdDate = createdDate
                 self.customerId = customerId
                 self.distanceMeters = distanceMeters
+                self.distanceSource = distanceSource
                 self.endAddress = endAddress
                 self.endLatitude = endLatitude
                 self.endLongitude = endLongitude
@@ -19314,6 +19538,7 @@ extension Components {
                 self.legId = legId
                 self.projectId = projectId
                 self.purpose = purpose
+                self.source = source
                 self.startAddress = startAddress
                 self.startLatitude = startLatitude
                 self.startLongitude = startLongitude
@@ -19329,6 +19554,7 @@ extension Components {
                 case createdDate = "CreatedDate"
                 case customerId = "CustomerId"
                 case distanceMeters = "DistanceMeters"
+                case distanceSource = "DistanceSource"
                 case endAddress = "EndAddress"
                 case endLatitude = "EndLatitude"
                 case endLongitude = "EndLongitude"
@@ -19339,6 +19565,7 @@ extension Components {
                 case legId = "LegId"
                 case projectId = "ProjectId"
                 case purpose = "Purpose"
+                case source = "Source"
                 case startAddress = "StartAddress"
                 case startLatitude = "StartLatitude"
                 case startLongitude = "StartLongitude"
@@ -19358,6 +19585,8 @@ extension Components {
             public var createdDate: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/DistancePersonalMeters`.
             public var distancePersonalMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/DistanceSource`.
+            public var distanceSource: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/DistanceUnknownMeters`.
             public var distanceUnknownMeters: Swift.Int64?
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/DistanceWorkMeters`.
@@ -19398,12 +19627,18 @@ extension Components {
             public typealias LegsPayload = [Components.Schemas.PersonalTripModel.LegsPayloadPayload]
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/Legs`.
             public var legs: Components.Schemas.PersonalTripModel.LegsPayload?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/OdometerUnit`.
+            public var odometerUnit: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/Source`.
+            public var source: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/StartOdometer`.
             public var startOdometer: Swift.Int64?
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/StartUtc`.
             public var startUtc: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/TimeZone`.
             public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/TimesEntered`.
+            public var timesEntered: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/TripId`.
             public var tripId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PersonalTripModel/VehicleCompanyId`.
@@ -19421,6 +19656,7 @@ extension Components {
             ///   - createdBy:
             ///   - createdDate:
             ///   - distancePersonalMeters:
+            ///   - distanceSource:
             ///   - distanceUnknownMeters:
             ///   - distanceWorkMeters:
             ///   - endOdometer:
@@ -19431,9 +19667,12 @@ extension Components {
             ///   - lastUpdatedDate:
             ///   - legCount:
             ///   - legs:
+            ///   - odometerUnit:
+            ///   - source:
             ///   - startOdometer:
             ///   - startUtc:
             ///   - timeZone:
+            ///   - timesEntered:
             ///   - tripId:
             ///   - vehicleCompanyId:
             ///   - vehicleId:
@@ -19444,6 +19683,7 @@ extension Components {
                 createdBy: Swift.String? = nil,
                 createdDate: Foundation.Date? = nil,
                 distancePersonalMeters: Swift.Int64? = nil,
+                distanceSource: Swift.String? = nil,
                 distanceUnknownMeters: Swift.Int64? = nil,
                 distanceWorkMeters: Swift.Int64? = nil,
                 endOdometer: Swift.Int64? = nil,
@@ -19454,9 +19694,12 @@ extension Components {
                 lastUpdatedDate: Foundation.Date? = nil,
                 legCount: Swift.Int? = nil,
                 legs: Components.Schemas.PersonalTripModel.LegsPayload? = nil,
+                odometerUnit: Swift.String? = nil,
+                source: Swift.String? = nil,
                 startOdometer: Swift.Int64? = nil,
                 startUtc: Foundation.Date? = nil,
                 timeZone: Swift.String? = nil,
+                timesEntered: Swift.Bool? = nil,
                 tripId: Swift.String? = nil,
                 vehicleCompanyId: Swift.String? = nil,
                 vehicleId: Swift.String? = nil,
@@ -19467,6 +19710,7 @@ extension Components {
                 self.createdBy = createdBy
                 self.createdDate = createdDate
                 self.distancePersonalMeters = distancePersonalMeters
+                self.distanceSource = distanceSource
                 self.distanceUnknownMeters = distanceUnknownMeters
                 self.distanceWorkMeters = distanceWorkMeters
                 self.endOdometer = endOdometer
@@ -19477,9 +19721,12 @@ extension Components {
                 self.lastUpdatedDate = lastUpdatedDate
                 self.legCount = legCount
                 self.legs = legs
+                self.odometerUnit = odometerUnit
+                self.source = source
                 self.startOdometer = startOdometer
                 self.startUtc = startUtc
                 self.timeZone = timeZone
+                self.timesEntered = timesEntered
                 self.tripId = tripId
                 self.vehicleCompanyId = vehicleCompanyId
                 self.vehicleId = vehicleId
@@ -19491,6 +19738,7 @@ extension Components {
                 case createdBy = "CreatedBy"
                 case createdDate = "CreatedDate"
                 case distancePersonalMeters = "DistancePersonalMeters"
+                case distanceSource = "DistanceSource"
                 case distanceUnknownMeters = "DistanceUnknownMeters"
                 case distanceWorkMeters = "DistanceWorkMeters"
                 case endOdometer = "EndOdometer"
@@ -19501,9 +19749,12 @@ extension Components {
                 case lastUpdatedDate = "LastUpdatedDate"
                 case legCount = "LegCount"
                 case legs = "Legs"
+                case odometerUnit = "OdometerUnit"
+                case source = "Source"
                 case startOdometer = "StartOdometer"
                 case startUtc = "StartUtc"
                 case timeZone = "TimeZone"
+                case timesEntered = "TimesEntered"
                 case tripId = "TripId"
                 case vehicleCompanyId = "VehicleCompanyId"
                 case vehicleId = "VehicleId"
