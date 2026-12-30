@@ -832,6 +832,60 @@ extension Components {
                 case mode = "Mode"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/AssignMyLegsCommand`.
+        public struct AssignMyLegsCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AssignMyLegsCommand/Classification`.
+            public var classification: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AssignMyLegsCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AssignMyLegsCommand/LegsPayload`.
+            public struct LegsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AssignMyLegsCommand/LegsPayload/LegId`.
+                public var legId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AssignMyLegsCommand/LegsPayload/TripId`.
+                public var tripId: Swift.String?
+                /// Creates a new `LegsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - legId:
+                ///   - tripId:
+                public init(
+                    legId: Swift.String? = nil,
+                    tripId: Swift.String? = nil
+                ) {
+                    self.legId = legId
+                    self.tripId = tripId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case legId = "LegId"
+                    case tripId = "TripId"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/AssignMyLegsCommand/Legs`.
+            public typealias LegsPayload = [Components.Schemas.AssignMyLegsCommand.LegsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/AssignMyLegsCommand/Legs`.
+            public var legs: Components.Schemas.AssignMyLegsCommand.LegsPayload?
+            /// Creates a new `AssignMyLegsCommand`.
+            ///
+            /// - Parameters:
+            ///   - classification:
+            ///   - companyId:
+            ///   - legs:
+            public init(
+                classification: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                legs: Components.Schemas.AssignMyLegsCommand.LegsPayload? = nil
+            ) {
+                self.classification = classification
+                self.companyId = companyId
+                self.legs = legs
+            }
+            public enum CodingKeys: String, CodingKey {
+                case classification = "Classification"
+                case companyId = "CompanyId"
+                case legs = "Legs"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/AssignmentScopeModel`.
         public struct AssignmentScopeModel: Codable, Hashable, Sendable {
             /// Company ID that restricts the scope
@@ -1222,6 +1276,21 @@ extension Components {
                 case resources = "Resources"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BatchGetCompanyVehiclesQuery`.
+        public struct BatchGetCompanyVehiclesQuery: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchGetCompanyVehiclesQuery/Ids`.
+            public var ids: [Swift.String]?
+            /// Creates a new `BatchGetCompanyVehiclesQuery`.
+            ///
+            /// - Parameters:
+            ///   - ids:
+            public init(ids: [Swift.String]? = nil) {
+                self.ids = ids
+            }
+            public enum CodingKeys: String, CodingKey {
+                case ids = "Ids"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/BatchGetCustomersQuery`.
         public struct BatchGetCustomersQuery: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BatchGetCustomersQuery/Ids`.
@@ -1293,6 +1362,29 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case resourceRefs = "ResourceRefs"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BatchGetVehiclesResponse`.
+        public struct BatchGetVehiclesResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchGetVehiclesResponse/Items`.
+            public var items: [Components.Schemas.VehicleModel]?
+            /// - Remark: Generated from `#/components/schemas/BatchGetVehiclesResponse/NotFound`.
+            public var notFound: [Swift.String]?
+            /// Creates a new `BatchGetVehiclesResponse`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - notFound:
+            public init(
+                items: [Components.Schemas.VehicleModel]? = nil,
+                notFound: [Swift.String]? = nil
+            ) {
+                self.items = items
+                self.notFound = notFound
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case notFound = "NotFound"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BatchGetVendorsApiRequest`.
@@ -4033,6 +4125,191 @@ extension Components {
                 case values = "Values"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CompanyLegModel`.
+        public struct CompanyLegModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/Currency`.
+            public var currency: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/CustomerId`.
+            public var customerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/DistanceMeters`.
+            public var distanceMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/DistanceUnit`.
+            public var distanceUnit: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/ETag`.
+            public var eTag: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/EndAddress`.
+            public var endAddress: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/HasRoute`.
+            public var hasRoute: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/LegId`.
+            public var legId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/Purpose`.
+            public var purpose: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/Rate`.
+            public var rate: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/ReviewNote`.
+            public var reviewNote: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/ReviewedBy`.
+            public var reviewedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/ReviewedDate`.
+            public var reviewedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/StartAddress`.
+            public var startAddress: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/TripId`.
+            public var tripId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/UserId`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CompanyLegModel/VehicleName`.
+            public var vehicleName: Swift.String?
+            /// Creates a new `CompanyLegModel`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - currency:
+            ///   - customerId:
+            ///   - distanceMeters:
+            ///   - distanceUnit:
+            ///   - eTag:
+            ///   - endAddress:
+            ///   - endUtc:
+            ///   - hasRoute:
+            ///   - kind:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - legId:
+            ///   - projectId:
+            ///   - purpose:
+            ///   - rate:
+            ///   - reviewNote:
+            ///   - reviewedBy:
+            ///   - reviewedDate:
+            ///   - startAddress:
+            ///   - startUtc:
+            ///   - status:
+            ///   - tripId:
+            ///   - userId:
+            ///   - vehicleId:
+            ///   - vehicleName:
+            public init(
+                amount: Swift.Double? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                currency: Swift.String? = nil,
+                customerId: Swift.String? = nil,
+                distanceMeters: Swift.Int64? = nil,
+                distanceUnit: Swift.String? = nil,
+                eTag: Swift.String? = nil,
+                endAddress: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                hasRoute: Swift.Bool? = nil,
+                kind: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                legId: Swift.String? = nil,
+                projectId: Swift.String? = nil,
+                purpose: Swift.String? = nil,
+                rate: Swift.Double? = nil,
+                reviewNote: Swift.String? = nil,
+                reviewedBy: Swift.String? = nil,
+                reviewedDate: Foundation.Date? = nil,
+                startAddress: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                status: Swift.String? = nil,
+                tripId: Swift.String? = nil,
+                userId: Swift.String? = nil,
+                vehicleId: Swift.String? = nil,
+                vehicleName: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.currency = currency
+                self.customerId = customerId
+                self.distanceMeters = distanceMeters
+                self.distanceUnit = distanceUnit
+                self.eTag = eTag
+                self.endAddress = endAddress
+                self.endUtc = endUtc
+                self.hasRoute = hasRoute
+                self.kind = kind
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.legId = legId
+                self.projectId = projectId
+                self.purpose = purpose
+                self.rate = rate
+                self.reviewNote = reviewNote
+                self.reviewedBy = reviewedBy
+                self.reviewedDate = reviewedDate
+                self.startAddress = startAddress
+                self.startUtc = startUtc
+                self.status = status
+                self.tripId = tripId
+                self.userId = userId
+                self.vehicleId = vehicleId
+                self.vehicleName = vehicleName
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case currency = "Currency"
+                case customerId = "CustomerId"
+                case distanceMeters = "DistanceMeters"
+                case distanceUnit = "DistanceUnit"
+                case eTag = "ETag"
+                case endAddress = "EndAddress"
+                case endUtc = "EndUtc"
+                case hasRoute = "HasRoute"
+                case kind = "Kind"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case legId = "LegId"
+                case projectId = "ProjectId"
+                case purpose = "Purpose"
+                case rate = "Rate"
+                case reviewNote = "ReviewNote"
+                case reviewedBy = "ReviewedBy"
+                case reviewedDate = "ReviewedDate"
+                case startAddress = "StartAddress"
+                case startUtc = "StartUtc"
+                case status = "Status"
+                case tripId = "TripId"
+                case userId = "UserId"
+                case vehicleId = "VehicleId"
+                case vehicleName = "VehicleName"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CompanyTemplateCatalogResponse`.
         public struct CompanyTemplateCatalogResponse: Codable, Hashable, Sendable {
             /// Features that cannot be switched off; clients always show them
@@ -5468,6 +5745,200 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case companyId = "CompanyId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateCompanyReminderCommand`.
+        public struct CreateCompanyReminderCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyReminderCommand/Due`.
+            public var due: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyReminderCommand/LeadDays`.
+            public var leadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyReminderCommand/Notify`.
+            public var notify: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyReminderCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `CreateCompanyReminderCommand`.
+            ///
+            /// - Parameters:
+            ///   - due:
+            ///   - leadDays:
+            ///   - notify:
+            ///   - title:
+            public init(
+                due: Swift.String? = nil,
+                leadDays: Swift.Int? = nil,
+                notify: Swift.Bool? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.due = due
+                self.leadDays = leadDays
+                self.notify = notify
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case due = "Due"
+                case leadDays = "LeadDays"
+                case notify = "Notify"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand`.
+        public struct CreateCompanyVehicleCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance`.
+            public struct InsurancePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/ClaimsNumber`.
+                public var claimsNumber: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/CustomerServiceNumber`.
+                public var customerServiceNumber: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/Effective`.
+                public var effective: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/Expiration`.
+                public var expiration: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/Issuer`.
+                public var issuer: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/NaicNumber`.
+                public var naicNumber: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/NameInsured`.
+                public var nameInsured: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/NotifyOnExpiration`.
+                public var notifyOnExpiration: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance/PolicyNumber`.
+                public var policyNumber: Swift.String?
+                /// Creates a new `InsurancePayload`.
+                ///
+                /// - Parameters:
+                ///   - claimsNumber:
+                ///   - customerServiceNumber:
+                ///   - effective:
+                ///   - expiration:
+                ///   - issuer:
+                ///   - naicNumber:
+                ///   - nameInsured:
+                ///   - notifyOnExpiration:
+                ///   - policyNumber:
+                public init(
+                    claimsNumber: Swift.String? = nil,
+                    customerServiceNumber: Swift.String? = nil,
+                    effective: Swift.String? = nil,
+                    expiration: Swift.String? = nil,
+                    issuer: Swift.String? = nil,
+                    naicNumber: Swift.String? = nil,
+                    nameInsured: Swift.String? = nil,
+                    notifyOnExpiration: Swift.Bool? = nil,
+                    policyNumber: Swift.String? = nil
+                ) {
+                    self.claimsNumber = claimsNumber
+                    self.customerServiceNumber = customerServiceNumber
+                    self.effective = effective
+                    self.expiration = expiration
+                    self.issuer = issuer
+                    self.naicNumber = naicNumber
+                    self.nameInsured = nameInsured
+                    self.notifyOnExpiration = notifyOnExpiration
+                    self.policyNumber = policyNumber
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case claimsNumber = "ClaimsNumber"
+                    case customerServiceNumber = "CustomerServiceNumber"
+                    case effective = "Effective"
+                    case expiration = "Expiration"
+                    case issuer = "Issuer"
+                    case naicNumber = "NaicNumber"
+                    case nameInsured = "NameInsured"
+                    case notifyOnExpiration = "NotifyOnExpiration"
+                    case policyNumber = "PolicyNumber"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Insurance`.
+            public var insurance: Components.Schemas.CreateCompanyVehicleCommand.InsurancePayload?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/LicensePlate`.
+            public var licensePlate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Make`.
+            public var make: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Model`.
+            public var model: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Registration`.
+            public struct RegistrationPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Registration/Expiration`.
+                public var expiration: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Registration/Notify`.
+                public var notify: Swift.Bool?
+                /// Creates a new `RegistrationPayload`.
+                ///
+                /// - Parameters:
+                ///   - expiration:
+                ///   - notify:
+                public init(
+                    expiration: Swift.String? = nil,
+                    notify: Swift.Bool? = nil
+                ) {
+                    self.expiration = expiration
+                    self.notify = notify
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case expiration = "Expiration"
+                    case notify = "Notify"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Registration`.
+            public var registration: Components.Schemas.CreateCompanyVehicleCommand.RegistrationPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Vin`.
+            public var vin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCompanyVehicleCommand/Year`.
+            public var year: Swift.Int?
+            /// Creates a new `CreateCompanyVehicleCommand`.
+            ///
+            /// - Parameters:
+            ///   - color:
+            ///   - insurance:
+            ///   - licensePlate:
+            ///   - make:
+            ///   - model:
+            ///   - name:
+            ///   - notes:
+            ///   - registration:
+            ///   - vin:
+            ///   - year:
+            public init(
+                color: Swift.String? = nil,
+                insurance: Components.Schemas.CreateCompanyVehicleCommand.InsurancePayload? = nil,
+                licensePlate: Swift.String? = nil,
+                make: Swift.String? = nil,
+                model: Swift.String? = nil,
+                name: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                registration: Components.Schemas.CreateCompanyVehicleCommand.RegistrationPayload? = nil,
+                vin: Swift.String? = nil,
+                year: Swift.Int? = nil
+            ) {
+                self.color = color
+                self.insurance = insurance
+                self.licensePlate = licensePlate
+                self.make = make
+                self.model = model
+                self.name = name
+                self.notes = notes
+                self.registration = registration
+                self.vin = vin
+                self.year = year
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case insurance = "Insurance"
+                case licensePlate = "LicensePlate"
+                case make = "Make"
+                case model = "Model"
+                case name = "Name"
+                case notes = "Notes"
+                case registration = "Registration"
+                case vin = "Vin"
+                case year = "Year"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateContactApiRequest`.
@@ -7480,74 +7951,254 @@ extension Components {
                 case locationId = "LocationId"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest`.
-        public struct CreateMileageEntryRequest: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/ActorType`.
-            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case user = "User"
-                case serviceAccount = "ServiceAccount"
-            }
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/ActorType`.
-            public var actorType: Components.Schemas.CreateMileageEntryRequest.ActorTypePayload?
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/Distance`.
-            public var distance: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/EntryDate`.
-            public var entryDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/OdometerReading`.
-            public var odometerReading: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/ProjectId`.
-            public var projectId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/UserId`.
-            public var userId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateMileageEntryRequest/VehicleId`.
-            public var vehicleId: Swift.String?
-            /// Creates a new `CreateMileageEntryRequest`.
+        /// - Remark: Generated from `#/components/schemas/CreateMyReminderCommand`.
+        public struct CreateMyReminderCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateMyReminderCommand/Due`.
+            public var due: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyReminderCommand/LeadDays`.
+            public var leadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateMyReminderCommand/Notify`.
+            public var notify: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateMyReminderCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `CreateMyReminderCommand`.
             ///
             /// - Parameters:
-            ///   - actorType:
-            ///   - distance:
-            ///   - entryDate:
-            ///   - notes:
-            ///   - odometerReading:
-            ///   - projectId:
-            ///   - tenantId:
-            ///   - userId:
+            ///   - due:
+            ///   - leadDays:
+            ///   - notify:
+            ///   - title:
+            public init(
+                due: Swift.String? = nil,
+                leadDays: Swift.Int? = nil,
+                notify: Swift.Bool? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.due = due
+                self.leadDays = leadDays
+                self.notify = notify
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case due = "Due"
+                case leadDays = "LeadDays"
+                case notify = "Notify"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand`.
+        public struct CreateMyTripCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/EndOdometer`.
+            public var endOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload`.
+            public struct LegsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/Classification`.
+                public var classification: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/CustomerId`.
+                public var customerId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/DistanceMeters`.
+                public var distanceMeters: Swift.Int64?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/EndAddress`.
+                public var endAddress: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/EndLatitude`.
+                public var endLatitude: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/EndLongitude`.
+                public var endLongitude: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/EndUtc`.
+                public var endUtc: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/ProjectId`.
+                public var projectId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/Purpose`.
+                public var purpose: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/RoutePolyline`.
+                public var routePolyline: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/StartAddress`.
+                public var startAddress: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/StartLatitude`.
+                public var startLatitude: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/StartLongitude`.
+                public var startLongitude: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/LegsPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// Creates a new `LegsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - classification:
+                ///   - customerId:
+                ///   - distanceMeters:
+                ///   - endAddress:
+                ///   - endLatitude:
+                ///   - endLongitude:
+                ///   - endUtc:
+                ///   - projectId:
+                ///   - purpose:
+                ///   - routePolyline:
+                ///   - startAddress:
+                ///   - startLatitude:
+                ///   - startLongitude:
+                ///   - startUtc:
+                public init(
+                    classification: Swift.String? = nil,
+                    customerId: Swift.String? = nil,
+                    distanceMeters: Swift.Int64? = nil,
+                    endAddress: Swift.String? = nil,
+                    endLatitude: Swift.Double? = nil,
+                    endLongitude: Swift.Double? = nil,
+                    endUtc: Foundation.Date? = nil,
+                    projectId: Swift.String? = nil,
+                    purpose: Swift.String? = nil,
+                    routePolyline: Swift.String? = nil,
+                    startAddress: Swift.String? = nil,
+                    startLatitude: Swift.Double? = nil,
+                    startLongitude: Swift.Double? = nil,
+                    startUtc: Foundation.Date? = nil
+                ) {
+                    self.classification = classification
+                    self.customerId = customerId
+                    self.distanceMeters = distanceMeters
+                    self.endAddress = endAddress
+                    self.endLatitude = endLatitude
+                    self.endLongitude = endLongitude
+                    self.endUtc = endUtc
+                    self.projectId = projectId
+                    self.purpose = purpose
+                    self.routePolyline = routePolyline
+                    self.startAddress = startAddress
+                    self.startLatitude = startLatitude
+                    self.startLongitude = startLongitude
+                    self.startUtc = startUtc
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case classification = "Classification"
+                    case customerId = "CustomerId"
+                    case distanceMeters = "DistanceMeters"
+                    case endAddress = "EndAddress"
+                    case endLatitude = "EndLatitude"
+                    case endLongitude = "EndLongitude"
+                    case endUtc = "EndUtc"
+                    case projectId = "ProjectId"
+                    case purpose = "Purpose"
+                    case routePolyline = "RoutePolyline"
+                    case startAddress = "StartAddress"
+                    case startLatitude = "StartLatitude"
+                    case startLongitude = "StartLongitude"
+                    case startUtc = "StartUtc"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/Legs`.
+            public typealias LegsPayload = [Components.Schemas.CreateMyTripCommand.LegsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/Legs`.
+            public var legs: Components.Schemas.CreateMyTripCommand.LegsPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/StartOdometer`.
+            public var startOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/VehicleCompanyId`.
+            public var vehicleCompanyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyTripCommand/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// Creates a new `CreateMyTripCommand`.
+            ///
+            /// - Parameters:
+            ///   - endOdometer:
+            ///   - legs:
+            ///   - startOdometer:
+            ///   - timeZone:
+            ///   - vehicleCompanyId:
             ///   - vehicleId:
             public init(
-                actorType: Components.Schemas.CreateMileageEntryRequest.ActorTypePayload? = nil,
-                distance: Swift.Double? = nil,
-                entryDate: Foundation.Date? = nil,
-                notes: Swift.String? = nil,
-                odometerReading: Swift.Double? = nil,
-                projectId: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                userId: Swift.String? = nil,
+                endOdometer: Swift.Int64? = nil,
+                legs: Components.Schemas.CreateMyTripCommand.LegsPayload? = nil,
+                startOdometer: Swift.Int64? = nil,
+                timeZone: Swift.String? = nil,
+                vehicleCompanyId: Swift.String? = nil,
                 vehicleId: Swift.String? = nil
             ) {
-                self.actorType = actorType
-                self.distance = distance
-                self.entryDate = entryDate
-                self.notes = notes
-                self.odometerReading = odometerReading
-                self.projectId = projectId
-                self.tenantId = tenantId
-                self.userId = userId
+                self.endOdometer = endOdometer
+                self.legs = legs
+                self.startOdometer = startOdometer
+                self.timeZone = timeZone
+                self.vehicleCompanyId = vehicleCompanyId
                 self.vehicleId = vehicleId
             }
             public enum CodingKeys: String, CodingKey {
-                case actorType = "ActorType"
-                case distance = "Distance"
-                case entryDate = "EntryDate"
-                case notes = "Notes"
-                case odometerReading = "OdometerReading"
-                case projectId = "ProjectId"
-                case tenantId = "TenantId"
-                case userId = "UserId"
+                case endOdometer = "EndOdometer"
+                case legs = "Legs"
+                case startOdometer = "StartOdometer"
+                case timeZone = "TimeZone"
+                case vehicleCompanyId = "VehicleCompanyId"
                 case vehicleId = "VehicleId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand`.
+        public struct CreateMyVehicleCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Insurance`.
+            public var insurance: Components.Schemas.InsuranceInput?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/LicensePlate`.
+            public var licensePlate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Make`.
+            public var make: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Model`.
+            public var model: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Registration`.
+            public var registration: Components.Schemas.RegistrationInput?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Vin`.
+            public var vin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateMyVehicleCommand/Year`.
+            public var year: Swift.Int?
+            /// Creates a new `CreateMyVehicleCommand`.
+            ///
+            /// - Parameters:
+            ///   - color:
+            ///   - insurance:
+            ///   - licensePlate:
+            ///   - make:
+            ///   - model:
+            ///   - name:
+            ///   - notes:
+            ///   - registration:
+            ///   - vin:
+            ///   - year:
+            public init(
+                color: Swift.String? = nil,
+                insurance: Components.Schemas.InsuranceInput? = nil,
+                licensePlate: Swift.String? = nil,
+                make: Swift.String? = nil,
+                model: Swift.String? = nil,
+                name: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                registration: Components.Schemas.RegistrationInput? = nil,
+                vin: Swift.String? = nil,
+                year: Swift.Int? = nil
+            ) {
+                self.color = color
+                self.insurance = insurance
+                self.licensePlate = licensePlate
+                self.make = make
+                self.model = model
+                self.name = name
+                self.notes = notes
+                self.registration = registration
+                self.vin = vin
+                self.year = year
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case insurance = "Insurance"
+                case licensePlate = "LicensePlate"
+                case make = "Make"
+                case model = "Model"
+                case name = "Name"
+                case notes = "Notes"
+                case registration = "Registration"
+                case vin = "Vin"
+                case year = "Year"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreatePackingSlipCommand`.
@@ -9319,94 +9970,6 @@ extension Components {
                 case transferDate = "TransferDate"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/CreateTripRequest`.
-        public struct CreateTripRequest: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/ActorType`.
-            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case user = "User"
-                case serviceAccount = "ServiceAccount"
-            }
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/ActorType`.
-            public var actorType: Components.Schemas.CreateTripRequest.ActorTypePayload?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/Distance`.
-            public var distance: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/EndDate`.
-            public var endDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/EndLocation`.
-            public var endLocation: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/ProjectId`.
-            public var projectId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/Purpose`.
-            public var purpose: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/StartDate`.
-            public var startDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/StartLocation`.
-            public var startLocation: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/UserId`.
-            public var userId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateTripRequest/VehicleId`.
-            public var vehicleId: Swift.String?
-            /// Creates a new `CreateTripRequest`.
-            ///
-            /// - Parameters:
-            ///   - actorType:
-            ///   - distance:
-            ///   - endDate:
-            ///   - endLocation:
-            ///   - notes:
-            ///   - projectId:
-            ///   - purpose:
-            ///   - startDate:
-            ///   - startLocation:
-            ///   - tenantId:
-            ///   - userId:
-            ///   - vehicleId:
-            public init(
-                actorType: Components.Schemas.CreateTripRequest.ActorTypePayload? = nil,
-                distance: Swift.Double? = nil,
-                endDate: Foundation.Date? = nil,
-                endLocation: Swift.String? = nil,
-                notes: Swift.String? = nil,
-                projectId: Swift.String? = nil,
-                purpose: Swift.String? = nil,
-                startDate: Foundation.Date? = nil,
-                startLocation: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                userId: Swift.String? = nil,
-                vehicleId: Swift.String? = nil
-            ) {
-                self.actorType = actorType
-                self.distance = distance
-                self.endDate = endDate
-                self.endLocation = endLocation
-                self.notes = notes
-                self.projectId = projectId
-                self.purpose = purpose
-                self.startDate = startDate
-                self.startLocation = startLocation
-                self.tenantId = tenantId
-                self.userId = userId
-                self.vehicleId = vehicleId
-            }
-            public enum CodingKeys: String, CodingKey {
-                case actorType = "ActorType"
-                case distance = "Distance"
-                case endDate = "EndDate"
-                case endLocation = "EndLocation"
-                case notes = "Notes"
-                case projectId = "ProjectId"
-                case purpose = "Purpose"
-                case startDate = "StartDate"
-                case startLocation = "StartLocation"
-                case tenantId = "TenantId"
-                case userId = "UserId"
-                case vehicleId = "VehicleId"
-            }
-        }
         /// - Remark: Generated from `#/components/schemas/CreateUserApiRequest`.
         public struct CreateUserApiRequest: Codable, Hashable, Sendable {
             /// Idempotency token for the request
@@ -9530,82 +10093,6 @@ extension Components {
                 case firstName = "FirstName"
                 case lastName = "LastName"
                 case oAuthUserId = "OAuthUserId"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest`.
-        public struct CreateVehicleRequest: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/ActorType`.
-            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case user = "User"
-                case serviceAccount = "ServiceAccount"
-            }
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/ActorType`.
-            public var actorType: Components.Schemas.CreateVehicleRequest.ActorTypePayload?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Color`.
-            public var color: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/LicensePlate`.
-            public var licensePlate: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Make`.
-            public var make: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Model`.
-            public var model: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/UserId`.
-            public var userId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Vin`.
-            public var vin: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateVehicleRequest/Year`.
-            public var year: Swift.Int?
-            /// Creates a new `CreateVehicleRequest`.
-            ///
-            /// - Parameters:
-            ///   - actorType:
-            ///   - color:
-            ///   - licensePlate:
-            ///   - make:
-            ///   - model:
-            ///   - name:
-            ///   - tenantId:
-            ///   - userId:
-            ///   - vin:
-            ///   - year:
-            public init(
-                actorType: Components.Schemas.CreateVehicleRequest.ActorTypePayload? = nil,
-                color: Swift.String? = nil,
-                licensePlate: Swift.String? = nil,
-                make: Swift.String? = nil,
-                model: Swift.String? = nil,
-                name: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                userId: Swift.String? = nil,
-                vin: Swift.String? = nil,
-                year: Swift.Int? = nil
-            ) {
-                self.actorType = actorType
-                self.color = color
-                self.licensePlate = licensePlate
-                self.make = make
-                self.model = model
-                self.name = name
-                self.tenantId = tenantId
-                self.userId = userId
-                self.vin = vin
-                self.year = year
-            }
-            public enum CodingKeys: String, CodingKey {
-                case actorType = "ActorType"
-                case color = "Color"
-                case licensePlate = "LicensePlate"
-                case make = "Make"
-                case model = "Model"
-                case name = "Name"
-                case tenantId = "TenantId"
-                case userId = "UserId"
-                case vin = "Vin"
-                case year = "Year"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateVendorApiRequest`.
@@ -14675,6 +15162,413 @@ extension Components {
                 case paginationToken = "PaginationToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/Guid`.
+        public struct Guid: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/Guid/Variant`.
+            public var variant: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/Guid/Version`.
+            public var version: Swift.Int?
+            /// Creates a new `Guid`.
+            ///
+            /// - Parameters:
+            ///   - variant:
+            ///   - version:
+            public init(
+                variant: Swift.Int? = nil,
+                version: Swift.Int? = nil
+            ) {
+                self.variant = variant
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case variant = "Variant"
+                case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ImportLegInput`.
+        public struct ImportLegInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ImportLegInput/LegId`.
+            public var legId: Components.Schemas.Guid?
+            /// Creates a new `ImportLegInput`.
+            ///
+            /// - Parameters:
+            ///   - legId:
+            public init(legId: Components.Schemas.Guid? = nil) {
+                self.legId = legId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case legId = "LegId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand`.
+        public struct ImportMyTripsCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload`.
+            public struct TripsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/EndOdometer`.
+                public var endOdometer: Swift.Int64?
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/LegsPayload`.
+                public struct LegsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/LegsPayload/LegId`.
+                    public var legId: Components.Schemas.Guid?
+                    /// Creates a new `LegsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - legId:
+                    public init(legId: Components.Schemas.Guid? = nil) {
+                        self.legId = legId
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case legId = "LegId"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/Legs`.
+                public typealias LegsPayload = [Components.Schemas.ImportMyTripsCommand.TripsPayloadPayload.LegsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/Legs`.
+                public var legs: Components.Schemas.ImportMyTripsCommand.TripsPayloadPayload.LegsPayload?
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/StartOdometer`.
+                public var startOdometer: Swift.Int64?
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/TimeZone`.
+                public var timeZone: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/TripId`.
+                public struct TripIdPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/TripId/value1`.
+                    public var value1: Components.Schemas.Guid
+                    /// Creates a new `TripIdPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.Guid) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/TripId`.
+                public var tripId: Components.Schemas.ImportMyTripsCommand.TripsPayloadPayload.TripIdPayload?
+                /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/TripsPayload/VehicleId`.
+                public var vehicleId: Swift.String?
+                /// Creates a new `TripsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - endOdometer:
+                ///   - legs:
+                ///   - startOdometer:
+                ///   - timeZone:
+                ///   - tripId:
+                ///   - vehicleId:
+                public init(
+                    endOdometer: Swift.Int64? = nil,
+                    legs: Components.Schemas.ImportMyTripsCommand.TripsPayloadPayload.LegsPayload? = nil,
+                    startOdometer: Swift.Int64? = nil,
+                    timeZone: Swift.String? = nil,
+                    tripId: Components.Schemas.ImportMyTripsCommand.TripsPayloadPayload.TripIdPayload? = nil,
+                    vehicleId: Swift.String? = nil
+                ) {
+                    self.endOdometer = endOdometer
+                    self.legs = legs
+                    self.startOdometer = startOdometer
+                    self.timeZone = timeZone
+                    self.tripId = tripId
+                    self.vehicleId = vehicleId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case endOdometer = "EndOdometer"
+                    case legs = "Legs"
+                    case startOdometer = "StartOdometer"
+                    case timeZone = "TimeZone"
+                    case tripId = "TripId"
+                    case vehicleId = "VehicleId"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/Trips`.
+            public typealias TripsPayload = [Components.Schemas.ImportMyTripsCommand.TripsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ImportMyTripsCommand/Trips`.
+            public var trips: Components.Schemas.ImportMyTripsCommand.TripsPayload?
+            /// Creates a new `ImportMyTripsCommand`.
+            ///
+            /// - Parameters:
+            ///   - trips:
+            public init(trips: Components.Schemas.ImportMyTripsCommand.TripsPayload? = nil) {
+                self.trips = trips
+            }
+            public enum CodingKeys: String, CodingKey {
+                case trips = "Trips"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ImportTripInput`.
+        public struct ImportTripInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/EndOdometer`.
+            public var endOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/LegsPayload`.
+            public struct LegsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ImportTripInput/LegsPayload/LegId`.
+                public var legId: Components.Schemas.Guid?
+                /// Creates a new `LegsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - legId:
+                public init(legId: Components.Schemas.Guid? = nil) {
+                    self.legId = legId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case legId = "LegId"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/Legs`.
+            public typealias LegsPayload = [Components.Schemas.ImportTripInput.LegsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/Legs`.
+            public var legs: Components.Schemas.ImportTripInput.LegsPayload?
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/StartOdometer`.
+            public var startOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/TripId`.
+            public struct TripIdPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ImportTripInput/TripId/value1`.
+                public var value1: Components.Schemas.Guid
+                /// Creates a new `TripIdPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Guid) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/TripId`.
+            public var tripId: Components.Schemas.ImportTripInput.TripIdPayload?
+            /// - Remark: Generated from `#/components/schemas/ImportTripInput/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// Creates a new `ImportTripInput`.
+            ///
+            /// - Parameters:
+            ///   - endOdometer:
+            ///   - legs:
+            ///   - startOdometer:
+            ///   - timeZone:
+            ///   - tripId:
+            ///   - vehicleId:
+            public init(
+                endOdometer: Swift.Int64? = nil,
+                legs: Components.Schemas.ImportTripInput.LegsPayload? = nil,
+                startOdometer: Swift.Int64? = nil,
+                timeZone: Swift.String? = nil,
+                tripId: Components.Schemas.ImportTripInput.TripIdPayload? = nil,
+                vehicleId: Swift.String? = nil
+            ) {
+                self.endOdometer = endOdometer
+                self.legs = legs
+                self.startOdometer = startOdometer
+                self.timeZone = timeZone
+                self.tripId = tripId
+                self.vehicleId = vehicleId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case endOdometer = "EndOdometer"
+                case legs = "Legs"
+                case startOdometer = "StartOdometer"
+                case timeZone = "TimeZone"
+                case tripId = "TripId"
+                case vehicleId = "VehicleId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ImportTripResultModel`.
+        public struct ImportTripResultModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ImportTripResultModel/Error`.
+            public var error: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ImportTripResultModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ImportTripResultModel/TripId`.
+            public struct TripIdPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ImportTripResultModel/TripId/Variant`.
+                public var variant: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ImportTripResultModel/TripId/Version`.
+                public var version: Swift.Int?
+                /// Creates a new `TripIdPayload`.
+                ///
+                /// - Parameters:
+                ///   - variant:
+                ///   - version:
+                public init(
+                    variant: Swift.Int? = nil,
+                    version: Swift.Int? = nil
+                ) {
+                    self.variant = variant
+                    self.version = version
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case variant = "Variant"
+                    case version = "Version"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ImportTripResultModel/TripId`.
+            public var tripId: Components.Schemas.ImportTripResultModel.TripIdPayload?
+            /// - Remark: Generated from `#/components/schemas/ImportTripResultModel/TripIds`.
+            public var tripIds: [Swift.String]?
+            /// Creates a new `ImportTripResultModel`.
+            ///
+            /// - Parameters:
+            ///   - error:
+            ///   - status:
+            ///   - tripId:
+            ///   - tripIds:
+            public init(
+                error: Swift.String? = nil,
+                status: Swift.String? = nil,
+                tripId: Components.Schemas.ImportTripResultModel.TripIdPayload? = nil,
+                tripIds: [Swift.String]? = nil
+            ) {
+                self.error = error
+                self.status = status
+                self.tripId = tripId
+                self.tripIds = tripIds
+            }
+            public enum CodingKeys: String, CodingKey {
+                case error = "Error"
+                case status = "Status"
+                case tripId = "TripId"
+                case tripIds = "TripIds"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InsuranceInput`.
+        public struct InsuranceInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/ClaimsNumber`.
+            public var claimsNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/CustomerServiceNumber`.
+            public var customerServiceNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/Effective`.
+            public var effective: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/Expiration`.
+            public var expiration: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/Issuer`.
+            public var issuer: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/NaicNumber`.
+            public var naicNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/NameInsured`.
+            public var nameInsured: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/NotifyOnExpiration`.
+            public var notifyOnExpiration: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/InsuranceInput/PolicyNumber`.
+            public var policyNumber: Swift.String?
+            /// Creates a new `InsuranceInput`.
+            ///
+            /// - Parameters:
+            ///   - claimsNumber:
+            ///   - customerServiceNumber:
+            ///   - effective:
+            ///   - expiration:
+            ///   - issuer:
+            ///   - naicNumber:
+            ///   - nameInsured:
+            ///   - notifyOnExpiration:
+            ///   - policyNumber:
+            public init(
+                claimsNumber: Swift.String? = nil,
+                customerServiceNumber: Swift.String? = nil,
+                effective: Swift.String? = nil,
+                expiration: Swift.String? = nil,
+                issuer: Swift.String? = nil,
+                naicNumber: Swift.String? = nil,
+                nameInsured: Swift.String? = nil,
+                notifyOnExpiration: Swift.Bool? = nil,
+                policyNumber: Swift.String? = nil
+            ) {
+                self.claimsNumber = claimsNumber
+                self.customerServiceNumber = customerServiceNumber
+                self.effective = effective
+                self.expiration = expiration
+                self.issuer = issuer
+                self.naicNumber = naicNumber
+                self.nameInsured = nameInsured
+                self.notifyOnExpiration = notifyOnExpiration
+                self.policyNumber = policyNumber
+            }
+            public enum CodingKeys: String, CodingKey {
+                case claimsNumber = "ClaimsNumber"
+                case customerServiceNumber = "CustomerServiceNumber"
+                case effective = "Effective"
+                case expiration = "Expiration"
+                case issuer = "Issuer"
+                case naicNumber = "NaicNumber"
+                case nameInsured = "NameInsured"
+                case notifyOnExpiration = "NotifyOnExpiration"
+                case policyNumber = "PolicyNumber"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InsuranceModel`.
+        public struct InsuranceModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/ClaimsNumber`.
+            public var claimsNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/CustomerServiceNumber`.
+            public var customerServiceNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/Effective`.
+            public var effective: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/Expiration`.
+            public var expiration: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/Issuer`.
+            public var issuer: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/NaicNumber`.
+            public var naicNumber: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/NameInsured`.
+            public var nameInsured: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/NotifyOnExpiration`.
+            public var notifyOnExpiration: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/InsuranceModel/PolicyNumber`.
+            public var policyNumber: Swift.String?
+            /// Creates a new `InsuranceModel`.
+            ///
+            /// - Parameters:
+            ///   - claimsNumber:
+            ///   - customerServiceNumber:
+            ///   - effective:
+            ///   - expiration:
+            ///   - issuer:
+            ///   - naicNumber:
+            ///   - nameInsured:
+            ///   - notifyOnExpiration:
+            ///   - policyNumber:
+            public init(
+                claimsNumber: Swift.String? = nil,
+                customerServiceNumber: Swift.String? = nil,
+                effective: Swift.String? = nil,
+                expiration: Swift.String? = nil,
+                issuer: Swift.String? = nil,
+                naicNumber: Swift.String? = nil,
+                nameInsured: Swift.String? = nil,
+                notifyOnExpiration: Swift.Bool? = nil,
+                policyNumber: Swift.String? = nil
+            ) {
+                self.claimsNumber = claimsNumber
+                self.customerServiceNumber = customerServiceNumber
+                self.effective = effective
+                self.expiration = expiration
+                self.issuer = issuer
+                self.naicNumber = naicNumber
+                self.nameInsured = nameInsured
+                self.notifyOnExpiration = notifyOnExpiration
+                self.policyNumber = policyNumber
+            }
+            public enum CodingKeys: String, CodingKey {
+                case claimsNumber = "ClaimsNumber"
+                case customerServiceNumber = "CustomerServiceNumber"
+                case effective = "Effective"
+                case expiration = "Expiration"
+                case issuer = "Issuer"
+                case naicNumber = "NaicNumber"
+                case nameInsured = "NameInsured"
+                case notifyOnExpiration = "NotifyOnExpiration"
+                case policyNumber = "PolicyNumber"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/JournalEntryLineApiRequest`.
         public struct JournalEntryLineApiRequest: Codable, Hashable, Sendable {
             /// Class identifier for dimensional reporting
@@ -15446,6 +16340,159 @@ extension Components {
                 case transactionId = "TransactionId"
                 case updatedBy = "UpdatedBy"
                 case updatedDate = "UpdatedDate"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/LegAssignResultModel`.
+        public struct LegAssignResultModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/LegAssignResultModel/Error`.
+            public var error: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegAssignResultModel/LegId`.
+            public var legId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegAssignResultModel/Succeeded`.
+            public var succeeded: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/LegAssignResultModel/TripId`.
+            public var tripId: Swift.String?
+            /// Creates a new `LegAssignResultModel`.
+            ///
+            /// - Parameters:
+            ///   - error:
+            ///   - legId:
+            ///   - succeeded:
+            ///   - tripId:
+            public init(
+                error: Swift.String? = nil,
+                legId: Swift.String? = nil,
+                succeeded: Swift.Bool? = nil,
+                tripId: Swift.String? = nil
+            ) {
+                self.error = error
+                self.legId = legId
+                self.succeeded = succeeded
+                self.tripId = tripId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case error = "Error"
+                case legId = "LegId"
+                case succeeded = "Succeeded"
+                case tripId = "TripId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/LegInput`.
+        public struct LegInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/LegInput/Classification`.
+            public var classification: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegInput/CustomerId`.
+            public var customerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegInput/DistanceMeters`.
+            public var distanceMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/LegInput/EndAddress`.
+            public var endAddress: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegInput/EndLatitude`.
+            public var endLatitude: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/LegInput/EndLongitude`.
+            public var endLongitude: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/LegInput/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/LegInput/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegInput/Purpose`.
+            public var purpose: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegInput/RoutePolyline`.
+            public var routePolyline: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegInput/StartAddress`.
+            public var startAddress: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegInput/StartLatitude`.
+            public var startLatitude: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/LegInput/StartLongitude`.
+            public var startLongitude: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/LegInput/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// Creates a new `LegInput`.
+            ///
+            /// - Parameters:
+            ///   - classification:
+            ///   - customerId:
+            ///   - distanceMeters:
+            ///   - endAddress:
+            ///   - endLatitude:
+            ///   - endLongitude:
+            ///   - endUtc:
+            ///   - projectId:
+            ///   - purpose:
+            ///   - routePolyline:
+            ///   - startAddress:
+            ///   - startLatitude:
+            ///   - startLongitude:
+            ///   - startUtc:
+            public init(
+                classification: Swift.String? = nil,
+                customerId: Swift.String? = nil,
+                distanceMeters: Swift.Int64? = nil,
+                endAddress: Swift.String? = nil,
+                endLatitude: Swift.Double? = nil,
+                endLongitude: Swift.Double? = nil,
+                endUtc: Foundation.Date? = nil,
+                projectId: Swift.String? = nil,
+                purpose: Swift.String? = nil,
+                routePolyline: Swift.String? = nil,
+                startAddress: Swift.String? = nil,
+                startLatitude: Swift.Double? = nil,
+                startLongitude: Swift.Double? = nil,
+                startUtc: Foundation.Date? = nil
+            ) {
+                self.classification = classification
+                self.customerId = customerId
+                self.distanceMeters = distanceMeters
+                self.endAddress = endAddress
+                self.endLatitude = endLatitude
+                self.endLongitude = endLongitude
+                self.endUtc = endUtc
+                self.projectId = projectId
+                self.purpose = purpose
+                self.routePolyline = routePolyline
+                self.startAddress = startAddress
+                self.startLatitude = startLatitude
+                self.startLongitude = startLongitude
+                self.startUtc = startUtc
+            }
+            public enum CodingKeys: String, CodingKey {
+                case classification = "Classification"
+                case customerId = "CustomerId"
+                case distanceMeters = "DistanceMeters"
+                case endAddress = "EndAddress"
+                case endLatitude = "EndLatitude"
+                case endLongitude = "EndLongitude"
+                case endUtc = "EndUtc"
+                case projectId = "ProjectId"
+                case purpose = "Purpose"
+                case routePolyline = "RoutePolyline"
+                case startAddress = "StartAddress"
+                case startLatitude = "StartLatitude"
+                case startLongitude = "StartLongitude"
+                case startUtc = "StartUtc"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/LegReference`.
+        public struct LegReference: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/LegReference/LegId`.
+            public var legId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/LegReference/TripId`.
+            public var tripId: Swift.String?
+            /// Creates a new `LegReference`.
+            ///
+            /// - Parameters:
+            ///   - legId:
+            ///   - tripId:
+            public init(
+                legId: Swift.String? = nil,
+                tripId: Swift.String? = nil
+            ) {
+                self.legId = legId
+                self.tripId = tripId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case legId = "LegId"
+                case tripId = "TripId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/LineFulfillmentUpdateRequest`.
@@ -16774,81 +17821,122 @@ extension Components {
                 case trackingNumber = "TrackingNumber"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/MileageEntryModel`.
-        public struct MileageEntryModel: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/CreatedBy`.
-            public var createdBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/CreatedDate`.
-            public var createdDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/Distance`.
-            public var distance: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/EntryDate`.
-            public var entryDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/EntryId`.
-            public var entryId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/LastUpdatedBy`.
-            public var lastUpdatedBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/LastUpdatedDate`.
-            public var lastUpdatedDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/OdometerReading`.
-            public var odometerReading: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/ProjectId`.
-            public var projectId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/MileageEntryModel/VehicleId`.
-            public var vehicleId: Swift.String?
-            /// Creates a new `MileageEntryModel`.
+        /// - Remark: Generated from `#/components/schemas/MileageSettingsModel`.
+        public struct MileageSettingsModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/Defaults`.
+            public var defaults: Components.Schemas.MileageSettingsValues?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/ETag`.
+            public var eTag: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/Namespace`.
+            public var namespace: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/SchemaVersion`.
+            public var schemaVersion: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/Scope`.
+            public struct ScopePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/Scope/value1`.
+                public var value1: Components.Schemas.SettingsScopeModel
+                /// Creates a new `ScopePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.SettingsScopeModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/Scope`.
+            public var scope: Components.Schemas.MileageSettingsModel.ScopePayload?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/UpdatedAt`.
+            public var updatedAt: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/UpdatedBy`.
+            public var updatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/Values`.
+            public var values: Components.Schemas.MileageSettingsValues?
+            /// Creates a new `MileageSettingsModel`.
             ///
             /// - Parameters:
-            ///   - createdBy:
-            ///   - createdDate:
-            ///   - distance:
-            ///   - entryDate:
-            ///   - entryId:
-            ///   - lastUpdatedBy:
-            ///   - lastUpdatedDate:
-            ///   - notes:
-            ///   - odometerReading:
-            ///   - projectId:
-            ///   - vehicleId:
+            ///   - defaults:
+            ///   - eTag:
+            ///   - namespace:
+            ///   - schemaVersion:
+            ///   - scope:
+            ///   - updatedAt:
+            ///   - updatedBy:
+            ///   - values:
             public init(
-                createdBy: Swift.String? = nil,
-                createdDate: Foundation.Date? = nil,
-                distance: Swift.Double? = nil,
-                entryDate: Foundation.Date? = nil,
-                entryId: Swift.String? = nil,
-                lastUpdatedBy: Swift.String? = nil,
-                lastUpdatedDate: Foundation.Date? = nil,
-                notes: Swift.String? = nil,
-                odometerReading: Swift.Double? = nil,
-                projectId: Swift.String? = nil,
-                vehicleId: Swift.String? = nil
+                defaults: Components.Schemas.MileageSettingsValues? = nil,
+                eTag: Swift.String? = nil,
+                namespace: Swift.String? = nil,
+                schemaVersion: Swift.Int? = nil,
+                scope: Components.Schemas.MileageSettingsModel.ScopePayload? = nil,
+                updatedAt: Foundation.Date? = nil,
+                updatedBy: Swift.String? = nil,
+                values: Components.Schemas.MileageSettingsValues? = nil
             ) {
-                self.createdBy = createdBy
-                self.createdDate = createdDate
-                self.distance = distance
-                self.entryDate = entryDate
-                self.entryId = entryId
-                self.lastUpdatedBy = lastUpdatedBy
-                self.lastUpdatedDate = lastUpdatedDate
-                self.notes = notes
-                self.odometerReading = odometerReading
-                self.projectId = projectId
-                self.vehicleId = vehicleId
+                self.defaults = defaults
+                self.eTag = eTag
+                self.namespace = namespace
+                self.schemaVersion = schemaVersion
+                self.scope = scope
+                self.updatedAt = updatedAt
+                self.updatedBy = updatedBy
+                self.values = values
             }
             public enum CodingKeys: String, CodingKey {
-                case createdBy = "CreatedBy"
-                case createdDate = "CreatedDate"
-                case distance = "Distance"
-                case entryDate = "EntryDate"
-                case entryId = "EntryId"
-                case lastUpdatedBy = "LastUpdatedBy"
-                case lastUpdatedDate = "LastUpdatedDate"
-                case notes = "Notes"
-                case odometerReading = "OdometerReading"
-                case projectId = "ProjectId"
-                case vehicleId = "VehicleId"
+                case defaults = "Defaults"
+                case eTag = "ETag"
+                case namespace = "Namespace"
+                case schemaVersion = "SchemaVersion"
+                case scope = "Scope"
+                case updatedAt = "UpdatedAt"
+                case updatedBy = "UpdatedBy"
+                case values = "Values"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MileageSettingsValues`.
+        public struct MileageSettingsValues: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsValues/Currency`.
+            public var currency: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsValues/DefaultClassification`.
+            public var defaultClassification: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsValues/DistanceUnit`.
+            public var distanceUnit: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsValues/EffectiveDate`.
+            public var effectiveDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MileageSettingsValues/Rate`.
+            public var rate: Swift.Double?
+            /// Creates a new `MileageSettingsValues`.
+            ///
+            /// - Parameters:
+            ///   - currency:
+            ///   - defaultClassification:
+            ///   - distanceUnit:
+            ///   - effectiveDate:
+            ///   - rate:
+            public init(
+                currency: Swift.String? = nil,
+                defaultClassification: Swift.String? = nil,
+                distanceUnit: Swift.String? = nil,
+                effectiveDate: Swift.String? = nil,
+                rate: Swift.Double? = nil
+            ) {
+                self.currency = currency
+                self.defaultClassification = defaultClassification
+                self.distanceUnit = distanceUnit
+                self.effectiveDate = effectiveDate
+                self.rate = rate
+            }
+            public enum CodingKeys: String, CodingKey {
+                case currency = "Currency"
+                case defaultClassification = "DefaultClassification"
+                case distanceUnit = "DistanceUnit"
+                case effectiveDate = "EffectiveDate"
+                case rate = "Rate"
             }
         }
         /// - Remark: Generated from `#/components/schemas/OAuthErrorBody`.
@@ -17152,6 +18240,262 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case continuationToken = "ContinuationToken"
                 case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel`.
+        public struct PaginatedResponseOfCompanyLegModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/Amount`.
+                public var amount: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/CompanyId`.
+                public var companyId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/CreatedBy`.
+                public var createdBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/CreatedDate`.
+                public var createdDate: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/Currency`.
+                public var currency: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/CustomerId`.
+                public var customerId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/DistanceMeters`.
+                public var distanceMeters: Swift.Int64?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/DistanceUnit`.
+                public var distanceUnit: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/ETag`.
+                public var eTag: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/EndAddress`.
+                public var endAddress: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/EndUtc`.
+                public var endUtc: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/HasRoute`.
+                public var hasRoute: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/Kind`.
+                public var kind: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/LastUpdatedBy`.
+                public var lastUpdatedBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/LastUpdatedDate`.
+                public var lastUpdatedDate: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/LegId`.
+                public var legId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/ProjectId`.
+                public var projectId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/Purpose`.
+                public var purpose: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/Rate`.
+                public var rate: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/ReviewNote`.
+                public var reviewNote: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/ReviewedBy`.
+                public var reviewedBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/ReviewedDate`.
+                public var reviewedDate: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/StartAddress`.
+                public var startAddress: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/Status`.
+                public var status: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/TripId`.
+                public var tripId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/UserId`.
+                public var userId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/VehicleId`.
+                public var vehicleId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/ItemsPayload/VehicleName`.
+                public var vehicleName: Swift.String?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - amount:
+                ///   - companyId:
+                ///   - createdBy:
+                ///   - createdDate:
+                ///   - currency:
+                ///   - customerId:
+                ///   - distanceMeters:
+                ///   - distanceUnit:
+                ///   - eTag:
+                ///   - endAddress:
+                ///   - endUtc:
+                ///   - hasRoute:
+                ///   - kind:
+                ///   - lastUpdatedBy:
+                ///   - lastUpdatedDate:
+                ///   - legId:
+                ///   - projectId:
+                ///   - purpose:
+                ///   - rate:
+                ///   - reviewNote:
+                ///   - reviewedBy:
+                ///   - reviewedDate:
+                ///   - startAddress:
+                ///   - startUtc:
+                ///   - status:
+                ///   - tripId:
+                ///   - userId:
+                ///   - vehicleId:
+                ///   - vehicleName:
+                public init(
+                    amount: Swift.Double? = nil,
+                    companyId: Swift.String? = nil,
+                    createdBy: Swift.String? = nil,
+                    createdDate: Foundation.Date? = nil,
+                    currency: Swift.String? = nil,
+                    customerId: Swift.String? = nil,
+                    distanceMeters: Swift.Int64? = nil,
+                    distanceUnit: Swift.String? = nil,
+                    eTag: Swift.String? = nil,
+                    endAddress: Swift.String? = nil,
+                    endUtc: Foundation.Date? = nil,
+                    hasRoute: Swift.Bool? = nil,
+                    kind: Swift.String? = nil,
+                    lastUpdatedBy: Swift.String? = nil,
+                    lastUpdatedDate: Foundation.Date? = nil,
+                    legId: Swift.String? = nil,
+                    projectId: Swift.String? = nil,
+                    purpose: Swift.String? = nil,
+                    rate: Swift.Double? = nil,
+                    reviewNote: Swift.String? = nil,
+                    reviewedBy: Swift.String? = nil,
+                    reviewedDate: Foundation.Date? = nil,
+                    startAddress: Swift.String? = nil,
+                    startUtc: Foundation.Date? = nil,
+                    status: Swift.String? = nil,
+                    tripId: Swift.String? = nil,
+                    userId: Swift.String? = nil,
+                    vehicleId: Swift.String? = nil,
+                    vehicleName: Swift.String? = nil
+                ) {
+                    self.amount = amount
+                    self.companyId = companyId
+                    self.createdBy = createdBy
+                    self.createdDate = createdDate
+                    self.currency = currency
+                    self.customerId = customerId
+                    self.distanceMeters = distanceMeters
+                    self.distanceUnit = distanceUnit
+                    self.eTag = eTag
+                    self.endAddress = endAddress
+                    self.endUtc = endUtc
+                    self.hasRoute = hasRoute
+                    self.kind = kind
+                    self.lastUpdatedBy = lastUpdatedBy
+                    self.lastUpdatedDate = lastUpdatedDate
+                    self.legId = legId
+                    self.projectId = projectId
+                    self.purpose = purpose
+                    self.rate = rate
+                    self.reviewNote = reviewNote
+                    self.reviewedBy = reviewedBy
+                    self.reviewedDate = reviewedDate
+                    self.startAddress = startAddress
+                    self.startUtc = startUtc
+                    self.status = status
+                    self.tripId = tripId
+                    self.userId = userId
+                    self.vehicleId = vehicleId
+                    self.vehicleName = vehicleName
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case amount = "Amount"
+                    case companyId = "CompanyId"
+                    case createdBy = "CreatedBy"
+                    case createdDate = "CreatedDate"
+                    case currency = "Currency"
+                    case customerId = "CustomerId"
+                    case distanceMeters = "DistanceMeters"
+                    case distanceUnit = "DistanceUnit"
+                    case eTag = "ETag"
+                    case endAddress = "EndAddress"
+                    case endUtc = "EndUtc"
+                    case hasRoute = "HasRoute"
+                    case kind = "Kind"
+                    case lastUpdatedBy = "LastUpdatedBy"
+                    case lastUpdatedDate = "LastUpdatedDate"
+                    case legId = "LegId"
+                    case projectId = "ProjectId"
+                    case purpose = "Purpose"
+                    case rate = "Rate"
+                    case reviewNote = "ReviewNote"
+                    case reviewedBy = "ReviewedBy"
+                    case reviewedDate = "ReviewedDate"
+                    case startAddress = "StartAddress"
+                    case startUtc = "StartUtc"
+                    case status = "Status"
+                    case tripId = "TripId"
+                    case userId = "UserId"
+                    case vehicleId = "VehicleId"
+                    case vehicleName = "VehicleName"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PaginatedResponseOfCompanyLegModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/Items`.
+            public var items: Components.Schemas.PaginatedResponseOfCompanyLegModel.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCompanyLegModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfCompanyLegModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: Components.Schemas.PaginatedResponseOfCompanyLegModel.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfPersonalTripModel`.
+        public struct PaginatedResponseOfPersonalTripModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfPersonalTripModel/Items`.
+            public var items: [Components.Schemas.PersonalTripModel]?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfPersonalTripModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfPersonalTripModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: [Components.Schemas.PersonalTripModel]? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfVehicleModel`.
+        public struct PaginatedResponseOfVehicleModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfVehicleModel/Items`.
+            public var items: [Components.Schemas.VehicleModel]?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfVehicleModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfVehicleModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: [Components.Schemas.VehicleModel]? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PaginatedResultOfCustomer`.
@@ -17855,6 +19199,318 @@ extension Components {
                 case userCode = "UserCode"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PersonalLegModel`.
+        public struct PersonalLegModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/Classification`.
+            public var classification: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/CustomerId`.
+            public var customerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/DistanceMeters`.
+            public var distanceMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/EndAddress`.
+            public var endAddress: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/EndLatitude`.
+            public var endLatitude: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/EndLongitude`.
+            public var endLongitude: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/HasRoute`.
+            public var hasRoute: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/LegId`.
+            public var legId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/Purpose`.
+            public var purpose: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/StartAddress`.
+            public var startAddress: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/StartLatitude`.
+            public var startLatitude: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/StartLongitude`.
+            public var startLongitude: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/TripId`.
+            public var tripId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalLegModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `PersonalLegModel`.
+            ///
+            /// - Parameters:
+            ///   - classification:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - customerId:
+            ///   - distanceMeters:
+            ///   - endAddress:
+            ///   - endLatitude:
+            ///   - endLongitude:
+            ///   - endUtc:
+            ///   - hasRoute:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - legId:
+            ///   - projectId:
+            ///   - purpose:
+            ///   - startAddress:
+            ///   - startLatitude:
+            ///   - startLongitude:
+            ///   - startUtc:
+            ///   - status:
+            ///   - tripId:
+            ///   - version:
+            public init(
+                classification: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                customerId: Swift.String? = nil,
+                distanceMeters: Swift.Int64? = nil,
+                endAddress: Swift.String? = nil,
+                endLatitude: Swift.Double? = nil,
+                endLongitude: Swift.Double? = nil,
+                endUtc: Foundation.Date? = nil,
+                hasRoute: Swift.Bool? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                legId: Swift.String? = nil,
+                projectId: Swift.String? = nil,
+                purpose: Swift.String? = nil,
+                startAddress: Swift.String? = nil,
+                startLatitude: Swift.Double? = nil,
+                startLongitude: Swift.Double? = nil,
+                startUtc: Foundation.Date? = nil,
+                status: Swift.String? = nil,
+                tripId: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.classification = classification
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.customerId = customerId
+                self.distanceMeters = distanceMeters
+                self.endAddress = endAddress
+                self.endLatitude = endLatitude
+                self.endLongitude = endLongitude
+                self.endUtc = endUtc
+                self.hasRoute = hasRoute
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.legId = legId
+                self.projectId = projectId
+                self.purpose = purpose
+                self.startAddress = startAddress
+                self.startLatitude = startLatitude
+                self.startLongitude = startLongitude
+                self.startUtc = startUtc
+                self.status = status
+                self.tripId = tripId
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case classification = "Classification"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case customerId = "CustomerId"
+                case distanceMeters = "DistanceMeters"
+                case endAddress = "EndAddress"
+                case endLatitude = "EndLatitude"
+                case endLongitude = "EndLongitude"
+                case endUtc = "EndUtc"
+                case hasRoute = "HasRoute"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case legId = "LegId"
+                case projectId = "ProjectId"
+                case purpose = "Purpose"
+                case startAddress = "StartAddress"
+                case startLatitude = "StartLatitude"
+                case startLongitude = "StartLongitude"
+                case startUtc = "StartUtc"
+                case status = "Status"
+                case tripId = "TripId"
+                case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PersonalTripModel`.
+        public struct PersonalTripModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/CompanyIds`.
+            public var companyIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/DistancePersonalMeters`.
+            public var distancePersonalMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/DistanceUnknownMeters`.
+            public var distanceUnknownMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/DistanceWorkMeters`.
+            public var distanceWorkMeters: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/EndOdometer`.
+            public var endOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/FirstAddress`.
+            public var firstAddress: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/LastAddress`.
+            public var lastAddress: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/LegCount`.
+            public var legCount: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/LegsPayload`.
+            public struct LegsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PersonalTripModel/LegsPayload/value1`.
+                public var value1: Components.Schemas.PersonalLegModel
+                /// Creates a new `LegsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PersonalLegModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/Legs`.
+            public typealias LegsPayload = [Components.Schemas.PersonalTripModel.LegsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/Legs`.
+            public var legs: Components.Schemas.PersonalTripModel.LegsPayload?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/StartOdometer`.
+            public var startOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/TripId`.
+            public var tripId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/VehicleCompanyId`.
+            public var vehicleCompanyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/VehicleName`.
+            public var vehicleName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PersonalTripModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `PersonalTripModel`.
+            ///
+            /// - Parameters:
+            ///   - companyIds:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - distancePersonalMeters:
+            ///   - distanceUnknownMeters:
+            ///   - distanceWorkMeters:
+            ///   - endOdometer:
+            ///   - endUtc:
+            ///   - firstAddress:
+            ///   - lastAddress:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - legCount:
+            ///   - legs:
+            ///   - startOdometer:
+            ///   - startUtc:
+            ///   - timeZone:
+            ///   - tripId:
+            ///   - vehicleCompanyId:
+            ///   - vehicleId:
+            ///   - vehicleName:
+            ///   - version:
+            public init(
+                companyIds: [Swift.String]? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                distancePersonalMeters: Swift.Int64? = nil,
+                distanceUnknownMeters: Swift.Int64? = nil,
+                distanceWorkMeters: Swift.Int64? = nil,
+                endOdometer: Swift.Int64? = nil,
+                endUtc: Foundation.Date? = nil,
+                firstAddress: Swift.String? = nil,
+                lastAddress: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                legCount: Swift.Int? = nil,
+                legs: Components.Schemas.PersonalTripModel.LegsPayload? = nil,
+                startOdometer: Swift.Int64? = nil,
+                startUtc: Foundation.Date? = nil,
+                timeZone: Swift.String? = nil,
+                tripId: Swift.String? = nil,
+                vehicleCompanyId: Swift.String? = nil,
+                vehicleId: Swift.String? = nil,
+                vehicleName: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.companyIds = companyIds
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.distancePersonalMeters = distancePersonalMeters
+                self.distanceUnknownMeters = distanceUnknownMeters
+                self.distanceWorkMeters = distanceWorkMeters
+                self.endOdometer = endOdometer
+                self.endUtc = endUtc
+                self.firstAddress = firstAddress
+                self.lastAddress = lastAddress
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.legCount = legCount
+                self.legs = legs
+                self.startOdometer = startOdometer
+                self.startUtc = startUtc
+                self.timeZone = timeZone
+                self.tripId = tripId
+                self.vehicleCompanyId = vehicleCompanyId
+                self.vehicleId = vehicleId
+                self.vehicleName = vehicleName
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyIds = "CompanyIds"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case distancePersonalMeters = "DistancePersonalMeters"
+                case distanceUnknownMeters = "DistanceUnknownMeters"
+                case distanceWorkMeters = "DistanceWorkMeters"
+                case endOdometer = "EndOdometer"
+                case endUtc = "EndUtc"
+                case firstAddress = "FirstAddress"
+                case lastAddress = "LastAddress"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case legCount = "LegCount"
+                case legs = "Legs"
+                case startOdometer = "StartOdometer"
+                case startUtc = "StartUtc"
+                case timeZone = "TimeZone"
+                case tripId = "TripId"
+                case vehicleCompanyId = "VehicleCompanyId"
+                case vehicleId = "VehicleId"
+                case vehicleName = "VehicleName"
+                case version = "Version"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PlaceVendorOnHoldApiRequest`.
         public struct PlaceVendorOnHoldApiRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PlaceVendorOnHoldApiRequest/HoldReason`.
@@ -18444,6 +20100,117 @@ extension Components {
                 case nextToken = "NextToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/RegistrationInput`.
+        public struct RegistrationInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RegistrationInput/Expiration`.
+            public var expiration: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/RegistrationInput/Notify`.
+            public var notify: Swift.Bool?
+            /// Creates a new `RegistrationInput`.
+            ///
+            /// - Parameters:
+            ///   - expiration:
+            ///   - notify:
+            public init(
+                expiration: Swift.String? = nil,
+                notify: Swift.Bool? = nil
+            ) {
+                self.expiration = expiration
+                self.notify = notify
+            }
+            public enum CodingKeys: String, CodingKey {
+                case expiration = "Expiration"
+                case notify = "Notify"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/RegistrationModel`.
+        public struct RegistrationModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RegistrationModel/Expiration`.
+            public var expiration: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/RegistrationModel/Notify`.
+            public var notify: Swift.Bool?
+            /// Creates a new `RegistrationModel`.
+            ///
+            /// - Parameters:
+            ///   - expiration:
+            ///   - notify:
+            public init(
+                expiration: Swift.String? = nil,
+                notify: Swift.Bool? = nil
+            ) {
+                self.expiration = expiration
+                self.notify = notify
+            }
+            public enum CodingKeys: String, CodingKey {
+                case expiration = "Expiration"
+                case notify = "Notify"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ReminderModel`.
+        public struct ReminderModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/Due`.
+            public var due: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/LeadDays`.
+            public var leadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/Notify`.
+            public var notify: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/ReminderId`.
+            public var reminderId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ReminderModel/Title`.
+            public var title: Swift.String?
+            /// Creates a new `ReminderModel`.
+            ///
+            /// - Parameters:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - due:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - leadDays:
+            ///   - notify:
+            ///   - reminderId:
+            ///   - title:
+            public init(
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                due: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                leadDays: Swift.Int? = nil,
+                notify: Swift.Bool? = nil,
+                reminderId: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.due = due
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.leadDays = leadDays
+                self.notify = notify
+                self.reminderId = reminderId
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case due = "Due"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case leadDays = "LeadDays"
+                case notify = "Notify"
+                case reminderId = "ReminderId"
+                case title = "Title"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ResourceListResponse`.
         public struct ResourceListResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload`.
@@ -18736,6 +20503,21 @@ extension Components {
                 case tags = "Tags"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ReviewCompanyLegCommand`.
+        public struct ReviewCompanyLegCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ReviewCompanyLegCommand/Note`.
+            public var note: Swift.String?
+            /// Creates a new `ReviewCompanyLegCommand`.
+            ///
+            /// - Parameters:
+            ///   - note:
+            public init(note: Swift.String? = nil) {
+                self.note = note
+            }
+            public enum CodingKeys: String, CodingKey {
+                case note = "Note"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/RoleAssignment`.
         public struct RoleAssignment: Codable, Hashable, Sendable {
             /// When the role was assigned
@@ -18978,6 +20760,41 @@ extension Components {
                 case rotatedAt = "RotatedAt"
                 case subscriptionId = "SubscriptionId"
                 case warning = "Warning"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/RouteModel`.
+        public struct RouteModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RouteModel/LegId`.
+            public var legId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/RouteModel/PointCount`.
+            public var pointCount: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/RouteModel/Polyline`.
+            public var polyline: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/RouteModel/TripId`.
+            public var tripId: Swift.String?
+            /// Creates a new `RouteModel`.
+            ///
+            /// - Parameters:
+            ///   - legId:
+            ///   - pointCount:
+            ///   - polyline:
+            ///   - tripId:
+            public init(
+                legId: Swift.String? = nil,
+                pointCount: Swift.Int? = nil,
+                polyline: Swift.String? = nil,
+                tripId: Swift.String? = nil
+            ) {
+                self.legId = legId
+                self.pointCount = pointCount
+                self.polyline = polyline
+                self.tripId = tripId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case legId = "LegId"
+                case pointCount = "PointCount"
+                case polyline = "Polyline"
+                case tripId = "TripId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ScheduleTenantDeletionWithTrackingApiCommand`.
@@ -19656,6 +21473,36 @@ extension Components {
                 case overrides = "Overrides"
                 case seasonalSchedules = "SeasonalSchedules"
                 case weeklySchedule = "WeeklySchedule"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SettingsScopeModel`.
+        public struct SettingsScopeModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SettingsScopeModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// Creates a new `SettingsScopeModel`.
+            ///
+            /// - Parameters:
+            ///   - companyId:
+            public init(companyId: Swift.String? = nil) {
+                self.companyId = companyId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ShareMyVehicleCommand`.
+        public struct ShareMyVehicleCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ShareMyVehicleCommand/ShowDocuments`.
+            public var showDocuments: Swift.Bool?
+            /// Creates a new `ShareMyVehicleCommand`.
+            ///
+            /// - Parameters:
+            ///   - showDocuments:
+            public init(showDocuments: Swift.Bool? = nil) {
+                self.showDocuments = showDocuments
+            }
+            public enum CodingKeys: String, CodingKey {
+                case showDocuments = "ShowDocuments"
             }
         }
         /// - Remark: Generated from `#/components/schemas/StepResultResponse`.
@@ -21154,99 +23001,19 @@ extension Components {
                 case updatedDate = "UpdatedDate"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/TripModel`.
-        public struct TripModel: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/TripModel/CreatedBy`.
-            public var createdBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/TripModel/CreatedDate`.
-            public var createdDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/TripModel/Distance`.
-            public var distance: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/TripModel/EndDate`.
-            public var endDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/TripModel/EndLocation`.
-            public var endLocation: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/TripModel/LastUpdatedBy`.
-            public var lastUpdatedBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/TripModel/LastUpdatedDate`.
-            public var lastUpdatedDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/TripModel/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/TripModel/ProjectId`.
-            public var projectId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/TripModel/Purpose`.
-            public var purpose: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/TripModel/StartDate`.
-            public var startDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/TripModel/StartLocation`.
-            public var startLocation: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/TripModel/TripId`.
-            public var tripId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/TripModel/VehicleId`.
-            public var vehicleId: Swift.String?
-            /// Creates a new `TripModel`.
+        /// - Remark: Generated from `#/components/schemas/TransferMyVehicleCommand`.
+        public struct TransferMyVehicleCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TransferMyVehicleCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// Creates a new `TransferMyVehicleCommand`.
             ///
             /// - Parameters:
-            ///   - createdBy:
-            ///   - createdDate:
-            ///   - distance:
-            ///   - endDate:
-            ///   - endLocation:
-            ///   - lastUpdatedBy:
-            ///   - lastUpdatedDate:
-            ///   - notes:
-            ///   - projectId:
-            ///   - purpose:
-            ///   - startDate:
-            ///   - startLocation:
-            ///   - tripId:
-            ///   - vehicleId:
-            public init(
-                createdBy: Swift.String? = nil,
-                createdDate: Foundation.Date? = nil,
-                distance: Swift.Double? = nil,
-                endDate: Foundation.Date? = nil,
-                endLocation: Swift.String? = nil,
-                lastUpdatedBy: Swift.String? = nil,
-                lastUpdatedDate: Foundation.Date? = nil,
-                notes: Swift.String? = nil,
-                projectId: Swift.String? = nil,
-                purpose: Swift.String? = nil,
-                startDate: Foundation.Date? = nil,
-                startLocation: Swift.String? = nil,
-                tripId: Swift.String? = nil,
-                vehicleId: Swift.String? = nil
-            ) {
-                self.createdBy = createdBy
-                self.createdDate = createdDate
-                self.distance = distance
-                self.endDate = endDate
-                self.endLocation = endLocation
-                self.lastUpdatedBy = lastUpdatedBy
-                self.lastUpdatedDate = lastUpdatedDate
-                self.notes = notes
-                self.projectId = projectId
-                self.purpose = purpose
-                self.startDate = startDate
-                self.startLocation = startLocation
-                self.tripId = tripId
-                self.vehicleId = vehicleId
+            ///   - companyId:
+            public init(companyId: Swift.String? = nil) {
+                self.companyId = companyId
             }
             public enum CodingKeys: String, CodingKey {
-                case createdBy = "CreatedBy"
-                case createdDate = "CreatedDate"
-                case distance = "Distance"
-                case endDate = "EndDate"
-                case endLocation = "EndLocation"
-                case lastUpdatedBy = "LastUpdatedBy"
-                case lastUpdatedDate = "LastUpdatedDate"
-                case notes = "Notes"
-                case projectId = "ProjectId"
-                case purpose = "Purpose"
-                case startDate = "StartDate"
-                case startLocation = "StartLocation"
-                case tripId = "TripId"
-                case vehicleId = "VehicleId"
+                case companyId = "CompanyId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UInt64`.
@@ -22136,6 +23903,154 @@ extension Components {
                 case values = "Values"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateCompanyReminderCommand`.
+        public struct UpdateCompanyReminderCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyReminderCommand/Due`.
+            public var due: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyReminderCommand/LeadDays`.
+            public var leadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyReminderCommand/Notify`.
+            public var notify: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyReminderCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `UpdateCompanyReminderCommand`.
+            ///
+            /// - Parameters:
+            ///   - due:
+            ///   - leadDays:
+            ///   - notify:
+            ///   - title:
+            public init(
+                due: Swift.String? = nil,
+                leadDays: Swift.Int? = nil,
+                notify: Swift.Bool? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.due = due
+                self.leadDays = leadDays
+                self.notify = notify
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case due = "Due"
+                case leadDays = "LeadDays"
+                case notify = "Notify"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand`.
+        public struct UpdateCompanyVehicleCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Insurance`.
+            public struct InsurancePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Insurance/value1`.
+                public var value1: Components.Schemas.InsuranceInput
+                /// Creates a new `InsurancePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.InsuranceInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Insurance`.
+            public var insurance: Components.Schemas.UpdateCompanyVehicleCommand.InsurancePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/LicensePlate`.
+            public var licensePlate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Make`.
+            public var make: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Model`.
+            public var model: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Registration`.
+            public struct RegistrationPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Registration/value1`.
+                public var value1: Components.Schemas.RegistrationInput
+                /// Creates a new `RegistrationPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RegistrationInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Registration`.
+            public var registration: Components.Schemas.UpdateCompanyVehicleCommand.RegistrationPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Vin`.
+            public var vin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCompanyVehicleCommand/Year`.
+            public var year: Swift.Int?
+            /// Creates a new `UpdateCompanyVehicleCommand`.
+            ///
+            /// - Parameters:
+            ///   - color:
+            ///   - insurance:
+            ///   - licensePlate:
+            ///   - make:
+            ///   - model:
+            ///   - name:
+            ///   - notes:
+            ///   - registration:
+            ///   - status:
+            ///   - vin:
+            ///   - year:
+            public init(
+                color: Swift.String? = nil,
+                insurance: Components.Schemas.UpdateCompanyVehicleCommand.InsurancePayload? = nil,
+                licensePlate: Swift.String? = nil,
+                make: Swift.String? = nil,
+                model: Swift.String? = nil,
+                name: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                registration: Components.Schemas.UpdateCompanyVehicleCommand.RegistrationPayload? = nil,
+                status: Swift.String? = nil,
+                vin: Swift.String? = nil,
+                year: Swift.Int? = nil
+            ) {
+                self.color = color
+                self.insurance = insurance
+                self.licensePlate = licensePlate
+                self.make = make
+                self.model = model
+                self.name = name
+                self.notes = notes
+                self.registration = registration
+                self.status = status
+                self.vin = vin
+                self.year = year
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case insurance = "Insurance"
+                case licensePlate = "LicensePlate"
+                case make = "Make"
+                case model = "Model"
+                case name = "Name"
+                case notes = "Notes"
+                case registration = "Registration"
+                case status = "Status"
+                case vin = "Vin"
+                case year = "Year"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateContactApiRequest`.
         public struct UpdateContactApiRequest: Codable, Hashable, Sendable {
             /// Contact type
@@ -22895,68 +24810,269 @@ extension Components {
                 case locationType = "LocationType"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest`.
-        public struct UpdateMileageEntryRequest: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/ActorType`.
-            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case user = "User"
-                case serviceAccount = "ServiceAccount"
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/ActorType`.
-            public var actorType: Components.Schemas.UpdateMileageEntryRequest.ActorTypePayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/Distance`.
-            public var distance: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/EntryDate`.
-            public var entryDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/OdometerReading`.
-            public var odometerReading: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/ProjectId`.
-            public var projectId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateMileageEntryRequest/UserId`.
-            public var userId: Swift.String?
-            /// Creates a new `UpdateMileageEntryRequest`.
+        /// - Remark: Generated from `#/components/schemas/UpdateMileageSettingsCommand`.
+        public struct UpdateMileageSettingsCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageSettingsCommand/Currency`.
+            public var currency: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageSettingsCommand/DefaultClassification`.
+            public var defaultClassification: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageSettingsCommand/DistanceUnit`.
+            public var distanceUnit: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageSettingsCommand/EffectiveDate`.
+            public var effectiveDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMileageSettingsCommand/Rate`.
+            public var rate: Swift.Double?
+            /// Creates a new `UpdateMileageSettingsCommand`.
             ///
             /// - Parameters:
-            ///   - actorType:
-            ///   - distance:
-            ///   - entryDate:
-            ///   - notes:
-            ///   - odometerReading:
-            ///   - projectId:
-            ///   - tenantId:
-            ///   - userId:
+            ///   - currency:
+            ///   - defaultClassification:
+            ///   - distanceUnit:
+            ///   - effectiveDate:
+            ///   - rate:
             public init(
-                actorType: Components.Schemas.UpdateMileageEntryRequest.ActorTypePayload? = nil,
-                distance: Swift.Double? = nil,
-                entryDate: Foundation.Date? = nil,
-                notes: Swift.String? = nil,
-                odometerReading: Swift.Double? = nil,
-                projectId: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                userId: Swift.String? = nil
+                currency: Swift.String? = nil,
+                defaultClassification: Swift.String? = nil,
+                distanceUnit: Swift.String? = nil,
+                effectiveDate: Swift.String? = nil,
+                rate: Swift.Double? = nil
             ) {
-                self.actorType = actorType
-                self.distance = distance
-                self.entryDate = entryDate
-                self.notes = notes
-                self.odometerReading = odometerReading
-                self.projectId = projectId
-                self.tenantId = tenantId
-                self.userId = userId
+                self.currency = currency
+                self.defaultClassification = defaultClassification
+                self.distanceUnit = distanceUnit
+                self.effectiveDate = effectiveDate
+                self.rate = rate
             }
             public enum CodingKeys: String, CodingKey {
-                case actorType = "ActorType"
-                case distance = "Distance"
-                case entryDate = "EntryDate"
-                case notes = "Notes"
-                case odometerReading = "OdometerReading"
+                case currency = "Currency"
+                case defaultClassification = "DefaultClassification"
+                case distanceUnit = "DistanceUnit"
+                case effectiveDate = "EffectiveDate"
+                case rate = "Rate"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateMyLegCommand`.
+        public struct UpdateMyLegCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateMyLegCommand/Classification`.
+            public var classification: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyLegCommand/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyLegCommand/CustomerId`.
+            public var customerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyLegCommand/ProjectId`.
+            public var projectId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyLegCommand/Purpose`.
+            public var purpose: Swift.String?
+            /// Creates a new `UpdateMyLegCommand`.
+            ///
+            /// - Parameters:
+            ///   - classification:
+            ///   - companyId:
+            ///   - customerId:
+            ///   - projectId:
+            ///   - purpose:
+            public init(
+                classification: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                customerId: Swift.String? = nil,
+                projectId: Swift.String? = nil,
+                purpose: Swift.String? = nil
+            ) {
+                self.classification = classification
+                self.companyId = companyId
+                self.customerId = customerId
+                self.projectId = projectId
+                self.purpose = purpose
+            }
+            public enum CodingKeys: String, CodingKey {
+                case classification = "Classification"
+                case companyId = "CompanyId"
+                case customerId = "CustomerId"
                 case projectId = "ProjectId"
-                case tenantId = "TenantId"
-                case userId = "UserId"
+                case purpose = "Purpose"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateMyReminderCommand`.
+        public struct UpdateMyReminderCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateMyReminderCommand/Due`.
+            public var due: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyReminderCommand/LeadDays`.
+            public var leadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyReminderCommand/Notify`.
+            public var notify: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyReminderCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `UpdateMyReminderCommand`.
+            ///
+            /// - Parameters:
+            ///   - due:
+            ///   - leadDays:
+            ///   - notify:
+            ///   - title:
+            public init(
+                due: Swift.String? = nil,
+                leadDays: Swift.Int? = nil,
+                notify: Swift.Bool? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.due = due
+                self.leadDays = leadDays
+                self.notify = notify
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case due = "Due"
+                case leadDays = "LeadDays"
+                case notify = "Notify"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateMyTripCommand`.
+        public struct UpdateMyTripCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateMyTripCommand/EndOdometer`.
+            public var endOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyTripCommand/StartOdometer`.
+            public var startOdometer: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyTripCommand/VehicleCompanyId`.
+            public var vehicleCompanyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyTripCommand/VehicleId`.
+            public var vehicleId: Swift.String?
+            /// Creates a new `UpdateMyTripCommand`.
+            ///
+            /// - Parameters:
+            ///   - endOdometer:
+            ///   - startOdometer:
+            ///   - vehicleCompanyId:
+            ///   - vehicleId:
+            public init(
+                endOdometer: Swift.Int64? = nil,
+                startOdometer: Swift.Int64? = nil,
+                vehicleCompanyId: Swift.String? = nil,
+                vehicleId: Swift.String? = nil
+            ) {
+                self.endOdometer = endOdometer
+                self.startOdometer = startOdometer
+                self.vehicleCompanyId = vehicleCompanyId
+                self.vehicleId = vehicleId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case endOdometer = "EndOdometer"
+                case startOdometer = "StartOdometer"
+                case vehicleCompanyId = "VehicleCompanyId"
+                case vehicleId = "VehicleId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand`.
+        public struct UpdateMyVehicleCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Insurance`.
+            public struct InsurancePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Insurance/value1`.
+                public var value1: Components.Schemas.InsuranceInput
+                /// Creates a new `InsurancePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.InsuranceInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Insurance`.
+            public var insurance: Components.Schemas.UpdateMyVehicleCommand.InsurancePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/LicensePlate`.
+            public var licensePlate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Make`.
+            public var make: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Model`.
+            public var model: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Registration`.
+            public struct RegistrationPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Registration/value1`.
+                public var value1: Components.Schemas.RegistrationInput
+                /// Creates a new `RegistrationPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RegistrationInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Registration`.
+            public var registration: Components.Schemas.UpdateMyVehicleCommand.RegistrationPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Vin`.
+            public var vin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateMyVehicleCommand/Year`.
+            public var year: Swift.Int?
+            /// Creates a new `UpdateMyVehicleCommand`.
+            ///
+            /// - Parameters:
+            ///   - color:
+            ///   - insurance:
+            ///   - licensePlate:
+            ///   - make:
+            ///   - model:
+            ///   - name:
+            ///   - notes:
+            ///   - registration:
+            ///   - status:
+            ///   - vin:
+            ///   - year:
+            public init(
+                color: Swift.String? = nil,
+                insurance: Components.Schemas.UpdateMyVehicleCommand.InsurancePayload? = nil,
+                licensePlate: Swift.String? = nil,
+                make: Swift.String? = nil,
+                model: Swift.String? = nil,
+                name: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                registration: Components.Schemas.UpdateMyVehicleCommand.RegistrationPayload? = nil,
+                status: Swift.String? = nil,
+                vin: Swift.String? = nil,
+                year: Swift.Int? = nil
+            ) {
+                self.color = color
+                self.insurance = insurance
+                self.licensePlate = licensePlate
+                self.make = make
+                self.model = model
+                self.name = name
+                self.notes = notes
+                self.registration = registration
+                self.status = status
+                self.vin = vin
+                self.year = year
+            }
+            public enum CodingKeys: String, CodingKey {
+                case color = "Color"
+                case insurance = "Insurance"
+                case licensePlate = "LicensePlate"
+                case make = "Make"
+                case model = "Model"
+                case name = "Name"
+                case notes = "Notes"
+                case registration = "Registration"
+                case status = "Status"
+                case vin = "Vin"
+                case year = "Year"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateReceivingCommand`.
@@ -23596,88 +25712,6 @@ extension Components {
                 case transferDate = "TransferDate"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/UpdateTripRequest`.
-        public struct UpdateTripRequest: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/ActorType`.
-            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case user = "User"
-                case serviceAccount = "ServiceAccount"
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/ActorType`.
-            public var actorType: Components.Schemas.UpdateTripRequest.ActorTypePayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/Distance`.
-            public var distance: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/EndDate`.
-            public var endDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/EndLocation`.
-            public var endLocation: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/ProjectId`.
-            public var projectId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/Purpose`.
-            public var purpose: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/StartDate`.
-            public var startDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/StartLocation`.
-            public var startLocation: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateTripRequest/UserId`.
-            public var userId: Swift.String?
-            /// Creates a new `UpdateTripRequest`.
-            ///
-            /// - Parameters:
-            ///   - actorType:
-            ///   - distance:
-            ///   - endDate:
-            ///   - endLocation:
-            ///   - notes:
-            ///   - projectId:
-            ///   - purpose:
-            ///   - startDate:
-            ///   - startLocation:
-            ///   - tenantId:
-            ///   - userId:
-            public init(
-                actorType: Components.Schemas.UpdateTripRequest.ActorTypePayload? = nil,
-                distance: Swift.Double? = nil,
-                endDate: Foundation.Date? = nil,
-                endLocation: Swift.String? = nil,
-                notes: Swift.String? = nil,
-                projectId: Swift.String? = nil,
-                purpose: Swift.String? = nil,
-                startDate: Foundation.Date? = nil,
-                startLocation: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                userId: Swift.String? = nil
-            ) {
-                self.actorType = actorType
-                self.distance = distance
-                self.endDate = endDate
-                self.endLocation = endLocation
-                self.notes = notes
-                self.projectId = projectId
-                self.purpose = purpose
-                self.startDate = startDate
-                self.startLocation = startLocation
-                self.tenantId = tenantId
-                self.userId = userId
-            }
-            public enum CodingKeys: String, CodingKey {
-                case actorType = "ActorType"
-                case distance = "Distance"
-                case endDate = "EndDate"
-                case endLocation = "EndLocation"
-                case notes = "Notes"
-                case projectId = "ProjectId"
-                case purpose = "Purpose"
-                case startDate = "StartDate"
-                case startLocation = "StartLocation"
-                case tenantId = "TenantId"
-                case userId = "UserId"
-            }
-        }
         /// - Remark: Generated from `#/components/schemas/UpdateUserApiRequest`.
         public struct UpdateUserApiRequest: Codable, Hashable, Sendable {
             /// Updated email address
@@ -23719,82 +25753,6 @@ extension Components {
                 case firstName = "FirstName"
                 case lastName = "LastName"
                 case targetUserId = "TargetUserId"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest`.
-        public struct UpdateVehicleRequest: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/ActorType`.
-            @frozen public enum ActorTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case user = "User"
-                case serviceAccount = "ServiceAccount"
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/ActorType`.
-            public var actorType: Components.Schemas.UpdateVehicleRequest.ActorTypePayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Color`.
-            public var color: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/LicensePlate`.
-            public var licensePlate: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Make`.
-            public var make: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Model`.
-            public var model: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/TenantId`.
-            public var tenantId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/UserId`.
-            public var userId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Vin`.
-            public var vin: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateVehicleRequest/Year`.
-            public var year: Swift.Int?
-            /// Creates a new `UpdateVehicleRequest`.
-            ///
-            /// - Parameters:
-            ///   - actorType:
-            ///   - color:
-            ///   - licensePlate:
-            ///   - make:
-            ///   - model:
-            ///   - name:
-            ///   - tenantId:
-            ///   - userId:
-            ///   - vin:
-            ///   - year:
-            public init(
-                actorType: Components.Schemas.UpdateVehicleRequest.ActorTypePayload? = nil,
-                color: Swift.String? = nil,
-                licensePlate: Swift.String? = nil,
-                make: Swift.String? = nil,
-                model: Swift.String? = nil,
-                name: Swift.String? = nil,
-                tenantId: Swift.String? = nil,
-                userId: Swift.String? = nil,
-                vin: Swift.String? = nil,
-                year: Swift.Int? = nil
-            ) {
-                self.actorType = actorType
-                self.color = color
-                self.licensePlate = licensePlate
-                self.make = make
-                self.model = model
-                self.name = name
-                self.tenantId = tenantId
-                self.userId = userId
-                self.vin = vin
-                self.year = year
-            }
-            public enum CodingKeys: String, CodingKey {
-                case actorType = "ActorType"
-                case color = "Color"
-                case licensePlate = "LicensePlate"
-                case make = "Make"
-                case model = "Model"
-                case name = "Name"
-                case tenantId = "TenantId"
-                case userId = "UserId"
-                case vin = "Vin"
-                case year = "Year"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateVendorApiRequest`.
@@ -24040,14 +25998,81 @@ extension Components {
                 case runAsActor = "RunAsActor"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/VehicleCompanyAccessModel`.
+        public struct VehicleCompanyAccessModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/VehicleCompanyAccessModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleCompanyAccessModel/ShowDocuments`.
+            public var showDocuments: Swift.Bool?
+            /// Creates a new `VehicleCompanyAccessModel`.
+            ///
+            /// - Parameters:
+            ///   - companyId:
+            ///   - showDocuments:
+            public init(
+                companyId: Swift.String? = nil,
+                showDocuments: Swift.Bool? = nil
+            ) {
+                self.companyId = companyId
+                self.showDocuments = showDocuments
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case showDocuments = "ShowDocuments"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/VehicleModel`.
         public struct VehicleModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/VehicleModel/Color`.
             public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/CompaniesPayload`.
+            public struct CompaniesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/VehicleModel/CompaniesPayload/value1`.
+                public var value1: Components.Schemas.VehicleCompanyAccessModel
+                /// Creates a new `CompaniesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.VehicleCompanyAccessModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Companies`.
+            public typealias CompaniesPayload = [Components.Schemas.VehicleModel.CompaniesPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Companies`.
+            public var companies: Components.Schemas.VehicleModel.CompaniesPayload?
             /// - Remark: Generated from `#/components/schemas/VehicleModel/CreatedBy`.
             public var createdBy: Swift.String?
             /// - Remark: Generated from `#/components/schemas/VehicleModel/CreatedDate`.
             public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/DocumentsVisible`.
+            public var documentsVisible: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Insurance`.
+            public struct InsurancePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/VehicleModel/Insurance/value1`.
+                public var value1: Components.Schemas.InsuranceModel
+                /// Creates a new `InsurancePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.InsuranceModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Insurance`.
+            public var insurance: Components.Schemas.VehicleModel.InsurancePayload?
             /// - Remark: Generated from `#/components/schemas/VehicleModel/LastUpdatedBy`.
             public var lastUpdatedBy: Swift.String?
             /// - Remark: Generated from `#/components/schemas/VehicleModel/LastUpdatedDate`.
@@ -24060,8 +26085,62 @@ extension Components {
             public var model: Swift.String?
             /// - Remark: Generated from `#/components/schemas/VehicleModel/Name`.
             public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Owned`.
+            public var owned: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/OwnerId`.
+            public var ownerId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/OwnerType`.
+            public var ownerType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Registration`.
+            public struct RegistrationPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/VehicleModel/Registration/value1`.
+                public var value1: Components.Schemas.RegistrationModel
+                /// Creates a new `RegistrationPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RegistrationModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Registration`.
+            public var registration: Components.Schemas.VehicleModel.RegistrationPayload?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/RemindersPayload`.
+            public struct RemindersPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/VehicleModel/RemindersPayload/value1`.
+                public var value1: Components.Schemas.ReminderModel
+                /// Creates a new `RemindersPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ReminderModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Reminders`.
+            public typealias RemindersPayload = [Components.Schemas.VehicleModel.RemindersPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Reminders`.
+            public var reminders: Components.Schemas.VehicleModel.RemindersPayload?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Status`.
+            public var status: Swift.String?
             /// - Remark: Generated from `#/components/schemas/VehicleModel/VehicleId`.
             public var vehicleId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/VehicleModel/Version`.
+            public var version: Swift.Int64?
             /// - Remark: Generated from `#/components/schemas/VehicleModel/Vin`.
             public var vin: Swift.String?
             /// - Remark: Generated from `#/components/schemas/VehicleModel/Year`.
@@ -24070,55 +26149,99 @@ extension Components {
             ///
             /// - Parameters:
             ///   - color:
+            ///   - companies:
             ///   - createdBy:
             ///   - createdDate:
+            ///   - documentsVisible:
+            ///   - insurance:
             ///   - lastUpdatedBy:
             ///   - lastUpdatedDate:
             ///   - licensePlate:
             ///   - make:
             ///   - model:
             ///   - name:
+            ///   - notes:
+            ///   - owned:
+            ///   - ownerId:
+            ///   - ownerType:
+            ///   - registration:
+            ///   - reminders:
+            ///   - status:
             ///   - vehicleId:
+            ///   - version:
             ///   - vin:
             ///   - year:
             public init(
                 color: Swift.String? = nil,
+                companies: Components.Schemas.VehicleModel.CompaniesPayload? = nil,
                 createdBy: Swift.String? = nil,
                 createdDate: Foundation.Date? = nil,
+                documentsVisible: Swift.Bool? = nil,
+                insurance: Components.Schemas.VehicleModel.InsurancePayload? = nil,
                 lastUpdatedBy: Swift.String? = nil,
                 lastUpdatedDate: Foundation.Date? = nil,
                 licensePlate: Swift.String? = nil,
                 make: Swift.String? = nil,
                 model: Swift.String? = nil,
                 name: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                owned: Swift.Bool? = nil,
+                ownerId: Swift.String? = nil,
+                ownerType: Swift.String? = nil,
+                registration: Components.Schemas.VehicleModel.RegistrationPayload? = nil,
+                reminders: Components.Schemas.VehicleModel.RemindersPayload? = nil,
+                status: Swift.String? = nil,
                 vehicleId: Swift.String? = nil,
+                version: Swift.Int64? = nil,
                 vin: Swift.String? = nil,
                 year: Swift.Int? = nil
             ) {
                 self.color = color
+                self.companies = companies
                 self.createdBy = createdBy
                 self.createdDate = createdDate
+                self.documentsVisible = documentsVisible
+                self.insurance = insurance
                 self.lastUpdatedBy = lastUpdatedBy
                 self.lastUpdatedDate = lastUpdatedDate
                 self.licensePlate = licensePlate
                 self.make = make
                 self.model = model
                 self.name = name
+                self.notes = notes
+                self.owned = owned
+                self.ownerId = ownerId
+                self.ownerType = ownerType
+                self.registration = registration
+                self.reminders = reminders
+                self.status = status
                 self.vehicleId = vehicleId
+                self.version = version
                 self.vin = vin
                 self.year = year
             }
             public enum CodingKeys: String, CodingKey {
                 case color = "Color"
+                case companies = "Companies"
                 case createdBy = "CreatedBy"
                 case createdDate = "CreatedDate"
+                case documentsVisible = "DocumentsVisible"
+                case insurance = "Insurance"
                 case lastUpdatedBy = "LastUpdatedBy"
                 case lastUpdatedDate = "LastUpdatedDate"
                 case licensePlate = "LicensePlate"
                 case make = "Make"
                 case model = "Model"
                 case name = "Name"
+                case notes = "Notes"
+                case owned = "Owned"
+                case ownerId = "OwnerId"
+                case ownerType = "OwnerType"
+                case registration = "Registration"
+                case reminders = "Reminders"
+                case status = "Status"
                 case vehicleId = "VehicleId"
+                case version = "Version"
                 case vin = "Vin"
                 case year = "Year"
             }
@@ -25085,29 +27208,6 @@ extension Components {
                 case name = "Name"
                 case phone = "Phone"
                 case title = "Title"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/vehicles_PaginatedResponse`.
-        public struct VehiclesPaginatedResponse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/vehicles_PaginatedResponse/Items`.
-            public var items: [Components.Schemas.VehicleModel]?
-            /// - Remark: Generated from `#/components/schemas/vehicles_PaginatedResponse/PaginationToken`.
-            public var paginationToken: Swift.String?
-            /// Creates a new `VehiclesPaginatedResponse`.
-            ///
-            /// - Parameters:
-            ///   - items:
-            ///   - paginationToken:
-            public init(
-                items: [Components.Schemas.VehicleModel]? = nil,
-                paginationToken: Swift.String? = nil
-            ) {
-                self.items = items
-                self.paginationToken = paginationToken
-            }
-            public enum CodingKeys: String, CodingKey {
-                case items = "Items"
-                case paginationToken = "PaginationToken"
             }
         }
     }

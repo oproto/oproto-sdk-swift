@@ -486,6 +486,27 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PUT /companies/{companyId}/settings/company.labels`.
     /// - Remark: Generated from `#/paths//companies/{companyId}/settings/company.labels/put(PutCompanyLabels)`.
     func putCompanyLabels(_ input: Operations.PutCompanyLabels.Input) async throws -> Operations.PutCompanyLabels.Output
+    /// Get mileage settings
+    ///
+    /// The mileage rate, its effective date, the distance unit and currency, and the default classification of new legs in company vehicles, with the defaults and the ETag to send in If-Match.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/settings/vehicles.mileage`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/vehicles.mileage/get(GetMileageSettings)`.
+    func getMileageSettings(_ input: Operations.GetMileageSettings.Input) async throws -> Operations.GetMileageSettings.Output
+    /// Update mileage settings
+    ///
+    /// JSON Merge Patch: values not sent keep their value. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}/settings/vehicles.mileage`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/vehicles.mileage/patch(PatchMileageSettings)`.
+    func patchMileageSettings(_ input: Operations.PatchMileageSettings.Input) async throws -> Operations.PatchMileageSettings.Output
+    /// Replace mileage settings
+    ///
+    /// Values not sent return to their defaults. A rate needs an effective date; approvals take the rate in force on the day the leg was driven. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PUT /companies/{companyId}/settings/vehicles.mileage`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/vehicles.mileage/put(PutMileageSettings)`.
+    func putMileageSettings(_ input: Operations.PutMileageSettings.Input) async throws -> Operations.PutMileageSettings.Output
     /// Get subsidiaries
     ///
     /// Lists direct subsidiary companies of a parent.
@@ -1986,6 +2007,46 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /transfers/{id}/commit`.
     /// - Remark: Generated from `#/paths//transfers/{id}/commit/post(CommitTransfer)`.
     func commitTransfer(_ input: Operations.CommitTransfer.Input) async throws -> Operations.CommitTransfer.Output
+    /// List company trip legs
+    ///
+    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from, to (UTC), status, vehicleId, userId (the driver).
+    ///
+    /// - Remark: HTTP `GET /trip-legs`.
+    /// - Remark: Generated from `#/paths//trip-legs/get(ListCompanyTripLegs)`.
+    func listCompanyTripLegs(_ input: Operations.ListCompanyTripLegs.Input) async throws -> Operations.ListCompanyTripLegs.Output
+    /// Get a company trip leg
+    ///
+    /// - Remark: HTTP `GET /trip-legs/{legId}`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/get(GetCompanyTripLeg)`.
+    func getCompanyTripLeg(_ input: Operations.GetCompanyTripLeg.Input) async throws -> Operations.GetCompanyTripLeg.Output
+    /// Approve a trip leg
+    ///
+    /// A Pending leg becomes Approved and the mileage rate in force on the day it was driven is recorded on it. Needs the leg's ETag in If-Match.
+    ///
+    /// - Remark: HTTP `POST /trip-legs/{legId}/approve`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/approve/post(ApproveCompanyTripLeg)`.
+    func approveCompanyTripLeg(_ input: Operations.ApproveCompanyTripLeg.Input) async throws -> Operations.ApproveCompanyTripLeg.Output
+    /// Reject a trip leg
+    ///
+    /// A Pending leg becomes Rejected. The driver can change it, which sends it back to Pending. Needs the leg's ETag in If-Match.
+    ///
+    /// - Remark: HTTP `POST /trip-legs/{legId}/reject`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/reject/post(RejectCompanyTripLeg)`.
+    func rejectCompanyTripLeg(_ input: Operations.RejectCompanyTripLeg.Input) async throws -> Operations.RejectCompanyTripLeg.Output
+    /// Reopen an approved trip leg
+    ///
+    /// An Approved leg becomes Pending again and its rate snapshot is cleared. Needs the leg's ETag in If-Match.
+    ///
+    /// - Remark: HTTP `POST /trip-legs/{legId}/reopen`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/reopen/post(ReopenCompanyTripLeg)`.
+    func reopenCompanyTripLeg(_ input: Operations.ReopenCompanyTripLeg.Input) async throws -> Operations.ReopenCompanyTripLeg.Output
+    /// Get the route of a company trip leg
+    ///
+    /// Only for a leg assigned to the company. A leg driven in a company vehicle and not assigned to it has no route here.
+    ///
+    /// - Remark: HTTP `GET /trip-legs/{legId}/route`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/route/get(GetCompanyTripLegRoute)`.
+    func getCompanyTripLegRoute(_ input: Operations.GetCompanyTripLegRoute.Input) async throws -> Operations.GetCompanyTripLegRoute.Output
     /// List users
     ///
     /// Retrieves a paginated list of users for the authenticated tenant with optional filters. Use the pagination token from the response to fetch subsequent pages.
@@ -2014,6 +2075,144 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /users/by-role/{roleId}`.
     /// - Remark: Generated from `#/paths//users/by-role/{roleId}/get(GetUsersByRole)`.
     func getUsersByRole(_ input: Operations.GetUsersByRole.Input) async throws -> Operations.GetUsersByRole.Output
+    /// Classify several of my legs
+    ///
+    /// Sets the classification of 1 to 24 legs and answers for each leg. Assigning legs to a company arrives with the company side of the service.
+    ///
+    /// - Remark: HTTP `POST /users/me/trip-legs/assign`.
+    /// - Remark: Generated from `#/paths//users/me/trip-legs/assign/post(AssignMyLegs)`.
+    func assignMyLegs(_ input: Operations.AssignMyLegs.Input) async throws -> Operations.AssignMyLegs.Output
+    /// List my trips
+    ///
+    /// Returns a page of the caller's trips, newest first, without legs. Filter by from and to (ISO 8601), vehicleId and classification.
+    ///
+    /// - Remark: HTTP `GET /users/me/trips`.
+    /// - Remark: Generated from `#/paths//users/me/trips/get(ListMyTrips)`.
+    func listMyTrips(_ input: Operations.ListMyTrips.Input) async throws -> Operations.ListMyTrips.Output
+    /// Record my trip
+    ///
+    /// Records a trip with one to 24 legs. The trip belongs to the caller and has no company.
+    ///
+    /// - Remark: HTTP `POST /users/me/trips`.
+    /// - Remark: Generated from `#/paths//users/me/trips/post(CreateMyTrip)`.
+    func createMyTrip(_ input: Operations.CreateMyTrip.Input) async throws -> Operations.CreateMyTrip.Output
+    /// Import trips from free mode
+    ///
+    /// Uploads 1 to 25 trips recorded by the Apple app. Safe to repeat: a trip that is already stored answers AlreadyImported. Everything arrives personal and unassigned.
+    ///
+    /// - Remark: HTTP `POST /users/me/trips/import`.
+    /// - Remark: Generated from `#/paths//users/me/trips/import/post(ImportMyTrips)`.
+    func importMyTrips(_ input: Operations.ImportMyTrips.Input) async throws -> Operations.ImportMyTrips.Output
+    /// Get my trip
+    ///
+    /// Returns one of the caller's trips with its legs.
+    ///
+    /// - Remark: HTTP `GET /users/me/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/get(GetMyTrip)`.
+    func getMyTrip(_ input: Operations.GetMyTrip.Input) async throws -> Operations.GetMyTrip.Output
+    /// Change my trip
+    ///
+    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field.
+    ///
+    /// - Remark: HTTP `PATCH /users/me/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/patch(UpdateMyTrip)`.
+    func updateMyTrip(_ input: Operations.UpdateMyTrip.Input) async throws -> Operations.UpdateMyTrip.Output
+    /// Delete my trip
+    ///
+    /// Deletes a trip with its legs and routes. A trip with an approved leg cannot be deleted.
+    ///
+    /// - Remark: HTTP `DELETE /users/me/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/delete(DeleteMyTrip)`.
+    func deleteMyTrip(_ input: Operations.DeleteMyTrip.Input) async throws -> Operations.DeleteMyTrip.Output
+    /// Change my leg
+    ///
+    /// JSON Merge Patch for classification, purpose, customer and project. An approved leg cannot be changed.
+    ///
+    /// - Remark: HTTP `PATCH /users/me/trips/{tripId}/legs/{legId}`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/legs/{legId}/patch(UpdateMyLeg)`.
+    func updateMyLeg(_ input: Operations.UpdateMyLeg.Input) async throws -> Operations.UpdateMyLeg.Output
+    /// Get the route of my leg
+    ///
+    /// Returns the recorded route as an encoded polyline.
+    ///
+    /// - Remark: HTTP `GET /users/me/trips/{tripId}/legs/{legId}/route`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/legs/{legId}/route/get(GetMyLegRoute)`.
+    func getMyLegRoute(_ input: Operations.GetMyLegRoute.Input) async throws -> Operations.GetMyLegRoute.Output
+    /// List my vehicles
+    ///
+    /// Returns a page of the caller's vehicles, each with its reminders.
+    ///
+    /// - Remark: HTTP `GET /users/me/vehicles`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/get(ListMyVehicles)`.
+    func listMyVehicles(_ input: Operations.ListMyVehicles.Input) async throws -> Operations.ListMyVehicles.Output
+    /// Create my vehicle
+    ///
+    /// Creates a vehicle owned by the caller.
+    ///
+    /// - Remark: HTTP `POST /users/me/vehicles`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/post(CreateMyVehicle)`.
+    func createMyVehicle(_ input: Operations.CreateMyVehicle.Input) async throws -> Operations.CreateMyVehicle.Output
+    /// Get my vehicle
+    ///
+    /// Returns one of the caller's vehicles with its reminders.
+    ///
+    /// - Remark: HTTP `GET /users/me/vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/get(GetMyVehicle)`.
+    func getMyVehicle(_ input: Operations.GetMyVehicle.Input) async throws -> Operations.GetMyVehicle.Output
+    /// Change my vehicle
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable field.
+    ///
+    /// - Remark: HTTP `PATCH /users/me/vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/patch(UpdateMyVehicle)`.
+    func updateMyVehicle(_ input: Operations.UpdateMyVehicle.Input) async throws -> Operations.UpdateMyVehicle.Output
+    /// Delete my vehicle
+    ///
+    /// Deletes one of the caller's vehicles and its reminders. Trips keep the vehicle name they were recorded with.
+    ///
+    /// - Remark: HTTP `DELETE /users/me/vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/delete(DeleteMyVehicle)`.
+    func deleteMyVehicle(_ input: Operations.DeleteMyVehicle.Input) async throws -> Operations.DeleteMyVehicle.Output
+    /// Let a company use my vehicle
+    ///
+    /// Grants the company use of the vehicle, or changes whether it sees insurance and registration. A vehicle can be shared with 8 companies. The caller must be allowed to record trips for the company.
+    ///
+    /// - Remark: HTTP `PUT /users/me/vehicles/{vehicleId}/companies/{companyId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/companies/{companyId}/put(ShareMyVehicle)`.
+    func shareMyVehicle(_ input: Operations.ShareMyVehicle.Input) async throws -> Operations.ShareMyVehicle.Output
+    /// End a company's use of my vehicle
+    ///
+    /// Ending a grant that does not exist succeeds.
+    ///
+    /// - Remark: HTTP `DELETE /users/me/vehicles/{vehicleId}/companies/{companyId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/companies/{companyId}/delete(UnshareMyVehicle)`.
+    func unshareMyVehicle(_ input: Operations.UnshareMyVehicle.Input) async throws -> Operations.UnshareMyVehicle.Output
+    /// Add a reminder to my vehicle
+    ///
+    /// A vehicle holds at most 40 reminders.
+    ///
+    /// - Remark: HTTP `POST /users/me/vehicles/{vehicleId}/reminders`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/reminders/post(CreateMyReminder)`.
+    func createMyReminder(_ input: Operations.CreateMyReminder.Input) async throws -> Operations.CreateMyReminder.Output
+    /// Change a reminder of my vehicle
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable field.
+    ///
+    /// - Remark: HTTP `PATCH /users/me/vehicles/{vehicleId}/reminders/{reminderId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/reminders/{reminderId}/patch(UpdateMyReminder)`.
+    func updateMyReminder(_ input: Operations.UpdateMyReminder.Input) async throws -> Operations.UpdateMyReminder.Output
+    /// Delete a reminder of my vehicle
+    ///
+    /// - Remark: HTTP `DELETE /users/me/vehicles/{vehicleId}/reminders/{reminderId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/reminders/{reminderId}/delete(DeleteMyReminder)`.
+    func deleteMyReminder(_ input: Operations.DeleteMyReminder.Input) async throws -> Operations.DeleteMyReminder.Output
+    /// Transfer my vehicle to a company
+    ///
+    /// Makes the company the owner. The vehicle and its reminders move to the company, every grant ends, and trips already recorded keep the vehicle's id and name. The caller must be allowed to create vehicles in the company.
+    ///
+    /// - Remark: HTTP `POST /users/me/vehicles/{vehicleId}/transfer`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/transfer/post(TransferMyVehicle)`.
+    func transferMyVehicle(_ input: Operations.TransferMyVehicle.Input) async throws -> Operations.TransferMyVehicle.Output
     /// Get user
     ///
     /// Retrieves a single user by their unique identifier within the authenticated tenant.
@@ -2063,111 +2262,67 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /users/{userId}/unsuspend`.
     /// - Remark: Generated from `#/paths//users/{userId}/unsuspend/post(UsersUnsuspend)`.
     func usersUnsuspend(_ input: Operations.UsersUnsuspend.Input) async throws -> Operations.UsersUnsuspend.Output
-    /// List vehicles
+    /// List company vehicles
     ///
-    /// Returns a page of vehicles of the company given by the companyId query parameter.
+    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them.
     ///
     /// - Remark: HTTP `GET /vehicles`.
-    /// - Remark: Generated from `#/paths//vehicles/get(ListVehicles)`.
-    func listVehicles(_ input: Operations.ListVehicles.Input) async throws -> Operations.ListVehicles.Output
-    /// Create vehicle
+    /// - Remark: Generated from `#/paths//vehicles/get(ListCompanyVehicles)`.
+    func listCompanyVehicles(_ input: Operations.ListCompanyVehicles.Input) async throws -> Operations.ListCompanyVehicles.Output
+    /// Create a company vehicle
     ///
-    /// Creates a vehicle in the company given by the companyId query parameter.
+    /// Creates a vehicle owned by the company given by the companyId query parameter.
     ///
     /// - Remark: HTTP `POST /vehicles`.
-    /// - Remark: Generated from `#/paths//vehicles/post(CreateVehicle)`.
-    func createVehicle(_ input: Operations.CreateVehicle.Input) async throws -> Operations.CreateVehicle.Output
-    /// Get vehicle
+    /// - Remark: Generated from `#/paths//vehicles/post(CreateCompanyVehicle)`.
+    func createCompanyVehicle(_ input: Operations.CreateCompanyVehicle.Input) async throws -> Operations.CreateCompanyVehicle.Output
+    /// Get company vehicles by id
     ///
-    /// Returns a single vehicle of the company given by the companyId query parameter.
+    /// ADR-0003. Reads 1 to 100 vehicles of the company's fleet. Duplicates are collapsed. An id that is not in the fleet or is malformed is listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /vehicles/batch`.
+    /// - Remark: Generated from `#/paths//vehicles/batch/post(BatchGetCompanyVehicles)`.
+    func batchGetCompanyVehicles(_ input: Operations.BatchGetCompanyVehicles.Input) async throws -> Operations.BatchGetCompanyVehicles.Output
+    /// Get a company vehicle
+    ///
+    /// Returns a vehicle the company owns or that a user shares with it. A shared vehicle has no VIN, notes or reminders, and no insurance or registration unless its owner allowed them.
     ///
     /// - Remark: HTTP `GET /vehicles/{vehicleId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/get(GetVehicle)`.
-    func getVehicle(_ input: Operations.GetVehicle.Input) async throws -> Operations.GetVehicle.Output
-    /// Update vehicle
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/get(GetCompanyVehicle)`.
+    func getCompanyVehicle(_ input: Operations.GetCompanyVehicle.Input) async throws -> Operations.GetCompanyVehicle.Output
+    /// Change a company vehicle
     ///
-    /// Updates a vehicle of the company given by the companyId query parameter.
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable field. Only the owning company can change a vehicle; a shared vehicle answers 403.
     ///
-    /// - Remark: HTTP `PUT /vehicles/{vehicleId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/put(UpdateVehicle)`.
-    func updateVehicle(_ input: Operations.UpdateVehicle.Input) async throws -> Operations.UpdateVehicle.Output
-    /// Delete vehicle
+    /// - Remark: HTTP `PATCH /vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/patch(UpdateCompanyVehicle)`.
+    func updateCompanyVehicle(_ input: Operations.UpdateCompanyVehicle.Input) async throws -> Operations.UpdateCompanyVehicle.Output
+    /// Delete a company vehicle
     ///
-    /// Deletes a vehicle of the company given by the companyId query parameter.
+    /// Deletes a vehicle the company owns, with its reminders. Trips keep the vehicle name they were recorded with.
     ///
     /// - Remark: HTTP `DELETE /vehicles/{vehicleId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/delete(DeleteVehicle)`.
-    func deleteVehicle(_ input: Operations.DeleteVehicle.Input) async throws -> Operations.DeleteVehicle.Output
-    /// List mileage entries
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/delete(DeleteCompanyVehicle)`.
+    func deleteCompanyVehicle(_ input: Operations.DeleteCompanyVehicle.Input) async throws -> Operations.DeleteCompanyVehicle.Output
+    /// Add a reminder to a company vehicle
     ///
-    /// Returns a page of mileage entries of the company given by the companyId query parameter.
+    /// A vehicle holds at most 40 reminders. Only the owning company can add one.
     ///
-    /// - Remark: HTTP `GET /vehicles/{vehicleId}/mileage`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/get(ListMileageEntries)`.
-    func listMileageEntries(_ input: Operations.ListMileageEntries.Input) async throws -> Operations.ListMileageEntries.Output
-    /// Create mileage entry
+    /// - Remark: HTTP `POST /vehicles/{vehicleId}/reminders`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/reminders/post(CreateCompanyVehicleReminder)`.
+    func createCompanyVehicleReminder(_ input: Operations.CreateCompanyVehicleReminder.Input) async throws -> Operations.CreateCompanyVehicleReminder.Output
+    /// Change a reminder of a company vehicle
     ///
-    /// Creates a mileage entry in the company given by the companyId query parameter.
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable field.
     ///
-    /// - Remark: HTTP `POST /vehicles/{vehicleId}/mileage`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/post(CreateMileageEntry)`.
-    func createMileageEntry(_ input: Operations.CreateMileageEntry.Input) async throws -> Operations.CreateMileageEntry.Output
-    /// Get mileage entry
+    /// - Remark: HTTP `PATCH /vehicles/{vehicleId}/reminders/{reminderId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/reminders/{reminderId}/patch(UpdateCompanyVehicleReminder)`.
+    func updateCompanyVehicleReminder(_ input: Operations.UpdateCompanyVehicleReminder.Input) async throws -> Operations.UpdateCompanyVehicleReminder.Output
+    /// Delete a reminder of a company vehicle
     ///
-    /// Returns a single mileage entry of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `GET /vehicles/{vehicleId}/mileage/{entryId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/get(GetMileageEntry)`.
-    func getMileageEntry(_ input: Operations.GetMileageEntry.Input) async throws -> Operations.GetMileageEntry.Output
-    /// Update mileage entry
-    ///
-    /// Updates a mileage entry of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `PUT /vehicles/{vehicleId}/mileage/{entryId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/put(UpdateMileageEntry)`.
-    func updateMileageEntry(_ input: Operations.UpdateMileageEntry.Input) async throws -> Operations.UpdateMileageEntry.Output
-    /// Delete mileage entry
-    ///
-    /// Deletes a mileage entry of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/mileage/{entryId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/delete(DeleteMileageEntry)`.
-    func deleteMileageEntry(_ input: Operations.DeleteMileageEntry.Input) async throws -> Operations.DeleteMileageEntry.Output
-    /// List trips
-    ///
-    /// Returns a page of trips of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `GET /vehicles/{vehicleId}/trips`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/get(ListTrips)`.
-    func listTrips(_ input: Operations.ListTrips.Input) async throws -> Operations.ListTrips.Output
-    /// Create trip
-    ///
-    /// Creates a trip in the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `POST /vehicles/{vehicleId}/trips`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/post(CreateTrip)`.
-    func createTrip(_ input: Operations.CreateTrip.Input) async throws -> Operations.CreateTrip.Output
-    /// Get trip
-    ///
-    /// Returns a single trip of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `GET /vehicles/{vehicleId}/trips/{tripId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/get(GetTrip)`.
-    func getTrip(_ input: Operations.GetTrip.Input) async throws -> Operations.GetTrip.Output
-    /// Update trip
-    ///
-    /// Updates a trip of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `PUT /vehicles/{vehicleId}/trips/{tripId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/put(UpdateTrip)`.
-    func updateTrip(_ input: Operations.UpdateTrip.Input) async throws -> Operations.UpdateTrip.Output
-    /// Delete trip
-    ///
-    /// Deletes a trip of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/trips/{tripId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/delete(DeleteTrip)`.
-    func deleteTrip(_ input: Operations.DeleteTrip.Input) async throws -> Operations.DeleteTrip.Output
+    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/reminders/{reminderId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/reminders/{reminderId}/delete(DeleteCompanyVehicleReminder)`.
+    func deleteCompanyVehicleReminder(_ input: Operations.DeleteCompanyVehicleReminder.Input) async throws -> Operations.DeleteCompanyVehicleReminder.Output
     /// List webhook subscriptions
     ///
     /// Retrieves all webhook subscriptions for the authenticated tenant with pagination. Secrets are masked in list operations.
@@ -3402,6 +3557,55 @@ extension APIProtocol {
         body: Operations.PutCompanyLabels.Input.Body
     ) async throws -> Operations.PutCompanyLabels.Output {
         try await putCompanyLabels(Operations.PutCompanyLabels.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get mileage settings
+    ///
+    /// The mileage rate, its effective date, the distance unit and currency, and the default classification of new legs in company vehicles, with the defaults and the ETag to send in If-Match.
+    ///
+    /// - Remark: HTTP `GET /companies/{companyId}/settings/vehicles.mileage`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/vehicles.mileage/get(GetMileageSettings)`.
+    public func getMileageSettings(
+        path: Operations.GetMileageSettings.Input.Path,
+        headers: Operations.GetMileageSettings.Input.Headers = .init()
+    ) async throws -> Operations.GetMileageSettings.Output {
+        try await getMileageSettings(Operations.GetMileageSettings.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Update mileage settings
+    ///
+    /// JSON Merge Patch: values not sent keep their value. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PATCH /companies/{companyId}/settings/vehicles.mileage`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/vehicles.mileage/patch(PatchMileageSettings)`.
+    public func patchMileageSettings(
+        path: Operations.PatchMileageSettings.Input.Path,
+        headers: Operations.PatchMileageSettings.Input.Headers = .init(),
+        body: Operations.PatchMileageSettings.Input.Body
+    ) async throws -> Operations.PatchMileageSettings.Output {
+        try await patchMileageSettings(Operations.PatchMileageSettings.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Replace mileage settings
+    ///
+    /// Values not sent return to their defaults. A rate needs an effective date; approvals take the rate in force on the day the leg was driven. Needs the ETag of the last read in If-Match.
+    ///
+    /// - Remark: HTTP `PUT /companies/{companyId}/settings/vehicles.mileage`.
+    /// - Remark: Generated from `#/paths//companies/{companyId}/settings/vehicles.mileage/put(PutMileageSettings)`.
+    public func putMileageSettings(
+        path: Operations.PutMileageSettings.Input.Path,
+        headers: Operations.PutMileageSettings.Input.Headers = .init(),
+        body: Operations.PutMileageSettings.Input.Body
+    ) async throws -> Operations.PutMileageSettings.Output {
+        try await putMileageSettings(Operations.PutMileageSettings.Input(
             path: path,
             headers: headers,
             body: body
@@ -6893,6 +7097,110 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// List company trip legs
+    ///
+    /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from, to (UTC), status, vehicleId, userId (the driver).
+    ///
+    /// - Remark: HTTP `GET /trip-legs`.
+    /// - Remark: Generated from `#/paths//trip-legs/get(ListCompanyTripLegs)`.
+    public func listCompanyTripLegs(
+        query: Operations.ListCompanyTripLegs.Input.Query,
+        headers: Operations.ListCompanyTripLegs.Input.Headers = .init()
+    ) async throws -> Operations.ListCompanyTripLegs.Output {
+        try await listCompanyTripLegs(Operations.ListCompanyTripLegs.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Get a company trip leg
+    ///
+    /// - Remark: HTTP `GET /trip-legs/{legId}`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/get(GetCompanyTripLeg)`.
+    public func getCompanyTripLeg(
+        path: Operations.GetCompanyTripLeg.Input.Path,
+        query: Operations.GetCompanyTripLeg.Input.Query,
+        headers: Operations.GetCompanyTripLeg.Input.Headers = .init()
+    ) async throws -> Operations.GetCompanyTripLeg.Output {
+        try await getCompanyTripLeg(Operations.GetCompanyTripLeg.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Approve a trip leg
+    ///
+    /// A Pending leg becomes Approved and the mileage rate in force on the day it was driven is recorded on it. Needs the leg's ETag in If-Match.
+    ///
+    /// - Remark: HTTP `POST /trip-legs/{legId}/approve`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/approve/post(ApproveCompanyTripLeg)`.
+    public func approveCompanyTripLeg(
+        path: Operations.ApproveCompanyTripLeg.Input.Path,
+        query: Operations.ApproveCompanyTripLeg.Input.Query,
+        headers: Operations.ApproveCompanyTripLeg.Input.Headers = .init(),
+        body: Operations.ApproveCompanyTripLeg.Input.Body
+    ) async throws -> Operations.ApproveCompanyTripLeg.Output {
+        try await approveCompanyTripLeg(Operations.ApproveCompanyTripLeg.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Reject a trip leg
+    ///
+    /// A Pending leg becomes Rejected. The driver can change it, which sends it back to Pending. Needs the leg's ETag in If-Match.
+    ///
+    /// - Remark: HTTP `POST /trip-legs/{legId}/reject`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/reject/post(RejectCompanyTripLeg)`.
+    public func rejectCompanyTripLeg(
+        path: Operations.RejectCompanyTripLeg.Input.Path,
+        query: Operations.RejectCompanyTripLeg.Input.Query,
+        headers: Operations.RejectCompanyTripLeg.Input.Headers = .init(),
+        body: Operations.RejectCompanyTripLeg.Input.Body
+    ) async throws -> Operations.RejectCompanyTripLeg.Output {
+        try await rejectCompanyTripLeg(Operations.RejectCompanyTripLeg.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Reopen an approved trip leg
+    ///
+    /// An Approved leg becomes Pending again and its rate snapshot is cleared. Needs the leg's ETag in If-Match.
+    ///
+    /// - Remark: HTTP `POST /trip-legs/{legId}/reopen`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/reopen/post(ReopenCompanyTripLeg)`.
+    public func reopenCompanyTripLeg(
+        path: Operations.ReopenCompanyTripLeg.Input.Path,
+        query: Operations.ReopenCompanyTripLeg.Input.Query,
+        headers: Operations.ReopenCompanyTripLeg.Input.Headers = .init(),
+        body: Operations.ReopenCompanyTripLeg.Input.Body
+    ) async throws -> Operations.ReopenCompanyTripLeg.Output {
+        try await reopenCompanyTripLeg(Operations.ReopenCompanyTripLeg.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get the route of a company trip leg
+    ///
+    /// Only for a leg assigned to the company. A leg driven in a company vehicle and not assigned to it has no route here.
+    ///
+    /// - Remark: HTTP `GET /trip-legs/{legId}/route`.
+    /// - Remark: Generated from `#/paths//trip-legs/{legId}/route/get(GetCompanyTripLegRoute)`.
+    public func getCompanyTripLegRoute(
+        path: Operations.GetCompanyTripLegRoute.Input.Path,
+        query: Operations.GetCompanyTripLegRoute.Input.Query,
+        headers: Operations.GetCompanyTripLegRoute.Input.Headers = .init()
+    ) async throws -> Operations.GetCompanyTripLegRoute.Output {
+        try await getCompanyTripLegRoute(Operations.GetCompanyTripLegRoute.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
     /// List users
     ///
     /// Retrieves a paginated list of users for the authenticated tenant with optional filters. Use the pagination token from the response to fetch subsequent pages.
@@ -6951,6 +7259,306 @@ extension APIProtocol {
         try await getUsersByRole(Operations.GetUsersByRole.Input(
             path: path,
             headers: headers
+        ))
+    }
+    /// Classify several of my legs
+    ///
+    /// Sets the classification of 1 to 24 legs and answers for each leg. Assigning legs to a company arrives with the company side of the service.
+    ///
+    /// - Remark: HTTP `POST /users/me/trip-legs/assign`.
+    /// - Remark: Generated from `#/paths//users/me/trip-legs/assign/post(AssignMyLegs)`.
+    public func assignMyLegs(
+        headers: Operations.AssignMyLegs.Input.Headers = .init(),
+        body: Operations.AssignMyLegs.Input.Body
+    ) async throws -> Operations.AssignMyLegs.Output {
+        try await assignMyLegs(Operations.AssignMyLegs.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List my trips
+    ///
+    /// Returns a page of the caller's trips, newest first, without legs. Filter by from and to (ISO 8601), vehicleId and classification.
+    ///
+    /// - Remark: HTTP `GET /users/me/trips`.
+    /// - Remark: Generated from `#/paths//users/me/trips/get(ListMyTrips)`.
+    public func listMyTrips(headers: Operations.ListMyTrips.Input.Headers = .init()) async throws -> Operations.ListMyTrips.Output {
+        try await listMyTrips(Operations.ListMyTrips.Input(headers: headers))
+    }
+    /// Record my trip
+    ///
+    /// Records a trip with one to 24 legs. The trip belongs to the caller and has no company.
+    ///
+    /// - Remark: HTTP `POST /users/me/trips`.
+    /// - Remark: Generated from `#/paths//users/me/trips/post(CreateMyTrip)`.
+    public func createMyTrip(
+        headers: Operations.CreateMyTrip.Input.Headers = .init(),
+        body: Operations.CreateMyTrip.Input.Body
+    ) async throws -> Operations.CreateMyTrip.Output {
+        try await createMyTrip(Operations.CreateMyTrip.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Import trips from free mode
+    ///
+    /// Uploads 1 to 25 trips recorded by the Apple app. Safe to repeat: a trip that is already stored answers AlreadyImported. Everything arrives personal and unassigned.
+    ///
+    /// - Remark: HTTP `POST /users/me/trips/import`.
+    /// - Remark: Generated from `#/paths//users/me/trips/import/post(ImportMyTrips)`.
+    public func importMyTrips(
+        headers: Operations.ImportMyTrips.Input.Headers = .init(),
+        body: Operations.ImportMyTrips.Input.Body
+    ) async throws -> Operations.ImportMyTrips.Output {
+        try await importMyTrips(Operations.ImportMyTrips.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get my trip
+    ///
+    /// Returns one of the caller's trips with its legs.
+    ///
+    /// - Remark: HTTP `GET /users/me/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/get(GetMyTrip)`.
+    public func getMyTrip(
+        path: Operations.GetMyTrip.Input.Path,
+        headers: Operations.GetMyTrip.Input.Headers = .init()
+    ) async throws -> Operations.GetMyTrip.Output {
+        try await getMyTrip(Operations.GetMyTrip.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Change my trip
+    ///
+    /// JSON Merge Patch for the vehicle and the odometer readings. null clears a field.
+    ///
+    /// - Remark: HTTP `PATCH /users/me/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/patch(UpdateMyTrip)`.
+    public func updateMyTrip(
+        path: Operations.UpdateMyTrip.Input.Path,
+        headers: Operations.UpdateMyTrip.Input.Headers = .init(),
+        body: Operations.UpdateMyTrip.Input.Body
+    ) async throws -> Operations.UpdateMyTrip.Output {
+        try await updateMyTrip(Operations.UpdateMyTrip.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete my trip
+    ///
+    /// Deletes a trip with its legs and routes. A trip with an approved leg cannot be deleted.
+    ///
+    /// - Remark: HTTP `DELETE /users/me/trips/{tripId}`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/delete(DeleteMyTrip)`.
+    public func deleteMyTrip(
+        path: Operations.DeleteMyTrip.Input.Path,
+        headers: Operations.DeleteMyTrip.Input.Headers = .init()
+    ) async throws -> Operations.DeleteMyTrip.Output {
+        try await deleteMyTrip(Operations.DeleteMyTrip.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Change my leg
+    ///
+    /// JSON Merge Patch for classification, purpose, customer and project. An approved leg cannot be changed.
+    ///
+    /// - Remark: HTTP `PATCH /users/me/trips/{tripId}/legs/{legId}`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/legs/{legId}/patch(UpdateMyLeg)`.
+    public func updateMyLeg(
+        path: Operations.UpdateMyLeg.Input.Path,
+        headers: Operations.UpdateMyLeg.Input.Headers = .init(),
+        body: Operations.UpdateMyLeg.Input.Body
+    ) async throws -> Operations.UpdateMyLeg.Output {
+        try await updateMyLeg(Operations.UpdateMyLeg.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get the route of my leg
+    ///
+    /// Returns the recorded route as an encoded polyline.
+    ///
+    /// - Remark: HTTP `GET /users/me/trips/{tripId}/legs/{legId}/route`.
+    /// - Remark: Generated from `#/paths//users/me/trips/{tripId}/legs/{legId}/route/get(GetMyLegRoute)`.
+    public func getMyLegRoute(
+        path: Operations.GetMyLegRoute.Input.Path,
+        headers: Operations.GetMyLegRoute.Input.Headers = .init()
+    ) async throws -> Operations.GetMyLegRoute.Output {
+        try await getMyLegRoute(Operations.GetMyLegRoute.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// List my vehicles
+    ///
+    /// Returns a page of the caller's vehicles, each with its reminders.
+    ///
+    /// - Remark: HTTP `GET /users/me/vehicles`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/get(ListMyVehicles)`.
+    public func listMyVehicles(headers: Operations.ListMyVehicles.Input.Headers = .init()) async throws -> Operations.ListMyVehicles.Output {
+        try await listMyVehicles(Operations.ListMyVehicles.Input(headers: headers))
+    }
+    /// Create my vehicle
+    ///
+    /// Creates a vehicle owned by the caller.
+    ///
+    /// - Remark: HTTP `POST /users/me/vehicles`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/post(CreateMyVehicle)`.
+    public func createMyVehicle(
+        headers: Operations.CreateMyVehicle.Input.Headers = .init(),
+        body: Operations.CreateMyVehicle.Input.Body
+    ) async throws -> Operations.CreateMyVehicle.Output {
+        try await createMyVehicle(Operations.CreateMyVehicle.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get my vehicle
+    ///
+    /// Returns one of the caller's vehicles with its reminders.
+    ///
+    /// - Remark: HTTP `GET /users/me/vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/get(GetMyVehicle)`.
+    public func getMyVehicle(
+        path: Operations.GetMyVehicle.Input.Path,
+        headers: Operations.GetMyVehicle.Input.Headers = .init()
+    ) async throws -> Operations.GetMyVehicle.Output {
+        try await getMyVehicle(Operations.GetMyVehicle.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Change my vehicle
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable field.
+    ///
+    /// - Remark: HTTP `PATCH /users/me/vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/patch(UpdateMyVehicle)`.
+    public func updateMyVehicle(
+        path: Operations.UpdateMyVehicle.Input.Path,
+        headers: Operations.UpdateMyVehicle.Input.Headers = .init(),
+        body: Operations.UpdateMyVehicle.Input.Body
+    ) async throws -> Operations.UpdateMyVehicle.Output {
+        try await updateMyVehicle(Operations.UpdateMyVehicle.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete my vehicle
+    ///
+    /// Deletes one of the caller's vehicles and its reminders. Trips keep the vehicle name they were recorded with.
+    ///
+    /// - Remark: HTTP `DELETE /users/me/vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/delete(DeleteMyVehicle)`.
+    public func deleteMyVehicle(
+        path: Operations.DeleteMyVehicle.Input.Path,
+        headers: Operations.DeleteMyVehicle.Input.Headers = .init()
+    ) async throws -> Operations.DeleteMyVehicle.Output {
+        try await deleteMyVehicle(Operations.DeleteMyVehicle.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Let a company use my vehicle
+    ///
+    /// Grants the company use of the vehicle, or changes whether it sees insurance and registration. A vehicle can be shared with 8 companies. The caller must be allowed to record trips for the company.
+    ///
+    /// - Remark: HTTP `PUT /users/me/vehicles/{vehicleId}/companies/{companyId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/companies/{companyId}/put(ShareMyVehicle)`.
+    public func shareMyVehicle(
+        path: Operations.ShareMyVehicle.Input.Path,
+        headers: Operations.ShareMyVehicle.Input.Headers = .init(),
+        body: Operations.ShareMyVehicle.Input.Body
+    ) async throws -> Operations.ShareMyVehicle.Output {
+        try await shareMyVehicle(Operations.ShareMyVehicle.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// End a company's use of my vehicle
+    ///
+    /// Ending a grant that does not exist succeeds.
+    ///
+    /// - Remark: HTTP `DELETE /users/me/vehicles/{vehicleId}/companies/{companyId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/companies/{companyId}/delete(UnshareMyVehicle)`.
+    public func unshareMyVehicle(
+        path: Operations.UnshareMyVehicle.Input.Path,
+        headers: Operations.UnshareMyVehicle.Input.Headers = .init()
+    ) async throws -> Operations.UnshareMyVehicle.Output {
+        try await unshareMyVehicle(Operations.UnshareMyVehicle.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Add a reminder to my vehicle
+    ///
+    /// A vehicle holds at most 40 reminders.
+    ///
+    /// - Remark: HTTP `POST /users/me/vehicles/{vehicleId}/reminders`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/reminders/post(CreateMyReminder)`.
+    public func createMyReminder(
+        path: Operations.CreateMyReminder.Input.Path,
+        headers: Operations.CreateMyReminder.Input.Headers = .init(),
+        body: Operations.CreateMyReminder.Input.Body
+    ) async throws -> Operations.CreateMyReminder.Output {
+        try await createMyReminder(Operations.CreateMyReminder.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Change a reminder of my vehicle
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable field.
+    ///
+    /// - Remark: HTTP `PATCH /users/me/vehicles/{vehicleId}/reminders/{reminderId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/reminders/{reminderId}/patch(UpdateMyReminder)`.
+    public func updateMyReminder(
+        path: Operations.UpdateMyReminder.Input.Path,
+        headers: Operations.UpdateMyReminder.Input.Headers = .init(),
+        body: Operations.UpdateMyReminder.Input.Body
+    ) async throws -> Operations.UpdateMyReminder.Output {
+        try await updateMyReminder(Operations.UpdateMyReminder.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete a reminder of my vehicle
+    ///
+    /// - Remark: HTTP `DELETE /users/me/vehicles/{vehicleId}/reminders/{reminderId}`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/reminders/{reminderId}/delete(DeleteMyReminder)`.
+    public func deleteMyReminder(
+        path: Operations.DeleteMyReminder.Input.Path,
+        headers: Operations.DeleteMyReminder.Input.Headers = .init()
+    ) async throws -> Operations.DeleteMyReminder.Output {
+        try await deleteMyReminder(Operations.DeleteMyReminder.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Transfer my vehicle to a company
+    ///
+    /// Makes the company the owner. The vehicle and its reminders move to the company, every grant ends, and trips already recorded keep the vehicle's id and name. The caller must be allowed to create vehicles in the company.
+    ///
+    /// - Remark: HTTP `POST /users/me/vehicles/{vehicleId}/transfer`.
+    /// - Remark: Generated from `#/paths//users/me/vehicles/{vehicleId}/transfer/post(TransferMyVehicle)`.
+    public func transferMyVehicle(
+        path: Operations.TransferMyVehicle.Input.Path,
+        headers: Operations.TransferMyVehicle.Input.Headers = .init(),
+        body: Operations.TransferMyVehicle.Input.Body
+    ) async throws -> Operations.TransferMyVehicle.Output {
+        try await transferMyVehicle(Operations.TransferMyVehicle.Input(
+            path: path,
+            headers: headers,
+            body: body
         ))
     }
     /// Get user
@@ -7066,264 +7674,156 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// List vehicles
+    /// List company vehicles
     ///
-    /// Returns a page of vehicles of the company given by the companyId query parameter.
+    /// Returns a page of the vehicles the company owns or can use, ordered by vehicle id. Reminders are not included; read one vehicle for them.
     ///
     /// - Remark: HTTP `GET /vehicles`.
-    /// - Remark: Generated from `#/paths//vehicles/get(ListVehicles)`.
-    public func listVehicles(
-        query: Operations.ListVehicles.Input.Query,
-        headers: Operations.ListVehicles.Input.Headers = .init()
-    ) async throws -> Operations.ListVehicles.Output {
-        try await listVehicles(Operations.ListVehicles.Input(
+    /// - Remark: Generated from `#/paths//vehicles/get(ListCompanyVehicles)`.
+    public func listCompanyVehicles(
+        query: Operations.ListCompanyVehicles.Input.Query,
+        headers: Operations.ListCompanyVehicles.Input.Headers = .init()
+    ) async throws -> Operations.ListCompanyVehicles.Output {
+        try await listCompanyVehicles(Operations.ListCompanyVehicles.Input(
             query: query,
             headers: headers
         ))
     }
-    /// Create vehicle
+    /// Create a company vehicle
     ///
-    /// Creates a vehicle in the company given by the companyId query parameter.
+    /// Creates a vehicle owned by the company given by the companyId query parameter.
     ///
     /// - Remark: HTTP `POST /vehicles`.
-    /// - Remark: Generated from `#/paths//vehicles/post(CreateVehicle)`.
-    public func createVehicle(
-        query: Operations.CreateVehicle.Input.Query,
-        headers: Operations.CreateVehicle.Input.Headers = .init(),
-        body: Operations.CreateVehicle.Input.Body
-    ) async throws -> Operations.CreateVehicle.Output {
-        try await createVehicle(Operations.CreateVehicle.Input(
+    /// - Remark: Generated from `#/paths//vehicles/post(CreateCompanyVehicle)`.
+    public func createCompanyVehicle(
+        query: Operations.CreateCompanyVehicle.Input.Query,
+        headers: Operations.CreateCompanyVehicle.Input.Headers = .init(),
+        body: Operations.CreateCompanyVehicle.Input.Body
+    ) async throws -> Operations.CreateCompanyVehicle.Output {
+        try await createCompanyVehicle(Operations.CreateCompanyVehicle.Input(
             query: query,
             headers: headers,
             body: body
         ))
     }
-    /// Get vehicle
+    /// Get company vehicles by id
     ///
-    /// Returns a single vehicle of the company given by the companyId query parameter.
+    /// ADR-0003. Reads 1 to 100 vehicles of the company's fleet. Duplicates are collapsed. An id that is not in the fleet or is malformed is listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /vehicles/batch`.
+    /// - Remark: Generated from `#/paths//vehicles/batch/post(BatchGetCompanyVehicles)`.
+    public func batchGetCompanyVehicles(
+        query: Operations.BatchGetCompanyVehicles.Input.Query,
+        headers: Operations.BatchGetCompanyVehicles.Input.Headers = .init(),
+        body: Operations.BatchGetCompanyVehicles.Input.Body
+    ) async throws -> Operations.BatchGetCompanyVehicles.Output {
+        try await batchGetCompanyVehicles(Operations.BatchGetCompanyVehicles.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get a company vehicle
+    ///
+    /// Returns a vehicle the company owns or that a user shares with it. A shared vehicle has no VIN, notes or reminders, and no insurance or registration unless its owner allowed them.
     ///
     /// - Remark: HTTP `GET /vehicles/{vehicleId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/get(GetVehicle)`.
-    public func getVehicle(
-        path: Operations.GetVehicle.Input.Path,
-        query: Operations.GetVehicle.Input.Query,
-        headers: Operations.GetVehicle.Input.Headers = .init()
-    ) async throws -> Operations.GetVehicle.Output {
-        try await getVehicle(Operations.GetVehicle.Input(
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/get(GetCompanyVehicle)`.
+    public func getCompanyVehicle(
+        path: Operations.GetCompanyVehicle.Input.Path,
+        query: Operations.GetCompanyVehicle.Input.Query,
+        headers: Operations.GetCompanyVehicle.Input.Headers = .init()
+    ) async throws -> Operations.GetCompanyVehicle.Output {
+        try await getCompanyVehicle(Operations.GetCompanyVehicle.Input(
             path: path,
             query: query,
             headers: headers
         ))
     }
-    /// Update vehicle
+    /// Change a company vehicle
     ///
-    /// Updates a vehicle of the company given by the companyId query parameter.
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable field. Only the owning company can change a vehicle; a shared vehicle answers 403.
     ///
-    /// - Remark: HTTP `PUT /vehicles/{vehicleId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/put(UpdateVehicle)`.
-    public func updateVehicle(
-        path: Operations.UpdateVehicle.Input.Path,
-        query: Operations.UpdateVehicle.Input.Query,
-        headers: Operations.UpdateVehicle.Input.Headers = .init(),
-        body: Operations.UpdateVehicle.Input.Body
-    ) async throws -> Operations.UpdateVehicle.Output {
-        try await updateVehicle(Operations.UpdateVehicle.Input(
+    /// - Remark: HTTP `PATCH /vehicles/{vehicleId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/patch(UpdateCompanyVehicle)`.
+    public func updateCompanyVehicle(
+        path: Operations.UpdateCompanyVehicle.Input.Path,
+        query: Operations.UpdateCompanyVehicle.Input.Query,
+        headers: Operations.UpdateCompanyVehicle.Input.Headers = .init(),
+        body: Operations.UpdateCompanyVehicle.Input.Body
+    ) async throws -> Operations.UpdateCompanyVehicle.Output {
+        try await updateCompanyVehicle(Operations.UpdateCompanyVehicle.Input(
             path: path,
             query: query,
             headers: headers,
             body: body
         ))
     }
-    /// Delete vehicle
+    /// Delete a company vehicle
     ///
-    /// Deletes a vehicle of the company given by the companyId query parameter.
+    /// Deletes a vehicle the company owns, with its reminders. Trips keep the vehicle name they were recorded with.
     ///
     /// - Remark: HTTP `DELETE /vehicles/{vehicleId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/delete(DeleteVehicle)`.
-    public func deleteVehicle(
-        path: Operations.DeleteVehicle.Input.Path,
-        query: Operations.DeleteVehicle.Input.Query,
-        headers: Operations.DeleteVehicle.Input.Headers = .init()
-    ) async throws -> Operations.DeleteVehicle.Output {
-        try await deleteVehicle(Operations.DeleteVehicle.Input(
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/delete(DeleteCompanyVehicle)`.
+    public func deleteCompanyVehicle(
+        path: Operations.DeleteCompanyVehicle.Input.Path,
+        query: Operations.DeleteCompanyVehicle.Input.Query,
+        headers: Operations.DeleteCompanyVehicle.Input.Headers = .init()
+    ) async throws -> Operations.DeleteCompanyVehicle.Output {
+        try await deleteCompanyVehicle(Operations.DeleteCompanyVehicle.Input(
             path: path,
             query: query,
             headers: headers
         ))
     }
-    /// List mileage entries
+    /// Add a reminder to a company vehicle
     ///
-    /// Returns a page of mileage entries of the company given by the companyId query parameter.
+    /// A vehicle holds at most 40 reminders. Only the owning company can add one.
     ///
-    /// - Remark: HTTP `GET /vehicles/{vehicleId}/mileage`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/get(ListMileageEntries)`.
-    public func listMileageEntries(
-        path: Operations.ListMileageEntries.Input.Path,
-        query: Operations.ListMileageEntries.Input.Query,
-        headers: Operations.ListMileageEntries.Input.Headers = .init()
-    ) async throws -> Operations.ListMileageEntries.Output {
-        try await listMileageEntries(Operations.ListMileageEntries.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Create mileage entry
-    ///
-    /// Creates a mileage entry in the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `POST /vehicles/{vehicleId}/mileage`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/post(CreateMileageEntry)`.
-    public func createMileageEntry(
-        path: Operations.CreateMileageEntry.Input.Path,
-        query: Operations.CreateMileageEntry.Input.Query,
-        headers: Operations.CreateMileageEntry.Input.Headers = .init(),
-        body: Operations.CreateMileageEntry.Input.Body
-    ) async throws -> Operations.CreateMileageEntry.Output {
-        try await createMileageEntry(Operations.CreateMileageEntry.Input(
+    /// - Remark: HTTP `POST /vehicles/{vehicleId}/reminders`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/reminders/post(CreateCompanyVehicleReminder)`.
+    public func createCompanyVehicleReminder(
+        path: Operations.CreateCompanyVehicleReminder.Input.Path,
+        query: Operations.CreateCompanyVehicleReminder.Input.Query,
+        headers: Operations.CreateCompanyVehicleReminder.Input.Headers = .init(),
+        body: Operations.CreateCompanyVehicleReminder.Input.Body
+    ) async throws -> Operations.CreateCompanyVehicleReminder.Output {
+        try await createCompanyVehicleReminder(Operations.CreateCompanyVehicleReminder.Input(
             path: path,
             query: query,
             headers: headers,
             body: body
         ))
     }
-    /// Get mileage entry
+    /// Change a reminder of a company vehicle
     ///
-    /// Returns a single mileage entry of the company given by the companyId query parameter.
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable field.
     ///
-    /// - Remark: HTTP `GET /vehicles/{vehicleId}/mileage/{entryId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/get(GetMileageEntry)`.
-    public func getMileageEntry(
-        path: Operations.GetMileageEntry.Input.Path,
-        query: Operations.GetMileageEntry.Input.Query,
-        headers: Operations.GetMileageEntry.Input.Headers = .init()
-    ) async throws -> Operations.GetMileageEntry.Output {
-        try await getMileageEntry(Operations.GetMileageEntry.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Update mileage entry
-    ///
-    /// Updates a mileage entry of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `PUT /vehicles/{vehicleId}/mileage/{entryId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/put(UpdateMileageEntry)`.
-    public func updateMileageEntry(
-        path: Operations.UpdateMileageEntry.Input.Path,
-        query: Operations.UpdateMileageEntry.Input.Query,
-        headers: Operations.UpdateMileageEntry.Input.Headers = .init(),
-        body: Operations.UpdateMileageEntry.Input.Body
-    ) async throws -> Operations.UpdateMileageEntry.Output {
-        try await updateMileageEntry(Operations.UpdateMileageEntry.Input(
+    /// - Remark: HTTP `PATCH /vehicles/{vehicleId}/reminders/{reminderId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/reminders/{reminderId}/patch(UpdateCompanyVehicleReminder)`.
+    public func updateCompanyVehicleReminder(
+        path: Operations.UpdateCompanyVehicleReminder.Input.Path,
+        query: Operations.UpdateCompanyVehicleReminder.Input.Query,
+        headers: Operations.UpdateCompanyVehicleReminder.Input.Headers = .init(),
+        body: Operations.UpdateCompanyVehicleReminder.Input.Body
+    ) async throws -> Operations.UpdateCompanyVehicleReminder.Output {
+        try await updateCompanyVehicleReminder(Operations.UpdateCompanyVehicleReminder.Input(
             path: path,
             query: query,
             headers: headers,
             body: body
         ))
     }
-    /// Delete mileage entry
+    /// Delete a reminder of a company vehicle
     ///
-    /// Deletes a mileage entry of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/mileage/{entryId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/mileage/{entryId}/delete(DeleteMileageEntry)`.
-    public func deleteMileageEntry(
-        path: Operations.DeleteMileageEntry.Input.Path,
-        query: Operations.DeleteMileageEntry.Input.Query,
-        headers: Operations.DeleteMileageEntry.Input.Headers = .init()
-    ) async throws -> Operations.DeleteMileageEntry.Output {
-        try await deleteMileageEntry(Operations.DeleteMileageEntry.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// List trips
-    ///
-    /// Returns a page of trips of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `GET /vehicles/{vehicleId}/trips`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/get(ListTrips)`.
-    public func listTrips(
-        path: Operations.ListTrips.Input.Path,
-        query: Operations.ListTrips.Input.Query,
-        headers: Operations.ListTrips.Input.Headers = .init()
-    ) async throws -> Operations.ListTrips.Output {
-        try await listTrips(Operations.ListTrips.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Create trip
-    ///
-    /// Creates a trip in the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `POST /vehicles/{vehicleId}/trips`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/post(CreateTrip)`.
-    public func createTrip(
-        path: Operations.CreateTrip.Input.Path,
-        query: Operations.CreateTrip.Input.Query,
-        headers: Operations.CreateTrip.Input.Headers = .init(),
-        body: Operations.CreateTrip.Input.Body
-    ) async throws -> Operations.CreateTrip.Output {
-        try await createTrip(Operations.CreateTrip.Input(
-            path: path,
-            query: query,
-            headers: headers,
-            body: body
-        ))
-    }
-    /// Get trip
-    ///
-    /// Returns a single trip of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `GET /vehicles/{vehicleId}/trips/{tripId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/get(GetTrip)`.
-    public func getTrip(
-        path: Operations.GetTrip.Input.Path,
-        query: Operations.GetTrip.Input.Query,
-        headers: Operations.GetTrip.Input.Headers = .init()
-    ) async throws -> Operations.GetTrip.Output {
-        try await getTrip(Operations.GetTrip.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
-    /// Update trip
-    ///
-    /// Updates a trip of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `PUT /vehicles/{vehicleId}/trips/{tripId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/put(UpdateTrip)`.
-    public func updateTrip(
-        path: Operations.UpdateTrip.Input.Path,
-        query: Operations.UpdateTrip.Input.Query,
-        headers: Operations.UpdateTrip.Input.Headers = .init(),
-        body: Operations.UpdateTrip.Input.Body
-    ) async throws -> Operations.UpdateTrip.Output {
-        try await updateTrip(Operations.UpdateTrip.Input(
-            path: path,
-            query: query,
-            headers: headers,
-            body: body
-        ))
-    }
-    /// Delete trip
-    ///
-    /// Deletes a trip of the company given by the companyId query parameter.
-    ///
-    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/trips/{tripId}`.
-    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/trips/{tripId}/delete(DeleteTrip)`.
-    public func deleteTrip(
-        path: Operations.DeleteTrip.Input.Path,
-        query: Operations.DeleteTrip.Input.Query,
-        headers: Operations.DeleteTrip.Input.Headers = .init()
-    ) async throws -> Operations.DeleteTrip.Output {
-        try await deleteTrip(Operations.DeleteTrip.Input(
+    /// - Remark: HTTP `DELETE /vehicles/{vehicleId}/reminders/{reminderId}`.
+    /// - Remark: Generated from `#/paths//vehicles/{vehicleId}/reminders/{reminderId}/delete(DeleteCompanyVehicleReminder)`.
+    public func deleteCompanyVehicleReminder(
+        path: Operations.DeleteCompanyVehicleReminder.Input.Path,
+        query: Operations.DeleteCompanyVehicleReminder.Input.Query,
+        headers: Operations.DeleteCompanyVehicleReminder.Input.Headers = .init()
+    ) async throws -> Operations.DeleteCompanyVehicleReminder.Output {
+        try await deleteCompanyVehicleReminder(Operations.DeleteCompanyVehicleReminder.Input(
             path: path,
             query: query,
             headers: headers
