@@ -25361,6 +25361,357 @@ extension Components {
                 case version = "Version"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel`.
+        public struct PolicyPreviewModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Day`.
+            public struct DayPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Day/Date`.
+                public var date: Swift.String?
+                /// The end of the day, the next local midnight. A day with a clock change is not 24 hours long
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Day/EndUtc`.
+                public var endUtc: Foundation.Date?
+                /// The start of the day, local midnight
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Day/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Day/TimeZone`.
+                public var timeZone: Swift.String?
+                /// Creates a new `DayPayload`.
+                ///
+                /// - Parameters:
+                ///   - date:
+                ///   - endUtc: The end of the day, the next local midnight. A day with a clock change is not 24 hours long
+                ///   - startUtc: The start of the day, local midnight
+                ///   - timeZone:
+                public init(
+                    date: Swift.String? = nil,
+                    endUtc: Foundation.Date? = nil,
+                    startUtc: Foundation.Date? = nil,
+                    timeZone: Swift.String? = nil
+                ) {
+                    self.date = date
+                    self.endUtc = endUtc
+                    self.startUtc = startUtc
+                    self.timeZone = timeZone
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case date = "Date"
+                    case endUtc = "EndUtc"
+                    case startUtc = "StartUtc"
+                    case timeZone = "TimeZone"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Day`.
+            public var day: Components.Schemas.PolicyPreviewModel.DayPayload?
+            /// True when minimum notice and how far ahead were applied
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/ForCustomers`.
+            public var forCustomers: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/FreeWindowsPayload`.
+            public struct FreeWindowsPayloadPayload: Codable, Hashable, Sendable {
+                /// Wall-clock end, yyyy-MM-ddTHH:mm
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/FreeWindowsPayload/End`.
+                public var end: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/FreeWindowsPayload/EndUtc`.
+                public var endUtc: Foundation.Date?
+                /// Wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/FreeWindowsPayload/Start`.
+                public var start: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/FreeWindowsPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// Creates a new `FreeWindowsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - end: Wall-clock end, yyyy-MM-ddTHH:mm
+                ///   - endUtc:
+                ///   - start: Wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+                ///   - startUtc:
+                public init(
+                    end: Swift.String? = nil,
+                    endUtc: Foundation.Date? = nil,
+                    start: Swift.String? = nil,
+                    startUtc: Foundation.Date? = nil
+                ) {
+                    self.end = end
+                    self.endUtc = endUtc
+                    self.start = start
+                    self.startUtc = startUtc
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case end = "End"
+                    case endUtc = "EndUtc"
+                    case start = "Start"
+                    case startUtc = "StartUtc"
+                }
+            }
+            /// The windows in which the visit can start, from the open time and the appointments of the sample day (see docs/policies.md for how this differs from Scheduling's free times)
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/FreeWindows`.
+            public typealias FreeWindowsPayload = [Components.Schemas.PolicyPreviewModel.FreeWindowsPayloadPayload]
+            /// The windows in which the visit can start, from the open time and the appointments of the sample day (see docs/policies.md for how this differs from Scheduling's free times)
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/FreeWindows`.
+            public var freeWindows: Components.Schemas.PolicyPreviewModel.FreeWindowsPayload?
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// The instant minimum notice and how far ahead were counted from
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/NowUtc`.
+            public var nowUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/RemovedPayload`.
+            public struct RemovedPayloadPayload: Codable, Hashable, Sendable {
+                /// smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/RemovedPayload/Rule`.
+                public var rule: Swift.String?
+                /// The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/RemovedPayload/Setting`.
+                public var setting: Swift.String?
+                /// For smallest_gap: the minutes between the end of this visit and the end of the window
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/RemovedPayload/SpaceAfterMinutes`.
+                public var spaceAfterMinutes: Swift.Int?
+                /// For smallest_gap: the minutes between the start of the window and this time
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/RemovedPayload/SpaceBeforeMinutes`.
+                public var spaceBeforeMinutes: Swift.Int?
+                /// The wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/RemovedPayload/Start`.
+                public var start: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/RemovedPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// Creates a new `RemovedPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - rule: smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
+                ///   - setting: The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays
+                ///   - spaceAfterMinutes: For smallest_gap: the minutes between the end of this visit and the end of the window
+                ///   - spaceBeforeMinutes: For smallest_gap: the minutes between the start of the window and this time
+                ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+                ///   - startUtc:
+                public init(
+                    rule: Swift.String? = nil,
+                    setting: Swift.String? = nil,
+                    spaceAfterMinutes: Swift.Int? = nil,
+                    spaceBeforeMinutes: Swift.Int? = nil,
+                    start: Swift.String? = nil,
+                    startUtc: Foundation.Date? = nil
+                ) {
+                    self.rule = rule
+                    self.setting = setting
+                    self.spaceAfterMinutes = spaceAfterMinutes
+                    self.spaceBeforeMinutes = spaceBeforeMinutes
+                    self.start = start
+                    self.startUtc = startUtc
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case rule = "Rule"
+                    case setting = "Setting"
+                    case spaceAfterMinutes = "SpaceAfterMinutes"
+                    case spaceBeforeMinutes = "SpaceBeforeMinutes"
+                    case start = "Start"
+                    case startUtc = "StartUtc"
+                }
+            }
+            /// The grid times that were taken out and why, in time order
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Removed`.
+            public typealias RemovedPayload = [Components.Schemas.PolicyPreviewModel.RemovedPayloadPayload]
+            /// The grid times that were taken out and why, in time order
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Removed`.
+            public var removed: Components.Schemas.PolicyPreviewModel.RemovedPayload?
+            /// The settings that would apply to the calendar and service resolved for, with the draft in place of the saved policy of the target
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Resolved`.
+            public struct ResolvedPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Resolved/value1`.
+                public var value1: Components.Schemas.ResolvedSettingsModel
+                /// Creates a new `ResolvedPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ResolvedSettingsModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The settings that would apply to the calendar and service resolved for, with the draft in place of the saved policy of the target
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Resolved`.
+            public var resolved: Components.Schemas.PolicyPreviewModel.ResolvedPayload?
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// Where each of the 14 settings came from, keyed by setting name
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources`.
+            public struct SourcesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources/additionalProperties`.
+                public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources/additionalProperties/CalendarId`.
+                    public var calendarId: Swift.String?
+                    /// For a saved policy: company, calendar, service or calendarService. For the draft: the level being edited. Absent for the default
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources/additionalProperties/Level`.
+                    public var level: Swift.String?
+                    /// draft: the settings being edited. saved: a saved policy (policyId and version say which). default: no policy sets it, the built-in default applies
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources/additionalProperties/Origin`.
+                    public var origin: Swift.String?
+                    /// For a saved policy; absent for the draft and the default
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources/additionalProperties/PolicyId`.
+                    public var policyId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources/additionalProperties/ServiceId`.
+                    public var serviceId: Swift.String?
+                    /// For a saved policy; absent for the draft and the default
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources/additionalProperties/Version`.
+                    public var version: Swift.Int64?
+                    /// Creates a new `AdditionalPropertiesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - calendarId:
+                    ///   - level: For a saved policy: company, calendar, service or calendarService. For the draft: the level being edited. Absent for the default
+                    ///   - origin: draft: the settings being edited. saved: a saved policy (policyId and version say which). default: no policy sets it, the built-in default applies
+                    ///   - policyId: For a saved policy; absent for the draft and the default
+                    ///   - serviceId:
+                    ///   - version: For a saved policy; absent for the draft and the default
+                    public init(
+                        calendarId: Swift.String? = nil,
+                        level: Swift.String? = nil,
+                        origin: Swift.String? = nil,
+                        policyId: Swift.String? = nil,
+                        serviceId: Swift.String? = nil,
+                        version: Swift.Int64? = nil
+                    ) {
+                        self.calendarId = calendarId
+                        self.level = level
+                        self.origin = origin
+                        self.policyId = policyId
+                        self.serviceId = serviceId
+                        self.version = version
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case calendarId = "CalendarId"
+                        case level = "Level"
+                        case origin = "Origin"
+                        case policyId = "PolicyId"
+                        case serviceId = "ServiceId"
+                        case version = "Version"
+                    }
+                }
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Components.Schemas.PolicyPreviewModel.SourcesPayload.AdditionalPropertiesPayload]
+                /// Creates a new `SourcesPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Components.Schemas.PolicyPreviewModel.SourcesPayload.AdditionalPropertiesPayload] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Where each of the 14 settings came from, keyed by setting name
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources`.
+            public var sources: Components.Schemas.PolicyPreviewModel.SourcesPayload?
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/StartTimesPayload`.
+            public struct StartTimesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/StartTimesPayload/value1`.
+                public var value1: Components.Schemas.StartTimeModel
+                /// Creates a new `StartTimesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.StartTimeModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The start times offered, in time order, by the same rules a booking uses
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/StartTimes`.
+            public typealias StartTimesPayload = [Components.Schemas.PolicyPreviewModel.StartTimesPayloadPayload]
+            /// The start times offered, in time order, by the same rules a booking uses
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/StartTimes`.
+            public var startTimes: Components.Schemas.PolicyPreviewModel.StartTimesPayload?
+            /// Creates a new `PolicyPreviewModel`.
+            ///
+            /// - Parameters:
+            ///   - cleanupMinutes:
+            ///   - day:
+            ///   - forCustomers: True when minimum notice and how far ahead were applied
+            ///   - freeWindows: The windows in which the visit can start, from the open time and the appointments of the sample day (see docs/policies.md for how this differs from Scheduling's free times)
+            ///   - lengthMinutes:
+            ///   - nowUtc: The instant minimum notice and how far ahead were counted from
+            ///   - removed: The grid times that were taken out and why, in time order
+            ///   - resolved: The settings that would apply to the calendar and service resolved for, with the draft in place of the saved policy of the target
+            ///   - setupMinutes:
+            ///   - sources: Where each of the 14 settings came from, keyed by setting name
+            ///   - startTimes: The start times offered, in time order, by the same rules a booking uses
+            public init(
+                cleanupMinutes: Swift.Int? = nil,
+                day: Components.Schemas.PolicyPreviewModel.DayPayload? = nil,
+                forCustomers: Swift.Bool? = nil,
+                freeWindows: Components.Schemas.PolicyPreviewModel.FreeWindowsPayload? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                nowUtc: Foundation.Date? = nil,
+                removed: Components.Schemas.PolicyPreviewModel.RemovedPayload? = nil,
+                resolved: Components.Schemas.PolicyPreviewModel.ResolvedPayload? = nil,
+                setupMinutes: Swift.Int? = nil,
+                sources: Components.Schemas.PolicyPreviewModel.SourcesPayload? = nil,
+                startTimes: Components.Schemas.PolicyPreviewModel.StartTimesPayload? = nil
+            ) {
+                self.cleanupMinutes = cleanupMinutes
+                self.day = day
+                self.forCustomers = forCustomers
+                self.freeWindows = freeWindows
+                self.lengthMinutes = lengthMinutes
+                self.nowUtc = nowUtc
+                self.removed = removed
+                self.resolved = resolved
+                self.setupMinutes = setupMinutes
+                self.sources = sources
+                self.startTimes = startTimes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case cleanupMinutes = "CleanupMinutes"
+                case day = "Day"
+                case forCustomers = "ForCustomers"
+                case freeWindows = "FreeWindows"
+                case lengthMinutes = "LengthMinutes"
+                case nowUtc = "NowUtc"
+                case removed = "Removed"
+                case resolved = "Resolved"
+                case setupMinutes = "SetupMinutes"
+                case sources = "Sources"
+                case startTimes = "StartTimes"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PolicySettings`.
         public struct PolicySettings: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PolicySettings/Acceptance`.
@@ -25543,6 +25894,571 @@ extension Components {
                 case policyId = "PolicyId"
                 case serviceId = "ServiceId"
                 case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PreviewAppointment`.
+        public struct PreviewAppointment: Codable, Hashable, Sendable {
+            /// 0 to 1440
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewAppointment/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// True when the cleanup may be overlapped by another appointment
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewAppointment/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// 1 to 1440
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewAppointment/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// 0 to 1440
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewAppointment/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// True when the setup may be overlapped by another appointment
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewAppointment/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start, yyyy-MM-ddTHH:mm in the sample day's time zone
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewAppointment/Start`.
+            public var start: Swift.String?
+            /// Creates a new `PreviewAppointment`.
+            ///
+            /// - Parameters:
+            ///   - cleanupMinutes: 0 to 1440
+            ///   - cleanupOverlap: True when the cleanup may be overlapped by another appointment
+            ///   - lengthMinutes: 1 to 1440
+            ///   - setupMinutes: 0 to 1440
+            ///   - setupOverlap: True when the setup may be overlapped by another appointment
+            ///   - start: Wall-clock start, yyyy-MM-ddTHH:mm in the sample day's time zone
+            public init(
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil
+            ) {
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.lengthMinutes = lengthMinutes
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+            }
+            public enum CodingKeys: String, CodingKey {
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case lengthMinutes = "LengthMinutes"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand`.
+        public struct PreviewBookingPolicyCommand: Codable, Hashable, Sendable {
+            /// True or absent: the times a customer is offered (minimum notice and how far ahead apply). False: the times for staff. The default differs from start-times, where absent means staff, because the editor shows what customers see
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/ForCustomers`.
+            public var forCustomers: Swift.Bool?
+            /// The instant minimum notice and how far ahead are counted from, with an offset (for example 2027-03-02T15:00:00Z). Absent: the time of the request
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Now`.
+            public var now: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/ResolveFor`.
+            public var resolveFor: Components.Schemas.ResolveTarget?
+            /// One day of one calendar: its open time and its appointments
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay`.
+            public struct SampleDayPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/AppointmentsPayload`.
+                public struct AppointmentsPayloadPayload: Codable, Hashable, Sendable {
+                    /// 0 to 1440
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/AppointmentsPayload/CleanupMinutes`.
+                    public var cleanupMinutes: Swift.Int?
+                    /// True when the cleanup may be overlapped by another appointment
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/AppointmentsPayload/CleanupOverlap`.
+                    public var cleanupOverlap: Swift.Bool?
+                    /// 1 to 1440
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/AppointmentsPayload/LengthMinutes`.
+                    public var lengthMinutes: Swift.Int?
+                    /// 0 to 1440
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/AppointmentsPayload/SetupMinutes`.
+                    public var setupMinutes: Swift.Int?
+                    /// True when the setup may be overlapped by another appointment
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/AppointmentsPayload/SetupOverlap`.
+                    public var setupOverlap: Swift.Bool?
+                    /// Wall-clock start, yyyy-MM-ddTHH:mm in the sample day's time zone
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/AppointmentsPayload/Start`.
+                    public var start: Swift.String?
+                    /// Creates a new `AppointmentsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - cleanupMinutes: 0 to 1440
+                    ///   - cleanupOverlap: True when the cleanup may be overlapped by another appointment
+                    ///   - lengthMinutes: 1 to 1440
+                    ///   - setupMinutes: 0 to 1440
+                    ///   - setupOverlap: True when the setup may be overlapped by another appointment
+                    ///   - start: Wall-clock start, yyyy-MM-ddTHH:mm in the sample day's time zone
+                    public init(
+                        cleanupMinutes: Swift.Int? = nil,
+                        cleanupOverlap: Swift.Bool? = nil,
+                        lengthMinutes: Swift.Int? = nil,
+                        setupMinutes: Swift.Int? = nil,
+                        setupOverlap: Swift.Bool? = nil,
+                        start: Swift.String? = nil
+                    ) {
+                        self.cleanupMinutes = cleanupMinutes
+                        self.cleanupOverlap = cleanupOverlap
+                        self.lengthMinutes = lengthMinutes
+                        self.setupMinutes = setupMinutes
+                        self.setupOverlap = setupOverlap
+                        self.start = start
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case cleanupMinutes = "CleanupMinutes"
+                        case cleanupOverlap = "CleanupOverlap"
+                        case lengthMinutes = "LengthMinutes"
+                        case setupMinutes = "SetupMinutes"
+                        case setupOverlap = "SetupOverlap"
+                        case start = "Start"
+                    }
+                }
+                /// 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/Appointments`.
+                public typealias AppointmentsPayload = [Components.Schemas.PreviewBookingPolicyCommand.SampleDayPayload.AppointmentsPayloadPayload]
+                /// 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/Appointments`.
+                public var appointments: Components.Schemas.PreviewBookingPolicyCommand.SampleDayPayload.AppointmentsPayload?
+                /// The local date, yyyy-MM-dd
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/Date`.
+                public var date: Swift.String?
+                /// 1 to 24 open ranges of the day as HH:mm-HH:mm (24:00 ends the day), in any order; ranges that overlap or touch are joined. None: the calendar is closed
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/OpenWindows`.
+                public var openWindows: [Swift.String]?
+                /// IANA time zone of the company (Booking does not read it): the open time and the appointments are wall-clock times in it, and the start interval is counted from the hour on its clocks
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay/TimeZone`.
+                public var timeZone: Swift.String?
+                /// Creates a new `SampleDayPayload`.
+                ///
+                /// - Parameters:
+                ///   - appointments: 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+                ///   - date: The local date, yyyy-MM-dd
+                ///   - openWindows: 1 to 24 open ranges of the day as HH:mm-HH:mm (24:00 ends the day), in any order; ranges that overlap or touch are joined. None: the calendar is closed
+                ///   - timeZone: IANA time zone of the company (Booking does not read it): the open time and the appointments are wall-clock times in it, and the start interval is counted from the hour on its clocks
+                public init(
+                    appointments: Components.Schemas.PreviewBookingPolicyCommand.SampleDayPayload.AppointmentsPayload? = nil,
+                    date: Swift.String? = nil,
+                    openWindows: [Swift.String]? = nil,
+                    timeZone: Swift.String? = nil
+                ) {
+                    self.appointments = appointments
+                    self.date = date
+                    self.openWindows = openWindows
+                    self.timeZone = timeZone
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case appointments = "Appointments"
+                    case date = "Date"
+                    case openWindows = "OpenWindows"
+                    case timeZone = "TimeZone"
+                }
+            }
+            /// One day of one calendar: its open time and its appointments
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/SampleDay`.
+            public var sampleDay: Components.Schemas.PreviewBookingPolicyCommand.SampleDayPayload?
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Settings`.
+            public var settings: Components.Schemas.PolicySettings?
+            /// The policy being edited: a calendar, a service, or both (a service on a calendar). Absent or both left out: the company's policy. The draft replaces the saved policy of this target, if there is one
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Target`.
+            public struct TargetPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Target/value1`.
+                public var value1: Components.Schemas.ResolveTarget
+                /// Creates a new `TargetPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ResolveTarget) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The policy being edited: a calendar, a service, or both (a service on a calendar). Absent or both left out: the company's policy. The draft replaces the saved policy of this target, if there is one
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Target`.
+            public var target: Components.Schemas.PreviewBookingPolicyCommand.TargetPayload?
+            /// The visit to look for start times for
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Visit`.
+            public struct VisitPayload: Codable, Hashable, Sendable {
+                /// 0 to 1440
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Visit/CleanupMinutes`.
+                public var cleanupMinutes: Swift.Int?
+                /// 1 to 1440
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Visit/LengthMinutes`.
+                public var lengthMinutes: Swift.Int?
+                /// 0 to 1440
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Visit/SetupMinutes`.
+                public var setupMinutes: Swift.Int?
+                /// Creates a new `VisitPayload`.
+                ///
+                /// - Parameters:
+                ///   - cleanupMinutes: 0 to 1440
+                ///   - lengthMinutes: 1 to 1440
+                ///   - setupMinutes: 0 to 1440
+                public init(
+                    cleanupMinutes: Swift.Int? = nil,
+                    lengthMinutes: Swift.Int? = nil,
+                    setupMinutes: Swift.Int? = nil
+                ) {
+                    self.cleanupMinutes = cleanupMinutes
+                    self.lengthMinutes = lengthMinutes
+                    self.setupMinutes = setupMinutes
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case cleanupMinutes = "CleanupMinutes"
+                    case lengthMinutes = "LengthMinutes"
+                    case setupMinutes = "SetupMinutes"
+                }
+            }
+            /// The visit to look for start times for
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewBookingPolicyCommand/Visit`.
+            public var visit: Components.Schemas.PreviewBookingPolicyCommand.VisitPayload?
+            /// Creates a new `PreviewBookingPolicyCommand`.
+            ///
+            /// - Parameters:
+            ///   - forCustomers: True or absent: the times a customer is offered (minimum notice and how far ahead apply). False: the times for staff. The default differs from start-times, where absent means staff, because the editor shows what customers see
+            ///   - now: The instant minimum notice and how far ahead are counted from, with an offset (for example 2027-03-02T15:00:00Z). Absent: the time of the request
+            ///   - resolveFor:
+            ///   - sampleDay: One day of one calendar: its open time and its appointments
+            ///   - settings:
+            ///   - target: The policy being edited: a calendar, a service, or both (a service on a calendar). Absent or both left out: the company's policy. The draft replaces the saved policy of this target, if there is one
+            ///   - visit: The visit to look for start times for
+            public init(
+                forCustomers: Swift.Bool? = nil,
+                now: Foundation.Date? = nil,
+                resolveFor: Components.Schemas.ResolveTarget? = nil,
+                sampleDay: Components.Schemas.PreviewBookingPolicyCommand.SampleDayPayload? = nil,
+                settings: Components.Schemas.PolicySettings? = nil,
+                target: Components.Schemas.PreviewBookingPolicyCommand.TargetPayload? = nil,
+                visit: Components.Schemas.PreviewBookingPolicyCommand.VisitPayload? = nil
+            ) {
+                self.forCustomers = forCustomers
+                self.now = now
+                self.resolveFor = resolveFor
+                self.sampleDay = sampleDay
+                self.settings = settings
+                self.target = target
+                self.visit = visit
+            }
+            public enum CodingKeys: String, CodingKey {
+                case forCustomers = "ForCustomers"
+                case now = "Now"
+                case resolveFor = "ResolveFor"
+                case sampleDay = "SampleDay"
+                case settings = "Settings"
+                case target = "Target"
+                case visit = "Visit"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PreviewDayModel`.
+        public struct PreviewDayModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PreviewDayModel/Date`.
+            public var date: Swift.String?
+            /// The end of the day, the next local midnight. A day with a clock change is not 24 hours long
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewDayModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// The start of the day, local midnight
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewDayModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PreviewDayModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// Creates a new `PreviewDayModel`.
+            ///
+            /// - Parameters:
+            ///   - date:
+            ///   - endUtc: The end of the day, the next local midnight. A day with a clock change is not 24 hours long
+            ///   - startUtc: The start of the day, local midnight
+            ///   - timeZone:
+            public init(
+                date: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                startUtc: Foundation.Date? = nil,
+                timeZone: Swift.String? = nil
+            ) {
+                self.date = date
+                self.endUtc = endUtc
+                self.startUtc = startUtc
+                self.timeZone = timeZone
+            }
+            public enum CodingKeys: String, CodingKey {
+                case date = "Date"
+                case endUtc = "EndUtc"
+                case startUtc = "StartUtc"
+                case timeZone = "TimeZone"
+            }
+        }
+        /// One day of one calendar: its open time and its appointments
+        ///
+        /// - Remark: Generated from `#/components/schemas/PreviewSampleDay`.
+        public struct PreviewSampleDay: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/AppointmentsPayload`.
+            public struct AppointmentsPayloadPayload: Codable, Hashable, Sendable {
+                /// 0 to 1440
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/AppointmentsPayload/CleanupMinutes`.
+                public var cleanupMinutes: Swift.Int?
+                /// True when the cleanup may be overlapped by another appointment
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/AppointmentsPayload/CleanupOverlap`.
+                public var cleanupOverlap: Swift.Bool?
+                /// 1 to 1440
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/AppointmentsPayload/LengthMinutes`.
+                public var lengthMinutes: Swift.Int?
+                /// 0 to 1440
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/AppointmentsPayload/SetupMinutes`.
+                public var setupMinutes: Swift.Int?
+                /// True when the setup may be overlapped by another appointment
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/AppointmentsPayload/SetupOverlap`.
+                public var setupOverlap: Swift.Bool?
+                /// Wall-clock start, yyyy-MM-ddTHH:mm in the sample day's time zone
+                ///
+                /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/AppointmentsPayload/Start`.
+                public var start: Swift.String?
+                /// Creates a new `AppointmentsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - cleanupMinutes: 0 to 1440
+                ///   - cleanupOverlap: True when the cleanup may be overlapped by another appointment
+                ///   - lengthMinutes: 1 to 1440
+                ///   - setupMinutes: 0 to 1440
+                ///   - setupOverlap: True when the setup may be overlapped by another appointment
+                ///   - start: Wall-clock start, yyyy-MM-ddTHH:mm in the sample day's time zone
+                public init(
+                    cleanupMinutes: Swift.Int? = nil,
+                    cleanupOverlap: Swift.Bool? = nil,
+                    lengthMinutes: Swift.Int? = nil,
+                    setupMinutes: Swift.Int? = nil,
+                    setupOverlap: Swift.Bool? = nil,
+                    start: Swift.String? = nil
+                ) {
+                    self.cleanupMinutes = cleanupMinutes
+                    self.cleanupOverlap = cleanupOverlap
+                    self.lengthMinutes = lengthMinutes
+                    self.setupMinutes = setupMinutes
+                    self.setupOverlap = setupOverlap
+                    self.start = start
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case cleanupMinutes = "CleanupMinutes"
+                    case cleanupOverlap = "CleanupOverlap"
+                    case lengthMinutes = "LengthMinutes"
+                    case setupMinutes = "SetupMinutes"
+                    case setupOverlap = "SetupOverlap"
+                    case start = "Start"
+                }
+            }
+            /// 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/Appointments`.
+            public typealias AppointmentsPayload = [Components.Schemas.PreviewSampleDay.AppointmentsPayloadPayload]
+            /// 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/Appointments`.
+            public var appointments: Components.Schemas.PreviewSampleDay.AppointmentsPayload?
+            /// The local date, yyyy-MM-dd
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/Date`.
+            public var date: Swift.String?
+            /// 1 to 24 open ranges of the day as HH:mm-HH:mm (24:00 ends the day), in any order; ranges that overlap or touch are joined. None: the calendar is closed
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/OpenWindows`.
+            public var openWindows: [Swift.String]?
+            /// IANA time zone of the company (Booking does not read it): the open time and the appointments are wall-clock times in it, and the start interval is counted from the hour on its clocks
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSampleDay/TimeZone`.
+            public var timeZone: Swift.String?
+            /// Creates a new `PreviewSampleDay`.
+            ///
+            /// - Parameters:
+            ///   - appointments: 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+            ///   - date: The local date, yyyy-MM-dd
+            ///   - openWindows: 1 to 24 open ranges of the day as HH:mm-HH:mm (24:00 ends the day), in any order; ranges that overlap or touch are joined. None: the calendar is closed
+            ///   - timeZone: IANA time zone of the company (Booking does not read it): the open time and the appointments are wall-clock times in it, and the start interval is counted from the hour on its clocks
+            public init(
+                appointments: Components.Schemas.PreviewSampleDay.AppointmentsPayload? = nil,
+                date: Swift.String? = nil,
+                openWindows: [Swift.String]? = nil,
+                timeZone: Swift.String? = nil
+            ) {
+                self.appointments = appointments
+                self.date = date
+                self.openWindows = openWindows
+                self.timeZone = timeZone
+            }
+            public enum CodingKeys: String, CodingKey {
+                case appointments = "Appointments"
+                case date = "Date"
+                case openWindows = "OpenWindows"
+                case timeZone = "TimeZone"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PreviewSourceModel`.
+        public struct PreviewSourceModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PreviewSourceModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// For a saved policy: company, calendar, service or calendarService. For the draft: the level being edited. Absent for the default
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSourceModel/Level`.
+            public var level: Swift.String?
+            /// draft: the settings being edited. saved: a saved policy (policyId and version say which). default: no policy sets it, the built-in default applies
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSourceModel/Origin`.
+            public var origin: Swift.String?
+            /// For a saved policy; absent for the draft and the default
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSourceModel/PolicyId`.
+            public var policyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PreviewSourceModel/ServiceId`.
+            public var serviceId: Swift.String?
+            /// For a saved policy; absent for the draft and the default
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewSourceModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `PreviewSourceModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - level: For a saved policy: company, calendar, service or calendarService. For the draft: the level being edited. Absent for the default
+            ///   - origin: draft: the settings being edited. saved: a saved policy (policyId and version say which). default: no policy sets it, the built-in default applies
+            ///   - policyId: For a saved policy; absent for the draft and the default
+            ///   - serviceId:
+            ///   - version: For a saved policy; absent for the draft and the default
+            public init(
+                calendarId: Swift.String? = nil,
+                level: Swift.String? = nil,
+                origin: Swift.String? = nil,
+                policyId: Swift.String? = nil,
+                serviceId: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.calendarId = calendarId
+                self.level = level
+                self.origin = origin
+                self.policyId = policyId
+                self.serviceId = serviceId
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case level = "Level"
+                case origin = "Origin"
+                case policyId = "PolicyId"
+                case serviceId = "ServiceId"
+                case version = "Version"
+            }
+        }
+        /// The visit to look for start times for
+        ///
+        /// - Remark: Generated from `#/components/schemas/PreviewVisit`.
+        public struct PreviewVisit: Codable, Hashable, Sendable {
+            /// 0 to 1440
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewVisit/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// 1 to 1440
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewVisit/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// 0 to 1440
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewVisit/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// Creates a new `PreviewVisit`.
+            ///
+            /// - Parameters:
+            ///   - cleanupMinutes: 0 to 1440
+            ///   - lengthMinutes: 1 to 1440
+            ///   - setupMinutes: 0 to 1440
+            public init(
+                cleanupMinutes: Swift.Int? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                setupMinutes: Swift.Int? = nil
+            ) {
+                self.cleanupMinutes = cleanupMinutes
+                self.lengthMinutes = lengthMinutes
+                self.setupMinutes = setupMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case cleanupMinutes = "CleanupMinutes"
+                case lengthMinutes = "LengthMinutes"
+                case setupMinutes = "SetupMinutes"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PreviewWindowModel`.
+        public struct PreviewWindowModel: Codable, Hashable, Sendable {
+            /// Wall-clock end, yyyy-MM-ddTHH:mm
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewWindowModel/End`.
+            public var end: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PreviewWindowModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// Wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+            ///
+            /// - Remark: Generated from `#/components/schemas/PreviewWindowModel/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PreviewWindowModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// Creates a new `PreviewWindowModel`.
+            ///
+            /// - Parameters:
+            ///   - end: Wall-clock end, yyyy-MM-ddTHH:mm
+            ///   - endUtc:
+            ///   - start: Wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+            ///   - startUtc:
+            public init(
+                end: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil
+            ) {
+                self.end = end
+                self.endUtc = endUtc
+                self.start = start
+                self.startUtc = startUtc
+            }
+            public enum CodingKeys: String, CodingKey {
+                case end = "End"
+                case endUtc = "EndUtc"
+                case start = "Start"
+                case startUtc = "StartUtc"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PutBookingPolicyCommand`.
@@ -26243,6 +27159,63 @@ extension Components {
                 case notify = "Notify"
                 case reminderId = "ReminderId"
                 case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/RemovedStartTimeModel`.
+        public struct RemovedStartTimeModel: Codable, Hashable, Sendable {
+            /// smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
+            ///
+            /// - Remark: Generated from `#/components/schemas/RemovedStartTimeModel/Rule`.
+            public var rule: Swift.String?
+            /// The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays
+            ///
+            /// - Remark: Generated from `#/components/schemas/RemovedStartTimeModel/Setting`.
+            public var setting: Swift.String?
+            /// For smallest_gap: the minutes between the end of this visit and the end of the window
+            ///
+            /// - Remark: Generated from `#/components/schemas/RemovedStartTimeModel/SpaceAfterMinutes`.
+            public var spaceAfterMinutes: Swift.Int?
+            /// For smallest_gap: the minutes between the start of the window and this time
+            ///
+            /// - Remark: Generated from `#/components/schemas/RemovedStartTimeModel/SpaceBeforeMinutes`.
+            public var spaceBeforeMinutes: Swift.Int?
+            /// The wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+            ///
+            /// - Remark: Generated from `#/components/schemas/RemovedStartTimeModel/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/RemovedStartTimeModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// Creates a new `RemovedStartTimeModel`.
+            ///
+            /// - Parameters:
+            ///   - rule: smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
+            ///   - setting: The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays
+            ///   - spaceAfterMinutes: For smallest_gap: the minutes between the end of this visit and the end of the window
+            ///   - spaceBeforeMinutes: For smallest_gap: the minutes between the start of the window and this time
+            ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+            ///   - startUtc:
+            public init(
+                rule: Swift.String? = nil,
+                setting: Swift.String? = nil,
+                spaceAfterMinutes: Swift.Int? = nil,
+                spaceBeforeMinutes: Swift.Int? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil
+            ) {
+                self.rule = rule
+                self.setting = setting
+                self.spaceAfterMinutes = spaceAfterMinutes
+                self.spaceBeforeMinutes = spaceBeforeMinutes
+                self.start = start
+                self.startUtc = startUtc
+            }
+            public enum CodingKeys: String, CodingKey {
+                case rule = "Rule"
+                case setting = "Setting"
+                case spaceAfterMinutes = "SpaceAfterMinutes"
+                case spaceBeforeMinutes = "SpaceBeforeMinutes"
+                case start = "Start"
+                case startUtc = "StartUtc"
             }
         }
         /// - Remark: Generated from `#/components/schemas/RepeatEndsInput`.
@@ -27143,48 +28116,13 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources`.
             public struct SourcesPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties`.
-                public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties/CalendarId`.
-                    public var calendarId: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties/PolicyId`.
-                    public var policyId: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties/ServiceId`.
-                    public var serviceId: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties/Version`.
-                    public var version: Swift.Int64?
-                    /// Creates a new `AdditionalPropertiesPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - calendarId:
-                    ///   - policyId:
-                    ///   - serviceId:
-                    ///   - version:
-                    public init(
-                        calendarId: Swift.String? = nil,
-                        policyId: Swift.String? = nil,
-                        serviceId: Swift.String? = nil,
-                        version: Swift.Int64? = nil
-                    ) {
-                        self.calendarId = calendarId
-                        self.policyId = policyId
-                        self.serviceId = serviceId
-                        self.version = version
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case calendarId = "CalendarId"
-                        case policyId = "PolicyId"
-                        case serviceId = "ServiceId"
-                        case version = "Version"
-                    }
-                }
                 /// A container of undocumented properties.
-                public var additionalProperties: [String: Components.Schemas.ResolvedSettingsModel.SourcesPayload.AdditionalPropertiesPayload]
+                public var additionalProperties: [String: Components.Schemas.PolicySourceModel]
                 /// Creates a new `SourcesPayload`.
                 ///
                 /// - Parameters:
                 ///   - additionalProperties: A container of undocumented properties.
-                public init(additionalProperties: [String: Components.Schemas.ResolvedSettingsModel.SourcesPayload.AdditionalPropertiesPayload] = .init()) {
+                public init(additionalProperties: [String: Components.Schemas.PolicySourceModel] = .init()) {
                     self.additionalProperties = additionalProperties
                 }
                 public init(from decoder: any Swift.Decoder) throws {

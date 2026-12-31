@@ -241,6 +241,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /booking/policies`.
     /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)`.
     func deleteBookingPolicy(_ input: Operations.DeleteBookingPolicy.Input) async throws -> Operations.DeleteBookingPolicy.Output
+    /// Preview unsaved policy settings
+    ///
+    /// Shows what the draft settings of a policy do before they are saved, for the policy editor. Send the target being edited (a calendar, a service, both, or nothing for the company), the draft settings (as in the PUT body: a setting that is absent is inherited), a sample day (the local date, the company's time zone, the open ranges as HH:mm-HH:mm and the appointments already on the calendar, each with its setup and cleanup), the visit (length, setup and cleanup) and optionally now, which minimum notice and how far ahead are counted from. The draft takes the place of the saved policy of the target; every other saved policy of the company applies as it is. The response gives the resolved settings and where each of the 14 came from (draft, a saved policy, or the default), the windows where the visit can start, the start times offered, and the grid times taken out with the rule that took each out (smallest_gap, minimum_notice, too_far_ahead). The windows follow Scheduling's conflict rules for setup and cleanup (docs/policies.md lists the differences); the start times come from the same code as a booking's. It saves nothing and does not call Scheduling. Inputs are bounded: at most 24 open ranges, 100 appointments, lengths up to 1440 minutes, one day. Needs canViewBookings, as resolve does: it reveals only what a reader of the policies sees, and saving still needs canManageBookingPolicies.
+    ///
+    /// - Remark: HTTP `POST /booking/policies/preview`.
+    /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)`.
+    func previewBookingPolicy(_ input: Operations.PreviewBookingPolicy.Input) async throws -> Operations.PreviewBookingPolicy.Output
     /// Resolve the policies of a booking
     ///
     /// Works out what applies to the services of a booking. Each item is one service on one calendar (either can be left out). For each item every setting comes from the most specific policy that sets it (calendar and service, service, calendar, company), else the built-in default; the grouped setup and cleanup come from the calendar or company policy only. The response gives each item's settings with the policy version each came from, and the combined settings of the whole booking, taking the stricter value across the services: deposits stay per service, to be added once prices are known; the longest cancellation window and the largest fee; manual acceptance if any; all agreements (every time wins over once) and documents; no grouping if any forbids it, and the smallest limit; the strictest setup and cleanup mode; the earliest requirements due time (the most hours before the start); the longest start interval (back to back counts as the longest); the largest smallest gap; the smallest gap too small to matter; the longest minimum notice; the shortest booking horizon. It reads and writes nothing. Needs canViewBookings.
@@ -3349,6 +3356,23 @@ extension APIProtocol {
         try await deleteBookingPolicy(Operations.DeleteBookingPolicy.Input(
             query: query,
             headers: headers
+        ))
+    }
+    /// Preview unsaved policy settings
+    ///
+    /// Shows what the draft settings of a policy do before they are saved, for the policy editor. Send the target being edited (a calendar, a service, both, or nothing for the company), the draft settings (as in the PUT body: a setting that is absent is inherited), a sample day (the local date, the company's time zone, the open ranges as HH:mm-HH:mm and the appointments already on the calendar, each with its setup and cleanup), the visit (length, setup and cleanup) and optionally now, which minimum notice and how far ahead are counted from. The draft takes the place of the saved policy of the target; every other saved policy of the company applies as it is. The response gives the resolved settings and where each of the 14 came from (draft, a saved policy, or the default), the windows where the visit can start, the start times offered, and the grid times taken out with the rule that took each out (smallest_gap, minimum_notice, too_far_ahead). The windows follow Scheduling's conflict rules for setup and cleanup (docs/policies.md lists the differences); the start times come from the same code as a booking's. It saves nothing and does not call Scheduling. Inputs are bounded: at most 24 open ranges, 100 appointments, lengths up to 1440 minutes, one day. Needs canViewBookings, as resolve does: it reveals only what a reader of the policies sees, and saving still needs canManageBookingPolicies.
+    ///
+    /// - Remark: HTTP `POST /booking/policies/preview`.
+    /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)`.
+    public func previewBookingPolicy(
+        query: Operations.PreviewBookingPolicy.Input.Query,
+        headers: Operations.PreviewBookingPolicy.Input.Headers = .init(),
+        body: Operations.PreviewBookingPolicy.Input.Body
+    ) async throws -> Operations.PreviewBookingPolicy.Output {
+        try await previewBookingPolicy(Operations.PreviewBookingPolicy.Input(
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// Resolve the policies of a booking

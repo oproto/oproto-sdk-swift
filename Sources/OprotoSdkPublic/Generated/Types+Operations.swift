@@ -13714,6 +13714,914 @@ public enum Operations {
             }
         }
     }
+    /// Preview unsaved policy settings
+    ///
+    /// Shows what the draft settings of a policy do before they are saved, for the policy editor. Send the target being edited (a calendar, a service, both, or nothing for the company), the draft settings (as in the PUT body: a setting that is absent is inherited), a sample day (the local date, the company's time zone, the open ranges as HH:mm-HH:mm and the appointments already on the calendar, each with its setup and cleanup), the visit (length, setup and cleanup) and optionally now, which minimum notice and how far ahead are counted from. The draft takes the place of the saved policy of the target; every other saved policy of the company applies as it is. The response gives the resolved settings and where each of the 14 came from (draft, a saved policy, or the default), the windows where the visit can start, the start times offered, and the grid times taken out with the rule that took each out (smallest_gap, minimum_notice, too_far_ahead). The windows follow Scheduling's conflict rules for setup and cleanup (docs/policies.md lists the differences); the start times come from the same code as a booking's. It saves nothing and does not call Scheduling. Inputs are bounded: at most 24 open ranges, 100 appointments, lengths up to 1440 minutes, one day. Needs canViewBookings, as resolve does: it reveals only what a reader of the policies sees, and saving still needs canManageBookingPolicies.
+    ///
+    /// - Remark: HTTP `POST /booking/policies/preview`.
+    /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)`.
+    public enum PreviewBookingPolicy {
+        public static let id: Swift.String = "PreviewBookingPolicy"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/query/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.PreviewBookingPolicy.Input.Query
+            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PreviewBookingPolicy.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.PreviewBookingPolicy.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.PreviewBookingPolicy.Input.Headers
+            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// True or absent: the times a customer is offered (minimum notice and how far ahead apply). False: the times for staff. The default differs from start-times, where absent means staff, because the editor shows what customers see
+                    ///
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/ForCustomers`.
+                    public var forCustomers: Swift.Bool?
+                    /// The instant minimum notice and how far ahead are counted from, with an offset (for example 2027-03-02T15:00:00Z). Absent: the time of the request
+                    ///
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Now`.
+                    public var now: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/ResolveFor`.
+                    public var resolveFor: Components.Schemas.ResolveTarget?
+                    /// One day of one calendar: its open time and its appointments
+                    ///
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay`.
+                    public struct SampleDayPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/AppointmentsPayload`.
+                        public struct AppointmentsPayloadPayload: Codable, Hashable, Sendable {
+                            /// 0 to 1440
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/AppointmentsPayload/CleanupMinutes`.
+                            public var cleanupMinutes: Swift.Int?
+                            /// True when the cleanup may be overlapped by another appointment
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/AppointmentsPayload/CleanupOverlap`.
+                            public var cleanupOverlap: Swift.Bool?
+                            /// 1 to 1440
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/AppointmentsPayload/LengthMinutes`.
+                            public var lengthMinutes: Swift.Int?
+                            /// 0 to 1440
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/AppointmentsPayload/SetupMinutes`.
+                            public var setupMinutes: Swift.Int?
+                            /// True when the setup may be overlapped by another appointment
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/AppointmentsPayload/SetupOverlap`.
+                            public var setupOverlap: Swift.Bool?
+                            /// Wall-clock start, yyyy-MM-ddTHH:mm in the sample day's time zone
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/AppointmentsPayload/Start`.
+                            public var start: Swift.String?
+                            /// Creates a new `AppointmentsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - cleanupMinutes: 0 to 1440
+                            ///   - cleanupOverlap: True when the cleanup may be overlapped by another appointment
+                            ///   - lengthMinutes: 1 to 1440
+                            ///   - setupMinutes: 0 to 1440
+                            ///   - setupOverlap: True when the setup may be overlapped by another appointment
+                            ///   - start: Wall-clock start, yyyy-MM-ddTHH:mm in the sample day's time zone
+                            public init(
+                                cleanupMinutes: Swift.Int? = nil,
+                                cleanupOverlap: Swift.Bool? = nil,
+                                lengthMinutes: Swift.Int? = nil,
+                                setupMinutes: Swift.Int? = nil,
+                                setupOverlap: Swift.Bool? = nil,
+                                start: Swift.String? = nil
+                            ) {
+                                self.cleanupMinutes = cleanupMinutes
+                                self.cleanupOverlap = cleanupOverlap
+                                self.lengthMinutes = lengthMinutes
+                                self.setupMinutes = setupMinutes
+                                self.setupOverlap = setupOverlap
+                                self.start = start
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case cleanupMinutes = "CleanupMinutes"
+                                case cleanupOverlap = "CleanupOverlap"
+                                case lengthMinutes = "LengthMinutes"
+                                case setupMinutes = "SetupMinutes"
+                                case setupOverlap = "SetupOverlap"
+                                case start = "Start"
+                            }
+                        }
+                        /// 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/Appointments`.
+                        public typealias AppointmentsPayload = [Operations.PreviewBookingPolicy.Input.Body.JsonPayload.SampleDayPayload.AppointmentsPayloadPayload]
+                        /// 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/Appointments`.
+                        public var appointments: Operations.PreviewBookingPolicy.Input.Body.JsonPayload.SampleDayPayload.AppointmentsPayload?
+                        /// The local date, yyyy-MM-dd
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/Date`.
+                        public var date: Swift.String?
+                        /// 1 to 24 open ranges of the day as HH:mm-HH:mm (24:00 ends the day), in any order; ranges that overlap or touch are joined. None: the calendar is closed
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/OpenWindows`.
+                        public var openWindows: [Swift.String]?
+                        /// IANA time zone of the company (Booking does not read it): the open time and the appointments are wall-clock times in it, and the start interval is counted from the hour on its clocks
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay/TimeZone`.
+                        public var timeZone: Swift.String?
+                        /// Creates a new `SampleDayPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - appointments: 0 to 100 appointments already on the calendar, on this day or the days next to it. A hold counts as an appointment
+                        ///   - date: The local date, yyyy-MM-dd
+                        ///   - openWindows: 1 to 24 open ranges of the day as HH:mm-HH:mm (24:00 ends the day), in any order; ranges that overlap or touch are joined. None: the calendar is closed
+                        ///   - timeZone: IANA time zone of the company (Booking does not read it): the open time and the appointments are wall-clock times in it, and the start interval is counted from the hour on its clocks
+                        public init(
+                            appointments: Operations.PreviewBookingPolicy.Input.Body.JsonPayload.SampleDayPayload.AppointmentsPayload? = nil,
+                            date: Swift.String? = nil,
+                            openWindows: [Swift.String]? = nil,
+                            timeZone: Swift.String? = nil
+                        ) {
+                            self.appointments = appointments
+                            self.date = date
+                            self.openWindows = openWindows
+                            self.timeZone = timeZone
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case appointments = "Appointments"
+                            case date = "Date"
+                            case openWindows = "OpenWindows"
+                            case timeZone = "TimeZone"
+                        }
+                    }
+                    /// One day of one calendar: its open time and its appointments
+                    ///
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/SampleDay`.
+                    public var sampleDay: Operations.PreviewBookingPolicy.Input.Body.JsonPayload.SampleDayPayload?
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Settings`.
+                    public var settings: Components.Schemas.PolicySettings?
+                    /// The policy being edited: a calendar, a service, or both (a service on a calendar). Absent or both left out: the company's policy. The draft replaces the saved policy of this target, if there is one
+                    ///
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Target`.
+                    public struct TargetPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Target/value1`.
+                        public var value1: Components.Schemas.ResolveTarget
+                        /// Creates a new `TargetPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.ResolveTarget) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// The policy being edited: a calendar, a service, or both (a service on a calendar). Absent or both left out: the company's policy. The draft replaces the saved policy of this target, if there is one
+                    ///
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Target`.
+                    public var target: Operations.PreviewBookingPolicy.Input.Body.JsonPayload.TargetPayload?
+                    /// The visit to look for start times for
+                    ///
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Visit`.
+                    public struct VisitPayload: Codable, Hashable, Sendable {
+                        /// 0 to 1440
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Visit/CleanupMinutes`.
+                        public var cleanupMinutes: Swift.Int?
+                        /// 1 to 1440
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Visit/LengthMinutes`.
+                        public var lengthMinutes: Swift.Int?
+                        /// 0 to 1440
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Visit/SetupMinutes`.
+                        public var setupMinutes: Swift.Int?
+                        /// Creates a new `VisitPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - cleanupMinutes: 0 to 1440
+                        ///   - lengthMinutes: 1 to 1440
+                        ///   - setupMinutes: 0 to 1440
+                        public init(
+                            cleanupMinutes: Swift.Int? = nil,
+                            lengthMinutes: Swift.Int? = nil,
+                            setupMinutes: Swift.Int? = nil
+                        ) {
+                            self.cleanupMinutes = cleanupMinutes
+                            self.lengthMinutes = lengthMinutes
+                            self.setupMinutes = setupMinutes
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case cleanupMinutes = "CleanupMinutes"
+                            case lengthMinutes = "LengthMinutes"
+                            case setupMinutes = "SetupMinutes"
+                        }
+                    }
+                    /// The visit to look for start times for
+                    ///
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/json/Visit`.
+                    public var visit: Operations.PreviewBookingPolicy.Input.Body.JsonPayload.VisitPayload?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - forCustomers: True or absent: the times a customer is offered (minimum notice and how far ahead apply). False: the times for staff. The default differs from start-times, where absent means staff, because the editor shows what customers see
+                    ///   - now: The instant minimum notice and how far ahead are counted from, with an offset (for example 2027-03-02T15:00:00Z). Absent: the time of the request
+                    ///   - resolveFor:
+                    ///   - sampleDay: One day of one calendar: its open time and its appointments
+                    ///   - settings:
+                    ///   - target: The policy being edited: a calendar, a service, or both (a service on a calendar). Absent or both left out: the company's policy. The draft replaces the saved policy of this target, if there is one
+                    ///   - visit: The visit to look for start times for
+                    public init(
+                        forCustomers: Swift.Bool? = nil,
+                        now: Foundation.Date? = nil,
+                        resolveFor: Components.Schemas.ResolveTarget? = nil,
+                        sampleDay: Operations.PreviewBookingPolicy.Input.Body.JsonPayload.SampleDayPayload? = nil,
+                        settings: Components.Schemas.PolicySettings? = nil,
+                        target: Operations.PreviewBookingPolicy.Input.Body.JsonPayload.TargetPayload? = nil,
+                        visit: Operations.PreviewBookingPolicy.Input.Body.JsonPayload.VisitPayload? = nil
+                    ) {
+                        self.forCustomers = forCustomers
+                        self.now = now
+                        self.resolveFor = resolveFor
+                        self.sampleDay = sampleDay
+                        self.settings = settings
+                        self.target = target
+                        self.visit = visit
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case forCustomers = "ForCustomers"
+                        case now = "Now"
+                        case resolveFor = "ResolveFor"
+                        case sampleDay = "SampleDay"
+                        case settings = "Settings"
+                        case target = "Target"
+                        case visit = "Visit"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/requestBody/content/application\/json`.
+                case json(Operations.PreviewBookingPolicy.Input.Body.JsonPayload)
+            }
+            public var body: Operations.PreviewBookingPolicy.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                query: Operations.PreviewBookingPolicy.Input.Query,
+                headers: Operations.PreviewBookingPolicy.Input.Headers = .init(),
+                body: Operations.PreviewBookingPolicy.Input.Body
+            ) {
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/CleanupMinutes`.
+                        public var cleanupMinutes: Swift.Int?
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Day`.
+                        public struct DayPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Day/Date`.
+                            public var date: Swift.String?
+                            /// The end of the day, the next local midnight. A day with a clock change is not 24 hours long
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Day/EndUtc`.
+                            public var endUtc: Foundation.Date?
+                            /// The start of the day, local midnight
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Day/StartUtc`.
+                            public var startUtc: Foundation.Date?
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Day/TimeZone`.
+                            public var timeZone: Swift.String?
+                            /// Creates a new `DayPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - date:
+                            ///   - endUtc: The end of the day, the next local midnight. A day with a clock change is not 24 hours long
+                            ///   - startUtc: The start of the day, local midnight
+                            ///   - timeZone:
+                            public init(
+                                date: Swift.String? = nil,
+                                endUtc: Foundation.Date? = nil,
+                                startUtc: Foundation.Date? = nil,
+                                timeZone: Swift.String? = nil
+                            ) {
+                                self.date = date
+                                self.endUtc = endUtc
+                                self.startUtc = startUtc
+                                self.timeZone = timeZone
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case date = "Date"
+                                case endUtc = "EndUtc"
+                                case startUtc = "StartUtc"
+                                case timeZone = "TimeZone"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Day`.
+                        public var day: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.DayPayload?
+                        /// True when minimum notice and how far ahead were applied
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/ForCustomers`.
+                        public var forCustomers: Swift.Bool?
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/FreeWindowsPayload`.
+                        public struct FreeWindowsPayloadPayload: Codable, Hashable, Sendable {
+                            /// Wall-clock end, yyyy-MM-ddTHH:mm
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/FreeWindowsPayload/End`.
+                            public var end: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/FreeWindowsPayload/EndUtc`.
+                            public var endUtc: Foundation.Date?
+                            /// Wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/FreeWindowsPayload/Start`.
+                            public var start: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/FreeWindowsPayload/StartUtc`.
+                            public var startUtc: Foundation.Date?
+                            /// Creates a new `FreeWindowsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - end: Wall-clock end, yyyy-MM-ddTHH:mm
+                            ///   - endUtc:
+                            ///   - start: Wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+                            ///   - startUtc:
+                            public init(
+                                end: Swift.String? = nil,
+                                endUtc: Foundation.Date? = nil,
+                                start: Swift.String? = nil,
+                                startUtc: Foundation.Date? = nil
+                            ) {
+                                self.end = end
+                                self.endUtc = endUtc
+                                self.start = start
+                                self.startUtc = startUtc
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case end = "End"
+                                case endUtc = "EndUtc"
+                                case start = "Start"
+                                case startUtc = "StartUtc"
+                            }
+                        }
+                        /// The windows in which the visit can start, from the open time and the appointments of the sample day (see docs/policies.md for how this differs from Scheduling's free times)
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/FreeWindows`.
+                        public typealias FreeWindowsPayload = [Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.FreeWindowsPayloadPayload]
+                        /// The windows in which the visit can start, from the open time and the appointments of the sample day (see docs/policies.md for how this differs from Scheduling's free times)
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/FreeWindows`.
+                        public var freeWindows: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.FreeWindowsPayload?
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/LengthMinutes`.
+                        public var lengthMinutes: Swift.Int?
+                        /// The instant minimum notice and how far ahead were counted from
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/NowUtc`.
+                        public var nowUtc: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload`.
+                        public struct RemovedPayloadPayload: Codable, Hashable, Sendable {
+                            /// smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload/Rule`.
+                            public var rule: Swift.String?
+                            /// The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload/Setting`.
+                            public var setting: Swift.String?
+                            /// For smallest_gap: the minutes between the end of this visit and the end of the window
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload/SpaceAfterMinutes`.
+                            public var spaceAfterMinutes: Swift.Int?
+                            /// For smallest_gap: the minutes between the start of the window and this time
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload/SpaceBeforeMinutes`.
+                            public var spaceBeforeMinutes: Swift.Int?
+                            /// The wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload/Start`.
+                            public var start: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload/StartUtc`.
+                            public var startUtc: Foundation.Date?
+                            /// Creates a new `RemovedPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - rule: smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
+                            ///   - setting: The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays
+                            ///   - spaceAfterMinutes: For smallest_gap: the minutes between the end of this visit and the end of the window
+                            ///   - spaceBeforeMinutes: For smallest_gap: the minutes between the start of the window and this time
+                            ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
+                            ///   - startUtc:
+                            public init(
+                                rule: Swift.String? = nil,
+                                setting: Swift.String? = nil,
+                                spaceAfterMinutes: Swift.Int? = nil,
+                                spaceBeforeMinutes: Swift.Int? = nil,
+                                start: Swift.String? = nil,
+                                startUtc: Foundation.Date? = nil
+                            ) {
+                                self.rule = rule
+                                self.setting = setting
+                                self.spaceAfterMinutes = spaceAfterMinutes
+                                self.spaceBeforeMinutes = spaceBeforeMinutes
+                                self.start = start
+                                self.startUtc = startUtc
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case rule = "Rule"
+                                case setting = "Setting"
+                                case spaceAfterMinutes = "SpaceAfterMinutes"
+                                case spaceBeforeMinutes = "SpaceBeforeMinutes"
+                                case start = "Start"
+                                case startUtc = "StartUtc"
+                            }
+                        }
+                        /// The grid times that were taken out and why, in time order
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Removed`.
+                        public typealias RemovedPayload = [Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.RemovedPayloadPayload]
+                        /// The grid times that were taken out and why, in time order
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Removed`.
+                        public var removed: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.RemovedPayload?
+                        /// The settings that would apply to the calendar and service resolved for, with the draft in place of the saved policy of the target
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Resolved`.
+                        public struct ResolvedPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Resolved/value1`.
+                            public var value1: Components.Schemas.ResolvedSettingsModel
+                            /// Creates a new `ResolvedPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.ResolvedSettingsModel) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// The settings that would apply to the calendar and service resolved for, with the draft in place of the saved policy of the target
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Resolved`.
+                        public var resolved: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.ResolvedPayload?
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/SetupMinutes`.
+                        public var setupMinutes: Swift.Int?
+                        /// Where each of the 14 settings came from, keyed by setting name
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources`.
+                        public struct SourcesPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources/additionalProperties`.
+                            public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources/additionalProperties/CalendarId`.
+                                public var calendarId: Swift.String?
+                                /// For a saved policy: company, calendar, service or calendarService. For the draft: the level being edited. Absent for the default
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources/additionalProperties/Level`.
+                                public var level: Swift.String?
+                                /// draft: the settings being edited. saved: a saved policy (policyId and version say which). default: no policy sets it, the built-in default applies
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources/additionalProperties/Origin`.
+                                public var origin: Swift.String?
+                                /// For a saved policy; absent for the draft and the default
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources/additionalProperties/PolicyId`.
+                                public var policyId: Swift.String?
+                                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources/additionalProperties/ServiceId`.
+                                public var serviceId: Swift.String?
+                                /// For a saved policy; absent for the draft and the default
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources/additionalProperties/Version`.
+                                public var version: Swift.Int64?
+                                /// Creates a new `AdditionalPropertiesPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - calendarId:
+                                ///   - level: For a saved policy: company, calendar, service or calendarService. For the draft: the level being edited. Absent for the default
+                                ///   - origin: draft: the settings being edited. saved: a saved policy (policyId and version say which). default: no policy sets it, the built-in default applies
+                                ///   - policyId: For a saved policy; absent for the draft and the default
+                                ///   - serviceId:
+                                ///   - version: For a saved policy; absent for the draft and the default
+                                public init(
+                                    calendarId: Swift.String? = nil,
+                                    level: Swift.String? = nil,
+                                    origin: Swift.String? = nil,
+                                    policyId: Swift.String? = nil,
+                                    serviceId: Swift.String? = nil,
+                                    version: Swift.Int64? = nil
+                                ) {
+                                    self.calendarId = calendarId
+                                    self.level = level
+                                    self.origin = origin
+                                    self.policyId = policyId
+                                    self.serviceId = serviceId
+                                    self.version = version
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case calendarId = "CalendarId"
+                                    case level = "Level"
+                                    case origin = "Origin"
+                                    case policyId = "PolicyId"
+                                    case serviceId = "ServiceId"
+                                    case version = "Version"
+                                }
+                            }
+                            /// A container of undocumented properties.
+                            public var additionalProperties: [String: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.SourcesPayload.AdditionalPropertiesPayload]
+                            /// Creates a new `SourcesPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - additionalProperties: A container of undocumented properties.
+                            public init(additionalProperties: [String: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.SourcesPayload.AdditionalPropertiesPayload] = .init()) {
+                                self.additionalProperties = additionalProperties
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try encoder.encodeAdditionalProperties(additionalProperties)
+                            }
+                        }
+                        /// Where each of the 14 settings came from, keyed by setting name
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/Sources`.
+                        public var sources: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.SourcesPayload?
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/StartTimesPayload`.
+                        public struct StartTimesPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/StartTimesPayload/value1`.
+                            public var value1: Components.Schemas.StartTimeModel
+                            /// Creates a new `StartTimesPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.StartTimeModel) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// The start times offered, in time order, by the same rules a booking uses
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/StartTimes`.
+                        public typealias StartTimesPayload = [Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.StartTimesPayloadPayload]
+                        /// The start times offered, in time order, by the same rules a booking uses
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/StartTimes`.
+                        public var startTimes: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.StartTimesPayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - cleanupMinutes:
+                        ///   - day:
+                        ///   - forCustomers: True when minimum notice and how far ahead were applied
+                        ///   - freeWindows: The windows in which the visit can start, from the open time and the appointments of the sample day (see docs/policies.md for how this differs from Scheduling's free times)
+                        ///   - lengthMinutes:
+                        ///   - nowUtc: The instant minimum notice and how far ahead were counted from
+                        ///   - removed: The grid times that were taken out and why, in time order
+                        ///   - resolved: The settings that would apply to the calendar and service resolved for, with the draft in place of the saved policy of the target
+                        ///   - setupMinutes:
+                        ///   - sources: Where each of the 14 settings came from, keyed by setting name
+                        ///   - startTimes: The start times offered, in time order, by the same rules a booking uses
+                        public init(
+                            cleanupMinutes: Swift.Int? = nil,
+                            day: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.DayPayload? = nil,
+                            forCustomers: Swift.Bool? = nil,
+                            freeWindows: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.FreeWindowsPayload? = nil,
+                            lengthMinutes: Swift.Int? = nil,
+                            nowUtc: Foundation.Date? = nil,
+                            removed: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.RemovedPayload? = nil,
+                            resolved: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.ResolvedPayload? = nil,
+                            setupMinutes: Swift.Int? = nil,
+                            sources: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.SourcesPayload? = nil,
+                            startTimes: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload.StartTimesPayload? = nil
+                        ) {
+                            self.cleanupMinutes = cleanupMinutes
+                            self.day = day
+                            self.forCustomers = forCustomers
+                            self.freeWindows = freeWindows
+                            self.lengthMinutes = lengthMinutes
+                            self.nowUtc = nowUtc
+                            self.removed = removed
+                            self.resolved = resolved
+                            self.setupMinutes = setupMinutes
+                            self.sources = sources
+                            self.startTimes = startTimes
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case cleanupMinutes = "CleanupMinutes"
+                            case day = "Day"
+                            case forCustomers = "ForCustomers"
+                            case freeWindows = "FreeWindows"
+                            case lengthMinutes = "LengthMinutes"
+                            case nowUtc = "NowUtc"
+                            case removed = "Removed"
+                            case resolved = "Resolved"
+                            case setupMinutes = "SetupMinutes"
+                            case sources = "Sources"
+                            case startTimes = "StartTimes"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/application\/json`.
+                    case json(Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.PreviewBookingPolicy.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PreviewBookingPolicy.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PreviewBookingPolicy.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// What the draft does on the sample day
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.PreviewBookingPolicy.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.PreviewBookingPolicy.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PreviewBookingPolicy.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PreviewBookingPolicy.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error (the draft settings, the sample day, the visit) or missing companyId
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.PreviewBookingPolicy.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.PreviewBookingPolicy.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PreviewBookingPolicy.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PreviewBookingPolicy.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.PreviewBookingPolicy.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.PreviewBookingPolicy.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.PreviewBookingPolicy.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.PreviewBookingPolicy.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.PreviewBookingPolicy.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.PreviewBookingPolicy.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.PreviewBookingPolicy.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/preview/post(PreviewBookingPolicy)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.PreviewBookingPolicy.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Resolve the policies of a booking
     ///
     /// Works out what applies to the services of a booking. Each item is one service on one calendar (either can be left out). For each item every setting comes from the most specific policy that sets it (calendar and service, service, calendar, company), else the built-in default; the grouped setup and cleanup come from the calendar or company policy only. The response gives each item's settings with the policy version each came from, and the combined settings of the whole booking, taking the stricter value across the services: deposits stay per service, to be added once prices are known; the longest cancellation window and the largest fee; manual acceptance if any; all agreements (every time wins over once) and documents; no grouping if any forbids it, and the smallest limit; the strictest setup and cleanup mode; the earliest requirements due time (the most hours before the start); the longest start interval (back to back counts as the longest); the largest smallest gap; the smallest gap too small to matter; the longest minimum notice; the shortest booking horizon. It reads and writes nothing. Needs canViewBookings.
