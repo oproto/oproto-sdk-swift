@@ -3033,6 +3033,73 @@ extension Components {
                 case version = "Version"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ChangeModel`.
+        public struct ChangeModel: Codable, Hashable, Sendable {
+            /// When the change was logged (UTC)
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangeModel/At`.
+            public var at: Foundation.Date?
+            /// created, changed, cancelled or deleted. For a deletion the record is gone (an item keeps a tombstone for 90 days); read the record again for any other change
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangeModel/Change`.
+            public var change: Swift.String?
+            /// For a hold that was created or extended: when it stops blocking (UTC). A hold that runs out is not logged, nothing is written when it does: apply the expiry on the device
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangeModel/HoldExpiresAt`.
+            public var holdExpiresAt: Foundation.Date?
+            /// The id of the item, hold, calendar or calendar group
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangeModel/Id`.
+            public var id: Swift.String?
+            /// item, hold, calendar or calendar-group
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangeModel/Kind`.
+            public var kind: Swift.String?
+            /// For an item: the occurrences the entry is about, {itemId}@{originalDate}. Absent when the entry is about the item itself (its fields, calendars or people), or for another kind
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangeModel/OccurrenceIds`.
+            public var occurrenceIds: [Swift.String]?
+            /// For an item entry about the item itself: the version of the item after the change. Absent for a deletion
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangeModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `ChangeModel`.
+            ///
+            /// - Parameters:
+            ///   - at: When the change was logged (UTC)
+            ///   - change: created, changed, cancelled or deleted. For a deletion the record is gone (an item keeps a tombstone for 90 days); read the record again for any other change
+            ///   - holdExpiresAt: For a hold that was created or extended: when it stops blocking (UTC). A hold that runs out is not logged, nothing is written when it does: apply the expiry on the device
+            ///   - id: The id of the item, hold, calendar or calendar group
+            ///   - kind: item, hold, calendar or calendar-group
+            ///   - occurrenceIds: For an item: the occurrences the entry is about, {itemId}@{originalDate}. Absent when the entry is about the item itself (its fields, calendars or people), or for another kind
+            ///   - version: For an item entry about the item itself: the version of the item after the change. Absent for a deletion
+            public init(
+                at: Foundation.Date? = nil,
+                change: Swift.String? = nil,
+                holdExpiresAt: Foundation.Date? = nil,
+                id: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                occurrenceIds: [Swift.String]? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.at = at
+                self.change = change
+                self.holdExpiresAt = holdExpiresAt
+                self.id = id
+                self.kind = kind
+                self.occurrenceIds = occurrenceIds
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case at = "At"
+                case change = "Change"
+                case holdExpiresAt = "HoldExpiresAt"
+                case id = "Id"
+                case kind = "Kind"
+                case occurrenceIds = "OccurrenceIds"
+                case version = "Version"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ChangeTenantOwnerApiCommand`.
         public struct ChangeTenantOwnerApiCommand: Codable, Hashable, Sendable {
             /// User ID of the new tenant owner
@@ -3048,6 +3115,128 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case newOwnerUserId = "NewOwnerUserId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ChangesModel`.
+        public struct ChangesModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ChangesModel/ChangesPayload`.
+            public struct ChangesPayloadPayload: Codable, Hashable, Sendable {
+                /// When the change was logged (UTC)
+                ///
+                /// - Remark: Generated from `#/components/schemas/ChangesModel/ChangesPayload/At`.
+                public var at: Foundation.Date?
+                /// created, changed, cancelled or deleted. For a deletion the record is gone (an item keeps a tombstone for 90 days); read the record again for any other change
+                ///
+                /// - Remark: Generated from `#/components/schemas/ChangesModel/ChangesPayload/Change`.
+                public var change: Swift.String?
+                /// For a hold that was created or extended: when it stops blocking (UTC). A hold that runs out is not logged, nothing is written when it does: apply the expiry on the device
+                ///
+                /// - Remark: Generated from `#/components/schemas/ChangesModel/ChangesPayload/HoldExpiresAt`.
+                public var holdExpiresAt: Foundation.Date?
+                /// The id of the item, hold, calendar or calendar group
+                ///
+                /// - Remark: Generated from `#/components/schemas/ChangesModel/ChangesPayload/Id`.
+                public var id: Swift.String?
+                /// item, hold, calendar or calendar-group
+                ///
+                /// - Remark: Generated from `#/components/schemas/ChangesModel/ChangesPayload/Kind`.
+                public var kind: Swift.String?
+                /// For an item: the occurrences the entry is about, {itemId}@{originalDate}. Absent when the entry is about the item itself (its fields, calendars or people), or for another kind
+                ///
+                /// - Remark: Generated from `#/components/schemas/ChangesModel/ChangesPayload/OccurrenceIds`.
+                public var occurrenceIds: [Swift.String]?
+                /// For an item entry about the item itself: the version of the item after the change. Absent for a deletion
+                ///
+                /// - Remark: Generated from `#/components/schemas/ChangesModel/ChangesPayload/Version`.
+                public var version: Swift.Int64?
+                /// Creates a new `ChangesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - at: When the change was logged (UTC)
+                ///   - change: created, changed, cancelled or deleted. For a deletion the record is gone (an item keeps a tombstone for 90 days); read the record again for any other change
+                ///   - holdExpiresAt: For a hold that was created or extended: when it stops blocking (UTC). A hold that runs out is not logged, nothing is written when it does: apply the expiry on the device
+                ///   - id: The id of the item, hold, calendar or calendar group
+                ///   - kind: item, hold, calendar or calendar-group
+                ///   - occurrenceIds: For an item: the occurrences the entry is about, {itemId}@{originalDate}. Absent when the entry is about the item itself (its fields, calendars or people), or for another kind
+                ///   - version: For an item entry about the item itself: the version of the item after the change. Absent for a deletion
+                public init(
+                    at: Foundation.Date? = nil,
+                    change: Swift.String? = nil,
+                    holdExpiresAt: Foundation.Date? = nil,
+                    id: Swift.String? = nil,
+                    kind: Swift.String? = nil,
+                    occurrenceIds: [Swift.String]? = nil,
+                    version: Swift.Int64? = nil
+                ) {
+                    self.at = at
+                    self.change = change
+                    self.holdExpiresAt = holdExpiresAt
+                    self.id = id
+                    self.kind = kind
+                    self.occurrenceIds = occurrenceIds
+                    self.version = version
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case at = "At"
+                    case change = "Change"
+                    case holdExpiresAt = "HoldExpiresAt"
+                    case id = "Id"
+                    case kind = "Kind"
+                    case occurrenceIds = "OccurrenceIds"
+                    case version = "Version"
+                }
+            }
+            /// Oldest first. An entry is a hint to read the record again; applying one twice changes nothing. There can be several for one record
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangesModel/Changes`.
+            public typealias ChangesPayload = [Components.Schemas.ChangesModel.ChangesPayloadPayload]
+            /// Oldest first. An entry is a hint to read the record again; applying one twice changes nothing. There can be several for one record
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangesModel/Changes`.
+            public var changes: Components.Schemas.ChangesModel.ChangesPayload?
+            /// Send this as since next time. It is opaque text. When fullResync is true it was taken before you read everything, so continue from it
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangesModel/Cursor`.
+            public var cursor: Swift.String?
+            /// True when there is no cursor, or it is older than the log is kept (90 days): there are no entries; read everything you show (calendars, calendar groups, the agenda for your range) and continue from cursor
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangesModel/FullResync`.
+            public var fullResync: Swift.Bool?
+            /// True when more entries follow: ask again with this cursor straight away
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangesModel/HasMore`.
+            public var hasMore: Swift.Bool?
+            /// With fullResync: no_cursor or cursor_expired
+            ///
+            /// - Remark: Generated from `#/components/schemas/ChangesModel/Reason`.
+            public var reason: Swift.String?
+            /// Creates a new `ChangesModel`.
+            ///
+            /// - Parameters:
+            ///   - changes: Oldest first. An entry is a hint to read the record again; applying one twice changes nothing. There can be several for one record
+            ///   - cursor: Send this as since next time. It is opaque text. When fullResync is true it was taken before you read everything, so continue from it
+            ///   - fullResync: True when there is no cursor, or it is older than the log is kept (90 days): there are no entries; read everything you show (calendars, calendar groups, the agenda for your range) and continue from cursor
+            ///   - hasMore: True when more entries follow: ask again with this cursor straight away
+            ///   - reason: With fullResync: no_cursor or cursor_expired
+            public init(
+                changes: Components.Schemas.ChangesModel.ChangesPayload? = nil,
+                cursor: Swift.String? = nil,
+                fullResync: Swift.Bool? = nil,
+                hasMore: Swift.Bool? = nil,
+                reason: Swift.String? = nil
+            ) {
+                self.changes = changes
+                self.cursor = cursor
+                self.fullResync = fullResync
+                self.hasMore = hasMore
+                self.reason = reason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case changes = "Changes"
+                case cursor = "Cursor"
+                case fullResync = "FullResync"
+                case hasMore = "HasMore"
+                case reason = "Reason"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CheckApiModel`.
@@ -20743,6 +20932,119 @@ extension Components {
                 case rate = "Rate"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/MyCalendarScheduleModel`.
+        public struct MyCalendarScheduleModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/MyCalendarScheduleModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MyCalendarScheduleModel/Color`.
+            public var color: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MyCalendarScheduleModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MyCalendarScheduleModel/Items`.
+            public var items: [Components.Schemas.ScheduleItemModel]?
+            /// - Remark: Generated from `#/components/schemas/MyCalendarScheduleModel/Name`.
+            public var name: Swift.String?
+            /// Creates a new `MyCalendarScheduleModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - color:
+            ///   - companyId:
+            ///   - items:
+            ///   - name:
+            public init(
+                calendarId: Swift.String? = nil,
+                color: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                items: [Components.Schemas.ScheduleItemModel]? = nil,
+                name: Swift.String? = nil
+            ) {
+                self.calendarId = calendarId
+                self.color = color
+                self.companyId = companyId
+                self.items = items
+                self.name = name
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case color = "Color"
+                case companyId = "CompanyId"
+                case items = "Items"
+                case name = "Name"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MyScheduleModel`.
+        public struct MyScheduleModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/MyScheduleModel/CalendarsPayload`.
+            public struct CalendarsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/MyScheduleModel/CalendarsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/MyScheduleModel/CalendarsPayload/Color`.
+                public var color: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/MyScheduleModel/CalendarsPayload/CompanyId`.
+                public var companyId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/MyScheduleModel/CalendarsPayload/Items`.
+                public var items: [Components.Schemas.ScheduleItemModel]?
+                /// - Remark: Generated from `#/components/schemas/MyScheduleModel/CalendarsPayload/Name`.
+                public var name: Swift.String?
+                /// Creates a new `CalendarsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId:
+                ///   - color:
+                ///   - companyId:
+                ///   - items:
+                ///   - name:
+                public init(
+                    calendarId: Swift.String? = nil,
+                    color: Swift.String? = nil,
+                    companyId: Swift.String? = nil,
+                    items: [Components.Schemas.ScheduleItemModel]? = nil,
+                    name: Swift.String? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.color = color
+                    self.companyId = companyId
+                    self.items = items
+                    self.name = name
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case color = "Color"
+                    case companyId = "CompanyId"
+                    case items = "Items"
+                    case name = "Name"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/MyScheduleModel/Calendars`.
+            public typealias CalendarsPayload = [Components.Schemas.MyScheduleModel.CalendarsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/MyScheduleModel/Calendars`.
+            public var calendars: Components.Schemas.MyScheduleModel.CalendarsPayload?
+            /// - Remark: Generated from `#/components/schemas/MyScheduleModel/From`.
+            public var from: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/MyScheduleModel/To`.
+            public var to: Foundation.Date?
+            /// Creates a new `MyScheduleModel`.
+            ///
+            /// - Parameters:
+            ///   - calendars:
+            ///   - from:
+            ///   - to:
+            public init(
+                calendars: Components.Schemas.MyScheduleModel.CalendarsPayload? = nil,
+                from: Foundation.Date? = nil,
+                to: Foundation.Date? = nil
+            ) {
+                self.calendars = calendars
+                self.from = from
+                self.to = to
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendars = "Calendars"
+                case from = "From"
+                case to = "To"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/OAuthErrorBody`.
         public struct OAuthErrorBody: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/OAuthErrorBody/Error`.
@@ -21464,6 +21766,297 @@ extension Components {
                 case id = "Id"
                 case name = "Name"
                 case _type = "Type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PartyItemModel`.
+        public struct PartyItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/CustomerName`.
+            public var customerName: Swift.String?
+            /// The item's ETag as of this read, to send in If-Match
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/ETag`.
+            public var eTag: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/ItemId`.
+            public var itemId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/Kind`.
+            public var kind: Swift.String?
+            /// Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/OccurrenceId`.
+            public var occurrenceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/OriginalDate`.
+            public var originalDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// scheduled or cancelled
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/Title`.
+            public var title: Swift.String?
+            /// Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `PartyItemModel`.
+            ///
+            /// - Parameters:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - customerName:
+            ///   - eTag: The item's ETag as of this read, to send in If-Match
+            ///   - endUtc:
+            ///   - itemId:
+            ///   - kind:
+            ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///   - originalDate:
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///   - startUtc:
+            ///   - status: scheduled or cancelled
+            ///   - timeZone:
+            ///   - title:
+            ///   - version: Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+            public init(
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                customerName: Swift.String? = nil,
+                eTag: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                occurrenceId: Swift.String? = nil,
+                originalDate: Swift.String? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                status: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.customerName = customerName
+                self.eTag = eTag
+                self.endUtc = endUtc
+                self.itemId = itemId
+                self.kind = kind
+                self.occurrenceId = occurrenceId
+                self.originalDate = originalDate
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.startUtc = startUtc
+                self.status = status
+                self.timeZone = timeZone
+                self.title = title
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case customerName = "CustomerName"
+                case eTag = "ETag"
+                case endUtc = "EndUtc"
+                case itemId = "ItemId"
+                case kind = "Kind"
+                case occurrenceId = "OccurrenceId"
+                case originalDate = "OriginalDate"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case startUtc = "StartUtc"
+                case status = "Status"
+                case timeZone = "TimeZone"
+                case title = "Title"
+                case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PartyItemsModel`.
+        public struct PartyItemsModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PartyItemsModel/From`.
+            public var from: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/CleanupMinutes`.
+                public var cleanupMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/CleanupOverlap`.
+                public var cleanupOverlap: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/CustomerName`.
+                public var customerName: Swift.String?
+                /// The item's ETag as of this read, to send in If-Match
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/ETag`.
+                public var eTag: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/EndUtc`.
+                public var endUtc: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/ItemId`.
+                public var itemId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Kind`.
+                public var kind: Swift.String?
+                /// Stable identifier of the occurrence, {itemId}@{originalDate}
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/OccurrenceId`.
+                public var occurrenceId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/OriginalDate`.
+                public var originalDate: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/SetupMinutes`.
+                public var setupMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/SetupOverlap`.
+                public var setupOverlap: Swift.Bool?
+                /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Start`.
+                public var start: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// scheduled or cancelled
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Status`.
+                public var status: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/TimeZone`.
+                public var timeZone: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Title`.
+                public var title: Swift.String?
+                /// Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Version`.
+                public var version: Swift.Int64?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - cleanupMinutes:
+                ///   - cleanupOverlap:
+                ///   - customerName:
+                ///   - eTag: The item's ETag as of this read, to send in If-Match
+                ///   - endUtc:
+                ///   - itemId:
+                ///   - kind:
+                ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+                ///   - originalDate:
+                ///   - setupMinutes:
+                ///   - setupOverlap:
+                ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+                ///   - startUtc:
+                ///   - status: scheduled or cancelled
+                ///   - timeZone:
+                ///   - title:
+                ///   - version: Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+                public init(
+                    cleanupMinutes: Swift.Int? = nil,
+                    cleanupOverlap: Swift.Bool? = nil,
+                    customerName: Swift.String? = nil,
+                    eTag: Swift.String? = nil,
+                    endUtc: Foundation.Date? = nil,
+                    itemId: Swift.String? = nil,
+                    kind: Swift.String? = nil,
+                    occurrenceId: Swift.String? = nil,
+                    originalDate: Swift.String? = nil,
+                    setupMinutes: Swift.Int? = nil,
+                    setupOverlap: Swift.Bool? = nil,
+                    start: Swift.String? = nil,
+                    startUtc: Foundation.Date? = nil,
+                    status: Swift.String? = nil,
+                    timeZone: Swift.String? = nil,
+                    title: Swift.String? = nil,
+                    version: Swift.Int64? = nil
+                ) {
+                    self.cleanupMinutes = cleanupMinutes
+                    self.cleanupOverlap = cleanupOverlap
+                    self.customerName = customerName
+                    self.eTag = eTag
+                    self.endUtc = endUtc
+                    self.itemId = itemId
+                    self.kind = kind
+                    self.occurrenceId = occurrenceId
+                    self.originalDate = originalDate
+                    self.setupMinutes = setupMinutes
+                    self.setupOverlap = setupOverlap
+                    self.start = start
+                    self.startUtc = startUtc
+                    self.status = status
+                    self.timeZone = timeZone
+                    self.title = title
+                    self.version = version
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case cleanupMinutes = "CleanupMinutes"
+                    case cleanupOverlap = "CleanupOverlap"
+                    case customerName = "CustomerName"
+                    case eTag = "ETag"
+                    case endUtc = "EndUtc"
+                    case itemId = "ItemId"
+                    case kind = "Kind"
+                    case occurrenceId = "OccurrenceId"
+                    case originalDate = "OriginalDate"
+                    case setupMinutes = "SetupMinutes"
+                    case setupOverlap = "SetupOverlap"
+                    case start = "Start"
+                    case startUtc = "StartUtc"
+                    case status = "Status"
+                    case timeZone = "TimeZone"
+                    case title = "Title"
+                    case version = "Version"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PartyItemsModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PartyItemsModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PartyItemsModel/Items`.
+            public var items: Components.Schemas.PartyItemsModel.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/PartyItemsModel/PartyId`.
+            public var partyId: Swift.String?
+            /// customer, vendor, employee or contractor
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemsModel/PartyType`.
+            public var partyType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PartyItemsModel/To`.
+            public var to: Foundation.Date?
+            /// Creates a new `PartyItemsModel`.
+            ///
+            /// - Parameters:
+            ///   - from:
+            ///   - items:
+            ///   - partyId:
+            ///   - partyType: customer, vendor, employee or contractor
+            ///   - to:
+            public init(
+                from: Foundation.Date? = nil,
+                items: Components.Schemas.PartyItemsModel.ItemsPayload? = nil,
+                partyId: Swift.String? = nil,
+                partyType: Swift.String? = nil,
+                to: Foundation.Date? = nil
+            ) {
+                self.from = from
+                self.items = items
+                self.partyId = partyId
+                self.partyType = partyType
+                self.to = to
+            }
+            public enum CodingKeys: String, CodingKey {
+                case from = "From"
+                case items = "Items"
+                case partyId = "PartyId"
+                case partyType = "PartyType"
+                case to = "To"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PartyModel`.

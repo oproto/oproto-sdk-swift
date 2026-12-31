@@ -101485,6 +101485,464 @@ public enum Operations {
             }
         }
     }
+    /// Changes since a cursor
+    ///
+    /// What changed in the company since the position given in since: created, changed, cancelled and deleted items (series occurrences as {itemId}@{originalDate}), holds, calendars (their date overrides too) and calendar groups, oldest first, up to limit (1 to 500, default 100). An entry names the record and what happened to it; read the record again to see how it is now. A deletion is an entry too, so a client learns that a record is gone. Without since the answer has fullResync true and no entries: read everything you show, then continue from the cursor of that answer (taken before your read, so nothing between is lost). The same happens when since is older than the log is kept (90 days, reason cursor_expired). When hasMore is true ask again at once with the new cursor. The cursor is opaque; keep the last one and send it back, also when no entry came: it moves forward so that a company that stays quiet does not outlive the log. An entry is a hint to read, so applying one twice is harmless. The log trails the clock by about 5 seconds so that no entry appears behind a cursor. A hold that runs out is not logged: apply holdExpiresAt on the device. Entries carry no titles, names or customers.
+    ///
+    /// - Remark: HTTP `GET /scheduling/changes`.
+    /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)`.
+    public enum GetChanges {
+        public static let id: Swift.String = "GetChanges"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/scheduling/changes/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/changes/GET/query/companyId`.
+                public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/changes/GET/query/since`.
+                public var since: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/changes/GET/query/limit`.
+                public var limit: Swift.Int?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                ///   - since:
+                ///   - limit:
+                public init(
+                    companyId: Swift.String,
+                    since: Swift.String? = nil,
+                    limit: Swift.Int? = nil
+                ) {
+                    self.companyId = companyId
+                    self.since = since
+                    self.limit = limit
+                }
+            }
+            public var query: Operations.GetChanges.Input.Query
+            /// - Remark: Generated from `#/paths/scheduling/changes/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetChanges.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetChanges.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetChanges.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            public init(
+                query: Operations.GetChanges.Input.Query,
+                headers: Operations.GetChanges.Input.Headers = .init()
+            ) {
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/ChangesPayload`.
+                        public struct ChangesPayloadPayload: Codable, Hashable, Sendable {
+                            /// When the change was logged (UTC)
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/ChangesPayload/At`.
+                            public var at: Foundation.Date?
+                            /// created, changed, cancelled or deleted. For a deletion the record is gone (an item keeps a tombstone for 90 days); read the record again for any other change
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/ChangesPayload/Change`.
+                            public var change: Swift.String?
+                            /// For a hold that was created or extended: when it stops blocking (UTC). A hold that runs out is not logged, nothing is written when it does: apply the expiry on the device
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/ChangesPayload/HoldExpiresAt`.
+                            public var holdExpiresAt: Foundation.Date?
+                            /// The id of the item, hold, calendar or calendar group
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/ChangesPayload/Id`.
+                            public var id: Swift.String?
+                            /// item, hold, calendar or calendar-group
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/ChangesPayload/Kind`.
+                            public var kind: Swift.String?
+                            /// For an item: the occurrences the entry is about, {itemId}@{originalDate}. Absent when the entry is about the item itself (its fields, calendars or people), or for another kind
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/ChangesPayload/OccurrenceIds`.
+                            public var occurrenceIds: [Swift.String]?
+                            /// For an item entry about the item itself: the version of the item after the change. Absent for a deletion
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/ChangesPayload/Version`.
+                            public var version: Swift.Int64?
+                            /// Creates a new `ChangesPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - at: When the change was logged (UTC)
+                            ///   - change: created, changed, cancelled or deleted. For a deletion the record is gone (an item keeps a tombstone for 90 days); read the record again for any other change
+                            ///   - holdExpiresAt: For a hold that was created or extended: when it stops blocking (UTC). A hold that runs out is not logged, nothing is written when it does: apply the expiry on the device
+                            ///   - id: The id of the item, hold, calendar or calendar group
+                            ///   - kind: item, hold, calendar or calendar-group
+                            ///   - occurrenceIds: For an item: the occurrences the entry is about, {itemId}@{originalDate}. Absent when the entry is about the item itself (its fields, calendars or people), or for another kind
+                            ///   - version: For an item entry about the item itself: the version of the item after the change. Absent for a deletion
+                            public init(
+                                at: Foundation.Date? = nil,
+                                change: Swift.String? = nil,
+                                holdExpiresAt: Foundation.Date? = nil,
+                                id: Swift.String? = nil,
+                                kind: Swift.String? = nil,
+                                occurrenceIds: [Swift.String]? = nil,
+                                version: Swift.Int64? = nil
+                            ) {
+                                self.at = at
+                                self.change = change
+                                self.holdExpiresAt = holdExpiresAt
+                                self.id = id
+                                self.kind = kind
+                                self.occurrenceIds = occurrenceIds
+                                self.version = version
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case at = "At"
+                                case change = "Change"
+                                case holdExpiresAt = "HoldExpiresAt"
+                                case id = "Id"
+                                case kind = "Kind"
+                                case occurrenceIds = "OccurrenceIds"
+                                case version = "Version"
+                            }
+                        }
+                        /// Oldest first. An entry is a hint to read the record again; applying one twice changes nothing. There can be several for one record
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/Changes`.
+                        public typealias ChangesPayload = [Operations.GetChanges.Output.Ok.Body.JsonPayload.ChangesPayloadPayload]
+                        /// Oldest first. An entry is a hint to read the record again; applying one twice changes nothing. There can be several for one record
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/Changes`.
+                        public var changes: Operations.GetChanges.Output.Ok.Body.JsonPayload.ChangesPayload?
+                        /// Send this as since next time. It is opaque text. When fullResync is true it was taken before you read everything, so continue from it
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/Cursor`.
+                        public var cursor: Swift.String?
+                        /// True when there is no cursor, or it is older than the log is kept (90 days): there are no entries; read everything you show (calendars, calendar groups, the agenda for your range) and continue from cursor
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/FullResync`.
+                        public var fullResync: Swift.Bool?
+                        /// True when more entries follow: ask again with this cursor straight away
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/HasMore`.
+                        public var hasMore: Swift.Bool?
+                        /// With fullResync: no_cursor or cursor_expired
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/json/Reason`.
+                        public var reason: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - changes: Oldest first. An entry is a hint to read the record again; applying one twice changes nothing. There can be several for one record
+                        ///   - cursor: Send this as since next time. It is opaque text. When fullResync is true it was taken before you read everything, so continue from it
+                        ///   - fullResync: True when there is no cursor, or it is older than the log is kept (90 days): there are no entries; read everything you show (calendars, calendar groups, the agenda for your range) and continue from cursor
+                        ///   - hasMore: True when more entries follow: ask again with this cursor straight away
+                        ///   - reason: With fullResync: no_cursor or cursor_expired
+                        public init(
+                            changes: Operations.GetChanges.Output.Ok.Body.JsonPayload.ChangesPayload? = nil,
+                            cursor: Swift.String? = nil,
+                            fullResync: Swift.Bool? = nil,
+                            hasMore: Swift.Bool? = nil,
+                            reason: Swift.String? = nil
+                        ) {
+                            self.changes = changes
+                            self.cursor = cursor
+                            self.fullResync = fullResync
+                            self.hasMore = hasMore
+                            self.reason = reason
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case changes = "Changes"
+                            case cursor = "Cursor"
+                            case fullResync = "FullResync"
+                            case hasMore = "HasMore"
+                            case reason = "Reason"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetChanges.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetChanges.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetChanges.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetChanges.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// The changes after the cursor, or the instruction to read everything
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetChanges.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetChanges.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetChanges.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetChanges.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Missing or malformed parameters, a since that is not a cursor of this service, or a limit outside 1 to 500
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetChanges.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetChanges.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetChanges.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetChanges.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetChanges.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetChanges.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/changes/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetChanges.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetChanges.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetChanges.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetChanges.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetChanges.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetChanges.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Hold a time
     ///
     /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 60, default 15) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 24 hours in all, however often it is extended.
@@ -107308,6 +107766,918 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.RestoreItem.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// My schedule across companies
+    ///
+    /// The items on the calendars linked to the signed-in user, in every company of the tenant where the user may view the schedule (canViewSchedule), whose time, with setup and cleanup, overlaps the range from to to (at most 93 days). There is no companyId. One list per calendar, in company and calendar id order, each in time order, with the company, name and colour of the calendar. Read only: other companies' items are shown here and nowhere else, they never block the booking of another company's calendar, and they are not shown to anyone else. A company where the user may not view the schedule is left out without a mention, the same as a company where the user has no calendar. Archived calendars are left out. At most 30 calendars. A person in more than one tenant is not covered: the tenant is the one of the token.
+    ///
+    /// - Remark: HTTP `GET /scheduling/me/agenda`.
+    /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)`.
+    public enum GetMySchedule {
+        public static let id: Swift.String = "GetMySchedule"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/query/from`.
+                public var from: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/query/to`.
+                public var to: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - from:
+                ///   - to:
+                public init(
+                    from: Swift.String,
+                    to: Swift.String
+                ) {
+                    self.from = from
+                    self.to = to
+                }
+            }
+            public var query: Operations.GetMySchedule.Input.Query
+            /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetMySchedule.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetMySchedule.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetMySchedule.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            public init(
+                query: Operations.GetMySchedule.Input.Query,
+                headers: Operations.GetMySchedule.Input.Headers = .init()
+            ) {
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/CalendarsPayload`.
+                        public struct CalendarsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/CalendarsPayload/CalendarId`.
+                            public var calendarId: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/CalendarsPayload/Color`.
+                            public var color: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/CalendarsPayload/CompanyId`.
+                            public var companyId: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/CalendarsPayload/Items`.
+                            public var items: [Components.Schemas.ScheduleItemModel]?
+                            /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/CalendarsPayload/Name`.
+                            public var name: Swift.String?
+                            /// Creates a new `CalendarsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - calendarId:
+                            ///   - color:
+                            ///   - companyId:
+                            ///   - items:
+                            ///   - name:
+                            public init(
+                                calendarId: Swift.String? = nil,
+                                color: Swift.String? = nil,
+                                companyId: Swift.String? = nil,
+                                items: [Components.Schemas.ScheduleItemModel]? = nil,
+                                name: Swift.String? = nil
+                            ) {
+                                self.calendarId = calendarId
+                                self.color = color
+                                self.companyId = companyId
+                                self.items = items
+                                self.name = name
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case calendarId = "CalendarId"
+                                case color = "Color"
+                                case companyId = "CompanyId"
+                                case items = "Items"
+                                case name = "Name"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/Calendars`.
+                        public typealias CalendarsPayload = [Operations.GetMySchedule.Output.Ok.Body.JsonPayload.CalendarsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/Calendars`.
+                        public var calendars: Operations.GetMySchedule.Output.Ok.Body.JsonPayload.CalendarsPayload?
+                        /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/From`.
+                        public var from: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/json/To`.
+                        public var to: Foundation.Date?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - calendars:
+                        ///   - from:
+                        ///   - to:
+                        public init(
+                            calendars: Operations.GetMySchedule.Output.Ok.Body.JsonPayload.CalendarsPayload? = nil,
+                            from: Foundation.Date? = nil,
+                            to: Foundation.Date? = nil
+                        ) {
+                            self.calendars = calendars
+                            self.from = from
+                            self.to = to
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case calendars = "Calendars"
+                            case from = "From"
+                            case to = "To"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetMySchedule.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetMySchedule.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetMySchedule.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetMySchedule.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// The items of each of the user's calendars
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetMySchedule.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetMySchedule.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetMySchedule.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetMySchedule.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Missing or malformed parameters, a range over 93 days, or more than 30 calendars
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetMySchedule.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetMySchedule.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/me/agenda/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetMySchedule.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetMySchedule.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetMySchedule.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetMySchedule.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetMySchedule.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetMySchedule.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetMySchedule.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetMySchedule.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Items of a person in a range
+    ///
+    /// The items of a customer, vendor, employee or contractor of the company whose time, with setup and cleanup, overlaps the range from to to (at most 93 days), in time order: upcoming items and history are the same read with another range. from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). Only the items of the company in companyId are returned, also when the person has items in another company of the tenant. An item with several people is listed under each; cancelled items are included with their status. An external person has no id and cannot be read this way.
+    ///
+    /// - Remark: HTTP `GET /scheduling/parties/{type}/{partyId}/items`.
+    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)`.
+    public enum GetPartyItems {
+        public static let id: Swift.String = "GetPartyItems"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/path/type`.
+                public var _type: Swift.String
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/path/partyId`.
+                public var partyId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - _type:
+                ///   - partyId:
+                public init(
+                    _type: Swift.String,
+                    partyId: Swift.String
+                ) {
+                    self._type = _type
+                    self.partyId = partyId
+                }
+            }
+            public var path: Operations.GetPartyItems.Input.Path
+            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/query/companyId`.
+                public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/query/from`.
+                public var from: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/query/to`.
+                public var to: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                ///   - from:
+                ///   - to:
+                public init(
+                    companyId: Swift.String,
+                    from: Swift.String,
+                    to: Swift.String
+                ) {
+                    self.companyId = companyId
+                    self.from = from
+                    self.to = to
+                }
+            }
+            public var query: Operations.GetPartyItems.Input.Query
+            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetPartyItems.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetPartyItems.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetPartyItems.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.GetPartyItems.Input.Path,
+                query: Operations.GetPartyItems.Input.Query,
+                headers: Operations.GetPartyItems.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/From`.
+                        public var from: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/CleanupMinutes`.
+                            public var cleanupMinutes: Swift.Int?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/CleanupOverlap`.
+                            public var cleanupOverlap: Swift.Bool?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/CustomerName`.
+                            public var customerName: Swift.String?
+                            /// The item's ETag as of this read, to send in If-Match
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/ETag`.
+                            public var eTag: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/EndUtc`.
+                            public var endUtc: Foundation.Date?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/ItemId`.
+                            public var itemId: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/Kind`.
+                            public var kind: Swift.String?
+                            /// Stable identifier of the occurrence, {itemId}@{originalDate}
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/OccurrenceId`.
+                            public var occurrenceId: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/OriginalDate`.
+                            public var originalDate: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/SetupMinutes`.
+                            public var setupMinutes: Swift.Int?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/SetupOverlap`.
+                            public var setupOverlap: Swift.Bool?
+                            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/Start`.
+                            public var start: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/StartUtc`.
+                            public var startUtc: Foundation.Date?
+                            /// scheduled or cancelled
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/Status`.
+                            public var status: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/TimeZone`.
+                            public var timeZone: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/Title`.
+                            public var title: Swift.String?
+                            /// Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/Version`.
+                            public var version: Swift.Int64?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - cleanupMinutes:
+                            ///   - cleanupOverlap:
+                            ///   - customerName:
+                            ///   - eTag: The item's ETag as of this read, to send in If-Match
+                            ///   - endUtc:
+                            ///   - itemId:
+                            ///   - kind:
+                            ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+                            ///   - originalDate:
+                            ///   - setupMinutes:
+                            ///   - setupOverlap:
+                            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+                            ///   - startUtc:
+                            ///   - status: scheduled or cancelled
+                            ///   - timeZone:
+                            ///   - title:
+                            ///   - version: Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+                            public init(
+                                cleanupMinutes: Swift.Int? = nil,
+                                cleanupOverlap: Swift.Bool? = nil,
+                                customerName: Swift.String? = nil,
+                                eTag: Swift.String? = nil,
+                                endUtc: Foundation.Date? = nil,
+                                itemId: Swift.String? = nil,
+                                kind: Swift.String? = nil,
+                                occurrenceId: Swift.String? = nil,
+                                originalDate: Swift.String? = nil,
+                                setupMinutes: Swift.Int? = nil,
+                                setupOverlap: Swift.Bool? = nil,
+                                start: Swift.String? = nil,
+                                startUtc: Foundation.Date? = nil,
+                                status: Swift.String? = nil,
+                                timeZone: Swift.String? = nil,
+                                title: Swift.String? = nil,
+                                version: Swift.Int64? = nil
+                            ) {
+                                self.cleanupMinutes = cleanupMinutes
+                                self.cleanupOverlap = cleanupOverlap
+                                self.customerName = customerName
+                                self.eTag = eTag
+                                self.endUtc = endUtc
+                                self.itemId = itemId
+                                self.kind = kind
+                                self.occurrenceId = occurrenceId
+                                self.originalDate = originalDate
+                                self.setupMinutes = setupMinutes
+                                self.setupOverlap = setupOverlap
+                                self.start = start
+                                self.startUtc = startUtc
+                                self.status = status
+                                self.timeZone = timeZone
+                                self.title = title
+                                self.version = version
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case cleanupMinutes = "CleanupMinutes"
+                                case cleanupOverlap = "CleanupOverlap"
+                                case customerName = "CustomerName"
+                                case eTag = "ETag"
+                                case endUtc = "EndUtc"
+                                case itemId = "ItemId"
+                                case kind = "Kind"
+                                case occurrenceId = "OccurrenceId"
+                                case originalDate = "OriginalDate"
+                                case setupMinutes = "SetupMinutes"
+                                case setupOverlap = "SetupOverlap"
+                                case start = "Start"
+                                case startUtc = "StartUtc"
+                                case status = "Status"
+                                case timeZone = "TimeZone"
+                                case title = "Title"
+                                case version = "Version"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.GetPartyItems.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/Items`.
+                        public var items: Operations.GetPartyItems.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/PartyId`.
+                        public var partyId: Swift.String?
+                        /// customer, vendor, employee or contractor
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/PartyType`.
+                        public var partyType: Swift.String?
+                        /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/To`.
+                        public var to: Foundation.Date?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - from:
+                        ///   - items:
+                        ///   - partyId:
+                        ///   - partyType: customer, vendor, employee or contractor
+                        ///   - to:
+                        public init(
+                            from: Foundation.Date? = nil,
+                            items: Operations.GetPartyItems.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            partyId: Swift.String? = nil,
+                            partyType: Swift.String? = nil,
+                            to: Foundation.Date? = nil
+                        ) {
+                            self.from = from
+                            self.items = items
+                            self.partyId = partyId
+                            self.partyType = partyType
+                            self.to = to
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case from = "From"
+                            case items = "Items"
+                            case partyId = "PartyId"
+                            case partyType = "PartyType"
+                            case to = "To"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetPartyItems.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetPartyItems.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetPartyItems.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetPartyItems.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// The items of the person
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetPartyItems.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetPartyItems.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetPartyItems.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetPartyItems.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Missing or malformed parameters, a party type other than customer, vendor, employee or contractor, or a range over 93 days
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetPartyItems.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetPartyItems.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetPartyItems.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetPartyItems.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetPartyItems.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetPartyItems.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetPartyItems.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetPartyItems.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetPartyItems.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetPartyItems.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetPartyItems.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetPartyItems.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):

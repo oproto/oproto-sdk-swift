@@ -1706,6 +1706,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /scheduling/calendars/{calendarId}/overrides/{date}`.
     /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/overrides/{date}/delete(DeleteCalendarOverride)`.
     func deleteCalendarOverride(_ input: Operations.DeleteCalendarOverride.Input) async throws -> Operations.DeleteCalendarOverride.Output
+    /// Changes since a cursor
+    ///
+    /// What changed in the company since the position given in since: created, changed, cancelled and deleted items (series occurrences as {itemId}@{originalDate}), holds, calendars (their date overrides too) and calendar groups, oldest first, up to limit (1 to 500, default 100). An entry names the record and what happened to it; read the record again to see how it is now. A deletion is an entry too, so a client learns that a record is gone. Without since the answer has fullResync true and no entries: read everything you show, then continue from the cursor of that answer (taken before your read, so nothing between is lost). The same happens when since is older than the log is kept (90 days, reason cursor_expired). When hasMore is true ask again at once with the new cursor. The cursor is opaque; keep the last one and send it back, also when no entry came: it moves forward so that a company that stays quiet does not outlive the log. An entry is a hint to read, so applying one twice is harmless. The log trails the clock by about 5 seconds so that no entry appears behind a cursor. A hold that runs out is not logged: apply holdExpiresAt on the device. Entries carry no titles, names or customers.
+    ///
+    /// - Remark: HTTP `GET /scheduling/changes`.
+    /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)`.
+    func getChanges(_ input: Operations.GetChanges.Input) async throws -> Operations.GetChanges.Output
     /// Hold a time
     ///
     /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 60, default 15) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 24 hours in all, however often it is extended.
@@ -1783,6 +1790,20 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
     func restoreItem(_ input: Operations.RestoreItem.Input) async throws -> Operations.RestoreItem.Output
+    /// My schedule across companies
+    ///
+    /// The items on the calendars linked to the signed-in user, in every company of the tenant where the user may view the schedule (canViewSchedule), whose time, with setup and cleanup, overlaps the range from to to (at most 93 days). There is no companyId. One list per calendar, in company and calendar id order, each in time order, with the company, name and colour of the calendar. Read only: other companies' items are shown here and nowhere else, they never block the booking of another company's calendar, and they are not shown to anyone else. A company where the user may not view the schedule is left out without a mention, the same as a company where the user has no calendar. Archived calendars are left out. At most 30 calendars. A person in more than one tenant is not covered: the tenant is the one of the token.
+    ///
+    /// - Remark: HTTP `GET /scheduling/me/agenda`.
+    /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)`.
+    func getMySchedule(_ input: Operations.GetMySchedule.Input) async throws -> Operations.GetMySchedule.Output
+    /// Items of a person in a range
+    ///
+    /// The items of a customer, vendor, employee or contractor of the company whose time, with setup and cleanup, overlaps the range from to to (at most 93 days), in time order: upcoming items and history are the same read with another range. from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). Only the items of the company in companyId are returned, also when the person has items in another company of the tenant. An item with several people is listed under each; cancelled items are included with their status. An external person has no id and cannot be read this way.
+    ///
+    /// - Remark: HTTP `GET /scheduling/parties/{type}/{partyId}/items`.
+    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)`.
+    func getPartyItems(_ input: Operations.GetPartyItems.Input) async throws -> Operations.GetPartyItems.Output
     /// List service accounts
     ///
     /// Retrieves all service accounts for the authenticated tenant with total count. Secrets are never returned in list operations.
@@ -6650,6 +6671,21 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// Changes since a cursor
+    ///
+    /// What changed in the company since the position given in since: created, changed, cancelled and deleted items (series occurrences as {itemId}@{originalDate}), holds, calendars (their date overrides too) and calendar groups, oldest first, up to limit (1 to 500, default 100). An entry names the record and what happened to it; read the record again to see how it is now. A deletion is an entry too, so a client learns that a record is gone. Without since the answer has fullResync true and no entries: read everything you show, then continue from the cursor of that answer (taken before your read, so nothing between is lost). The same happens when since is older than the log is kept (90 days, reason cursor_expired). When hasMore is true ask again at once with the new cursor. The cursor is opaque; keep the last one and send it back, also when no entry came: it moves forward so that a company that stays quiet does not outlive the log. An entry is a hint to read, so applying one twice is harmless. The log trails the clock by about 5 seconds so that no entry appears behind a cursor. A hold that runs out is not logged: apply holdExpiresAt on the device. Entries carry no titles, names or customers.
+    ///
+    /// - Remark: HTTP `GET /scheduling/changes`.
+    /// - Remark: Generated from `#/paths//scheduling/changes/get(GetChanges)`.
+    public func getChanges(
+        query: Operations.GetChanges.Input.Query,
+        headers: Operations.GetChanges.Input.Headers = .init()
+    ) async throws -> Operations.GetChanges.Output {
+        try await getChanges(Operations.GetChanges.Input(
+            query: query,
+            headers: headers
+        ))
+    }
     /// Hold a time
     ///
     /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 60, default 15) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 24 hours in all, however often it is extended.
@@ -6843,6 +6879,38 @@ extension APIProtocol {
             query: query,
             headers: headers,
             body: body
+        ))
+    }
+    /// My schedule across companies
+    ///
+    /// The items on the calendars linked to the signed-in user, in every company of the tenant where the user may view the schedule (canViewSchedule), whose time, with setup and cleanup, overlaps the range from to to (at most 93 days). There is no companyId. One list per calendar, in company and calendar id order, each in time order, with the company, name and colour of the calendar. Read only: other companies' items are shown here and nowhere else, they never block the booking of another company's calendar, and they are not shown to anyone else. A company where the user may not view the schedule is left out without a mention, the same as a company where the user has no calendar. Archived calendars are left out. At most 30 calendars. A person in more than one tenant is not covered: the tenant is the one of the token.
+    ///
+    /// - Remark: HTTP `GET /scheduling/me/agenda`.
+    /// - Remark: Generated from `#/paths//scheduling/me/agenda/get(GetMySchedule)`.
+    public func getMySchedule(
+        query: Operations.GetMySchedule.Input.Query,
+        headers: Operations.GetMySchedule.Input.Headers = .init()
+    ) async throws -> Operations.GetMySchedule.Output {
+        try await getMySchedule(Operations.GetMySchedule.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Items of a person in a range
+    ///
+    /// The items of a customer, vendor, employee or contractor of the company whose time, with setup and cleanup, overlaps the range from to to (at most 93 days), in time order: upcoming items and history are the same read with another range. from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). Only the items of the company in companyId are returned, also when the person has items in another company of the tenant. An item with several people is listed under each; cancelled items are included with their status. An external person has no id and cannot be read this way.
+    ///
+    /// - Remark: HTTP `GET /scheduling/parties/{type}/{partyId}/items`.
+    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)`.
+    public func getPartyItems(
+        path: Operations.GetPartyItems.Input.Path,
+        query: Operations.GetPartyItems.Input.Query,
+        headers: Operations.GetPartyItems.Input.Headers = .init()
+    ) async throws -> Operations.GetPartyItems.Output {
+        try await getPartyItems(Operations.GetPartyItems.Input(
+            path: path,
+            query: query,
+            headers: headers
         ))
     }
     /// List service accounts
