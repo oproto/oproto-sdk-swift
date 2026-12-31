@@ -70713,7 +70713,7 @@ public enum Operations {
     }
     /// Get media
     ///
-    /// Returns the status, rejection reason and crop of an item. Delivery URLs are not part of the response yet.
+    /// Returns the status, rejection reason and crop of an item and, once it is available, the URLs of its derivatives. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
     ///
     /// - Remark: HTTP `GET /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/get(GetMedia)`.
@@ -70847,6 +70847,53 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Status`.
                         public var status: Swift.String?
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload`.
+                        public struct UrlsPayloadPayload: Codable, Hashable, Sendable {
+                            /// File format: webp, or png (logos only, for invoices and email).
+                            ///
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload/Format`.
+                            public var format: Swift.String?
+                            /// Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+                            ///
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload/Size`.
+                            public var size: Swift.Int?
+                            /// Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
+                            ///
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload/Url`.
+                            public var url: Swift.String?
+                            /// Creates a new `UrlsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - format: File format: webp, or png (logos only, for invoices and email).
+                            ///   - size: Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+                            ///   - url: Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
+                            public init(
+                                format: Swift.String? = nil,
+                                size: Swift.Int? = nil,
+                                url: Swift.String? = nil
+                            ) {
+                                self.format = format
+                                self.size = size
+                                self.url = url
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case format = "Format"
+                                case size = "Size"
+                                case url = "Url"
+                            }
+                        }
+                        /// Where to fetch the derivatives. Null unless the status is available.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Urls`.
+                        public typealias UrlsPayload = [Operations.GetMedia.Output.Ok.Body.JsonPayload.UrlsPayloadPayload]
+                        /// Where to fetch the derivatives. Null unless the status is available.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Urls`.
+                        public var urls: Operations.GetMedia.Output.Ok.Body.JsonPayload.UrlsPayload?
+                        /// When the signed URLs stop working. Null for a public item (its URLs do not expire) and when there are no URLs.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsExpiresAt`.
+                        public var urlsExpiresAt: Foundation.Date?
                         /// public, tenant or record: who can fetch the derivatives.
                         ///
                         /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Visibility`.
@@ -70870,6 +70917,8 @@ public enum Operations {
                         ///   - resourceType:
                         ///   - role:
                         ///   - status: pending_upload, processing, available, rejected or deleted. The client polls while the status is processing.
+                        ///   - urls: Where to fetch the derivatives. Null unless the status is available.
+                        ///   - urlsExpiresAt: When the signed URLs stop working. Null for a public item (its URLs do not expire) and when there are no URLs.
                         ///   - visibility: public, tenant or record: who can fetch the derivatives.
                         ///   - width: Width of the oriented original in pixels. Set when the item is available.
                         public init(
@@ -70885,6 +70934,8 @@ public enum Operations {
                             resourceType: Swift.String? = nil,
                             role: Swift.String? = nil,
                             status: Swift.String? = nil,
+                            urls: Operations.GetMedia.Output.Ok.Body.JsonPayload.UrlsPayload? = nil,
+                            urlsExpiresAt: Foundation.Date? = nil,
                             visibility: Swift.String? = nil,
                             width: Swift.Int? = nil
                         ) {
@@ -70900,6 +70951,8 @@ public enum Operations {
                             self.resourceType = resourceType
                             self.role = role
                             self.status = status
+                            self.urls = urls
+                            self.urlsExpiresAt = urlsExpiresAt
                             self.visibility = visibility
                             self.width = width
                         }
@@ -70916,6 +70969,8 @@ public enum Operations {
                             case resourceType = "ResourceType"
                             case role = "Role"
                             case status = "Status"
+                            case urls = "Urls"
+                            case urlsExpiresAt = "UrlsExpiresAt"
                             case visibility = "Visibility"
                             case width = "Width"
                         }
@@ -86310,6 +86365,493 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.GetAttachmentCounts.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Look up media
+    ///
+    /// Returns the image of each requested slot (a record and a role) with the URLs of its derivatives, for one list page in one call. A slot that is empty and a slot the caller may not see are both listed in NotFound, so the answer does not tell whether an image exists. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
+    ///
+    /// - Remark: HTTP `POST /resources/media/lookup`.
+    /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)`.
+    public enum LookupMedia {
+        public static let id: Swift.String = "LookupMedia"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.LookupMedia.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.LookupMedia.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.LookupMedia.Input.Headers
+            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/media/lookup/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/resources/media/lookup/POST/requestBody/json/ResourcesPayload`.
+                    public struct ResourcesPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/resources/media/lookup/POST/requestBody/json/ResourcesPayload/value1`.
+                        public var value1: Components.Schemas.MediaSlotRefDto
+                        /// Creates a new `ResourcesPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.MediaSlotRefDto) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// The slots to look up, 1 to 100. Duplicates are collapsed.
+                    ///
+                    /// - Remark: Generated from `#/paths/resources/media/lookup/POST/requestBody/json/Resources`.
+                    public typealias ResourcesPayload = [Operations.LookupMedia.Input.Body.JsonPayload.ResourcesPayloadPayload]
+                    /// The slots to look up, 1 to 100. Duplicates are collapsed.
+                    ///
+                    /// - Remark: Generated from `#/paths/resources/media/lookup/POST/requestBody/json/Resources`.
+                    public var resources: Operations.LookupMedia.Input.Body.JsonPayload.ResourcesPayload?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - resources: The slots to look up, 1 to 100. Duplicates are collapsed.
+                    public init(resources: Operations.LookupMedia.Input.Body.JsonPayload.ResourcesPayload? = nil) {
+                        self.resources = resources
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case resources = "Resources"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/resources/media/lookup/POST/requestBody/content/application\/json`.
+                case json(Operations.LookupMedia.Input.Body.JsonPayload)
+            }
+            public var body: Operations.LookupMedia.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.LookupMedia.Input.Headers = .init(),
+                body: Operations.LookupMedia.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// Height of the oriented original in pixels.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/Height`.
+                            public var height: Swift.Int?
+                            /// Identifier of the image in the slot.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/MediaId`.
+                            public var mediaId: Swift.String?
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/ResourceId`.
+                            public var resourceId: Swift.String?
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/ResourceType`.
+                            public var resourceType: Swift.String?
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/Role`.
+                            public var role: Swift.String?
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/UrlsPayload`.
+                            public struct UrlsPayloadPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/UrlsPayload/value1`.
+                                public var value1: Components.Schemas.MediaUrlDto
+                                /// Creates a new `UrlsPayloadPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - value1:
+                                public init(value1: Components.Schemas.MediaUrlDto) {
+                                    self.value1 = value1
+                                }
+                                public init(from decoder: any Swift.Decoder) throws {
+                                    self.value1 = try .init(from: decoder)
+                                }
+                                public func encode(to encoder: any Swift.Encoder) throws {
+                                    try self.value1.encode(to: encoder)
+                                }
+                            }
+                            /// Where to fetch the derivatives.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/Urls`.
+                            public typealias UrlsPayload = [Operations.LookupMedia.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.UrlsPayloadPayload]
+                            /// Where to fetch the derivatives.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/Urls`.
+                            public var urls: Operations.LookupMedia.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.UrlsPayload?
+                            /// When the signed URLs stop working. Null for a public image.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/UrlsExpiresAt`.
+                            public var urlsExpiresAt: Foundation.Date?
+                            /// public, tenant or record: who can fetch the derivatives.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/Visibility`.
+                            public var visibility: Swift.String?
+                            /// Width of the oriented original in pixels.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/ItemsPayload/Width`.
+                            public var width: Swift.Int?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - height: Height of the oriented original in pixels.
+                            ///   - mediaId: Identifier of the image in the slot.
+                            ///   - resourceId:
+                            ///   - resourceType:
+                            ///   - role:
+                            ///   - urls: Where to fetch the derivatives.
+                            ///   - urlsExpiresAt: When the signed URLs stop working. Null for a public image.
+                            ///   - visibility: public, tenant or record: who can fetch the derivatives.
+                            ///   - width: Width of the oriented original in pixels.
+                            public init(
+                                height: Swift.Int? = nil,
+                                mediaId: Swift.String? = nil,
+                                resourceId: Swift.String? = nil,
+                                resourceType: Swift.String? = nil,
+                                role: Swift.String? = nil,
+                                urls: Operations.LookupMedia.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.UrlsPayload? = nil,
+                                urlsExpiresAt: Foundation.Date? = nil,
+                                visibility: Swift.String? = nil,
+                                width: Swift.Int? = nil
+                            ) {
+                                self.height = height
+                                self.mediaId = mediaId
+                                self.resourceId = resourceId
+                                self.resourceType = resourceType
+                                self.role = role
+                                self.urls = urls
+                                self.urlsExpiresAt = urlsExpiresAt
+                                self.visibility = visibility
+                                self.width = width
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case height = "Height"
+                                case mediaId = "MediaId"
+                                case resourceId = "ResourceId"
+                                case resourceType = "ResourceType"
+                                case role = "Role"
+                                case urls = "Urls"
+                                case urlsExpiresAt = "UrlsExpiresAt"
+                                case visibility = "Visibility"
+                                case width = "Width"
+                            }
+                        }
+                        /// The slots that have an image the caller may see, in request order.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.LookupMedia.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// The slots that have an image the caller may see, in request order.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/Items`.
+                        public var items: Operations.LookupMedia.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/NotFoundPayload`.
+                        public struct NotFoundPayloadPayload: Codable, Hashable, Sendable {
+                            /// Identifier of the record that owns the slot.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/NotFoundPayload/ResourceId`.
+                            public var resourceId: Swift.String?
+                            /// Type of the record that owns the slot: company, user, customer, vendor, customer-contact or company-contact.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/NotFoundPayload/ResourceType`.
+                            public var resourceType: Swift.String?
+                            /// Role of the image on the record: logo for a company, avatar for everything else.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/NotFoundPayload/Role`.
+                            public var role: Swift.String?
+                            /// Creates a new `NotFoundPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - resourceId: Identifier of the record that owns the slot.
+                            ///   - resourceType: Type of the record that owns the slot: company, user, customer, vendor, customer-contact or company-contact.
+                            ///   - role: Role of the image on the record: logo for a company, avatar for everything else.
+                            public init(
+                                resourceId: Swift.String? = nil,
+                                resourceType: Swift.String? = nil,
+                                role: Swift.String? = nil
+                            ) {
+                                self.resourceId = resourceId
+                                self.resourceType = resourceType
+                                self.role = role
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case resourceId = "ResourceId"
+                                case resourceType = "ResourceType"
+                                case role = "Role"
+                            }
+                        }
+                        /// The requested slots without an image for this caller, in request order. A slot is listed here when it is empty and also when the caller may not see its image: the two cannot be told apart.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/NotFound`.
+                        public typealias NotFoundPayload = [Operations.LookupMedia.Output.Ok.Body.JsonPayload.NotFoundPayloadPayload]
+                        /// The requested slots without an image for this caller, in request order. A slot is listed here when it is empty and also when the caller may not see its image: the two cannot be told apart.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/json/NotFound`.
+                        public var notFound: Operations.LookupMedia.Output.Ok.Body.JsonPayload.NotFoundPayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items: The slots that have an image the caller may see, in request order.
+                        ///   - notFound: The requested slots without an image for this caller, in request order. A slot is listed here when it is empty and also when the caller may not see its image: the two cannot be told apart.
+                        public init(
+                            items: Operations.LookupMedia.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            notFound: Operations.LookupMedia.Output.Ok.Body.JsonPayload.NotFoundPayload? = nil
+                        ) {
+                            self.items = items
+                            self.notFound = notFound
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case notFound = "NotFound"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/200/content/application\/json`.
+                    case json(Operations.LookupMedia.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.LookupMedia.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.LookupMedia.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.LookupMedia.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Images found and slots without an image for this caller
+            ///
+            /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.LookupMedia.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.LookupMedia.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/media/lookup/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.LookupMedia.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.LookupMedia.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// No slot, more than 100 slots, or an unknown resource type or role
+            ///
+            /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.LookupMedia.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.LookupMedia.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.LookupMedia.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.LookupMedia.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.LookupMedia.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.LookupMedia.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.LookupMedia.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.LookupMedia.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):

@@ -19867,6 +19867,214 @@ extension Components {
                 case operatingHours = "OperatingHours"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/LookupMediaQuery`.
+        public struct LookupMediaQuery: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/LookupMediaQuery/ResourcesPayload`.
+            public struct ResourcesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/LookupMediaQuery/ResourcesPayload/value1`.
+                public var value1: Components.Schemas.MediaSlotRefDto
+                /// Creates a new `ResourcesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.MediaSlotRefDto) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The slots to look up, 1 to 100. Duplicates are collapsed.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LookupMediaQuery/Resources`.
+            public typealias ResourcesPayload = [Components.Schemas.LookupMediaQuery.ResourcesPayloadPayload]
+            /// The slots to look up, 1 to 100. Duplicates are collapsed.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LookupMediaQuery/Resources`.
+            public var resources: Components.Schemas.LookupMediaQuery.ResourcesPayload?
+            /// Creates a new `LookupMediaQuery`.
+            ///
+            /// - Parameters:
+            ///   - resources: The slots to look up, 1 to 100. Duplicates are collapsed.
+            public init(resources: Components.Schemas.LookupMediaQuery.ResourcesPayload? = nil) {
+                self.resources = resources
+            }
+            public enum CodingKeys: String, CodingKey {
+                case resources = "Resources"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/LookupMediaResponse`.
+        public struct LookupMediaResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// Height of the oriented original in pixels.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/Height`.
+                public var height: Swift.Int?
+                /// Identifier of the image in the slot.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/MediaId`.
+                public var mediaId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/ResourceId`.
+                public var resourceId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/ResourceType`.
+                public var resourceType: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/Role`.
+                public var role: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/UrlsPayload`.
+                public struct UrlsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/UrlsPayload/value1`.
+                    public var value1: Components.Schemas.MediaUrlDto
+                    /// Creates a new `UrlsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.MediaUrlDto) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// Where to fetch the derivatives.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/Urls`.
+                public typealias UrlsPayload = [Components.Schemas.LookupMediaResponse.ItemsPayloadPayload.UrlsPayloadPayload]
+                /// Where to fetch the derivatives.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/Urls`.
+                public var urls: Components.Schemas.LookupMediaResponse.ItemsPayloadPayload.UrlsPayload?
+                /// When the signed URLs stop working. Null for a public image.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/UrlsExpiresAt`.
+                public var urlsExpiresAt: Foundation.Date?
+                /// public, tenant or record: who can fetch the derivatives.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/Visibility`.
+                public var visibility: Swift.String?
+                /// Width of the oriented original in pixels.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/ItemsPayload/Width`.
+                public var width: Swift.Int?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - height: Height of the oriented original in pixels.
+                ///   - mediaId: Identifier of the image in the slot.
+                ///   - resourceId:
+                ///   - resourceType:
+                ///   - role:
+                ///   - urls: Where to fetch the derivatives.
+                ///   - urlsExpiresAt: When the signed URLs stop working. Null for a public image.
+                ///   - visibility: public, tenant or record: who can fetch the derivatives.
+                ///   - width: Width of the oriented original in pixels.
+                public init(
+                    height: Swift.Int? = nil,
+                    mediaId: Swift.String? = nil,
+                    resourceId: Swift.String? = nil,
+                    resourceType: Swift.String? = nil,
+                    role: Swift.String? = nil,
+                    urls: Components.Schemas.LookupMediaResponse.ItemsPayloadPayload.UrlsPayload? = nil,
+                    urlsExpiresAt: Foundation.Date? = nil,
+                    visibility: Swift.String? = nil,
+                    width: Swift.Int? = nil
+                ) {
+                    self.height = height
+                    self.mediaId = mediaId
+                    self.resourceId = resourceId
+                    self.resourceType = resourceType
+                    self.role = role
+                    self.urls = urls
+                    self.urlsExpiresAt = urlsExpiresAt
+                    self.visibility = visibility
+                    self.width = width
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case height = "Height"
+                    case mediaId = "MediaId"
+                    case resourceId = "ResourceId"
+                    case resourceType = "ResourceType"
+                    case role = "Role"
+                    case urls = "Urls"
+                    case urlsExpiresAt = "UrlsExpiresAt"
+                    case visibility = "Visibility"
+                    case width = "Width"
+                }
+            }
+            /// The slots that have an image the caller may see, in request order.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.LookupMediaResponse.ItemsPayloadPayload]
+            /// The slots that have an image the caller may see, in request order.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/Items`.
+            public var items: Components.Schemas.LookupMediaResponse.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/NotFoundPayload`.
+            public struct NotFoundPayloadPayload: Codable, Hashable, Sendable {
+                /// Identifier of the record that owns the slot.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/NotFoundPayload/ResourceId`.
+                public var resourceId: Swift.String?
+                /// Type of the record that owns the slot: company, user, customer, vendor, customer-contact or company-contact.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/NotFoundPayload/ResourceType`.
+                public var resourceType: Swift.String?
+                /// Role of the image on the record: logo for a company, avatar for everything else.
+                ///
+                /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/NotFoundPayload/Role`.
+                public var role: Swift.String?
+                /// Creates a new `NotFoundPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - resourceId: Identifier of the record that owns the slot.
+                ///   - resourceType: Type of the record that owns the slot: company, user, customer, vendor, customer-contact or company-contact.
+                ///   - role: Role of the image on the record: logo for a company, avatar for everything else.
+                public init(
+                    resourceId: Swift.String? = nil,
+                    resourceType: Swift.String? = nil,
+                    role: Swift.String? = nil
+                ) {
+                    self.resourceId = resourceId
+                    self.resourceType = resourceType
+                    self.role = role
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case resourceId = "ResourceId"
+                    case resourceType = "ResourceType"
+                    case role = "Role"
+                }
+            }
+            /// The requested slots without an image for this caller, in request order. A slot is listed here when it is empty and also when the caller may not see its image: the two cannot be told apart.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/NotFound`.
+            public typealias NotFoundPayload = [Components.Schemas.LookupMediaResponse.NotFoundPayloadPayload]
+            /// The requested slots without an image for this caller, in request order. A slot is listed here when it is empty and also when the caller may not see its image: the two cannot be told apart.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LookupMediaResponse/NotFound`.
+            public var notFound: Components.Schemas.LookupMediaResponse.NotFoundPayload?
+            /// Creates a new `LookupMediaResponse`.
+            ///
+            /// - Parameters:
+            ///   - items: The slots that have an image the caller may see, in request order.
+            ///   - notFound: The requested slots without an image for this caller, in request order. A slot is listed here when it is empty and also when the caller may not see its image: the two cannot be told apart.
+            public init(
+                items: Components.Schemas.LookupMediaResponse.ItemsPayload? = nil,
+                notFound: Components.Schemas.LookupMediaResponse.NotFoundPayload? = nil
+            ) {
+                self.items = items
+                self.notFound = notFound
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case notFound = "NotFound"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ManualLegInput`.
         public struct ManualLegInput: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ManualLegInput/Classification`.
@@ -20120,6 +20328,53 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/Status`.
             public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsPayload`.
+            public struct UrlsPayloadPayload: Codable, Hashable, Sendable {
+                /// File format: webp, or png (logos only, for invoices and email).
+                ///
+                /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsPayload/Format`.
+                public var format: Swift.String?
+                /// Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+                ///
+                /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsPayload/Size`.
+                public var size: Swift.Int?
+                /// Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
+                ///
+                /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsPayload/Url`.
+                public var url: Swift.String?
+                /// Creates a new `UrlsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - format: File format: webp, or png (logos only, for invoices and email).
+                ///   - size: Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+                ///   - url: Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
+                public init(
+                    format: Swift.String? = nil,
+                    size: Swift.Int? = nil,
+                    url: Swift.String? = nil
+                ) {
+                    self.format = format
+                    self.size = size
+                    self.url = url
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case format = "Format"
+                    case size = "Size"
+                    case url = "Url"
+                }
+            }
+            /// Where to fetch the derivatives. Null unless the status is available.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Urls`.
+            public typealias UrlsPayload = [Components.Schemas.MediaDto.UrlsPayloadPayload]
+            /// Where to fetch the derivatives. Null unless the status is available.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Urls`.
+            public var urls: Components.Schemas.MediaDto.UrlsPayload?
+            /// When the signed URLs stop working. Null for a public item (its URLs do not expire) and when there are no URLs.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsExpiresAt`.
+            public var urlsExpiresAt: Foundation.Date?
             /// public, tenant or record: who can fetch the derivatives.
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/Visibility`.
@@ -20143,6 +20398,8 @@ extension Components {
             ///   - resourceType:
             ///   - role:
             ///   - status: pending_upload, processing, available, rejected or deleted. The client polls while the status is processing.
+            ///   - urls: Where to fetch the derivatives. Null unless the status is available.
+            ///   - urlsExpiresAt: When the signed URLs stop working. Null for a public item (its URLs do not expire) and when there are no URLs.
             ///   - visibility: public, tenant or record: who can fetch the derivatives.
             ///   - width: Width of the oriented original in pixels. Set when the item is available.
             public init(
@@ -20158,6 +20415,8 @@ extension Components {
                 resourceType: Swift.String? = nil,
                 role: Swift.String? = nil,
                 status: Swift.String? = nil,
+                urls: Components.Schemas.MediaDto.UrlsPayload? = nil,
+                urlsExpiresAt: Foundation.Date? = nil,
                 visibility: Swift.String? = nil,
                 width: Swift.Int? = nil
             ) {
@@ -20173,6 +20432,8 @@ extension Components {
                 self.resourceType = resourceType
                 self.role = role
                 self.status = status
+                self.urls = urls
+                self.urlsExpiresAt = urlsExpiresAt
                 self.visibility = visibility
                 self.width = width
             }
@@ -20189,8 +20450,179 @@ extension Components {
                 case resourceType = "ResourceType"
                 case role = "Role"
                 case status = "Status"
+                case urls = "Urls"
+                case urlsExpiresAt = "UrlsExpiresAt"
                 case visibility = "Visibility"
                 case width = "Width"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto`.
+        public struct MediaLookupItemDto: Codable, Hashable, Sendable {
+            /// Height of the oriented original in pixels.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/Height`.
+            public var height: Swift.Int?
+            /// Identifier of the image in the slot.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/MediaId`.
+            public var mediaId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/ResourceId`.
+            public var resourceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/ResourceType`.
+            public var resourceType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/Role`.
+            public var role: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/UrlsPayload`.
+            public struct UrlsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/UrlsPayload/value1`.
+                public var value1: Components.Schemas.MediaUrlDto
+                /// Creates a new `UrlsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.MediaUrlDto) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Where to fetch the derivatives.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/Urls`.
+            public typealias UrlsPayload = [Components.Schemas.MediaLookupItemDto.UrlsPayloadPayload]
+            /// Where to fetch the derivatives.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/Urls`.
+            public var urls: Components.Schemas.MediaLookupItemDto.UrlsPayload?
+            /// When the signed URLs stop working. Null for a public image.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/UrlsExpiresAt`.
+            public var urlsExpiresAt: Foundation.Date?
+            /// public, tenant or record: who can fetch the derivatives.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/Visibility`.
+            public var visibility: Swift.String?
+            /// Width of the oriented original in pixels.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaLookupItemDto/Width`.
+            public var width: Swift.Int?
+            /// Creates a new `MediaLookupItemDto`.
+            ///
+            /// - Parameters:
+            ///   - height: Height of the oriented original in pixels.
+            ///   - mediaId: Identifier of the image in the slot.
+            ///   - resourceId:
+            ///   - resourceType:
+            ///   - role:
+            ///   - urls: Where to fetch the derivatives.
+            ///   - urlsExpiresAt: When the signed URLs stop working. Null for a public image.
+            ///   - visibility: public, tenant or record: who can fetch the derivatives.
+            ///   - width: Width of the oriented original in pixels.
+            public init(
+                height: Swift.Int? = nil,
+                mediaId: Swift.String? = nil,
+                resourceId: Swift.String? = nil,
+                resourceType: Swift.String? = nil,
+                role: Swift.String? = nil,
+                urls: Components.Schemas.MediaLookupItemDto.UrlsPayload? = nil,
+                urlsExpiresAt: Foundation.Date? = nil,
+                visibility: Swift.String? = nil,
+                width: Swift.Int? = nil
+            ) {
+                self.height = height
+                self.mediaId = mediaId
+                self.resourceId = resourceId
+                self.resourceType = resourceType
+                self.role = role
+                self.urls = urls
+                self.urlsExpiresAt = urlsExpiresAt
+                self.visibility = visibility
+                self.width = width
+            }
+            public enum CodingKeys: String, CodingKey {
+                case height = "Height"
+                case mediaId = "MediaId"
+                case resourceId = "ResourceId"
+                case resourceType = "ResourceType"
+                case role = "Role"
+                case urls = "Urls"
+                case urlsExpiresAt = "UrlsExpiresAt"
+                case visibility = "Visibility"
+                case width = "Width"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MediaSlotRefDto`.
+        public struct MediaSlotRefDto: Codable, Hashable, Sendable {
+            /// Identifier of the record that owns the slot.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaSlotRefDto/ResourceId`.
+            public var resourceId: Swift.String?
+            /// Type of the record that owns the slot: company, user, customer, vendor, customer-contact or company-contact.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaSlotRefDto/ResourceType`.
+            public var resourceType: Swift.String?
+            /// Role of the image on the record: logo for a company, avatar for everything else.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaSlotRefDto/Role`.
+            public var role: Swift.String?
+            /// Creates a new `MediaSlotRefDto`.
+            ///
+            /// - Parameters:
+            ///   - resourceId: Identifier of the record that owns the slot.
+            ///   - resourceType: Type of the record that owns the slot: company, user, customer, vendor, customer-contact or company-contact.
+            ///   - role: Role of the image on the record: logo for a company, avatar for everything else.
+            public init(
+                resourceId: Swift.String? = nil,
+                resourceType: Swift.String? = nil,
+                role: Swift.String? = nil
+            ) {
+                self.resourceId = resourceId
+                self.resourceType = resourceType
+                self.role = role
+            }
+            public enum CodingKeys: String, CodingKey {
+                case resourceId = "ResourceId"
+                case resourceType = "ResourceType"
+                case role = "Role"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MediaUrlDto`.
+        public struct MediaUrlDto: Codable, Hashable, Sendable {
+            /// File format: webp, or png (logos only, for invoices and email).
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaUrlDto/Format`.
+            public var format: Swift.String?
+            /// Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaUrlDto/Size`.
+            public var size: Swift.Int?
+            /// Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaUrlDto/Url`.
+            public var url: Swift.String?
+            /// Creates a new `MediaUrlDto`.
+            ///
+            /// - Parameters:
+            ///   - format: File format: webp, or png (logos only, for invoices and email).
+            ///   - size: Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+            ///   - url: Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
+            public init(
+                format: Swift.String? = nil,
+                size: Swift.Int? = nil,
+                url: Swift.String? = nil
+            ) {
+                self.format = format
+                self.size = size
+                self.url = url
+            }
+            public enum CodingKeys: String, CodingKey {
+                case format = "Format"
+                case size = "Size"
+                case url = "Url"
             }
         }
         /// - Remark: Generated from `#/components/schemas/MileageSettingsModel`.

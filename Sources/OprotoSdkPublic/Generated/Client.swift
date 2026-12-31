@@ -21039,7 +21039,7 @@ public struct Client: APIProtocol {
     }
     /// Get media
     ///
-    /// Returns the status, rejection reason and crop of an item. Delivery URLs are not part of the response yet.
+    /// Returns the status, rejection reason and crop of an item and, once it is available, the URLs of its derivatives. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
     ///
     /// - Remark: HTTP `GET /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/get(GetMedia)`.
@@ -25927,6 +25927,105 @@ public struct Client: APIProtocol {
                 case 400:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.GetAttachmentCounts.Output.BadRequest.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.ErrorResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .badRequest(.init(body: body))
+                case 401:
+                    return .unauthorized(.init())
+                case 403:
+                    return .forbidden(.init())
+                case 500:
+                    return .internalServerError(.init())
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody
+                        )
+                    )
+                }
+            }
+        )
+    }
+    /// Look up media
+    ///
+    /// Returns the image of each requested slot (a record and a role) with the URLs of its derivatives, for one list page in one call. A slot that is empty and a slot the caller may not see are both listed in NotFound, so the answer does not tell whether an image exists. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
+    ///
+    /// - Remark: HTTP `POST /resources/media/lookup`.
+    /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)`.
+    public func lookupMedia(_ input: Operations.LookupMedia.Input) async throws -> Operations.LookupMedia.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.LookupMedia.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/resources/media/lookup",
+                    parameters: []
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case let .json(value):
+                    body = try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.LookupMedia.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Operations.LookupMedia.Output.Ok.Body.JsonPayload.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                case 400:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.LookupMedia.Output.BadRequest.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [

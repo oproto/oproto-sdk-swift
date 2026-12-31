@@ -1204,7 +1204,7 @@ public protocol APIProtocol: Sendable {
     func createMedia(_ input: Operations.CreateMedia.Input) async throws -> Operations.CreateMedia.Output
     /// Get media
     ///
-    /// Returns the status, rejection reason and crop of an item. Delivery URLs are not part of the response yet.
+    /// Returns the status, rejection reason and crop of an item and, once it is available, the URLs of its derivatives. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
     ///
     /// - Remark: HTTP `GET /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/get(GetMedia)`.
@@ -1461,6 +1461,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /resources/attachments/counts`.
     /// - Remark: Generated from `#/paths//resources/attachments/counts/post(GetAttachmentCounts)`.
     func getAttachmentCounts(_ input: Operations.GetAttachmentCounts.Input) async throws -> Operations.GetAttachmentCounts.Output
+    /// Look up media
+    ///
+    /// Returns the image of each requested slot (a record and a role) with the URLs of its derivatives, for one list page in one call. A slot that is empty and a slot the caller may not see are both listed in NotFound, so the answer does not tell whether an image exists. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
+    ///
+    /// - Remark: HTTP `POST /resources/media/lookup`.
+    /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)`.
+    func lookupMedia(_ input: Operations.LookupMedia.Input) async throws -> Operations.LookupMedia.Output
     /// Get tags of several resources
     ///
     /// Returns the attachments of up to 100 resources. Every requested resource has an item, with an empty list when it has no tags.
@@ -5485,7 +5492,7 @@ extension APIProtocol {
     }
     /// Get media
     ///
-    /// Returns the status, rejection reason and crop of an item. Delivery URLs are not part of the response yet.
+    /// Returns the status, rejection reason and crop of an item and, once it is available, the URLs of its derivatives. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
     ///
     /// - Remark: HTTP `GET /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/get(GetMedia)`.
@@ -6080,6 +6087,21 @@ extension APIProtocol {
         body: Operations.GetAttachmentCounts.Input.Body
     ) async throws -> Operations.GetAttachmentCounts.Output {
         try await getAttachmentCounts(Operations.GetAttachmentCounts.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Look up media
+    ///
+    /// Returns the image of each requested slot (a record and a role) with the URLs of its derivatives, for one list page in one call. A slot that is empty and a slot the caller may not see are both listed in NotFound, so the answer does not tell whether an image exists. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
+    ///
+    /// - Remark: HTTP `POST /resources/media/lookup`.
+    /// - Remark: Generated from `#/paths//resources/media/lookup/post(LookupMedia)`.
+    public func lookupMedia(
+        headers: Operations.LookupMedia.Input.Headers = .init(),
+        body: Operations.LookupMedia.Input.Body
+    ) async throws -> Operations.LookupMedia.Output {
+        try await lookupMedia(Operations.LookupMedia.Input(
             headers: headers,
             body: body
         ))
