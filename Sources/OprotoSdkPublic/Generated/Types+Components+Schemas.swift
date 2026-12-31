@@ -2327,6 +2327,69 @@ extension Components {
                 case required = "Required"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BookingConflictModel`.
+        public struct BookingConflictModel: Codable, Hashable, Sendable {
+            /// policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingConflictModel/Code`.
+            public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingConflictModel/ConflictsPayload`.
+            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingConflictModel/ConflictsPayload/value1`.
+                public var value1: Components.Schemas.ConflictingItemModel
+                /// Creates a new `ConflictsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ConflictingItemModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// For schedule_conflict: the items and holds the time collides with
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingConflictModel/Conflicts`.
+            public typealias ConflictsPayload = [Components.Schemas.BookingConflictModel.ConflictsPayloadPayload]
+            /// For schedule_conflict: the items and holds the time collides with
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingConflictModel/Conflicts`.
+            public var conflicts: Components.Schemas.BookingConflictModel.ConflictsPayload?
+            /// - Remark: Generated from `#/components/schemas/BookingConflictModel/Message`.
+            public var message: Swift.String?
+            /// For schedule_conflict: how many items the time collides with, which can be more than are listed
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingConflictModel/TotalConflicts`.
+            public var totalConflicts: Swift.Int?
+            /// Creates a new `BookingConflictModel`.
+            ///
+            /// - Parameters:
+            ///   - code: policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
+            ///   - conflicts: For schedule_conflict: the items and holds the time collides with
+            ///   - message:
+            ///   - totalConflicts: For schedule_conflict: how many items the time collides with, which can be more than are listed
+            public init(
+                code: Swift.String? = nil,
+                conflicts: Components.Schemas.BookingConflictModel.ConflictsPayload? = nil,
+                message: Swift.String? = nil,
+                totalConflicts: Swift.Int? = nil
+            ) {
+                self.code = code
+                self.conflicts = conflicts
+                self.message = message
+                self.totalConflicts = totalConflicts
+            }
+            public enum CodingKeys: String, CodingKey {
+                case code = "Code"
+                case conflicts = "Conflicts"
+                case message = "Message"
+                case totalConflicts = "TotalConflicts"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/BookingCustomerModel`.
         public struct BookingCustomerModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BookingCustomerModel/Id`.
@@ -6756,19 +6819,19 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ConflictModel`.
         public struct ConflictModel: Codable, Hashable, Sendable {
-            /// policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
+            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
             public var code: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload`.
             public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload/value1`.
-                public var value1: Components.Schemas.ConflictingItemModel
+                public var value1: Components.Schemas.ItemConflictModel
                 /// Creates a new `ConflictsPayloadPayload`.
                 ///
                 /// - Parameters:
                 ///   - value1:
-                public init(value1: Components.Schemas.ConflictingItemModel) {
+                public init(value1: Components.Schemas.ItemConflictModel) {
                     self.value1 = value1
                 }
                 public init(from decoder: any Swift.Decoder) throws {
@@ -6778,27 +6841,27 @@ extension Components {
                     try self.value1.encode(to: encoder)
                 }
             }
-            /// For schedule_conflict: the items and holds the time collides with
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
             public typealias ConflictsPayload = [Components.Schemas.ConflictModel.ConflictsPayloadPayload]
-            /// For schedule_conflict: the items and holds the time collides with
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
             public var conflicts: Components.Schemas.ConflictModel.ConflictsPayload?
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Message`.
             public var message: Swift.String?
-            /// For schedule_conflict: how many items the time collides with, which can be more than are listed
+            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/TotalConflicts`.
             public var totalConflicts: Swift.Int?
             /// Creates a new `ConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
-            ///   - conflicts: For schedule_conflict: the items and holds the time collides with
+            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
+            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///   - message:
-            ///   - totalConflicts: For schedule_conflict: how many items the time collides with, which can be more than are listed
+            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
             public init(
                 code: Swift.String? = nil,
                 conflicts: Components.Schemas.ConflictModel.ConflictsPayload? = nil,
@@ -36247,69 +36310,6 @@ extension Components {
                 case name = "Name"
                 case phone = "Phone"
                 case title = "Title"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel`.
-        public struct SchedulingConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Code`.
-            public var code: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/ConflictsPayload`.
-            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/ConflictsPayload/value1`.
-                public var value1: Components.Schemas.ItemConflictModel
-                /// Creates a new `ConflictsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ItemConflictModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Conflicts`.
-            public typealias ConflictsPayload = [Components.Schemas.SchedulingConflictModel.ConflictsPayloadPayload]
-            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Conflicts`.
-            public var conflicts: Components.Schemas.SchedulingConflictModel.ConflictsPayload?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Message`.
-            public var message: Swift.String?
-            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/TotalConflicts`.
-            public var totalConflicts: Swift.Int?
-            /// Creates a new `SchedulingConflictModel`.
-            ///
-            /// - Parameters:
-            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
-            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///   - message:
-            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-            public init(
-                code: Swift.String? = nil,
-                conflicts: Components.Schemas.SchedulingConflictModel.ConflictsPayload? = nil,
-                message: Swift.String? = nil,
-                totalConflicts: Swift.Int? = nil
-            ) {
-                self.code = code
-                self.conflicts = conflicts
-                self.message = message
-                self.totalConflicts = totalConflicts
-            }
-            public enum CodingKeys: String, CodingKey {
-                case code = "Code"
-                case conflicts = "Conflicts"
-                case message = "Message"
-                case totalConflicts = "TotalConflicts"
             }
         }
     }
