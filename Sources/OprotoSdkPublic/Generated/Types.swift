@@ -255,6 +255,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /booking/policies/resolve`.
     /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)`.
     func resolveBookingPolicies(_ input: Operations.ResolveBookingPolicies.Input) async throws -> Operations.ResolveBookingPolicies.Output
+    /// List the waitlist
+    ///
+    /// Returns a page of the company's waitlist, the entry that has waited longest first, each with its booking and the openings that fit it as of now: earlier than the booked time, not sooner than the entry's shortest notice, the whole visit with its setup and cleanup free in Scheduling, on a day and time of day the customer accepts, at start times by the start interval and smallest gap of the booking's own policy. Each opening says who it is with (calendarIds, and samePerson); for an entry that accepts anyone, the openings of the other calendars come from the entry's calendarIds. At most 20 openings per entry, soonest first (moreOpenings says there are more) and nothing further than 93 days ahead. This asks Scheduling once per person per entry, at most 6 calls at a time, so pages are small (at most 20 entries). An entry whose booking is cancelled, declined, done, gone or started has ended: it is left out and removed. Reads nothing that changes. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /booking/waitlist`.
+    /// - Remark: Generated from `#/paths//booking/waitlist/get(ListWaitlist)`.
+    func listWaitlist(_ input: Operations.ListWaitlist.Input) async throws -> Operations.ListWaitlist.Output
     /// List bookings
     ///
     /// Returns a page of the company's bookings in one state (default pending), ordered by start; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
@@ -332,6 +339,27 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /bookings/{bookingId}/requirements/{requirementId}`.
     /// - Remark: Generated from `#/paths//bookings/{bookingId}/requirements/{requirementId}/post(SetBookingRequirement)`.
     func setBookingRequirement(_ input: Operations.SetBookingRequirement.Input) async throws -> Operations.SetBookingRequirement.Output
+    /// Join or change the waitlist of a booking
+    ///
+    /// Puts a pending or confirmed booking on the waitlist because its customer wants an earlier time, or replaces its entry (the time it joined stays). The entry says whether the same person is wanted (the default) or anyone: with anyone, calendarIds names the calendars of the other people who can perform the visit (the catalog is stubbed, so the caller supplies them; at most 5, and only for a booking on exactly one calendar). days, fromTime and toTime limit the days and times of day the customer accepts, in the booking's time zone. Only times earlier than the booking count. The policy that applies to the booking's services must offer the waitlist (policy setting waitlistOffered, default no): 409 waitlist_not_offered otherwise; 409 waitlist_closed when the booking starts sooner than the shortest notice of the policy (waitlistNoticeMinutes). The reply time, the most people offered and the notice of the policy are copied to the entry. Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `PUT /bookings/{bookingId}/waitlist`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/put(PutWaitlistEntry)`.
+    func putWaitlistEntry(_ input: Operations.PutWaitlistEntry.Input) async throws -> Operations.PutWaitlistEntry.Output
+    /// Leave the waitlist
+    ///
+    /// Takes a booking off the waitlist. A booking that is not on it changes nothing. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `DELETE /bookings/{bookingId}/waitlist`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/delete(LeaveWaitlist)`.
+    func leaveWaitlist(_ input: Operations.LeaveWaitlist.Input) async throws -> Operations.LeaveWaitlist.Output
+    /// Move a booking to a waitlist opening
+    ///
+    /// Moves a pending or confirmed booking on the waitlist to one of its openings (start as listed, and calendarId for an opening with another person), used by staff after contacting the customer. Only the time and, for another person, the calendar change: the deposit, agreements and policy carry over and no cancellation fee is recorded for the old time. The time is not held for anyone: Scheduling's conflict check decides when two people take the same opening, and the one that comes second gets 409 schedule_conflict and stays on the waitlist. 409 not_an_opening when the time is not earlier than the booking, sooner than the entry's notice, outside the days and times it accepts, or on a calendar the entry does not accept; 404 when the booking is not on the waitlist. The entry ends with the move. Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/waitlist/accept`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/accept/post(AcceptWaitlistOpening)`.
+    func acceptWaitlistOpening(_ input: Operations.AcceptWaitlistOpening.Input) async throws -> Operations.AcceptWaitlistOpening.Output
     /// List available capabilities
     ///
     /// Lists all available service capabilities for the tenant.
@@ -3413,6 +3441,21 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// List the waitlist
+    ///
+    /// Returns a page of the company's waitlist, the entry that has waited longest first, each with its booking and the openings that fit it as of now: earlier than the booked time, not sooner than the entry's shortest notice, the whole visit with its setup and cleanup free in Scheduling, on a day and time of day the customer accepts, at start times by the start interval and smallest gap of the booking's own policy. Each opening says who it is with (calendarIds, and samePerson); for an entry that accepts anyone, the openings of the other calendars come from the entry's calendarIds. At most 20 openings per entry, soonest first (moreOpenings says there are more) and nothing further than 93 days ahead. This asks Scheduling once per person per entry, at most 6 calls at a time, so pages are small (at most 20 entries). An entry whose booking is cancelled, declined, done, gone or started has ended: it is left out and removed. Reads nothing that changes. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /booking/waitlist`.
+    /// - Remark: Generated from `#/paths//booking/waitlist/get(ListWaitlist)`.
+    public func listWaitlist(
+        query: Operations.ListWaitlist.Input.Query,
+        headers: Operations.ListWaitlist.Input.Headers = .init()
+    ) async throws -> Operations.ListWaitlist.Output {
+        try await listWaitlist(Operations.ListWaitlist.Input(
+            query: query,
+            headers: headers
+        ))
+    }
     /// List bookings
     ///
     /// Returns a page of the company's bookings in one state (default pending), ordered by start; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
@@ -3600,6 +3643,61 @@ extension APIProtocol {
         body: Operations.SetBookingRequirement.Input.Body
     ) async throws -> Operations.SetBookingRequirement.Output {
         try await setBookingRequirement(Operations.SetBookingRequirement.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Join or change the waitlist of a booking
+    ///
+    /// Puts a pending or confirmed booking on the waitlist because its customer wants an earlier time, or replaces its entry (the time it joined stays). The entry says whether the same person is wanted (the default) or anyone: with anyone, calendarIds names the calendars of the other people who can perform the visit (the catalog is stubbed, so the caller supplies them; at most 5, and only for a booking on exactly one calendar). days, fromTime and toTime limit the days and times of day the customer accepts, in the booking's time zone. Only times earlier than the booking count. The policy that applies to the booking's services must offer the waitlist (policy setting waitlistOffered, default no): 409 waitlist_not_offered otherwise; 409 waitlist_closed when the booking starts sooner than the shortest notice of the policy (waitlistNoticeMinutes). The reply time, the most people offered and the notice of the policy are copied to the entry. Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `PUT /bookings/{bookingId}/waitlist`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/put(PutWaitlistEntry)`.
+    public func putWaitlistEntry(
+        path: Operations.PutWaitlistEntry.Input.Path,
+        query: Operations.PutWaitlistEntry.Input.Query,
+        headers: Operations.PutWaitlistEntry.Input.Headers = .init(),
+        body: Operations.PutWaitlistEntry.Input.Body
+    ) async throws -> Operations.PutWaitlistEntry.Output {
+        try await putWaitlistEntry(Operations.PutWaitlistEntry.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Leave the waitlist
+    ///
+    /// Takes a booking off the waitlist. A booking that is not on it changes nothing. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `DELETE /bookings/{bookingId}/waitlist`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/delete(LeaveWaitlist)`.
+    public func leaveWaitlist(
+        path: Operations.LeaveWaitlist.Input.Path,
+        query: Operations.LeaveWaitlist.Input.Query,
+        headers: Operations.LeaveWaitlist.Input.Headers = .init()
+    ) async throws -> Operations.LeaveWaitlist.Output {
+        try await leaveWaitlist(Operations.LeaveWaitlist.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Move a booking to a waitlist opening
+    ///
+    /// Moves a pending or confirmed booking on the waitlist to one of its openings (start as listed, and calendarId for an opening with another person), used by staff after contacting the customer. Only the time and, for another person, the calendar change: the deposit, agreements and policy carry over and no cancellation fee is recorded for the old time. The time is not held for anyone: Scheduling's conflict check decides when two people take the same opening, and the one that comes second gets 409 schedule_conflict and stays on the waitlist. 409 not_an_opening when the time is not earlier than the booking, sooner than the entry's notice, outside the days and times it accepts, or on a calendar the entry does not accept; 404 when the booking is not on the waitlist. The entry ends with the move. Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/waitlist/accept`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/accept/post(AcceptWaitlistOpening)`.
+    public func acceptWaitlistOpening(
+        path: Operations.AcceptWaitlistOpening.Input.Path,
+        query: Operations.AcceptWaitlistOpening.Input.Query,
+        headers: Operations.AcceptWaitlistOpening.Input.Headers = .init(),
+        body: Operations.AcceptWaitlistOpening.Input.Body
+    ) async throws -> Operations.AcceptWaitlistOpening.Output {
+        try await acceptWaitlistOpening(Operations.AcceptWaitlistOpening.Input(
             path: path,
             query: query,
             headers: headers,

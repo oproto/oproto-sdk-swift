@@ -18,6 +18,33 @@ public import struct Foundation.Date
 extension Components {
     /// Types generated from the `#/components/schemas` section of the OpenAPI document.
     public enum Schemas {
+        /// - Remark: Generated from `#/components/schemas/AcceptWaitlistOpeningCommand`.
+        public struct AcceptWaitlistOpeningCommand: Codable, Hashable, Sendable {
+            /// The calendar of the opening, as listed. Absent: the booking's own calendar
+            ///
+            /// - Remark: Generated from `#/components/schemas/AcceptWaitlistOpeningCommand/CalendarId`.
+            public var calendarId: Swift.String?
+            /// The opening's wall-clock start as yyyy-MM-ddTHH:mm in the booking's time zone, as listed
+            ///
+            /// - Remark: Generated from `#/components/schemas/AcceptWaitlistOpeningCommand/Start`.
+            public var start: Swift.String?
+            /// Creates a new `AcceptWaitlistOpeningCommand`.
+            ///
+            /// - Parameters:
+            ///   - calendarId: The calendar of the opening, as listed. Absent: the booking's own calendar
+            ///   - start: The opening's wall-clock start as yyyy-MM-ddTHH:mm in the booking's time zone, as listed
+            public init(
+                calendarId: Swift.String? = nil,
+                start: Swift.String? = nil
+            ) {
+                self.calendarId = calendarId
+                self.start = start
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case start = "Start"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/AccessRestrictionsResponse`.
         public struct AccessRestrictionsResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/AccessRestrictionsResponse/AllowedIpRanges`.
@@ -5324,6 +5351,22 @@ extension Components {
             public var smallestGapMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/StartIntervalMinutes`.
             public var startIntervalMinutes: Swift.Int?
+            /// The most people one opening is offered to. Combined: the smallest
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/WaitlistMaxOffered`.
+            public var waitlistMaxOffered: Swift.Int?
+            /// The shortest notice for an offer, in minutes before the start. Combined: the longest
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/WaitlistNoticeMinutes`.
+            public var waitlistNoticeMinutes: Swift.Int?
+            /// Whether customers can join the waitlist of a booking. Combined: no if any service says no
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/WaitlistOffered`.
+            public var waitlistOffered: Swift.Bool?
+            /// Minutes a person has to reply to an offered opening. Combined: the shortest
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/WaitlistReplyMinutes`.
+            public var waitlistReplyMinutes: Swift.Int?
             /// Creates a new `CombinedSettingsModel`.
             ///
             /// - Parameters:
@@ -5342,6 +5385,10 @@ extension Components {
             ///   - requirementsDueHours:
             ///   - smallestGapMinutes:
             ///   - startIntervalMinutes:
+            ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
+            ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
+            ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
+            ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
             public init(
                 acceptance: Swift.String? = nil,
                 agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -5357,7 +5404,11 @@ extension Components {
                 requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                 requirementsDueHours: Swift.Int? = nil,
                 smallestGapMinutes: Swift.Int? = nil,
-                startIntervalMinutes: Swift.Int? = nil
+                startIntervalMinutes: Swift.Int? = nil,
+                waitlistMaxOffered: Swift.Int? = nil,
+                waitlistNoticeMinutes: Swift.Int? = nil,
+                waitlistOffered: Swift.Bool? = nil,
+                waitlistReplyMinutes: Swift.Int? = nil
             ) {
                 self.acceptance = acceptance
                 self.agreements = agreements
@@ -5374,6 +5425,10 @@ extension Components {
                 self.requirementsDueHours = requirementsDueHours
                 self.smallestGapMinutes = smallestGapMinutes
                 self.startIntervalMinutes = startIntervalMinutes
+                self.waitlistMaxOffered = waitlistMaxOffered
+                self.waitlistNoticeMinutes = waitlistNoticeMinutes
+                self.waitlistOffered = waitlistOffered
+                self.waitlistReplyMinutes = waitlistReplyMinutes
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
@@ -5391,6 +5446,10 @@ extension Components {
                 case requirementsDueHours = "RequirementsDueHours"
                 case smallestGapMinutes = "SmallestGapMinutes"
                 case startIntervalMinutes = "StartIntervalMinutes"
+                case waitlistMaxOffered = "WaitlistMaxOffered"
+                case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
+                case waitlistOffered = "WaitlistOffered"
+                case waitlistReplyMinutes = "WaitlistReplyMinutes"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CommitDraftTransactionCommand`.
@@ -23845,6 +23904,212 @@ extension Components {
                 case paginationToken = "PaginationToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel`.
+        public struct PaginatedResponseOfWaitlistItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking`.
+                public struct BookingPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/BookingId`.
+                    public var bookingId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/CalendarIds`.
+                    public var calendarIds: [Swift.String]?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/CleanupMinutes`.
+                    public var cleanupMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/Customer`.
+                    public var customer: Components.Schemas.BookingCustomerModel?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/LengthMinutes`.
+                    public var lengthMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/SetupMinutes`.
+                    public var setupMinutes: Swift.Int?
+                    /// The booked wall-clock start, yyyy-MM-ddTHH:mm, in timeZone
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/Start`.
+                    public var start: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/StartUtc`.
+                    public var startUtc: Foundation.Date?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/State`.
+                    public var state: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/TimeZone`.
+                    public var timeZone: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking/Title`.
+                    public var title: Swift.String?
+                    /// Creates a new `BookingPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - bookingId:
+                    ///   - calendarIds:
+                    ///   - cleanupMinutes:
+                    ///   - customer:
+                    ///   - lengthMinutes:
+                    ///   - setupMinutes:
+                    ///   - start: The booked wall-clock start, yyyy-MM-ddTHH:mm, in timeZone
+                    ///   - startUtc:
+                    ///   - state:
+                    ///   - timeZone:
+                    ///   - title:
+                    public init(
+                        bookingId: Swift.String? = nil,
+                        calendarIds: [Swift.String]? = nil,
+                        cleanupMinutes: Swift.Int? = nil,
+                        customer: Components.Schemas.BookingCustomerModel? = nil,
+                        lengthMinutes: Swift.Int? = nil,
+                        setupMinutes: Swift.Int? = nil,
+                        start: Swift.String? = nil,
+                        startUtc: Foundation.Date? = nil,
+                        state: Swift.String? = nil,
+                        timeZone: Swift.String? = nil,
+                        title: Swift.String? = nil
+                    ) {
+                        self.bookingId = bookingId
+                        self.calendarIds = calendarIds
+                        self.cleanupMinutes = cleanupMinutes
+                        self.customer = customer
+                        self.lengthMinutes = lengthMinutes
+                        self.setupMinutes = setupMinutes
+                        self.start = start
+                        self.startUtc = startUtc
+                        self.state = state
+                        self.timeZone = timeZone
+                        self.title = title
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case bookingId = "BookingId"
+                        case calendarIds = "CalendarIds"
+                        case cleanupMinutes = "CleanupMinutes"
+                        case customer = "Customer"
+                        case lengthMinutes = "LengthMinutes"
+                        case setupMinutes = "SetupMinutes"
+                        case start = "Start"
+                        case startUtc = "StartUtc"
+                        case state = "State"
+                        case timeZone = "TimeZone"
+                        case title = "Title"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking`.
+                public var booking: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.BookingPayload?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Entry`.
+                public struct EntryPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Entry/value1`.
+                    public var value1: Components.Schemas.WaitlistEntryModel
+                    /// Creates a new `EntryPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.WaitlistEntryModel) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Entry`.
+                public var entry: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.EntryPayload?
+                /// True when more than 20 openings fit
+                ///
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/MoreOpenings`.
+                public var moreOpenings: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/OpeningsPayload`.
+                public struct OpeningsPayloadPayload: Codable, Hashable, Sendable {
+                    /// The calendars the visit would be on: who it is with. Send the calendar as calendarId when accepting an opening with another person
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/OpeningsPayload/CalendarIds`.
+                    public var calendarIds: [Swift.String]?
+                    /// True when the opening is on the booking's own calendars
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/OpeningsPayload/SamePerson`.
+                    public var samePerson: Swift.Bool?
+                    /// The wall-clock start, yyyy-MM-ddTHH:mm, in the booking's time zone: the value to send as start when accepting
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/OpeningsPayload/Start`.
+                    public var start: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/OpeningsPayload/StartUtc`.
+                    public var startUtc: Foundation.Date?
+                    /// Creates a new `OpeningsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - calendarIds: The calendars the visit would be on: who it is with. Send the calendar as calendarId when accepting an opening with another person
+                    ///   - samePerson: True when the opening is on the booking's own calendars
+                    ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in the booking's time zone: the value to send as start when accepting
+                    ///   - startUtc:
+                    public init(
+                        calendarIds: [Swift.String]? = nil,
+                        samePerson: Swift.Bool? = nil,
+                        start: Swift.String? = nil,
+                        startUtc: Foundation.Date? = nil
+                    ) {
+                        self.calendarIds = calendarIds
+                        self.samePerson = samePerson
+                        self.start = start
+                        self.startUtc = startUtc
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case calendarIds = "CalendarIds"
+                        case samePerson = "SamePerson"
+                        case start = "Start"
+                        case startUtc = "StartUtc"
+                    }
+                }
+                /// The openings as of now, soonest first, at most 20
+                ///
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Openings`.
+                public typealias OpeningsPayload = [Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.OpeningsPayloadPayload]
+                /// The openings as of now, soonest first, at most 20
+                ///
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Openings`.
+                public var openings: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.OpeningsPayload?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - booking:
+                ///   - entry:
+                ///   - moreOpenings: True when more than 20 openings fit
+                ///   - openings: The openings as of now, soonest first, at most 20
+                public init(
+                    booking: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.BookingPayload? = nil,
+                    entry: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.EntryPayload? = nil,
+                    moreOpenings: Swift.Bool? = nil,
+                    openings: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.OpeningsPayload? = nil
+                ) {
+                    self.booking = booking
+                    self.entry = entry
+                    self.moreOpenings = moreOpenings
+                    self.openings = openings
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case booking = "Booking"
+                    case entry = "Entry"
+                    case moreOpenings = "MoreOpenings"
+                    case openings = "Openings"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/Items`.
+            public var items: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfWaitlistItemModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PaginatedResultOfCustomer`.
         public struct PaginatedResultOfCustomer: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PaginatedResultOfCustomer/HasMorePages`.
@@ -25457,6 +25722,14 @@ extension Components {
                     public var smallestGapMinutes: Swift.Int?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/StartIntervalMinutes`.
                     public var startIntervalMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/WaitlistMaxOffered`.
+                    public var waitlistMaxOffered: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/WaitlistNoticeMinutes`.
+                    public var waitlistNoticeMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/WaitlistOffered`.
+                    public var waitlistOffered: Swift.Bool?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/WaitlistReplyMinutes`.
+                    public var waitlistReplyMinutes: Swift.Int?
                     /// Creates a new `SettingsPayload`.
                     ///
                     /// - Parameters:
@@ -25474,6 +25747,10 @@ extension Components {
                     ///   - requirementsDueHours:
                     ///   - smallestGapMinutes:
                     ///   - startIntervalMinutes:
+                    ///   - waitlistMaxOffered:
+                    ///   - waitlistNoticeMinutes:
+                    ///   - waitlistOffered:
+                    ///   - waitlistReplyMinutes:
                     public init(
                         acceptance: Swift.String? = nil,
                         agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -25488,7 +25765,11 @@ extension Components {
                         requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                         requirementsDueHours: Swift.Int? = nil,
                         smallestGapMinutes: Swift.Int? = nil,
-                        startIntervalMinutes: Swift.Int? = nil
+                        startIntervalMinutes: Swift.Int? = nil,
+                        waitlistMaxOffered: Swift.Int? = nil,
+                        waitlistNoticeMinutes: Swift.Int? = nil,
+                        waitlistOffered: Swift.Bool? = nil,
+                        waitlistReplyMinutes: Swift.Int? = nil
                     ) {
                         self.acceptance = acceptance
                         self.agreements = agreements
@@ -25504,6 +25785,10 @@ extension Components {
                         self.requirementsDueHours = requirementsDueHours
                         self.smallestGapMinutes = smallestGapMinutes
                         self.startIntervalMinutes = startIntervalMinutes
+                        self.waitlistMaxOffered = waitlistMaxOffered
+                        self.waitlistNoticeMinutes = waitlistNoticeMinutes
+                        self.waitlistOffered = waitlistOffered
+                        self.waitlistReplyMinutes = waitlistReplyMinutes
                     }
                     public enum CodingKeys: String, CodingKey {
                         case acceptance = "Acceptance"
@@ -25520,6 +25805,10 @@ extension Components {
                         case requirementsDueHours = "RequirementsDueHours"
                         case smallestGapMinutes = "SmallestGapMinutes"
                         case startIntervalMinutes = "StartIntervalMinutes"
+                        case waitlistMaxOffered = "WaitlistMaxOffered"
+                        case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
+                        case waitlistOffered = "WaitlistOffered"
+                        case waitlistReplyMinutes = "WaitlistReplyMinutes"
                     }
                 }
                 /// What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
@@ -26140,6 +26429,14 @@ extension Components {
             public var smallestGapMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/StartIntervalMinutes`.
             public var startIntervalMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/WaitlistMaxOffered`.
+            public var waitlistMaxOffered: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/WaitlistNoticeMinutes`.
+            public var waitlistNoticeMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/WaitlistOffered`.
+            public var waitlistOffered: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/WaitlistReplyMinutes`.
+            public var waitlistReplyMinutes: Swift.Int?
             /// Creates a new `PolicySettings`.
             ///
             /// - Parameters:
@@ -26157,6 +26454,10 @@ extension Components {
             ///   - requirementsDueHours:
             ///   - smallestGapMinutes:
             ///   - startIntervalMinutes:
+            ///   - waitlistMaxOffered:
+            ///   - waitlistNoticeMinutes:
+            ///   - waitlistOffered:
+            ///   - waitlistReplyMinutes:
             public init(
                 acceptance: Swift.String? = nil,
                 agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -26171,7 +26472,11 @@ extension Components {
                 requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                 requirementsDueHours: Swift.Int? = nil,
                 smallestGapMinutes: Swift.Int? = nil,
-                startIntervalMinutes: Swift.Int? = nil
+                startIntervalMinutes: Swift.Int? = nil,
+                waitlistMaxOffered: Swift.Int? = nil,
+                waitlistNoticeMinutes: Swift.Int? = nil,
+                waitlistOffered: Swift.Bool? = nil,
+                waitlistReplyMinutes: Swift.Int? = nil
             ) {
                 self.acceptance = acceptance
                 self.agreements = agreements
@@ -26187,6 +26492,10 @@ extension Components {
                 self.requirementsDueHours = requirementsDueHours
                 self.smallestGapMinutes = smallestGapMinutes
                 self.startIntervalMinutes = startIntervalMinutes
+                self.waitlistMaxOffered = waitlistMaxOffered
+                self.waitlistNoticeMinutes = waitlistNoticeMinutes
+                self.waitlistOffered = waitlistOffered
+                self.waitlistReplyMinutes = waitlistReplyMinutes
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
@@ -26203,6 +26512,10 @@ extension Components {
                 case requirementsDueHours = "RequirementsDueHours"
                 case smallestGapMinutes = "SmallestGapMinutes"
                 case startIntervalMinutes = "StartIntervalMinutes"
+                case waitlistMaxOffered = "WaitlistMaxOffered"
+                case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
+                case waitlistOffered = "WaitlistOffered"
+                case waitlistReplyMinutes = "WaitlistReplyMinutes"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PolicySourceModel`.
@@ -26818,6 +27131,57 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case settings = "Settings"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PutWaitlistEntryCommand`.
+        public struct PutWaitlistEntryCommand: Codable, Hashable, Sendable {
+            /// False or absent: the same person (the calendar of the booking). True: any of calendarIds, or the booking's own calendar. Only for a booking on exactly one calendar
+            ///
+            /// - Remark: Generated from `#/components/schemas/PutWaitlistEntryCommand/Anyone`.
+            public var anyone: Swift.Bool?
+            /// With anyone: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone
+            ///
+            /// - Remark: Generated from `#/components/schemas/PutWaitlistEntryCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// The days of the week the customer accepts, mon to sun, in the booking's time zone. Absent or empty: any day
+            ///
+            /// - Remark: Generated from `#/components/schemas/PutWaitlistEntryCommand/Days`.
+            public var days: [Swift.String]?
+            /// The earliest start time of day the customer accepts, HH:mm in the booking's time zone. Absent: any
+            ///
+            /// - Remark: Generated from `#/components/schemas/PutWaitlistEntryCommand/FromTime`.
+            public var fromTime: Swift.String?
+            /// The latest start time of day the customer accepts, HH:mm. Absent: any
+            ///
+            /// - Remark: Generated from `#/components/schemas/PutWaitlistEntryCommand/ToTime`.
+            public var toTime: Swift.String?
+            /// Creates a new `PutWaitlistEntryCommand`.
+            ///
+            /// - Parameters:
+            ///   - anyone: False or absent: the same person (the calendar of the booking). True: any of calendarIds, or the booking's own calendar. Only for a booking on exactly one calendar
+            ///   - calendarIds: With anyone: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone
+            ///   - days: The days of the week the customer accepts, mon to sun, in the booking's time zone. Absent or empty: any day
+            ///   - fromTime: The earliest start time of day the customer accepts, HH:mm in the booking's time zone. Absent: any
+            ///   - toTime: The latest start time of day the customer accepts, HH:mm. Absent: any
+            public init(
+                anyone: Swift.Bool? = nil,
+                calendarIds: [Swift.String]? = nil,
+                days: [Swift.String]? = nil,
+                fromTime: Swift.String? = nil,
+                toTime: Swift.String? = nil
+            ) {
+                self.anyone = anyone
+                self.calendarIds = calendarIds
+                self.days = days
+                self.fromTime = fromTime
+                self.toTime = toTime
+            }
+            public enum CodingKeys: String, CodingKey {
+                case anyone = "Anyone"
+                case calendarIds = "CalendarIds"
+                case days = "Days"
+                case fromTime = "FromTime"
+                case toTime = "ToTime"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ReceiptApiModel`.
@@ -27939,6 +28303,22 @@ extension Components {
                 public var smallestGapMinutes: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/StartIntervalMinutes`.
                 public var startIntervalMinutes: Swift.Int?
+                /// The most people one opening is offered to. Combined: the smallest
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/WaitlistMaxOffered`.
+                public var waitlistMaxOffered: Swift.Int?
+                /// The shortest notice for an offer, in minutes before the start. Combined: the longest
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/WaitlistNoticeMinutes`.
+                public var waitlistNoticeMinutes: Swift.Int?
+                /// Whether customers can join the waitlist of a booking. Combined: no if any service says no
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/WaitlistOffered`.
+                public var waitlistOffered: Swift.Bool?
+                /// Minutes a person has to reply to an offered opening. Combined: the shortest
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/WaitlistReplyMinutes`.
+                public var waitlistReplyMinutes: Swift.Int?
                 /// Creates a new `CombinedPayload`.
                 ///
                 /// - Parameters:
@@ -27957,6 +28337,10 @@ extension Components {
                 ///   - requirementsDueHours:
                 ///   - smallestGapMinutes:
                 ///   - startIntervalMinutes:
+                ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
+                ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
+                ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
+                ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
                 public init(
                     acceptance: Swift.String? = nil,
                     agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -27972,7 +28356,11 @@ extension Components {
                     requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                     requirementsDueHours: Swift.Int? = nil,
                     smallestGapMinutes: Swift.Int? = nil,
-                    startIntervalMinutes: Swift.Int? = nil
+                    startIntervalMinutes: Swift.Int? = nil,
+                    waitlistMaxOffered: Swift.Int? = nil,
+                    waitlistNoticeMinutes: Swift.Int? = nil,
+                    waitlistOffered: Swift.Bool? = nil,
+                    waitlistReplyMinutes: Swift.Int? = nil
                 ) {
                     self.acceptance = acceptance
                     self.agreements = agreements
@@ -27989,6 +28377,10 @@ extension Components {
                     self.requirementsDueHours = requirementsDueHours
                     self.smallestGapMinutes = smallestGapMinutes
                     self.startIntervalMinutes = startIntervalMinutes
+                    self.waitlistMaxOffered = waitlistMaxOffered
+                    self.waitlistNoticeMinutes = waitlistNoticeMinutes
+                    self.waitlistOffered = waitlistOffered
+                    self.waitlistReplyMinutes = waitlistReplyMinutes
                 }
                 public enum CodingKeys: String, CodingKey {
                     case acceptance = "Acceptance"
@@ -28006,6 +28398,10 @@ extension Components {
                     case requirementsDueHours = "RequirementsDueHours"
                     case smallestGapMinutes = "SmallestGapMinutes"
                     case startIntervalMinutes = "StartIntervalMinutes"
+                    case waitlistMaxOffered = "WaitlistMaxOffered"
+                    case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
+                    case waitlistOffered = "WaitlistOffered"
+                    case waitlistReplyMinutes = "WaitlistReplyMinutes"
                 }
             }
             /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined`.
@@ -28105,6 +28501,22 @@ extension Components {
                     public var sources: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload.SourcesPayload?
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/StartIntervalMinutes`.
                     public var startIntervalMinutes: Swift.Int?
+                    /// The most people one opening is offered to. Combined: the smallest
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/WaitlistMaxOffered`.
+                    public var waitlistMaxOffered: Swift.Int?
+                    /// The shortest notice for an offer, in minutes before the start. Combined: the longest
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/WaitlistNoticeMinutes`.
+                    public var waitlistNoticeMinutes: Swift.Int?
+                    /// Whether customers can join the waitlist of a booking. Combined: no if any service says no
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/WaitlistOffered`.
+                    public var waitlistOffered: Swift.Bool?
+                    /// Minutes a person has to reply to an offered opening. Combined: the shortest
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/WaitlistReplyMinutes`.
+                    public var waitlistReplyMinutes: Swift.Int?
                     /// Creates a new `SettingsPayload`.
                     ///
                     /// - Parameters:
@@ -28123,6 +28535,10 @@ extension Components {
                     ///   - smallestGapMinutes:
                     ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
                     ///   - startIntervalMinutes:
+                    ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
+                    ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
+                    ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
+                    ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
                     public init(
                         acceptance: Swift.String? = nil,
                         agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -28138,7 +28554,11 @@ extension Components {
                         requirementsDueHours: Swift.Int? = nil,
                         smallestGapMinutes: Swift.Int? = nil,
                         sources: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload.SourcesPayload? = nil,
-                        startIntervalMinutes: Swift.Int? = nil
+                        startIntervalMinutes: Swift.Int? = nil,
+                        waitlistMaxOffered: Swift.Int? = nil,
+                        waitlistNoticeMinutes: Swift.Int? = nil,
+                        waitlistOffered: Swift.Bool? = nil,
+                        waitlistReplyMinutes: Swift.Int? = nil
                     ) {
                         self.acceptance = acceptance
                         self.agreements = agreements
@@ -28155,6 +28575,10 @@ extension Components {
                         self.smallestGapMinutes = smallestGapMinutes
                         self.sources = sources
                         self.startIntervalMinutes = startIntervalMinutes
+                        self.waitlistMaxOffered = waitlistMaxOffered
+                        self.waitlistNoticeMinutes = waitlistNoticeMinutes
+                        self.waitlistOffered = waitlistOffered
+                        self.waitlistReplyMinutes = waitlistReplyMinutes
                     }
                     public enum CodingKeys: String, CodingKey {
                         case acceptance = "Acceptance"
@@ -28172,6 +28596,10 @@ extension Components {
                         case smallestGapMinutes = "SmallestGapMinutes"
                         case sources = "Sources"
                         case startIntervalMinutes = "StartIntervalMinutes"
+                        case waitlistMaxOffered = "WaitlistMaxOffered"
+                        case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
+                        case waitlistOffered = "WaitlistOffered"
+                        case waitlistReplyMinutes = "WaitlistReplyMinutes"
                     }
                 }
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings`.
@@ -28336,6 +28764,22 @@ extension Components {
                 public var sources: Components.Schemas.ResolvedItemModel.SettingsPayload.SourcesPayload?
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/StartIntervalMinutes`.
                 public var startIntervalMinutes: Swift.Int?
+                /// The most people one opening is offered to. Combined: the smallest
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/WaitlistMaxOffered`.
+                public var waitlistMaxOffered: Swift.Int?
+                /// The shortest notice for an offer, in minutes before the start. Combined: the longest
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/WaitlistNoticeMinutes`.
+                public var waitlistNoticeMinutes: Swift.Int?
+                /// Whether customers can join the waitlist of a booking. Combined: no if any service says no
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/WaitlistOffered`.
+                public var waitlistOffered: Swift.Bool?
+                /// Minutes a person has to reply to an offered opening. Combined: the shortest
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/WaitlistReplyMinutes`.
+                public var waitlistReplyMinutes: Swift.Int?
                 /// Creates a new `SettingsPayload`.
                 ///
                 /// - Parameters:
@@ -28354,6 +28798,10 @@ extension Components {
                 ///   - smallestGapMinutes:
                 ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
                 ///   - startIntervalMinutes:
+                ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
+                ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
+                ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
+                ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
                 public init(
                     acceptance: Swift.String? = nil,
                     agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -28369,7 +28817,11 @@ extension Components {
                     requirementsDueHours: Swift.Int? = nil,
                     smallestGapMinutes: Swift.Int? = nil,
                     sources: Components.Schemas.ResolvedItemModel.SettingsPayload.SourcesPayload? = nil,
-                    startIntervalMinutes: Swift.Int? = nil
+                    startIntervalMinutes: Swift.Int? = nil,
+                    waitlistMaxOffered: Swift.Int? = nil,
+                    waitlistNoticeMinutes: Swift.Int? = nil,
+                    waitlistOffered: Swift.Bool? = nil,
+                    waitlistReplyMinutes: Swift.Int? = nil
                 ) {
                     self.acceptance = acceptance
                     self.agreements = agreements
@@ -28386,6 +28838,10 @@ extension Components {
                     self.smallestGapMinutes = smallestGapMinutes
                     self.sources = sources
                     self.startIntervalMinutes = startIntervalMinutes
+                    self.waitlistMaxOffered = waitlistMaxOffered
+                    self.waitlistNoticeMinutes = waitlistNoticeMinutes
+                    self.waitlistOffered = waitlistOffered
+                    self.waitlistReplyMinutes = waitlistReplyMinutes
                 }
                 public enum CodingKeys: String, CodingKey {
                     case acceptance = "Acceptance"
@@ -28403,6 +28859,10 @@ extension Components {
                     case smallestGapMinutes = "SmallestGapMinutes"
                     case sources = "Sources"
                     case startIntervalMinutes = "StartIntervalMinutes"
+                    case waitlistMaxOffered = "WaitlistMaxOffered"
+                    case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
+                    case waitlistOffered = "WaitlistOffered"
+                    case waitlistReplyMinutes = "WaitlistReplyMinutes"
                 }
             }
             /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings`.
@@ -28482,6 +28942,22 @@ extension Components {
             public var sources: Components.Schemas.ResolvedSettingsModel.SourcesPayload?
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/StartIntervalMinutes`.
             public var startIntervalMinutes: Swift.Int?
+            /// The most people one opening is offered to. Combined: the smallest
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/WaitlistMaxOffered`.
+            public var waitlistMaxOffered: Swift.Int?
+            /// The shortest notice for an offer, in minutes before the start. Combined: the longest
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/WaitlistNoticeMinutes`.
+            public var waitlistNoticeMinutes: Swift.Int?
+            /// Whether customers can join the waitlist of a booking. Combined: no if any service says no
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/WaitlistOffered`.
+            public var waitlistOffered: Swift.Bool?
+            /// Minutes a person has to reply to an offered opening. Combined: the shortest
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/WaitlistReplyMinutes`.
+            public var waitlistReplyMinutes: Swift.Int?
             /// Creates a new `ResolvedSettingsModel`.
             ///
             /// - Parameters:
@@ -28500,6 +28976,10 @@ extension Components {
             ///   - smallestGapMinutes:
             ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
             ///   - startIntervalMinutes:
+            ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
+            ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
+            ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
+            ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
             public init(
                 acceptance: Swift.String? = nil,
                 agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -28515,7 +28995,11 @@ extension Components {
                 requirementsDueHours: Swift.Int? = nil,
                 smallestGapMinutes: Swift.Int? = nil,
                 sources: Components.Schemas.ResolvedSettingsModel.SourcesPayload? = nil,
-                startIntervalMinutes: Swift.Int? = nil
+                startIntervalMinutes: Swift.Int? = nil,
+                waitlistMaxOffered: Swift.Int? = nil,
+                waitlistNoticeMinutes: Swift.Int? = nil,
+                waitlistOffered: Swift.Bool? = nil,
+                waitlistReplyMinutes: Swift.Int? = nil
             ) {
                 self.acceptance = acceptance
                 self.agreements = agreements
@@ -28532,6 +29016,10 @@ extension Components {
                 self.smallestGapMinutes = smallestGapMinutes
                 self.sources = sources
                 self.startIntervalMinutes = startIntervalMinutes
+                self.waitlistMaxOffered = waitlistMaxOffered
+                self.waitlistNoticeMinutes = waitlistNoticeMinutes
+                self.waitlistOffered = waitlistOffered
+                self.waitlistReplyMinutes = waitlistReplyMinutes
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
@@ -28549,6 +29037,10 @@ extension Components {
                 case smallestGapMinutes = "SmallestGapMinutes"
                 case sources = "Sources"
                 case startIntervalMinutes = "StartIntervalMinutes"
+                case waitlistMaxOffered = "WaitlistMaxOffered"
+                case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
+                case waitlistOffered = "WaitlistOffered"
+                case waitlistReplyMinutes = "WaitlistReplyMinutes"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ResourceListResponse`.
@@ -35877,6 +36369,422 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/Void`.
         public typealias Void = OpenAPIRuntime.OpenAPIObjectContainer
+        /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel`.
+        public struct WaitlistBookingModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/BookingId`.
+            public var bookingId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/Customer`.
+            public var customer: Components.Schemas.BookingCustomerModel?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// The booked wall-clock start, yyyy-MM-ddTHH:mm, in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/State`.
+            public var state: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/Title`.
+            public var title: Swift.String?
+            /// Creates a new `WaitlistBookingModel`.
+            ///
+            /// - Parameters:
+            ///   - bookingId:
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - customer:
+            ///   - lengthMinutes:
+            ///   - setupMinutes:
+            ///   - start: The booked wall-clock start, yyyy-MM-ddTHH:mm, in timeZone
+            ///   - startUtc:
+            ///   - state:
+            ///   - timeZone:
+            ///   - title:
+            public init(
+                bookingId: Swift.String? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                customer: Components.Schemas.BookingCustomerModel? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                setupMinutes: Swift.Int? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                state: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.bookingId = bookingId
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.customer = customer
+                self.lengthMinutes = lengthMinutes
+                self.setupMinutes = setupMinutes
+                self.start = start
+                self.startUtc = startUtc
+                self.state = state
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case bookingId = "BookingId"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case customer = "Customer"
+                case lengthMinutes = "LengthMinutes"
+                case setupMinutes = "SetupMinutes"
+                case start = "Start"
+                case startUtc = "StartUtc"
+                case state = "State"
+                case timeZone = "TimeZone"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel`.
+        public struct WaitlistEntryModel: Codable, Hashable, Sendable {
+            /// False: the same person (the calendar of the booking). True: the booking's own calendar or any of calendarIds
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/Anyone`.
+            public var anyone: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/BookingId`.
+            public var bookingId: Swift.String?
+            /// With anyone: the calendars of the other people who can perform the visit, as the caller supplied them
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// The days of the week accepted, mon to sun, in the booking's time zone. Empty: any day
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/Days`.
+            public var days: [Swift.String]?
+            /// The version of the entry in quotes
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/ETag`.
+            public var eTag: Swift.String?
+            /// The earliest start time of day accepted, HH:mm. Absent: any
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/FromTime`.
+            public var fromTime: Swift.String?
+            /// When the booking joined the waitlist. It does not change when the entry is changed
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/JoinedDate`.
+            public var joinedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// The most people one opening is offered to, from the policy when the entry was last saved
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/MaxOffered`.
+            public var maxOffered: Swift.Int?
+            /// The shortest notice, in minutes: an opening must start at least this long from now
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/NoticeMinutes`.
+            public var noticeMinutes: Swift.Int?
+            /// Minutes to reply to an offer, from the policy when the entry was last saved. Offers by message are not built yet
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/ReplyMinutes`.
+            public var replyMinutes: Swift.Int?
+            /// The latest start time of day accepted, HH:mm. Absent: any
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistEntryModel/ToTime`.
+            public var toTime: Swift.String?
+            /// Creates a new `WaitlistEntryModel`.
+            ///
+            /// - Parameters:
+            ///   - anyone: False: the same person (the calendar of the booking). True: the booking's own calendar or any of calendarIds
+            ///   - bookingId:
+            ///   - calendarIds: With anyone: the calendars of the other people who can perform the visit, as the caller supplied them
+            ///   - companyId:
+            ///   - days: The days of the week accepted, mon to sun, in the booking's time zone. Empty: any day
+            ///   - eTag: The version of the entry in quotes
+            ///   - fromTime: The earliest start time of day accepted, HH:mm. Absent: any
+            ///   - joinedDate: When the booking joined the waitlist. It does not change when the entry is changed
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - maxOffered: The most people one opening is offered to, from the policy when the entry was last saved
+            ///   - noticeMinutes: The shortest notice, in minutes: an opening must start at least this long from now
+            ///   - replyMinutes: Minutes to reply to an offer, from the policy when the entry was last saved. Offers by message are not built yet
+            ///   - toTime: The latest start time of day accepted, HH:mm. Absent: any
+            public init(
+                anyone: Swift.Bool? = nil,
+                bookingId: Swift.String? = nil,
+                calendarIds: [Swift.String]? = nil,
+                companyId: Swift.String? = nil,
+                days: [Swift.String]? = nil,
+                eTag: Swift.String? = nil,
+                fromTime: Swift.String? = nil,
+                joinedDate: Foundation.Date? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                maxOffered: Swift.Int? = nil,
+                noticeMinutes: Swift.Int? = nil,
+                replyMinutes: Swift.Int? = nil,
+                toTime: Swift.String? = nil
+            ) {
+                self.anyone = anyone
+                self.bookingId = bookingId
+                self.calendarIds = calendarIds
+                self.companyId = companyId
+                self.days = days
+                self.eTag = eTag
+                self.fromTime = fromTime
+                self.joinedDate = joinedDate
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.maxOffered = maxOffered
+                self.noticeMinutes = noticeMinutes
+                self.replyMinutes = replyMinutes
+                self.toTime = toTime
+            }
+            public enum CodingKeys: String, CodingKey {
+                case anyone = "Anyone"
+                case bookingId = "BookingId"
+                case calendarIds = "CalendarIds"
+                case companyId = "CompanyId"
+                case days = "Days"
+                case eTag = "ETag"
+                case fromTime = "FromTime"
+                case joinedDate = "JoinedDate"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case maxOffered = "MaxOffered"
+                case noticeMinutes = "NoticeMinutes"
+                case replyMinutes = "ReplyMinutes"
+                case toTime = "ToTime"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/WaitlistItemModel`.
+        public struct WaitlistItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking`.
+            public struct BookingPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/BookingId`.
+                public var bookingId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/CalendarIds`.
+                public var calendarIds: [Swift.String]?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/CleanupMinutes`.
+                public var cleanupMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/Customer`.
+                public var customer: Components.Schemas.BookingCustomerModel?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/LengthMinutes`.
+                public var lengthMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/SetupMinutes`.
+                public var setupMinutes: Swift.Int?
+                /// The booked wall-clock start, yyyy-MM-ddTHH:mm, in timeZone
+                ///
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/Start`.
+                public var start: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/State`.
+                public var state: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/TimeZone`.
+                public var timeZone: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking/Title`.
+                public var title: Swift.String?
+                /// Creates a new `BookingPayload`.
+                ///
+                /// - Parameters:
+                ///   - bookingId:
+                ///   - calendarIds:
+                ///   - cleanupMinutes:
+                ///   - customer:
+                ///   - lengthMinutes:
+                ///   - setupMinutes:
+                ///   - start: The booked wall-clock start, yyyy-MM-ddTHH:mm, in timeZone
+                ///   - startUtc:
+                ///   - state:
+                ///   - timeZone:
+                ///   - title:
+                public init(
+                    bookingId: Swift.String? = nil,
+                    calendarIds: [Swift.String]? = nil,
+                    cleanupMinutes: Swift.Int? = nil,
+                    customer: Components.Schemas.BookingCustomerModel? = nil,
+                    lengthMinutes: Swift.Int? = nil,
+                    setupMinutes: Swift.Int? = nil,
+                    start: Swift.String? = nil,
+                    startUtc: Foundation.Date? = nil,
+                    state: Swift.String? = nil,
+                    timeZone: Swift.String? = nil,
+                    title: Swift.String? = nil
+                ) {
+                    self.bookingId = bookingId
+                    self.calendarIds = calendarIds
+                    self.cleanupMinutes = cleanupMinutes
+                    self.customer = customer
+                    self.lengthMinutes = lengthMinutes
+                    self.setupMinutes = setupMinutes
+                    self.start = start
+                    self.startUtc = startUtc
+                    self.state = state
+                    self.timeZone = timeZone
+                    self.title = title
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case bookingId = "BookingId"
+                    case calendarIds = "CalendarIds"
+                    case cleanupMinutes = "CleanupMinutes"
+                    case customer = "Customer"
+                    case lengthMinutes = "LengthMinutes"
+                    case setupMinutes = "SetupMinutes"
+                    case start = "Start"
+                    case startUtc = "StartUtc"
+                    case state = "State"
+                    case timeZone = "TimeZone"
+                    case title = "Title"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking`.
+            public var booking: Components.Schemas.WaitlistItemModel.BookingPayload?
+            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Entry`.
+            public struct EntryPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Entry/value1`.
+                public var value1: Components.Schemas.WaitlistEntryModel
+                /// Creates a new `EntryPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.WaitlistEntryModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Entry`.
+            public var entry: Components.Schemas.WaitlistItemModel.EntryPayload?
+            /// True when more than 20 openings fit
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/MoreOpenings`.
+            public var moreOpenings: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/OpeningsPayload`.
+            public struct OpeningsPayloadPayload: Codable, Hashable, Sendable {
+                /// The calendars the visit would be on: who it is with. Send the calendar as calendarId when accepting an opening with another person
+                ///
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/OpeningsPayload/CalendarIds`.
+                public var calendarIds: [Swift.String]?
+                /// True when the opening is on the booking's own calendars
+                ///
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/OpeningsPayload/SamePerson`.
+                public var samePerson: Swift.Bool?
+                /// The wall-clock start, yyyy-MM-ddTHH:mm, in the booking's time zone: the value to send as start when accepting
+                ///
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/OpeningsPayload/Start`.
+                public var start: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/OpeningsPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// Creates a new `OpeningsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarIds: The calendars the visit would be on: who it is with. Send the calendar as calendarId when accepting an opening with another person
+                ///   - samePerson: True when the opening is on the booking's own calendars
+                ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in the booking's time zone: the value to send as start when accepting
+                ///   - startUtc:
+                public init(
+                    calendarIds: [Swift.String]? = nil,
+                    samePerson: Swift.Bool? = nil,
+                    start: Swift.String? = nil,
+                    startUtc: Foundation.Date? = nil
+                ) {
+                    self.calendarIds = calendarIds
+                    self.samePerson = samePerson
+                    self.start = start
+                    self.startUtc = startUtc
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarIds = "CalendarIds"
+                    case samePerson = "SamePerson"
+                    case start = "Start"
+                    case startUtc = "StartUtc"
+                }
+            }
+            /// The openings as of now, soonest first, at most 20
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Openings`.
+            public typealias OpeningsPayload = [Components.Schemas.WaitlistItemModel.OpeningsPayloadPayload]
+            /// The openings as of now, soonest first, at most 20
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Openings`.
+            public var openings: Components.Schemas.WaitlistItemModel.OpeningsPayload?
+            /// Creates a new `WaitlistItemModel`.
+            ///
+            /// - Parameters:
+            ///   - booking:
+            ///   - entry:
+            ///   - moreOpenings: True when more than 20 openings fit
+            ///   - openings: The openings as of now, soonest first, at most 20
+            public init(
+                booking: Components.Schemas.WaitlistItemModel.BookingPayload? = nil,
+                entry: Components.Schemas.WaitlistItemModel.EntryPayload? = nil,
+                moreOpenings: Swift.Bool? = nil,
+                openings: Components.Schemas.WaitlistItemModel.OpeningsPayload? = nil
+            ) {
+                self.booking = booking
+                self.entry = entry
+                self.moreOpenings = moreOpenings
+                self.openings = openings
+            }
+            public enum CodingKeys: String, CodingKey {
+                case booking = "Booking"
+                case entry = "Entry"
+                case moreOpenings = "MoreOpenings"
+                case openings = "Openings"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/WaitlistOpeningModel`.
+        public struct WaitlistOpeningModel: Codable, Hashable, Sendable {
+            /// The calendars the visit would be on: who it is with. Send the calendar as calendarId when accepting an opening with another person
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistOpeningModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// True when the opening is on the booking's own calendars
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistOpeningModel/SamePerson`.
+            public var samePerson: Swift.Bool?
+            /// The wall-clock start, yyyy-MM-ddTHH:mm, in the booking's time zone: the value to send as start when accepting
+            ///
+            /// - Remark: Generated from `#/components/schemas/WaitlistOpeningModel/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/WaitlistOpeningModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// Creates a new `WaitlistOpeningModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarIds: The calendars the visit would be on: who it is with. Send the calendar as calendarId when accepting an opening with another person
+            ///   - samePerson: True when the opening is on the booking's own calendars
+            ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in the booking's time zone: the value to send as start when accepting
+            ///   - startUtc:
+            public init(
+                calendarIds: [Swift.String]? = nil,
+                samePerson: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil
+            ) {
+                self.calendarIds = calendarIds
+                self.samePerson = samePerson
+                self.start = start
+                self.startUtc = startUtc
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarIds = "CalendarIds"
+                case samePerson = "SamePerson"
+                case start = "Start"
+                case startUtc = "StartUtc"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/WebhookFiltersModel`.
         public struct WebhookFiltersModel: Codable, Hashable, Sendable {
             /// Filter events by company ID
