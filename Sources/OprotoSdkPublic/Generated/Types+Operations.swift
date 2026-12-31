@@ -93446,6 +93446,2440 @@ public enum Operations {
             }
         }
     }
+    /// List calendar groups
+    ///
+    /// Returns a page of the company's calendar groups with their member calendar ids, ordered by group id. Members include archived calendars; the calendar list says which are archived. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendar-groups`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)`.
+    public enum ListCalendarGroups {
+        public static let id: Swift.String = "ListCalendarGroups"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/query/companyId`.
+                public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/query/pageSize`.
+                public var pageSize: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/query/paginationToken`.
+                public var paginationToken: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                ///   - pageSize:
+                ///   - paginationToken:
+                public init(
+                    companyId: Swift.String,
+                    pageSize: Swift.Int? = nil,
+                    paginationToken: Swift.String? = nil
+                ) {
+                    self.companyId = companyId
+                    self.pageSize = pageSize
+                    self.paginationToken = paginationToken
+                }
+            }
+            public var query: Operations.ListCalendarGroups.Input.Query
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListCalendarGroups.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListCalendarGroups.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListCalendarGroups.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            public init(
+                query: Operations.ListCalendarGroups.Input.Query,
+                headers: Operations.ListCalendarGroups.Input.Headers = .init()
+            ) {
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/200/content/json/ItemsPayload/value1`.
+                            public var value1: Components.Schemas.CalendarGroupModel
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.CalendarGroupModel) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.ListCalendarGroups.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/200/content/json/Items`.
+                        public var items: Operations.ListCalendarGroups.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/200/content/json/PaginationToken`.
+                        public var paginationToken: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        ///   - paginationToken:
+                        public init(
+                            items: Operations.ListCalendarGroups.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            paginationToken: Swift.String? = nil
+                        ) {
+                            self.items = items
+                            self.paginationToken = paginationToken
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case paginationToken = "PaginationToken"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListCalendarGroups.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListCalendarGroups.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListCalendarGroups.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListCalendarGroups.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Page of groups
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.ListCalendarGroups.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.ListCalendarGroups.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListCalendarGroups.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListCalendarGroups.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Missing or malformed companyId, or invalid page size or token
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.ListCalendarGroups.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.ListCalendarGroups.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListCalendarGroups.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListCalendarGroups.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.ListCalendarGroups.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.ListCalendarGroups.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListCalendarGroups.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListCalendarGroups.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.ListCalendarGroups.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.ListCalendarGroups.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.ListCalendarGroups.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.ListCalendarGroups.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Create a calendar group
+    ///
+    /// Creates a named set of the company's calendars (0 to 50, each once; they must be calendars of the company and not archived). A calendar can be in several groups, and names need not be unique. A company can have at most 100 groups. Needs canManageCalendars. The ETag header is the value for If-Match.
+    ///
+    /// - Remark: HTTP `POST /scheduling/calendar-groups`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)`.
+    public enum CreateCalendarGroup {
+        public static let id: Swift.String = "CreateCalendarGroup"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/query/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.CreateCalendarGroup.Input.Query
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateCalendarGroup.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateCalendarGroup.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateCalendarGroup.Input.Headers
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/requestBody/json/CalendarIds`.
+                    public var calendarIds: [Swift.String]?
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/requestBody/json/Name`.
+                    public var name: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - calendarIds:
+                    ///   - name:
+                    public init(
+                        calendarIds: [Swift.String]? = nil,
+                        name: Swift.String? = nil
+                    ) {
+                        self.calendarIds = calendarIds
+                        self.name = name
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case calendarIds = "CalendarIds"
+                        case name = "Name"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/requestBody/content/application\/json`.
+                case json(Operations.CreateCalendarGroup.Input.Body.JsonPayload)
+            }
+            public var body: Operations.CreateCalendarGroup.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                query: Operations.CreateCalendarGroup.Input.Query,
+                headers: Operations.CreateCalendarGroup.Input.Headers = .init(),
+                body: Operations.CreateCalendarGroup.Input.Body
+            ) {
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/GroupId`.
+                        public var groupId: Swift.String?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/CompanyId`.
+                        public var companyId: Swift.String?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/Name`.
+                        public var name: Swift.String?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/CalendarIds`.
+                        public var calendarIds: [Swift.String]?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/Version`.
+                        public var version: Swift.Int64?
+                        /// The value for If-Match: the version in quotes
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/ETag`.
+                        public var eTag: Swift.String?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/CreatedDate`.
+                        public var createdDate: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/CreatedBy`.
+                        public var createdBy: Swift.String?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/LastUpdatedDate`.
+                        public var lastUpdatedDate: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/json/LastUpdatedBy`.
+                        public var lastUpdatedBy: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - groupId:
+                        ///   - companyId:
+                        ///   - name:
+                        ///   - calendarIds:
+                        ///   - version:
+                        ///   - eTag: The value for If-Match: the version in quotes
+                        ///   - createdDate:
+                        ///   - createdBy:
+                        ///   - lastUpdatedDate:
+                        ///   - lastUpdatedBy:
+                        public init(
+                            groupId: Swift.String? = nil,
+                            companyId: Swift.String? = nil,
+                            name: Swift.String? = nil,
+                            calendarIds: [Swift.String]? = nil,
+                            version: Swift.Int64? = nil,
+                            eTag: Swift.String? = nil,
+                            createdDate: Foundation.Date? = nil,
+                            createdBy: Swift.String? = nil,
+                            lastUpdatedDate: Foundation.Date? = nil,
+                            lastUpdatedBy: Swift.String? = nil
+                        ) {
+                            self.groupId = groupId
+                            self.companyId = companyId
+                            self.name = name
+                            self.calendarIds = calendarIds
+                            self.version = version
+                            self.eTag = eTag
+                            self.createdDate = createdDate
+                            self.createdBy = createdBy
+                            self.lastUpdatedDate = lastUpdatedDate
+                            self.lastUpdatedBy = lastUpdatedBy
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case groupId = "GroupId"
+                            case companyId = "CompanyId"
+                            case name = "Name"
+                            case calendarIds = "CalendarIds"
+                            case version = "Version"
+                            case eTag = "ETag"
+                            case createdDate = "CreatedDate"
+                            case createdBy = "CreatedBy"
+                            case lastUpdatedDate = "LastUpdatedDate"
+                            case lastUpdatedBy = "LastUpdatedBy"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/200/content/application\/json`.
+                    case json(Operations.CreateCalendarGroup.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.CreateCalendarGroup.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateCalendarGroup.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateCalendarGroup.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Group created
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.CreateCalendarGroup.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.CreateCalendarGroup.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateCalendarGroup.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateCalendarGroup.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error, a calendar that is not in the company or is archived, the limit of 100 groups, or missing companyId
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.CreateCalendarGroup.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.CreateCalendarGroup.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateCalendarGroup.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateCalendarGroup.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.CreateCalendarGroup.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.CreateCalendarGroup.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateCalendarGroup.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateCalendarGroup.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.CreateCalendarGroup.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.CreateCalendarGroup.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.CreateCalendarGroup.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.CreateCalendarGroup.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Get a calendar group
+    ///
+    /// Returns a calendar group with its member calendar ids. The ETag header and the eTag property are the value for If-Match. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)`.
+    public enum GetCalendarGroup {
+        public static let id: Swift.String = "GetCalendarGroup"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/path/groupId`.
+                public var groupId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - groupId:
+                public init(groupId: Swift.String) {
+                    self.groupId = groupId
+                }
+            }
+            public var path: Operations.GetCalendarGroup.Input.Path
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/query/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.GetCalendarGroup.Input.Query
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCalendarGroup.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCalendarGroup.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetCalendarGroup.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.GetCalendarGroup.Input.Path,
+                query: Operations.GetCalendarGroup.Input.Query,
+                headers: Operations.GetCalendarGroup.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/200/content/application\/json`.
+                    case json(Components.Schemas.CalendarGroupModel)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.CalendarGroupModel {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCalendarGroup.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCalendarGroup.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Group found
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetCalendarGroup.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetCalendarGroup.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCalendarGroup.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCalendarGroup.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Missing or malformed companyId or group id
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetCalendarGroup.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetCalendarGroup.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCalendarGroup.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCalendarGroup.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetCalendarGroup.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetCalendarGroup.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCalendarGroup.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCalendarGroup.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetCalendarGroup.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetCalendarGroup.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetCalendarGroup.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetCalendarGroup.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Group not found in the company
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetCalendarGroup.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetCalendarGroup.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetCalendarGroup.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetCalendarGroup.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Rename a calendar group or change its members
+    ///
+    /// JSON Merge Patch: an absent property is unchanged. calendarIds is replaced as a whole (0 to 50 calendars of the company, each once). A calendar that is archived cannot be added, but an archived member that stays in the list stays. Needs canManageCalendars. If-Match is optional: with the ETag of the last read, a group that changed answers 409 group_changed; without it the change is applied to the group as it is now.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)`.
+    public enum UpdateCalendarGroup {
+        public static let id: Swift.String = "UpdateCalendarGroup"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/path/groupId`.
+                public var groupId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - groupId:
+                public init(groupId: Swift.String) {
+                    self.groupId = groupId
+                }
+            }
+            public var path: Operations.UpdateCalendarGroup.Input.Path
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/query/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.UpdateCalendarGroup.Input.Query
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/header`.
+            public struct Headers: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/header/If-Match`.
+                public var ifMatch: Swift.String?
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateCalendarGroup.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - ifMatch:
+                ///   - accept:
+                public init(
+                    ifMatch: Swift.String? = nil,
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateCalendarGroup.AcceptableContentType>] = .defaultValues()
+                ) {
+                    self.ifMatch = ifMatch
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.UpdateCalendarGroup.Input.Headers
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/requestBody/json/CalendarIds`.
+                    public var calendarIds: [Swift.String]?
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/requestBody/json/Name`.
+                    public var name: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - calendarIds:
+                    ///   - name:
+                    public init(
+                        calendarIds: [Swift.String]? = nil,
+                        name: Swift.String? = nil
+                    ) {
+                        self.calendarIds = calendarIds
+                        self.name = name
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case calendarIds = "CalendarIds"
+                        case name = "Name"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/requestBody/content/application\/json`.
+                case json(Operations.UpdateCalendarGroup.Input.Body.JsonPayload)
+            }
+            public var body: Operations.UpdateCalendarGroup.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.UpdateCalendarGroup.Input.Path,
+                query: Operations.UpdateCalendarGroup.Input.Query,
+                headers: Operations.UpdateCalendarGroup.Input.Headers = .init(),
+                body: Operations.UpdateCalendarGroup.Input.Body
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/200/content/application\/json`.
+                    case json(Components.Schemas.CalendarGroupModel)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.CalendarGroupModel {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateCalendarGroup.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateCalendarGroup.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Group updated
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.UpdateCalendarGroup.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.UpdateCalendarGroup.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateCalendarGroup.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateCalendarGroup.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error, a calendar that is not in the company or is archived, or malformed companyId or group id
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.UpdateCalendarGroup.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.UpdateCalendarGroup.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateCalendarGroup.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateCalendarGroup.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.UpdateCalendarGroup.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.UpdateCalendarGroup.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateCalendarGroup.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateCalendarGroup.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.UpdateCalendarGroup.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.UpdateCalendarGroup.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateCalendarGroup.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateCalendarGroup.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Group not found in the company
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.UpdateCalendarGroup.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.UpdateCalendarGroup.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/Code`.
+                        public var code: Swift.String?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/Message`.
+                        public var message: Swift.String?
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload`.
+                        public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
+                            /// hard: the appointment times overlap. buffer: a setup or cleanup is covered and does not allow it.
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Severity`.
+                            public var severity: Swift.String?
+                            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item`.
+                            public struct ItemPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/ItemId`.
+                                public var itemId: Swift.String?
+                                /// Stable identifier of the occurrence, {itemId}@{originalDate}
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/OccurrenceId`.
+                                public var occurrenceId: Swift.String?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/OriginalDate`.
+                                public var originalDate: Swift.String?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/CalendarId`.
+                                public var calendarId: Swift.String?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Kind`.
+                                public var kind: Swift.String?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Title`.
+                                public var title: Swift.String?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Status`.
+                                public var status: Swift.String?
+                                /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Start`.
+                                public var start: Swift.String?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/TimeZone`.
+                                public var timeZone: Swift.String?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/StartUtc`.
+                                public var startUtc: Foundation.Date?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/EndUtc`.
+                                public var endUtc: Foundation.Date?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/SetupMinutes`.
+                                public var setupMinutes: Swift.Int?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/CleanupMinutes`.
+                                public var cleanupMinutes: Swift.Int?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/SetupOverlap`.
+                                public var setupOverlap: Swift.Bool?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/CleanupOverlap`.
+                                public var cleanupOverlap: Swift.Bool?
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/CustomerName`.
+                                public var customerName: Swift.String?
+                                /// The repeat rule as of this read when the item repeats; absent when it does not
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat`.
+                                public struct RepeatPayload: Codable, Hashable, Sendable {
+                                    /// daily, weekly, monthly or yearly
+                                    ///
+                                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat/Every`.
+                                    public var every: Swift.String?
+                                    /// Repeats every N days, weeks, months or years (1 to 99, 1 when the repeat was saved without one). A weekly repeat counts weeks (Monday to Sunday) from the week of the first occurrence
+                                    ///
+                                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat/Interval`.
+                                    public var interval: Swift.Int?
+                                    /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
+                                    ///
+                                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat/Weekdays`.
+                                    public var weekdays: [Swift.Int]?
+                                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat/Ends`.
+                                    public struct EndsPayload: Codable, Hashable, Sendable {
+                                        /// never, on or after
+                                        ///
+                                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat/Ends/Type`.
+                                        public var _type: Swift.String?
+                                        /// For on: the last date an occurrence starts on, yyyy-MM-dd in the item's time zone
+                                        ///
+                                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat/Ends/Date`.
+                                        public var date: Swift.String?
+                                        /// For after: the number of occurrences, the first included
+                                        ///
+                                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat/Ends/Count`.
+                                        public var count: Swift.Int?
+                                        /// Creates a new `EndsPayload`.
+                                        ///
+                                        /// - Parameters:
+                                        ///   - _type: never, on or after
+                                        ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd in the item's time zone
+                                        ///   - count: For after: the number of occurrences, the first included
+                                        public init(
+                                            _type: Swift.String? = nil,
+                                            date: Swift.String? = nil,
+                                            count: Swift.Int? = nil
+                                        ) {
+                                            self._type = _type
+                                            self.date = date
+                                            self.count = count
+                                        }
+                                        public enum CodingKeys: String, CodingKey {
+                                            case _type = "Type"
+                                            case date = "Date"
+                                            case count = "Count"
+                                        }
+                                    }
+                                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat/Ends`.
+                                    public var ends: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload.EndsPayload?
+                                    /// Creates a new `RepeatPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - every: daily, weekly, monthly or yearly
+                                    ///   - interval: Repeats every N days, weeks, months or years (1 to 99, 1 when the repeat was saved without one). A weekly repeat counts weeks (Monday to Sunday) from the week of the first occurrence
+                                    ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
+                                    ///   - ends:
+                                    public init(
+                                        every: Swift.String? = nil,
+                                        interval: Swift.Int? = nil,
+                                        weekdays: [Swift.Int]? = nil,
+                                        ends: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload.EndsPayload? = nil
+                                    ) {
+                                        self.every = every
+                                        self.interval = interval
+                                        self.weekdays = weekdays
+                                        self.ends = ends
+                                    }
+                                    public enum CodingKeys: String, CodingKey {
+                                        case every = "Every"
+                                        case interval = "Interval"
+                                        case weekdays = "Weekdays"
+                                        case ends = "Ends"
+                                    }
+                                }
+                                /// The repeat rule as of this read when the item repeats; absent when it does not
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Repeat`.
+                                public var _repeat: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload?
+                                /// Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/OccurrenceVersion`.
+                                public var occurrenceVersion: Swift.Int64?
+                                /// Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/OccurrenceETag`.
+                                public var occurrenceETag: Swift.String?
+                                /// Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Version`.
+                                public var version: Swift.Int64?
+                                /// The item's ETag as of this read, to send in If-Match to change, cancel, restore or delete the item without reading it first. An item on several calendars has the same ETag under each
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/ETag`.
+                                public var eTag: Swift.String?
+                                /// Creates a new `ItemPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - itemId:
+                                ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+                                ///   - originalDate:
+                                ///   - calendarId:
+                                ///   - kind:
+                                ///   - title:
+                                ///   - status:
+                                ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+                                ///   - timeZone:
+                                ///   - startUtc:
+                                ///   - endUtc:
+                                ///   - setupMinutes:
+                                ///   - cleanupMinutes:
+                                ///   - setupOverlap:
+                                ///   - cleanupOverlap:
+                                ///   - customerName:
+                                ///   - _repeat: The repeat rule as of this read when the item repeats; absent when it does not
+                                ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
+                                ///   - occurrenceETag: Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
+                                ///   - version: Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+                                ///   - eTag: The item's ETag as of this read, to send in If-Match to change, cancel, restore or delete the item without reading it first. An item on several calendars has the same ETag under each
+                                public init(
+                                    itemId: Swift.String? = nil,
+                                    occurrenceId: Swift.String? = nil,
+                                    originalDate: Swift.String? = nil,
+                                    calendarId: Swift.String? = nil,
+                                    kind: Swift.String? = nil,
+                                    title: Swift.String? = nil,
+                                    status: Swift.String? = nil,
+                                    start: Swift.String? = nil,
+                                    timeZone: Swift.String? = nil,
+                                    startUtc: Foundation.Date? = nil,
+                                    endUtc: Foundation.Date? = nil,
+                                    setupMinutes: Swift.Int? = nil,
+                                    cleanupMinutes: Swift.Int? = nil,
+                                    setupOverlap: Swift.Bool? = nil,
+                                    cleanupOverlap: Swift.Bool? = nil,
+                                    customerName: Swift.String? = nil,
+                                    _repeat: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload? = nil,
+                                    occurrenceVersion: Swift.Int64? = nil,
+                                    occurrenceETag: Swift.String? = nil,
+                                    version: Swift.Int64? = nil,
+                                    eTag: Swift.String? = nil
+                                ) {
+                                    self.itemId = itemId
+                                    self.occurrenceId = occurrenceId
+                                    self.originalDate = originalDate
+                                    self.calendarId = calendarId
+                                    self.kind = kind
+                                    self.title = title
+                                    self.status = status
+                                    self.start = start
+                                    self.timeZone = timeZone
+                                    self.startUtc = startUtc
+                                    self.endUtc = endUtc
+                                    self.setupMinutes = setupMinutes
+                                    self.cleanupMinutes = cleanupMinutes
+                                    self.setupOverlap = setupOverlap
+                                    self.cleanupOverlap = cleanupOverlap
+                                    self.customerName = customerName
+                                    self._repeat = _repeat
+                                    self.occurrenceVersion = occurrenceVersion
+                                    self.occurrenceETag = occurrenceETag
+                                    self.version = version
+                                    self.eTag = eTag
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case itemId = "ItemId"
+                                    case occurrenceId = "OccurrenceId"
+                                    case originalDate = "OriginalDate"
+                                    case calendarId = "CalendarId"
+                                    case kind = "Kind"
+                                    case title = "Title"
+                                    case status = "Status"
+                                    case start = "Start"
+                                    case timeZone = "TimeZone"
+                                    case startUtc = "StartUtc"
+                                    case endUtc = "EndUtc"
+                                    case setupMinutes = "SetupMinutes"
+                                    case cleanupMinutes = "CleanupMinutes"
+                                    case setupOverlap = "SetupOverlap"
+                                    case cleanupOverlap = "CleanupOverlap"
+                                    case customerName = "CustomerName"
+                                    case _repeat = "Repeat"
+                                    case occurrenceVersion = "OccurrenceVersion"
+                                    case occurrenceETag = "OccurrenceETag"
+                                    case version = "Version"
+                                    case eTag = "ETag"
+                                }
+                            }
+                            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item`.
+                            public var item: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload?
+                            /// Creates a new `ConflictsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - severity: hard: the appointment times overlap. buffer: a setup or cleanup is covered and does not allow it.
+                            ///   - item:
+                            public init(
+                                severity: Swift.String? = nil,
+                                item: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload? = nil
+                            ) {
+                                self.severity = severity
+                                self.item = item
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case severity = "Severity"
+                                case item = "Item"
+                            }
+                        }
+                        /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/Conflicts`.
+                        public typealias ConflictsPayload = [Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload]
+                        /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/Conflicts`.
+                        public var conflicts: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayload?
+                        /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/TotalConflicts`.
+                        public var totalConflicts: Swift.Int?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
+                        ///   - message:
+                        ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+                        ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+                        public init(
+                            code: Swift.String? = nil,
+                            message: Swift.String? = nil,
+                            conflicts: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayload? = nil,
+                            totalConflicts: Swift.Int? = nil
+                        ) {
+                            self.code = code
+                            self.message = message
+                            self.conflicts = conflicts
+                            self.totalConflicts = totalConflicts
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case code = "Code"
+                            case message = "Message"
+                            case conflicts = "Conflicts"
+                            case totalConflicts = "TotalConflicts"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/application\/json`.
+                    case json(Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateCalendarGroup.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateCalendarGroup.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// The group changed since the If-Match version (group_changed)
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.UpdateCalendarGroup.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            public var conflict: Operations.UpdateCalendarGroup.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.UpdateCalendarGroup.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.UpdateCalendarGroup.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Delete a calendar group
+    ///
+    /// Deletes the group; its calendars stay. Needs canManageCalendars. If-Match is optional: with the ETag of the last read, a group that changed answers 409 group_changed.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)`.
+    public enum DeleteCalendarGroup {
+        public static let id: Swift.String = "DeleteCalendarGroup"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/path/groupId`.
+                public var groupId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - groupId:
+                public init(groupId: Swift.String) {
+                    self.groupId = groupId
+                }
+            }
+            public var path: Operations.DeleteCalendarGroup.Input.Path
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/query/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.DeleteCalendarGroup.Input.Query
+            /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/header`.
+            public struct Headers: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/header/If-Match`.
+                public var ifMatch: Swift.String?
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteCalendarGroup.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - ifMatch:
+                ///   - accept:
+                public init(
+                    ifMatch: Swift.String? = nil,
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteCalendarGroup.AcceptableContentType>] = .defaultValues()
+                ) {
+                    self.ifMatch = ifMatch
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DeleteCalendarGroup.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.DeleteCalendarGroup.Input.Path,
+                query: Operations.DeleteCalendarGroup.Input.Query,
+                headers: Operations.DeleteCalendarGroup.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/200/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteCalendarGroup.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteCalendarGroup.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Group deleted
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.DeleteCalendarGroup.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.DeleteCalendarGroup.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteCalendarGroup.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteCalendarGroup.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Malformed companyId, group id or If-Match
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.DeleteCalendarGroup.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.DeleteCalendarGroup.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteCalendarGroup.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteCalendarGroup.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.DeleteCalendarGroup.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.DeleteCalendarGroup.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteCalendarGroup.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteCalendarGroup.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.DeleteCalendarGroup.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.DeleteCalendarGroup.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteCalendarGroup.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteCalendarGroup.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Group not found in the company
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.DeleteCalendarGroup.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.DeleteCalendarGroup.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/json/value1`.
+                        public var value1: Components.Schemas.ConflictModel
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.ConflictModel) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/application\/json`.
+                    case json(Operations.DeleteCalendarGroup.Output.Conflict.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.DeleteCalendarGroup.Output.Conflict.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteCalendarGroup.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteCalendarGroup.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// The group changed since the If-Match version (group_changed)
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.DeleteCalendarGroup.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            public var conflict: Operations.DeleteCalendarGroup.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.DeleteCalendarGroup.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.DeleteCalendarGroup.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// List calendars
     ///
     /// Returns a page of the company's calendars, archived ones included, ordered by calendar id. Date overrides are not included; read one calendar for them.
@@ -96724,88 +99158,8 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/OriginalDate`.
                         public var originalDate: Swift.String?
-                        /// The repeat rule when the item repeats; absent when it does not. For a repeating item this is the item (the series) and the occurrence fields are those of the occurrence named by occurrenceId
-                        ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat`.
-                        public struct RepeatPayload: Codable, Hashable, Sendable {
-                            /// daily, weekly, monthly or yearly
-                            ///
-                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Every`.
-                            public var every: Swift.String?
-                            /// Repeats every N days, weeks, months or years (1 to 99, 1 when the repeat was saved without one). A weekly repeat counts weeks (Monday to Sunday) from the week of the first occurrence
-                            ///
-                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Interval`.
-                            public var interval: Swift.Int?
-                            /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
-                            ///
-                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Weekdays`.
-                            public var weekdays: [Swift.Int]?
-                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends`.
-                            public struct EndsPayload: Codable, Hashable, Sendable {
-                                /// never, on or after
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends/Type`.
-                                public var _type: Swift.String?
-                                /// For on: the last date an occurrence starts on, yyyy-MM-dd in the item's time zone
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends/Date`.
-                                public var date: Swift.String?
-                                /// For after: the number of occurrences, the first included
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends/Count`.
-                                public var count: Swift.Int?
-                                /// Creates a new `EndsPayload`.
-                                ///
-                                /// - Parameters:
-                                ///   - _type: never, on or after
-                                ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd in the item's time zone
-                                ///   - count: For after: the number of occurrences, the first included
-                                public init(
-                                    _type: Swift.String? = nil,
-                                    date: Swift.String? = nil,
-                                    count: Swift.Int? = nil
-                                ) {
-                                    self._type = _type
-                                    self.date = date
-                                    self.count = count
-                                }
-                                public enum CodingKeys: String, CodingKey {
-                                    case _type = "Type"
-                                    case date = "Date"
-                                    case count = "Count"
-                                }
-                            }
-                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends`.
-                            public var ends: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload.EndsPayload?
-                            /// Creates a new `RepeatPayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - every: daily, weekly, monthly or yearly
-                            ///   - interval: Repeats every N days, weeks, months or years (1 to 99, 1 when the repeat was saved without one). A weekly repeat counts weeks (Monday to Sunday) from the week of the first occurrence
-                            ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
-                            ///   - ends:
-                            public init(
-                                every: Swift.String? = nil,
-                                interval: Swift.Int? = nil,
-                                weekdays: [Swift.Int]? = nil,
-                                ends: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload.EndsPayload? = nil
-                            ) {
-                                self.every = every
-                                self.interval = interval
-                                self.weekdays = weekdays
-                                self.ends = ends
-                            }
-                            public enum CodingKeys: String, CodingKey {
-                                case every = "Every"
-                                case interval = "Interval"
-                                case weekdays = "Weekdays"
-                                case ends = "Ends"
-                            }
-                        }
-                        /// The repeat rule when the item repeats; absent when it does not. For a repeating item this is the item (the series) and the occurrence fields are those of the occurrence named by occurrenceId
-                        ///
-                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat`.
-                        public var _repeat: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload?
+                        public var _repeat: Components.Schemas.RepeatModel?
                         /// Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/RepeatState`.
@@ -96989,7 +99343,7 @@ public enum Operations {
                         ///   - companyId:
                         ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
                         ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
-                        ///   - _repeat: The repeat rule when the item repeats; absent when it does not. For a repeating item this is the item (the series) and the occurrence fields are those of the occurrence named by occurrenceId
+                        ///   - _repeat:
                         ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
                         ///   - occurrenceVersion: Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
                         ///   - occurrenceETag: Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
@@ -97022,7 +99376,7 @@ public enum Operations {
                             companyId: Swift.String? = nil,
                             occurrenceId: Swift.String? = nil,
                             originalDate: Swift.String? = nil,
-                            _repeat: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload? = nil,
+                            _repeat: Components.Schemas.RepeatModel? = nil,
                             repeatState: Swift.String? = nil,
                             occurrenceVersion: Swift.Int64? = nil,
                             occurrenceETag: Swift.String? = nil,
@@ -97323,254 +99677,13 @@ public enum Operations {
             public struct Conflict: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json`.
-                    public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// item_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
-                        ///
-                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/Code`.
-                        public var code: Swift.String?
-                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/Message`.
-                        public var message: Swift.String?
-                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload`.
-                        public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
-                            /// hard: the appointment times overlap. buffer: a setup or cleanup is covered and does not allow it.
-                            ///
-                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Severity`.
-                            public var severity: Swift.String?
-                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item`.
-                            public struct ItemPayload: Codable, Hashable, Sendable {
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/ItemId`.
-                                public var itemId: Swift.String?
-                                /// Stable identifier of the occurrence, {itemId}@{originalDate}
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/OccurrenceId`.
-                                public var occurrenceId: Swift.String?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/OriginalDate`.
-                                public var originalDate: Swift.String?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/CalendarId`.
-                                public var calendarId: Swift.String?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Kind`.
-                                public var kind: Swift.String?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Title`.
-                                public var title: Swift.String?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Status`.
-                                public var status: Swift.String?
-                                /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Start`.
-                                public var start: Swift.String?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/TimeZone`.
-                                public var timeZone: Swift.String?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/StartUtc`.
-                                public var startUtc: Foundation.Date?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/EndUtc`.
-                                public var endUtc: Foundation.Date?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/SetupMinutes`.
-                                public var setupMinutes: Swift.Int?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/CleanupMinutes`.
-                                public var cleanupMinutes: Swift.Int?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/SetupOverlap`.
-                                public var setupOverlap: Swift.Bool?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/CleanupOverlap`.
-                                public var cleanupOverlap: Swift.Bool?
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/CustomerName`.
-                                public var customerName: Swift.String?
-                                /// The repeat rule as of this read when the item repeats; absent when it does not
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Repeat`.
-                                public struct RepeatPayload: Codable, Hashable, Sendable {
-                                    /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Repeat/value1`.
-                                    public var value1: Components.Schemas.RepeatModel
-                                    /// Creates a new `RepeatPayload`.
-                                    ///
-                                    /// - Parameters:
-                                    ///   - value1:
-                                    public init(value1: Components.Schemas.RepeatModel) {
-                                        self.value1 = value1
-                                    }
-                                    public init(from decoder: any Swift.Decoder) throws {
-                                        self.value1 = try .init(from: decoder)
-                                    }
-                                    public func encode(to encoder: any Swift.Encoder) throws {
-                                        try self.value1.encode(to: encoder)
-                                    }
-                                }
-                                /// The repeat rule as of this read when the item repeats; absent when it does not
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Repeat`.
-                                public var _repeat: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload?
-                                /// Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/OccurrenceVersion`.
-                                public var occurrenceVersion: Swift.Int64?
-                                /// Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/OccurrenceETag`.
-                                public var occurrenceETag: Swift.String?
-                                /// Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Version`.
-                                public var version: Swift.Int64?
-                                /// The item's ETag as of this read, to send in If-Match to change, cancel, restore or delete the item without reading it first. An item on several calendars has the same ETag under each
-                                ///
-                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/ETag`.
-                                public var eTag: Swift.String?
-                                /// Creates a new `ItemPayload`.
-                                ///
-                                /// - Parameters:
-                                ///   - itemId:
-                                ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
-                                ///   - originalDate:
-                                ///   - calendarId:
-                                ///   - kind:
-                                ///   - title:
-                                ///   - status:
-                                ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
-                                ///   - timeZone:
-                                ///   - startUtc:
-                                ///   - endUtc:
-                                ///   - setupMinutes:
-                                ///   - cleanupMinutes:
-                                ///   - setupOverlap:
-                                ///   - cleanupOverlap:
-                                ///   - customerName:
-                                ///   - _repeat: The repeat rule as of this read when the item repeats; absent when it does not
-                                ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
-                                ///   - occurrenceETag: Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
-                                ///   - version: Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
-                                ///   - eTag: The item's ETag as of this read, to send in If-Match to change, cancel, restore or delete the item without reading it first. An item on several calendars has the same ETag under each
-                                public init(
-                                    itemId: Swift.String? = nil,
-                                    occurrenceId: Swift.String? = nil,
-                                    originalDate: Swift.String? = nil,
-                                    calendarId: Swift.String? = nil,
-                                    kind: Swift.String? = nil,
-                                    title: Swift.String? = nil,
-                                    status: Swift.String? = nil,
-                                    start: Swift.String? = nil,
-                                    timeZone: Swift.String? = nil,
-                                    startUtc: Foundation.Date? = nil,
-                                    endUtc: Foundation.Date? = nil,
-                                    setupMinutes: Swift.Int? = nil,
-                                    cleanupMinutes: Swift.Int? = nil,
-                                    setupOverlap: Swift.Bool? = nil,
-                                    cleanupOverlap: Swift.Bool? = nil,
-                                    customerName: Swift.String? = nil,
-                                    _repeat: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload? = nil,
-                                    occurrenceVersion: Swift.Int64? = nil,
-                                    occurrenceETag: Swift.String? = nil,
-                                    version: Swift.Int64? = nil,
-                                    eTag: Swift.String? = nil
-                                ) {
-                                    self.itemId = itemId
-                                    self.occurrenceId = occurrenceId
-                                    self.originalDate = originalDate
-                                    self.calendarId = calendarId
-                                    self.kind = kind
-                                    self.title = title
-                                    self.status = status
-                                    self.start = start
-                                    self.timeZone = timeZone
-                                    self.startUtc = startUtc
-                                    self.endUtc = endUtc
-                                    self.setupMinutes = setupMinutes
-                                    self.cleanupMinutes = cleanupMinutes
-                                    self.setupOverlap = setupOverlap
-                                    self.cleanupOverlap = cleanupOverlap
-                                    self.customerName = customerName
-                                    self._repeat = _repeat
-                                    self.occurrenceVersion = occurrenceVersion
-                                    self.occurrenceETag = occurrenceETag
-                                    self.version = version
-                                    self.eTag = eTag
-                                }
-                                public enum CodingKeys: String, CodingKey {
-                                    case itemId = "ItemId"
-                                    case occurrenceId = "OccurrenceId"
-                                    case originalDate = "OriginalDate"
-                                    case calendarId = "CalendarId"
-                                    case kind = "Kind"
-                                    case title = "Title"
-                                    case status = "Status"
-                                    case start = "Start"
-                                    case timeZone = "TimeZone"
-                                    case startUtc = "StartUtc"
-                                    case endUtc = "EndUtc"
-                                    case setupMinutes = "SetupMinutes"
-                                    case cleanupMinutes = "CleanupMinutes"
-                                    case setupOverlap = "SetupOverlap"
-                                    case cleanupOverlap = "CleanupOverlap"
-                                    case customerName = "CustomerName"
-                                    case _repeat = "Repeat"
-                                    case occurrenceVersion = "OccurrenceVersion"
-                                    case occurrenceETag = "OccurrenceETag"
-                                    case version = "Version"
-                                    case eTag = "ETag"
-                                }
-                            }
-                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item`.
-                            public var item: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload?
-                            /// Creates a new `ConflictsPayloadPayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - severity: hard: the appointment times overlap. buffer: a setup or cleanup is covered and does not allow it.
-                            ///   - item:
-                            public init(
-                                severity: Swift.String? = nil,
-                                item: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload? = nil
-                            ) {
-                                self.severity = severity
-                                self.item = item
-                            }
-                            public enum CodingKeys: String, CodingKey {
-                                case severity = "Severity"
-                                case item = "Item"
-                            }
-                        }
-                        /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-                        ///
-                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/Conflicts`.
-                        public typealias ConflictsPayload = [Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload]
-                        /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-                        ///
-                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/Conflicts`.
-                        public var conflicts: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayload?
-                        /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-                        ///
-                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/TotalConflicts`.
-                        public var totalConflicts: Swift.Int?
-                        /// Creates a new `JsonPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - code: item_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
-                        ///   - message:
-                        ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-                        ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-                        public init(
-                            code: Swift.String? = nil,
-                            message: Swift.String? = nil,
-                            conflicts: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayload? = nil,
-                            totalConflicts: Swift.Int? = nil
-                        ) {
-                            self.code = code
-                            self.message = message
-                            self.conflicts = conflicts
-                            self.totalConflicts = totalConflicts
-                        }
-                        public enum CodingKeys: String, CodingKey {
-                            case code = "Code"
-                            case message = "Message"
-                            case conflicts = "Conflicts"
-                            case totalConflicts = "TotalConflicts"
-                        }
-                    }
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/application\/json`.
-                    case json(Operations.CreateItem.Output.Conflict.Body.JsonPayload)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.CreateItem.Output.Conflict.Body.JsonPayload {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -98597,31 +100710,13 @@ public enum Operations {
             public struct Conflict: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content/json`.
-                    public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content/json/value1`.
-                        public var value1: Components.Schemas.ConflictModel
-                        /// Creates a new `JsonPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.ConflictModel) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content/application\/json`.
-                    case json(Operations.UpdateItem.Output.Conflict.Body.JsonPayload?)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.UpdateItem.Output.Conflict.Body.JsonPayload? {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):

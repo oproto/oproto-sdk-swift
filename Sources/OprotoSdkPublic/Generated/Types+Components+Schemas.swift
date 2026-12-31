@@ -2486,6 +2486,79 @@ extension Components {
                 case weeklyHours = "WeeklyHours"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CalendarGroupModel`.
+        public struct CalendarGroupModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// The value for If-Match: the version in quotes
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/ETag`.
+            public var eTag: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/GroupId`.
+            public var groupId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarGroupModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `CalendarGroupModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarIds:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - eTag: The value for If-Match: the version in quotes
+            ///   - groupId:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - name:
+            ///   - version:
+            public init(
+                calendarIds: [Swift.String]? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                eTag: Swift.String? = nil,
+                groupId: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                name: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.calendarIds = calendarIds
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.eTag = eTag
+                self.groupId = groupId
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.name = name
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarIds = "CalendarIds"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case eTag = "ETag"
+                case groupId = "GroupId"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case name = "Name"
+                case version = "Version"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CalendarHoursModel`.
         public struct CalendarHoursModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CalendarHoursModel/CalendarId`.
@@ -5125,7 +5198,7 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ConflictModel`.
         public struct ConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
+            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
             public var code: Swift.String?
@@ -5164,7 +5237,7 @@ extension Components {
             /// Creates a new `ConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: item_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
+            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
             ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///   - message:
             ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
@@ -6127,6 +6200,29 @@ extension Components {
                 case name = "Name"
                 case _type = "Type"
                 case weeklyHours = "WeeklyHours"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateCalendarGroupCommand`.
+        public struct CreateCalendarGroupCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarGroupCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarGroupCommand/Name`.
+            public var name: Swift.String?
+            /// Creates a new `CreateCalendarGroupCommand`.
+            ///
+            /// - Parameters:
+            ///   - calendarIds:
+            ///   - name:
+            public init(
+                calendarIds: [Swift.String]? = nil,
+                name: Swift.String? = nil
+            ) {
+                self.calendarIds = calendarIds
+                self.name = name
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarIds = "CalendarIds"
+                case name = "Name"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateCheckCommand`.
@@ -19820,6 +19916,49 @@ extension Components {
                 case items = "Items"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarGroupModel`.
+        public struct PaginatedResponseOfCalendarGroupModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarGroupModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarGroupModel/ItemsPayload/value1`.
+                public var value1: Components.Schemas.CalendarGroupModel
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CalendarGroupModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarGroupModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PaginatedResponseOfCalendarGroupModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarGroupModel/Items`.
+            public var items: Components.Schemas.PaginatedResponseOfCalendarGroupModel.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarGroupModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfCalendarGroupModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: Components.Schemas.PaginatedResponseOfCalendarGroupModel.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarModel`.
         public struct PaginatedResponseOfCalendarModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarModel/ItemsPayload`.
@@ -22779,8 +22918,30 @@ extension Components {
             public var occurrenceVersion: Swift.Int64?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/OriginalDate`.
             public var originalDate: Swift.String?
+            /// The repeat rule as of this read when the item repeats; absent when it does not
+            ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Repeat`.
-            public var _repeat: Components.Schemas.RepeatModel?
+            public struct RepeatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Repeat/value1`.
+                public var value1: Components.Schemas.RepeatModel
+                /// Creates a new `RepeatPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RepeatModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The repeat rule as of this read when the item repeats; absent when it does not
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Repeat`.
+            public var _repeat: Components.Schemas.ScheduleItemModel.RepeatPayload?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/SetupMinutes`.
             public var setupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/SetupOverlap`.
@@ -22816,7 +22977,7 @@ extension Components {
             ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
             ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
             ///   - originalDate:
-            ///   - _repeat:
+            ///   - _repeat: The repeat rule as of this read when the item repeats; absent when it does not
             ///   - setupMinutes:
             ///   - setupOverlap:
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
@@ -22838,7 +22999,7 @@ extension Components {
                 occurrenceId: Swift.String? = nil,
                 occurrenceVersion: Swift.Int64? = nil,
                 originalDate: Swift.String? = nil,
-                _repeat: Components.Schemas.RepeatModel? = nil,
+                _repeat: Components.Schemas.ScheduleItemModel.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
                 start: Swift.String? = nil,
@@ -26135,6 +26296,29 @@ extension Components {
                 case name = "Name"
                 case _type = "Type"
                 case weeklyHours = "WeeklyHours"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateCalendarGroupCommand`.
+        public struct UpdateCalendarGroupCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarGroupCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarGroupCommand/Name`.
+            public var name: Swift.String?
+            /// Creates a new `UpdateCalendarGroupCommand`.
+            ///
+            /// - Parameters:
+            ///   - calendarIds:
+            ///   - name:
+            public init(
+                calendarIds: [Swift.String]? = nil,
+                name: Swift.String? = nil
+            ) {
+                self.calendarIds = calendarIds
+                self.name = name
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarIds = "CalendarIds"
+                case name = "Name"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateCompanyApiRequest`.

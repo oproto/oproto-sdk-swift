@@ -1587,6 +1587,41 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /scheduling/availability/slots`.
     /// - Remark: Generated from `#/paths//scheduling/availability/slots/get(GetAvailabilitySlots)`.
     func getAvailabilitySlots(_ input: Operations.GetAvailabilitySlots.Input) async throws -> Operations.GetAvailabilitySlots.Output
+    /// List calendar groups
+    ///
+    /// Returns a page of the company's calendar groups with their member calendar ids, ordered by group id. Members include archived calendars; the calendar list says which are archived. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendar-groups`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)`.
+    func listCalendarGroups(_ input: Operations.ListCalendarGroups.Input) async throws -> Operations.ListCalendarGroups.Output
+    /// Create a calendar group
+    ///
+    /// Creates a named set of the company's calendars (0 to 50, each once; they must be calendars of the company and not archived). A calendar can be in several groups, and names need not be unique. A company can have at most 100 groups. Needs canManageCalendars. The ETag header is the value for If-Match.
+    ///
+    /// - Remark: HTTP `POST /scheduling/calendar-groups`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)`.
+    func createCalendarGroup(_ input: Operations.CreateCalendarGroup.Input) async throws -> Operations.CreateCalendarGroup.Output
+    /// Get a calendar group
+    ///
+    /// Returns a calendar group with its member calendar ids. The ETag header and the eTag property are the value for If-Match. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)`.
+    func getCalendarGroup(_ input: Operations.GetCalendarGroup.Input) async throws -> Operations.GetCalendarGroup.Output
+    /// Rename a calendar group or change its members
+    ///
+    /// JSON Merge Patch: an absent property is unchanged. calendarIds is replaced as a whole (0 to 50 calendars of the company, each once). A calendar that is archived cannot be added, but an archived member that stays in the list stays. Needs canManageCalendars. If-Match is optional: with the ETag of the last read, a group that changed answers 409 group_changed; without it the change is applied to the group as it is now.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)`.
+    func updateCalendarGroup(_ input: Operations.UpdateCalendarGroup.Input) async throws -> Operations.UpdateCalendarGroup.Output
+    /// Delete a calendar group
+    ///
+    /// Deletes the group; its calendars stay. Needs canManageCalendars. If-Match is optional: with the ETag of the last read, a group that changed answers 409 group_changed.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)`.
+    func deleteCalendarGroup(_ input: Operations.DeleteCalendarGroup.Input) async throws -> Operations.DeleteCalendarGroup.Output
     /// List calendars
     ///
     /// Returns a page of the company's calendars, archived ones included, ordered by calendar id. Date overrides are not included; read one calendar for them.
@@ -6253,6 +6288,91 @@ extension APIProtocol {
         headers: Operations.GetAvailabilitySlots.Input.Headers = .init()
     ) async throws -> Operations.GetAvailabilitySlots.Output {
         try await getAvailabilitySlots(Operations.GetAvailabilitySlots.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List calendar groups
+    ///
+    /// Returns a page of the company's calendar groups with their member calendar ids, ordered by group id. Members include archived calendars; the calendar list says which are archived. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendar-groups`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/get(ListCalendarGroups)`.
+    public func listCalendarGroups(
+        query: Operations.ListCalendarGroups.Input.Query,
+        headers: Operations.ListCalendarGroups.Input.Headers = .init()
+    ) async throws -> Operations.ListCalendarGroups.Output {
+        try await listCalendarGroups(Operations.ListCalendarGroups.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create a calendar group
+    ///
+    /// Creates a named set of the company's calendars (0 to 50, each once; they must be calendars of the company and not archived). A calendar can be in several groups, and names need not be unique. A company can have at most 100 groups. Needs canManageCalendars. The ETag header is the value for If-Match.
+    ///
+    /// - Remark: HTTP `POST /scheduling/calendar-groups`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/post(CreateCalendarGroup)`.
+    public func createCalendarGroup(
+        query: Operations.CreateCalendarGroup.Input.Query,
+        headers: Operations.CreateCalendarGroup.Input.Headers = .init(),
+        body: Operations.CreateCalendarGroup.Input.Body
+    ) async throws -> Operations.CreateCalendarGroup.Output {
+        try await createCalendarGroup(Operations.CreateCalendarGroup.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get a calendar group
+    ///
+    /// Returns a calendar group with its member calendar ids. The ETag header and the eTag property are the value for If-Match. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/get(GetCalendarGroup)`.
+    public func getCalendarGroup(
+        path: Operations.GetCalendarGroup.Input.Path,
+        query: Operations.GetCalendarGroup.Input.Query,
+        headers: Operations.GetCalendarGroup.Input.Headers = .init()
+    ) async throws -> Operations.GetCalendarGroup.Output {
+        try await getCalendarGroup(Operations.GetCalendarGroup.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Rename a calendar group or change its members
+    ///
+    /// JSON Merge Patch: an absent property is unchanged. calendarIds is replaced as a whole (0 to 50 calendars of the company, each once). A calendar that is archived cannot be added, but an archived member that stays in the list stays. Needs canManageCalendars. If-Match is optional: with the ETag of the last read, a group that changed answers 409 group_changed; without it the change is applied to the group as it is now.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/patch(UpdateCalendarGroup)`.
+    public func updateCalendarGroup(
+        path: Operations.UpdateCalendarGroup.Input.Path,
+        query: Operations.UpdateCalendarGroup.Input.Query,
+        headers: Operations.UpdateCalendarGroup.Input.Headers = .init(),
+        body: Operations.UpdateCalendarGroup.Input.Body
+    ) async throws -> Operations.UpdateCalendarGroup.Output {
+        try await updateCalendarGroup(Operations.UpdateCalendarGroup.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete a calendar group
+    ///
+    /// Deletes the group; its calendars stay. Needs canManageCalendars. If-Match is optional: with the ETag of the last read, a group that changed answers 409 group_changed.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/calendar-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//scheduling/calendar-groups/{groupId}/delete(DeleteCalendarGroup)`.
+    public func deleteCalendarGroup(
+        path: Operations.DeleteCalendarGroup.Input.Path,
+        query: Operations.DeleteCalendarGroup.Input.Query,
+        headers: Operations.DeleteCalendarGroup.Input.Headers = .init()
+    ) async throws -> Operations.DeleteCalendarGroup.Output {
+        try await deleteCalendarGroup(Operations.DeleteCalendarGroup.Input(
+            path: path,
             query: query,
             headers: headers
         ))
