@@ -248,6 +248,83 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /booking/policies/resolve`.
     /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)`.
     func resolveBookingPolicies(_ input: Operations.ResolveBookingPolicies.Input) async throws -> Operations.ResolveBookingPolicies.Output
+    /// List bookings
+    ///
+    /// Returns a page of the company's bookings in one state (default pending), ordered by start; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /bookings`.
+    /// - Remark: Generated from `#/paths//bookings/get(ListBookings)`.
+    func listBookings(_ input: Operations.ListBookings.Input) async throws -> Operations.ListBookings.Output
+    /// Make a booking
+    ///
+    /// Holds the time in Scheduling with the booking's id, saves the booking and confirms the hold into the item, which is pending while anything is outstanding (a person must accept the booking, a deposit is due, an agreement or a document is missing; all set by the policy that applies to the services) and confirmed when nothing is. The services are sent by the caller (the catalog is stubbed) and the booking keeps a copy, with the resolved policy and its versions (they are not changed by later edits of a policy). The length is the total of the services; setup and cleanup follow the policy (default: the longest). Scheduling's conflict check applies to staff as well: a collision is a 409 schedule_conflict with the colliding items, and this service never asks Scheduling to allow one. Send the same request with the same bookingId again to repeat it safely: a finished booking is returned and one that stopped half way is finished. A different request with the same bookingId is a 409 booking_exists. A hold that ran out before the booking was finished is a 409 hold_expired; use a new bookingId. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings`.
+    /// - Remark: Generated from `#/paths//bookings/post(CreateBooking)`.
+    func createBooking(_ input: Operations.CreateBooking.Input) async throws -> Operations.CreateBooking.Output
+    /// Start times offered for a visit
+    ///
+    /// Works out the start times offered for a visit of the given services on the given calendars between from and to (at most 93 days): Scheduling's free times for the visit (its length, and the setup and cleanup that the policy's grouping rule gives), turned into start times by the policy that applies: starts fall on the start interval counted from the hour of the zone (or back to back), the smallest gap packs the schedule (measured to the edges of each free window), and a window with no passing time offers its first and last start. forCustomers true also applies minimum notice and how far ahead, which limit customers and not staff; staff can still pick any time. Send start as the wall-clock value of a start time. excludeBookingId leaves a booking's own time free, for a move. It reads and writes nothing, so it needs canViewBookings. This route has no customer-facing caller yet: it is the one global booking will use.
+    ///
+    /// - Remark: HTTP `POST /bookings/start-times`.
+    /// - Remark: Generated from `#/paths//bookings/start-times/post(GetBookingStartTimes)`.
+    func getBookingStartTimes(_ input: Operations.GetBookingStartTimes.Input) async throws -> Operations.GetBookingStartTimes.Output
+    /// Get a booking
+    ///
+    /// Returns the booking with its services, the policy it was made under, its requirements, deposit and fee. A booking that is still being made has the state checkout; the request that made it, sent again, finishes it. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /bookings/{bookingId}`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/get(GetBooking)`.
+    func getBooking(_ input: Operations.GetBooking.Input) async throws -> Operations.GetBooking.Output
+    /// Accept a booking
+    ///
+    /// A person accepts a pending booking whose policy asks for acceptance. It becomes confirmed when nothing else is outstanding, and stays pending otherwise. Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/accept`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/accept/post(AcceptBooking)`.
+    func acceptBooking(_ input: Operations.AcceptBooking.Input) async throws -> Operations.AcceptBooking.Output
+    /// Cancel a booking
+    ///
+    /// Cancels a pending or confirmed booking. When it is cancelled less than the window of its policy before the start, the cancellation fee of the policy it was made under is recorded as the requirement fee (outstanding; set it to met or waived with the requirements route). Its item in Scheduling is cancelled and the time is free. Safe to repeat. Send {} for no reason. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/cancel`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/cancel/post(CancelBooking)`.
+    func cancelBooking(_ input: Operations.CancelBooking.Input) async throws -> Operations.CancelBooking.Output
+    /// Complete a booking
+    ///
+    /// Records that a confirmed booking took place. Only after its start (409 not_started before). Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/complete`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/complete/post(CompleteBooking)`.
+    func completeBooking(_ input: Operations.CompleteBooking.Input) async throws -> Operations.CompleteBooking.Output
+    /// Decline a booking
+    ///
+    /// A person turns a pending booking down. Its item in Scheduling is cancelled and the time is free. Safe to repeat. Send {} for no reason. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/decline`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/decline/post(DeclineBooking)`.
+    func declineBooking(_ input: Operations.DeclineBooking.Input) async throws -> Operations.DeclineBooking.Output
+    /// Move a booking
+    ///
+    /// Gives a pending or confirmed booking a new start (same length, same calendars). Scheduling is asked first and checks the new time like any change of an item: a collision is a 409 schedule_conflict with the colliding items, and nothing changes. The policy the booking was made under stays as it was. Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/move`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/move/post(MoveBooking)`.
+    func moveBooking(_ input: Operations.MoveBooking.Input) async throws -> Operations.MoveBooking.Output
+    /// Record a no-show
+    ///
+    /// Records that the customer did not come to a confirmed booking. Only after its start (409 not_started before). Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/no-show`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/no-show/post(NoShowBooking)`.
+    func noShowBooking(_ input: Operations.NoShowBooking.Input) async throws -> Operations.NoShowBooking.Output
+    /// Mark a requirement met or waived
+    ///
+    /// Sets a requirement of the booking to met (the deposit received elsewhere, an agreement accepted, a document received) or waived, and records who and when. The requirement ids are in the booking: deposit, agreement-{agreementId}, document-{key}, and fee on a cancelled booking. A pending booking with nothing else outstanding (and accepted, when acceptance is needed) becomes confirmed and its item stops being pending. Marking needs canManageBookings; waiving needs canWaiveBookingRequirements. Safe to repeat.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/requirements/{requirementId}`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/requirements/{requirementId}/post(SetBookingRequirement)`.
+    func setBookingRequirement(_ input: Operations.SetBookingRequirement.Input) async throws -> Operations.SetBookingRequirement.Output
     /// List available capabilities
     ///
     /// Lists all available service capabilities for the tenant.
@@ -3286,6 +3363,199 @@ extension APIProtocol {
         body: Operations.ResolveBookingPolicies.Input.Body
     ) async throws -> Operations.ResolveBookingPolicies.Output {
         try await resolveBookingPolicies(Operations.ResolveBookingPolicies.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List bookings
+    ///
+    /// Returns a page of the company's bookings in one state (default pending), ordered by start; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /bookings`.
+    /// - Remark: Generated from `#/paths//bookings/get(ListBookings)`.
+    public func listBookings(
+        query: Operations.ListBookings.Input.Query,
+        headers: Operations.ListBookings.Input.Headers = .init()
+    ) async throws -> Operations.ListBookings.Output {
+        try await listBookings(Operations.ListBookings.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Make a booking
+    ///
+    /// Holds the time in Scheduling with the booking's id, saves the booking and confirms the hold into the item, which is pending while anything is outstanding (a person must accept the booking, a deposit is due, an agreement or a document is missing; all set by the policy that applies to the services) and confirmed when nothing is. The services are sent by the caller (the catalog is stubbed) and the booking keeps a copy, with the resolved policy and its versions (they are not changed by later edits of a policy). The length is the total of the services; setup and cleanup follow the policy (default: the longest). Scheduling's conflict check applies to staff as well: a collision is a 409 schedule_conflict with the colliding items, and this service never asks Scheduling to allow one. Send the same request with the same bookingId again to repeat it safely: a finished booking is returned and one that stopped half way is finished. A different request with the same bookingId is a 409 booking_exists. A hold that ran out before the booking was finished is a 409 hold_expired; use a new bookingId. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings`.
+    /// - Remark: Generated from `#/paths//bookings/post(CreateBooking)`.
+    public func createBooking(
+        query: Operations.CreateBooking.Input.Query,
+        headers: Operations.CreateBooking.Input.Headers = .init(),
+        body: Operations.CreateBooking.Input.Body
+    ) async throws -> Operations.CreateBooking.Output {
+        try await createBooking(Operations.CreateBooking.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Start times offered for a visit
+    ///
+    /// Works out the start times offered for a visit of the given services on the given calendars between from and to (at most 93 days): Scheduling's free times for the visit (its length, and the setup and cleanup that the policy's grouping rule gives), turned into start times by the policy that applies: starts fall on the start interval counted from the hour of the zone (or back to back), the smallest gap packs the schedule (measured to the edges of each free window), and a window with no passing time offers its first and last start. forCustomers true also applies minimum notice and how far ahead, which limit customers and not staff; staff can still pick any time. Send start as the wall-clock value of a start time. excludeBookingId leaves a booking's own time free, for a move. It reads and writes nothing, so it needs canViewBookings. This route has no customer-facing caller yet: it is the one global booking will use.
+    ///
+    /// - Remark: HTTP `POST /bookings/start-times`.
+    /// - Remark: Generated from `#/paths//bookings/start-times/post(GetBookingStartTimes)`.
+    public func getBookingStartTimes(
+        query: Operations.GetBookingStartTimes.Input.Query,
+        headers: Operations.GetBookingStartTimes.Input.Headers = .init(),
+        body: Operations.GetBookingStartTimes.Input.Body
+    ) async throws -> Operations.GetBookingStartTimes.Output {
+        try await getBookingStartTimes(Operations.GetBookingStartTimes.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get a booking
+    ///
+    /// Returns the booking with its services, the policy it was made under, its requirements, deposit and fee. A booking that is still being made has the state checkout; the request that made it, sent again, finishes it. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /bookings/{bookingId}`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/get(GetBooking)`.
+    public func getBooking(
+        path: Operations.GetBooking.Input.Path,
+        query: Operations.GetBooking.Input.Query,
+        headers: Operations.GetBooking.Input.Headers = .init()
+    ) async throws -> Operations.GetBooking.Output {
+        try await getBooking(Operations.GetBooking.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Accept a booking
+    ///
+    /// A person accepts a pending booking whose policy asks for acceptance. It becomes confirmed when nothing else is outstanding, and stays pending otherwise. Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/accept`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/accept/post(AcceptBooking)`.
+    public func acceptBooking(
+        path: Operations.AcceptBooking.Input.Path,
+        query: Operations.AcceptBooking.Input.Query,
+        headers: Operations.AcceptBooking.Input.Headers = .init()
+    ) async throws -> Operations.AcceptBooking.Output {
+        try await acceptBooking(Operations.AcceptBooking.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Cancel a booking
+    ///
+    /// Cancels a pending or confirmed booking. When it is cancelled less than the window of its policy before the start, the cancellation fee of the policy it was made under is recorded as the requirement fee (outstanding; set it to met or waived with the requirements route). Its item in Scheduling is cancelled and the time is free. Safe to repeat. Send {} for no reason. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/cancel`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/cancel/post(CancelBooking)`.
+    public func cancelBooking(
+        path: Operations.CancelBooking.Input.Path,
+        query: Operations.CancelBooking.Input.Query,
+        headers: Operations.CancelBooking.Input.Headers = .init(),
+        body: Operations.CancelBooking.Input.Body
+    ) async throws -> Operations.CancelBooking.Output {
+        try await cancelBooking(Operations.CancelBooking.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Complete a booking
+    ///
+    /// Records that a confirmed booking took place. Only after its start (409 not_started before). Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/complete`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/complete/post(CompleteBooking)`.
+    public func completeBooking(
+        path: Operations.CompleteBooking.Input.Path,
+        query: Operations.CompleteBooking.Input.Query,
+        headers: Operations.CompleteBooking.Input.Headers = .init()
+    ) async throws -> Operations.CompleteBooking.Output {
+        try await completeBooking(Operations.CompleteBooking.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Decline a booking
+    ///
+    /// A person turns a pending booking down. Its item in Scheduling is cancelled and the time is free. Safe to repeat. Send {} for no reason. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/decline`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/decline/post(DeclineBooking)`.
+    public func declineBooking(
+        path: Operations.DeclineBooking.Input.Path,
+        query: Operations.DeclineBooking.Input.Query,
+        headers: Operations.DeclineBooking.Input.Headers = .init(),
+        body: Operations.DeclineBooking.Input.Body
+    ) async throws -> Operations.DeclineBooking.Output {
+        try await declineBooking(Operations.DeclineBooking.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Move a booking
+    ///
+    /// Gives a pending or confirmed booking a new start (same length, same calendars). Scheduling is asked first and checks the new time like any change of an item: a collision is a 409 schedule_conflict with the colliding items, and nothing changes. The policy the booking was made under stays as it was. Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/move`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/move/post(MoveBooking)`.
+    public func moveBooking(
+        path: Operations.MoveBooking.Input.Path,
+        query: Operations.MoveBooking.Input.Query,
+        headers: Operations.MoveBooking.Input.Headers = .init(),
+        body: Operations.MoveBooking.Input.Body
+    ) async throws -> Operations.MoveBooking.Output {
+        try await moveBooking(Operations.MoveBooking.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Record a no-show
+    ///
+    /// Records that the customer did not come to a confirmed booking. Only after its start (409 not_started before). Safe to repeat. Needs canManageBookings.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/no-show`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/no-show/post(NoShowBooking)`.
+    public func noShowBooking(
+        path: Operations.NoShowBooking.Input.Path,
+        query: Operations.NoShowBooking.Input.Query,
+        headers: Operations.NoShowBooking.Input.Headers = .init()
+    ) async throws -> Operations.NoShowBooking.Output {
+        try await noShowBooking(Operations.NoShowBooking.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Mark a requirement met or waived
+    ///
+    /// Sets a requirement of the booking to met (the deposit received elsewhere, an agreement accepted, a document received) or waived, and records who and when. The requirement ids are in the booking: deposit, agreement-{agreementId}, document-{key}, and fee on a cancelled booking. A pending booking with nothing else outstanding (and accepted, when acceptance is needed) becomes confirmed and its item stops being pending. Marking needs canManageBookings; waiving needs canWaiveBookingRequirements. Safe to repeat.
+    ///
+    /// - Remark: HTTP `POST /bookings/{bookingId}/requirements/{requirementId}`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/requirements/{requirementId}/post(SetBookingRequirement)`.
+    public func setBookingRequirement(
+        path: Operations.SetBookingRequirement.Input.Path,
+        query: Operations.SetBookingRequirement.Input.Query,
+        headers: Operations.SetBookingRequirement.Input.Headers = .init(),
+        body: Operations.SetBookingRequirement.Input.Body
+    ) async throws -> Operations.SetBookingRequirement.Output {
+        try await setBookingRequirement(Operations.SetBookingRequirement.Input(
+            path: path,
             query: query,
             headers: headers,
             body: body

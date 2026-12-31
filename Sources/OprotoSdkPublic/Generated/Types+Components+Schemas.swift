@@ -2235,6 +2235,908 @@ extension Components {
                 case nextToken = "NextToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BookedServiceModel`.
+        public struct BookedServiceModel: Codable, Hashable, Sendable {
+            /// The calendar whose policy was applied to this service. Absent: the first calendar of the booking
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/CanGroup`.
+            public var canGroup: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// The deposit of this service under the policy
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/Deposit`.
+            public var deposit: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/Price`.
+            public var price: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/ServiceId`.
+            public var serviceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// Creates a new `BookedServiceModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId: The calendar whose policy was applied to this service. Absent: the first calendar of the booking
+            ///   - canGroup:
+            ///   - cleanupMinutes:
+            ///   - deposit: The deposit of this service under the policy
+            ///   - lengthMinutes:
+            ///   - name:
+            ///   - price:
+            ///   - serviceId:
+            ///   - setupMinutes:
+            public init(
+                calendarId: Swift.String? = nil,
+                canGroup: Swift.Bool? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                deposit: Swift.Double? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                name: Swift.String? = nil,
+                price: Swift.Double? = nil,
+                serviceId: Swift.String? = nil,
+                setupMinutes: Swift.Int? = nil
+            ) {
+                self.calendarId = calendarId
+                self.canGroup = canGroup
+                self.cleanupMinutes = cleanupMinutes
+                self.deposit = deposit
+                self.lengthMinutes = lengthMinutes
+                self.name = name
+                self.price = price
+                self.serviceId = serviceId
+                self.setupMinutes = setupMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case canGroup = "CanGroup"
+                case cleanupMinutes = "CleanupMinutes"
+                case deposit = "Deposit"
+                case lengthMinutes = "LengthMinutes"
+                case name = "Name"
+                case price = "Price"
+                case serviceId = "ServiceId"
+                case setupMinutes = "SetupMinutes"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingAcceptanceModel`.
+        public struct BookingAcceptanceModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingAcceptanceModel/Accepted`.
+            public var accepted: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/BookingAcceptanceModel/Required`.
+            public var required: Swift.Bool?
+            /// Creates a new `BookingAcceptanceModel`.
+            ///
+            /// - Parameters:
+            ///   - accepted:
+            ///   - required:
+            public init(
+                accepted: Swift.Bool? = nil,
+                required: Swift.Bool? = nil
+            ) {
+                self.accepted = accepted
+                self.required = required
+            }
+            public enum CodingKeys: String, CodingKey {
+                case accepted = "Accepted"
+                case required = "Required"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingCustomerModel`.
+        public struct BookingCustomerModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingCustomerModel/Id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingCustomerModel/Name`.
+            public var name: Swift.String?
+            /// Creates a new `BookingCustomerModel`.
+            ///
+            /// - Parameters:
+            ///   - id:
+            ///   - name:
+            public init(
+                id: Swift.String? = nil,
+                name: Swift.String? = nil
+            ) {
+                self.id = id
+                self.name = name
+            }
+            public enum CodingKeys: String, CodingKey {
+                case id = "Id"
+                case name = "Name"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingModel`.
+        public struct BookingModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Acceptance`.
+            public struct AcceptancePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingModel/Acceptance/value1`.
+                public var value1: Components.Schemas.BookingAcceptanceModel
+                /// Creates a new `AcceptancePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingAcceptanceModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Acceptance`.
+            public var acceptance: Components.Schemas.BookingModel.AcceptancePayload?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Address`.
+            public var address: Swift.String?
+            /// The id of the booking, also the id of its item in Scheduling
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/BookingId`.
+            public var bookingId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Currency`.
+            public var currency: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Customer`.
+            public struct CustomerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingModel/Customer/value1`.
+                public var value1: Components.Schemas.BookingCustomerModel
+                /// Creates a new `CustomerPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingCustomerModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Customer`.
+            public var customer: Components.Schemas.BookingModel.CustomerPayload?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Deposit`.
+            public var deposit: Components.Schemas.BookingMoneyModel?
+            /// The version of the booking in quotes
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/ETag`.
+            public var eTag: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Fee`.
+            public var fee: Components.Schemas.BookingMoneyModel?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// The total of the lengths of the services
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Policy`.
+            public struct PolicyPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingModel/Policy/value1`.
+                public var value1: Components.Schemas.BookingPolicyModel
+                /// Creates a new `PolicyPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingPolicyModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Policy`.
+            public var policy: Components.Schemas.BookingModel.PolicyPayload?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Price`.
+            public var price: Swift.Double?
+            /// Why the booking was declined or cancelled
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Reason`.
+            public var reason: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/RequirementsPayload`.
+            public struct RequirementsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingModel/RequirementsPayload/value1`.
+                public var value1: Components.Schemas.BookingRequirementModel
+                /// Creates a new `RequirementsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingRequirementModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Requirements`.
+            public typealias RequirementsPayload = [Components.Schemas.BookingModel.RequirementsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Requirements`.
+            public var requirements: Components.Schemas.BookingModel.RequirementsPayload?
+            /// When the agreements and documents are due: the start less the policy's requirements-due hours
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/RequirementsDueUtc`.
+            public var requirementsDueUtc: Foundation.Date?
+            /// True when the booking is pending, a deposit, agreement or document is outstanding and the due time has passed. Staff are meant to act on it; the booking is never cancelled by itself
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/RequirementsOverdue`.
+            public var requirementsOverdue: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/ServicesPayload`.
+            public struct ServicesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingModel/ServicesPayload/value1`.
+                public var value1: Components.Schemas.BookedServiceModel
+                /// Creates a new `ServicesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookedServiceModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Services`.
+            public typealias ServicesPayload = [Components.Schemas.BookingModel.ServicesPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Services`.
+            public var services: Components.Schemas.BookingModel.ServicesPayload?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// staff or customer: who the booking was made for
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Source`.
+            public var source: Swift.String?
+            /// The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// checkout (being made; not yet an item), pending, confirmed, declined, cancelled, completed or no_show
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/State`.
+            public var state: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/StateChangedDate`.
+            public var stateChangedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Title`.
+            public var title: Swift.String?
+            /// Creates a new `BookingModel`.
+            ///
+            /// - Parameters:
+            ///   - acceptance:
+            ///   - address:
+            ///   - bookingId: The id of the booking, also the id of its item in Scheduling
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - currency:
+            ///   - customer:
+            ///   - deposit:
+            ///   - eTag: The version of the booking in quotes
+            ///   - endUtc:
+            ///   - fee:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - lengthMinutes: The total of the lengths of the services
+            ///   - notes:
+            ///   - policy:
+            ///   - price:
+            ///   - reason: Why the booking was declined or cancelled
+            ///   - requirements:
+            ///   - requirementsDueUtc: When the agreements and documents are due: the start less the policy's requirements-due hours
+            ///   - requirementsOverdue: True when the booking is pending, a deposit, agreement or document is outstanding and the due time has passed. Staff are meant to act on it; the booking is never cancelled by itself
+            ///   - services:
+            ///   - setupMinutes:
+            ///   - source: staff or customer: who the booking was made for
+            ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone
+            ///   - startUtc:
+            ///   - state: checkout (being made; not yet an item), pending, confirmed, declined, cancelled, completed or no_show
+            ///   - stateChangedDate:
+            ///   - timeZone:
+            ///   - title:
+            public init(
+                acceptance: Components.Schemas.BookingModel.AcceptancePayload? = nil,
+                address: Swift.String? = nil,
+                bookingId: Swift.String? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                currency: Swift.String? = nil,
+                customer: Components.Schemas.BookingModel.CustomerPayload? = nil,
+                deposit: Components.Schemas.BookingMoneyModel? = nil,
+                eTag: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                fee: Components.Schemas.BookingMoneyModel? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                policy: Components.Schemas.BookingModel.PolicyPayload? = nil,
+                price: Swift.Double? = nil,
+                reason: Swift.String? = nil,
+                requirements: Components.Schemas.BookingModel.RequirementsPayload? = nil,
+                requirementsDueUtc: Foundation.Date? = nil,
+                requirementsOverdue: Swift.Bool? = nil,
+                services: Components.Schemas.BookingModel.ServicesPayload? = nil,
+                setupMinutes: Swift.Int? = nil,
+                source: Swift.String? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                state: Swift.String? = nil,
+                stateChangedDate: Foundation.Date? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.acceptance = acceptance
+                self.address = address
+                self.bookingId = bookingId
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.currency = currency
+                self.customer = customer
+                self.deposit = deposit
+                self.eTag = eTag
+                self.endUtc = endUtc
+                self.fee = fee
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.policy = policy
+                self.price = price
+                self.reason = reason
+                self.requirements = requirements
+                self.requirementsDueUtc = requirementsDueUtc
+                self.requirementsOverdue = requirementsOverdue
+                self.services = services
+                self.setupMinutes = setupMinutes
+                self.source = source
+                self.start = start
+                self.startUtc = startUtc
+                self.state = state
+                self.stateChangedDate = stateChangedDate
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case acceptance = "Acceptance"
+                case address = "Address"
+                case bookingId = "BookingId"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case currency = "Currency"
+                case customer = "Customer"
+                case deposit = "Deposit"
+                case eTag = "ETag"
+                case endUtc = "EndUtc"
+                case fee = "Fee"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case policy = "Policy"
+                case price = "Price"
+                case reason = "Reason"
+                case requirements = "Requirements"
+                case requirementsDueUtc = "RequirementsDueUtc"
+                case requirementsOverdue = "RequirementsOverdue"
+                case services = "Services"
+                case setupMinutes = "SetupMinutes"
+                case source = "Source"
+                case start = "Start"
+                case startUtc = "StartUtc"
+                case state = "State"
+                case stateChangedDate = "StateChangedDate"
+                case timeZone = "TimeZone"
+                case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingMoneyModel`.
+        public struct BookingMoneyModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingMoneyModel/Amount`.
+            public var amount: Swift.Double?
+            /// due, received_elsewhere or waived
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingMoneyModel/Status`.
+            public var status: Swift.String?
+            /// Creates a new `BookingMoneyModel`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - status: due, received_elsewhere or waived
+            public init(
+                amount: Swift.Double? = nil,
+                status: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.status = status
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case status = "Status"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingPolicyModel`.
+        public struct BookingPolicyModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/Acceptance`.
+            public var acceptance: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/AgreementsPayload`.
+            public struct AgreementsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/AgreementsPayload/value1`.
+                public var value1: Components.Schemas.AgreementRequirement
+                /// Creates a new `AgreementsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AgreementRequirement) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/Agreements`.
+            public typealias AgreementsPayload = [Components.Schemas.BookingPolicyModel.AgreementsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/Agreements`.
+            public var agreements: Components.Schemas.BookingPolicyModel.AgreementsPayload?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/BookAheadDays`.
+            public var bookAheadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/CancellationFixedAmount`.
+            public var cancellationFixedAmount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/CancellationPercentage`.
+            public var cancellationPercentage: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/CancellationWindowMinutes`.
+            public var cancellationWindowMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/DepositTotal`.
+            public var depositTotal: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/GroupedCleanup`.
+            public var groupedCleanup: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/GroupedSetup`.
+            public var groupedSetup: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/GroupingAllowed`.
+            public var groupingAllowed: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/GroupingLimit`.
+            public var groupingLimit: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/IgnoreGapMinutes`.
+            public var ignoreGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/MinimumNoticeMinutes`.
+            public var minimumNoticeMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/PolicyVersionsPayload`.
+            public struct PolicyVersionsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/PolicyVersionsPayload/value1`.
+                public var value1: Components.Schemas.BookingPolicyVersionModel
+                /// Creates a new `PolicyVersionsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingPolicyVersionModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/PolicyVersions`.
+            public typealias PolicyVersionsPayload = [Components.Schemas.BookingPolicyModel.PolicyVersionsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/PolicyVersions`.
+            public var policyVersions: Components.Schemas.BookingPolicyModel.PolicyVersionsPayload?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/RequiredDocumentsPayload`.
+            public struct RequiredDocumentsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/RequiredDocumentsPayload/value1`.
+                public var value1: Components.Schemas.DocumentRequirement
+                /// Creates a new `RequiredDocumentsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DocumentRequirement) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/RequiredDocuments`.
+            public typealias RequiredDocumentsPayload = [Components.Schemas.BookingPolicyModel.RequiredDocumentsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/RequiredDocuments`.
+            public var requiredDocuments: Components.Schemas.BookingPolicyModel.RequiredDocumentsPayload?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/RequirementsDueHours`.
+            public var requirementsDueHours: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/SmallestGapMinutes`.
+            public var smallestGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/StartIntervalMinutes`.
+            public var startIntervalMinutes: Swift.Int?
+            /// Creates a new `BookingPolicyModel`.
+            ///
+            /// - Parameters:
+            ///   - acceptance:
+            ///   - agreements:
+            ///   - bookAheadDays:
+            ///   - cancellationFixedAmount:
+            ///   - cancellationPercentage:
+            ///   - cancellationWindowMinutes:
+            ///   - depositTotal:
+            ///   - groupedCleanup:
+            ///   - groupedSetup:
+            ///   - groupingAllowed:
+            ///   - groupingLimit:
+            ///   - ignoreGapMinutes:
+            ///   - minimumNoticeMinutes:
+            ///   - policyVersions:
+            ///   - requiredDocuments:
+            ///   - requirementsDueHours:
+            ///   - smallestGapMinutes:
+            ///   - startIntervalMinutes:
+            public init(
+                acceptance: Swift.String? = nil,
+                agreements: Components.Schemas.BookingPolicyModel.AgreementsPayload? = nil,
+                bookAheadDays: Swift.Int? = nil,
+                cancellationFixedAmount: Swift.Double? = nil,
+                cancellationPercentage: Swift.Double? = nil,
+                cancellationWindowMinutes: Swift.Int? = nil,
+                depositTotal: Swift.Double? = nil,
+                groupedCleanup: Swift.String? = nil,
+                groupedSetup: Swift.String? = nil,
+                groupingAllowed: Swift.Bool? = nil,
+                groupingLimit: Swift.Int? = nil,
+                ignoreGapMinutes: Swift.Int? = nil,
+                minimumNoticeMinutes: Swift.Int? = nil,
+                policyVersions: Components.Schemas.BookingPolicyModel.PolicyVersionsPayload? = nil,
+                requiredDocuments: Components.Schemas.BookingPolicyModel.RequiredDocumentsPayload? = nil,
+                requirementsDueHours: Swift.Int? = nil,
+                smallestGapMinutes: Swift.Int? = nil,
+                startIntervalMinutes: Swift.Int? = nil
+            ) {
+                self.acceptance = acceptance
+                self.agreements = agreements
+                self.bookAheadDays = bookAheadDays
+                self.cancellationFixedAmount = cancellationFixedAmount
+                self.cancellationPercentage = cancellationPercentage
+                self.cancellationWindowMinutes = cancellationWindowMinutes
+                self.depositTotal = depositTotal
+                self.groupedCleanup = groupedCleanup
+                self.groupedSetup = groupedSetup
+                self.groupingAllowed = groupingAllowed
+                self.groupingLimit = groupingLimit
+                self.ignoreGapMinutes = ignoreGapMinutes
+                self.minimumNoticeMinutes = minimumNoticeMinutes
+                self.policyVersions = policyVersions
+                self.requiredDocuments = requiredDocuments
+                self.requirementsDueHours = requirementsDueHours
+                self.smallestGapMinutes = smallestGapMinutes
+                self.startIntervalMinutes = startIntervalMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case acceptance = "Acceptance"
+                case agreements = "Agreements"
+                case bookAheadDays = "BookAheadDays"
+                case cancellationFixedAmount = "CancellationFixedAmount"
+                case cancellationPercentage = "CancellationPercentage"
+                case cancellationWindowMinutes = "CancellationWindowMinutes"
+                case depositTotal = "DepositTotal"
+                case groupedCleanup = "GroupedCleanup"
+                case groupedSetup = "GroupedSetup"
+                case groupingAllowed = "GroupingAllowed"
+                case groupingLimit = "GroupingLimit"
+                case ignoreGapMinutes = "IgnoreGapMinutes"
+                case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                case policyVersions = "PolicyVersions"
+                case requiredDocuments = "RequiredDocuments"
+                case requirementsDueHours = "RequirementsDueHours"
+                case smallestGapMinutes = "SmallestGapMinutes"
+                case startIntervalMinutes = "StartIntervalMinutes"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingPolicyVersionModel`.
+        public struct BookingPolicyVersionModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyVersionModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyVersionModel/PolicyId`.
+            public var policyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyVersionModel/ServiceId`.
+            public var serviceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyVersionModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `BookingPolicyVersionModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - policyId:
+            ///   - serviceId:
+            ///   - version:
+            public init(
+                calendarId: Swift.String? = nil,
+                policyId: Swift.String? = nil,
+                serviceId: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.calendarId = calendarId
+                self.policyId = policyId
+                self.serviceId = serviceId
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case policyId = "PolicyId"
+                case serviceId = "ServiceId"
+                case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingRequirementModel`.
+        public struct BookingRequirementModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Amount`.
+            public var amount: Swift.Double?
+            /// deposit, fee, agreement-{agreementId} or document-{key}. The id for the requirements route
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Id`.
+            public var id: Swift.String?
+            /// deposit, agreement, document or fee
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Note`.
+            public var note: Swift.String?
+            /// outstanding, met or waived. For the deposit and the fee, met means received elsewhere: nothing is collected here
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/UpdatedBy`.
+            public var updatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/UpdatedDate`.
+            public var updatedDate: Foundation.Date?
+            /// Creates a new `BookingRequirementModel`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - id: deposit, fee, agreement-{agreementId} or document-{key}. The id for the requirements route
+            ///   - kind: deposit, agreement, document or fee
+            ///   - name:
+            ///   - note:
+            ///   - status: outstanding, met or waived. For the deposit and the fee, met means received elsewhere: nothing is collected here
+            ///   - updatedBy:
+            ///   - updatedDate:
+            public init(
+                amount: Swift.Double? = nil,
+                id: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                name: Swift.String? = nil,
+                note: Swift.String? = nil,
+                status: Swift.String? = nil,
+                updatedBy: Swift.String? = nil,
+                updatedDate: Foundation.Date? = nil
+            ) {
+                self.amount = amount
+                self.id = id
+                self.kind = kind
+                self.name = name
+                self.note = note
+                self.status = status
+                self.updatedBy = updatedBy
+                self.updatedDate = updatedDate
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case id = "Id"
+                case kind = "Kind"
+                case name = "Name"
+                case note = "Note"
+                case status = "Status"
+                case updatedBy = "UpdatedBy"
+                case updatedDate = "UpdatedDate"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingServiceInput`.
+        public struct BookingServiceInput: Codable, Hashable, Sendable {
+            /// The calendar whose policy applies to this service (calendar and service policies). Default: the first calendar of the booking
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/CalendarId`.
+            public var calendarId: Swift.String?
+            /// Whether the catalog allows the service to be grouped with others in one visit. Default true
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/CanGroup`.
+            public var canGroup: Swift.Bool?
+            /// Minutes of cleanup after the service, 0 to 1440. Default 0
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// Minutes the service takes, 1 to 1440. The length of the booking is the total of its services
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// The name of the service, 1 to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/Name`.
+            public var name: Swift.String?
+            /// The price, 0 to 1000000, in the currency of the booking. Deposits and fees are worked out from it. Default 0
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/Price`.
+            public var price: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/ServiceId`.
+            public var serviceId: Swift.String?
+            /// Minutes of setup before the service, 0 to 1440. Default 0
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// Creates a new `BookingServiceInput`.
+            ///
+            /// - Parameters:
+            ///   - calendarId: The calendar whose policy applies to this service (calendar and service policies). Default: the first calendar of the booking
+            ///   - canGroup: Whether the catalog allows the service to be grouped with others in one visit. Default true
+            ///   - cleanupMinutes: Minutes of cleanup after the service, 0 to 1440. Default 0
+            ///   - lengthMinutes: Minutes the service takes, 1 to 1440. The length of the booking is the total of its services
+            ///   - name: The name of the service, 1 to 100 characters
+            ///   - price: The price, 0 to 1000000, in the currency of the booking. Deposits and fees are worked out from it. Default 0
+            ///   - serviceId:
+            ///   - setupMinutes: Minutes of setup before the service, 0 to 1440. Default 0
+            public init(
+                calendarId: Swift.String? = nil,
+                canGroup: Swift.Bool? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                name: Swift.String? = nil,
+                price: Swift.Double? = nil,
+                serviceId: Swift.String? = nil,
+                setupMinutes: Swift.Int? = nil
+            ) {
+                self.calendarId = calendarId
+                self.canGroup = canGroup
+                self.cleanupMinutes = cleanupMinutes
+                self.lengthMinutes = lengthMinutes
+                self.name = name
+                self.price = price
+                self.serviceId = serviceId
+                self.setupMinutes = setupMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case canGroup = "CanGroup"
+                case cleanupMinutes = "CleanupMinutes"
+                case lengthMinutes = "LengthMinutes"
+                case name = "Name"
+                case price = "Price"
+                case serviceId = "ServiceId"
+                case setupMinutes = "SetupMinutes"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery`.
+        public struct BookingStartTimesQuery: Codable, Hashable, Sendable {
+            /// 1 to 10 calendars the visit needs, all at once
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// When moving a booking: its id, so its own time is not busy
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/ExcludeBookingId`.
+            public var excludeBookingId: Swift.String?
+            /// True: the times a customer is offered (minimum notice and how far ahead apply). False or absent: the times of the start interval for staff, who can still pick any time
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/ForCustomers`.
+            public var forCustomers: Swift.Bool?
+            /// First instant to look at, with an offset (for example 2027-03-02T00:00:00Z). At most 93 days before To
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/From`.
+            public var from: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/ServicesPayload`.
+            public struct ServicesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/ServicesPayload/value1`.
+                public var value1: Components.Schemas.BookingServiceInput
+                /// Creates a new `ServicesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingServiceInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Services`.
+            public typealias ServicesPayload = [Components.Schemas.BookingStartTimesQuery.ServicesPayloadPayload]
+            /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Services`.
+            public var services: Components.Schemas.BookingStartTimesQuery.ServicesPayload?
+            /// IANA time zone: the start interval is counted from the hour on its clocks and the days ahead in its calendar days
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/TimeZone`.
+            public var timeZone: Swift.String?
+            /// Last instant to look at
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/To`.
+            public var to: Foundation.Date?
+            /// Creates a new `BookingStartTimesQuery`.
+            ///
+            /// - Parameters:
+            ///   - calendarIds: 1 to 10 calendars the visit needs, all at once
+            ///   - excludeBookingId: When moving a booking: its id, so its own time is not busy
+            ///   - forCustomers: True: the times a customer is offered (minimum notice and how far ahead apply). False or absent: the times of the start interval for staff, who can still pick any time
+            ///   - from: First instant to look at, with an offset (for example 2027-03-02T00:00:00Z). At most 93 days before To
+            ///   - services: 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+            ///   - timeZone: IANA time zone: the start interval is counted from the hour on its clocks and the days ahead in its calendar days
+            ///   - to: Last instant to look at
+            public init(
+                calendarIds: [Swift.String]? = nil,
+                excludeBookingId: Swift.String? = nil,
+                forCustomers: Swift.Bool? = nil,
+                from: Foundation.Date? = nil,
+                services: Components.Schemas.BookingStartTimesQuery.ServicesPayload? = nil,
+                timeZone: Swift.String? = nil,
+                to: Foundation.Date? = nil
+            ) {
+                self.calendarIds = calendarIds
+                self.excludeBookingId = excludeBookingId
+                self.forCustomers = forCustomers
+                self.from = from
+                self.services = services
+                self.timeZone = timeZone
+                self.to = to
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarIds = "CalendarIds"
+                case excludeBookingId = "ExcludeBookingId"
+                case forCustomers = "ForCustomers"
+                case from = "From"
+                case services = "Services"
+                case timeZone = "TimeZone"
+                case to = "To"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest`.
         public struct BulkAttachTagsRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest/CompanyId`.
@@ -2892,6 +3794,23 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case executionId = "ExecutionId"
                 case status = "Status"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CancelBookingCommand`.
+        public struct CancelBookingCommand: Codable, Hashable, Sendable {
+            /// Why, up to 500 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CancelBookingCommand/Reason`.
+            public var reason: Swift.String?
+            /// Creates a new `CancelBookingCommand`.
+            ///
+            /// - Parameters:
+            ///   - reason: Why, up to 500 characters
+            public init(reason: Swift.String? = nil) {
+                self.reason = reason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case reason = "Reason"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CancelExecutionResponse`.
@@ -5837,27 +6756,112 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ConflictModel`.
         public struct ConflictModel: Codable, Hashable, Sendable {
-            /// policy_changed
+            /// policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
             public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload`.
+            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload/value1`.
+                public var value1: Components.Schemas.ConflictingItemModel
+                /// Creates a new `ConflictsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ConflictingItemModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// For schedule_conflict: the items and holds the time collides with
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
+            public typealias ConflictsPayload = [Components.Schemas.ConflictModel.ConflictsPayloadPayload]
+            /// For schedule_conflict: the items and holds the time collides with
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
+            public var conflicts: Components.Schemas.ConflictModel.ConflictsPayload?
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Message`.
             public var message: Swift.String?
+            /// For schedule_conflict: how many items the time collides with, which can be more than are listed
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/TotalConflicts`.
+            public var totalConflicts: Swift.Int?
             /// Creates a new `ConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: policy_changed
+            ///   - code: policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
+            ///   - conflicts: For schedule_conflict: the items and holds the time collides with
             ///   - message:
+            ///   - totalConflicts: For schedule_conflict: how many items the time collides with, which can be more than are listed
             public init(
                 code: Swift.String? = nil,
-                message: Swift.String? = nil
+                conflicts: Components.Schemas.ConflictModel.ConflictsPayload? = nil,
+                message: Swift.String? = nil,
+                totalConflicts: Swift.Int? = nil
             ) {
                 self.code = code
+                self.conflicts = conflicts
                 self.message = message
+                self.totalConflicts = totalConflicts
             }
             public enum CodingKeys: String, CodingKey {
                 case code = "Code"
+                case conflicts = "Conflicts"
                 case message = "Message"
+                case totalConflicts = "TotalConflicts"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ConflictingItemModel`.
+        public struct ConflictingItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ConflictingItemModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConflictingItemModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ConflictingItemModel/ItemId`.
+            public var itemId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConflictingItemModel/Severity`.
+            public var severity: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConflictingItemModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/ConflictingItemModel/Status`.
+            public var status: Swift.String?
+            /// Creates a new `ConflictingItemModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - endUtc:
+            ///   - itemId:
+            ///   - severity:
+            ///   - startUtc:
+            ///   - status:
+            public init(
+                calendarId: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                itemId: Swift.String? = nil,
+                severity: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                status: Swift.String? = nil
+            ) {
+                self.calendarId = calendarId
+                self.endUtc = endUtc
+                self.itemId = itemId
+                self.severity = severity
+                self.startUtc = startUtc
+                self.status = status
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case endUtc = "EndUtc"
+                case itemId = "ItemId"
+                case severity = "Severity"
+                case startUtc = "StartUtc"
+                case status = "Status"
             }
         }
         /// - Remark: Generated from `#/components/schemas/Contact`.
@@ -6648,6 +7652,182 @@ extension Components {
                 case referenceNumber = "ReferenceNumber"
                 case vendorId = "VendorId"
                 case vendorName = "VendorName"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateBookingCommand`.
+        public struct CreateBookingCommand: Codable, Hashable, Sendable {
+            /// Where the appointment takes place, up to 300 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Address`.
+            public var address: Swift.String?
+            /// The id of the booking, which is also the id of its hold and item in Scheduling. Choose it to be able to repeat the request safely. Default: a new id
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/BookingId`.
+            public var bookingId: Swift.String?
+            /// 1 to 10 calendars the booking is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// The currency of the amounts, three capital letters. Optional
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Currency`.
+            public var currency: Swift.String?
+            /// The paying customer (a record of the Customers service)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/CustomerId`.
+            public var customerId: Swift.String?
+            /// The name of the customer, 1 to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/CustomerName`.
+            public var customerName: Swift.String?
+            /// Notes, up to 2000 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload`.
+            public struct ServicesPayloadPayload: Codable, Hashable, Sendable {
+                /// The calendar whose policy applies to this service (calendar and service policies). Default: the first calendar of the booking
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// Whether the catalog allows the service to be grouped with others in one visit. Default true
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/CanGroup`.
+                public var canGroup: Swift.Bool?
+                /// Minutes of cleanup after the service, 0 to 1440. Default 0
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/CleanupMinutes`.
+                public var cleanupMinutes: Swift.Int?
+                /// Minutes the service takes, 1 to 1440. The length of the booking is the total of its services
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/LengthMinutes`.
+                public var lengthMinutes: Swift.Int?
+                /// The name of the service, 1 to 100 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/Name`.
+                public var name: Swift.String?
+                /// The price, 0 to 1000000, in the currency of the booking. Deposits and fees are worked out from it. Default 0
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/Price`.
+                public var price: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/ServiceId`.
+                public var serviceId: Swift.String?
+                /// Minutes of setup before the service, 0 to 1440. Default 0
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/SetupMinutes`.
+                public var setupMinutes: Swift.Int?
+                /// Creates a new `ServicesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId: The calendar whose policy applies to this service (calendar and service policies). Default: the first calendar of the booking
+                ///   - canGroup: Whether the catalog allows the service to be grouped with others in one visit. Default true
+                ///   - cleanupMinutes: Minutes of cleanup after the service, 0 to 1440. Default 0
+                ///   - lengthMinutes: Minutes the service takes, 1 to 1440. The length of the booking is the total of its services
+                ///   - name: The name of the service, 1 to 100 characters
+                ///   - price: The price, 0 to 1000000, in the currency of the booking. Deposits and fees are worked out from it. Default 0
+                ///   - serviceId:
+                ///   - setupMinutes: Minutes of setup before the service, 0 to 1440. Default 0
+                public init(
+                    calendarId: Swift.String? = nil,
+                    canGroup: Swift.Bool? = nil,
+                    cleanupMinutes: Swift.Int? = nil,
+                    lengthMinutes: Swift.Int? = nil,
+                    name: Swift.String? = nil,
+                    price: Swift.Double? = nil,
+                    serviceId: Swift.String? = nil,
+                    setupMinutes: Swift.Int? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.canGroup = canGroup
+                    self.cleanupMinutes = cleanupMinutes
+                    self.lengthMinutes = lengthMinutes
+                    self.name = name
+                    self.price = price
+                    self.serviceId = serviceId
+                    self.setupMinutes = setupMinutes
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case canGroup = "CanGroup"
+                    case cleanupMinutes = "CleanupMinutes"
+                    case lengthMinutes = "LengthMinutes"
+                    case name = "Name"
+                    case price = "Price"
+                    case serviceId = "ServiceId"
+                    case setupMinutes = "SetupMinutes"
+                }
+            }
+            /// 1 to 50 services performed as one appointment, in order
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Services`.
+            public typealias ServicesPayload = [Components.Schemas.CreateBookingCommand.ServicesPayloadPayload]
+            /// 1 to 50 services performed as one appointment, in order
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Services`.
+            public var services: Components.Schemas.CreateBookingCommand.ServicesPayload?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone. Must be in the future
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Start`.
+            public var start: Swift.String?
+            /// IANA time zone of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// A title for the item, up to 100 characters. Default: the names of the services
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `CreateBookingCommand`.
+            ///
+            /// - Parameters:
+            ///   - address: Where the appointment takes place, up to 300 characters
+            ///   - bookingId: The id of the booking, which is also the id of its hold and item in Scheduling. Choose it to be able to repeat the request safely. Default: a new id
+            ///   - calendarIds: 1 to 10 calendars the booking is on
+            ///   - currency: The currency of the amounts, three capital letters. Optional
+            ///   - customerId: The paying customer (a record of the Customers service)
+            ///   - customerName: The name of the customer, 1 to 100 characters
+            ///   - notes: Notes, up to 2000 characters
+            ///   - services: 1 to 50 services performed as one appointment, in order
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone. Must be in the future
+            ///   - timeZone: IANA time zone of the start
+            ///   - title: A title for the item, up to 100 characters. Default: the names of the services
+            public init(
+                address: Swift.String? = nil,
+                bookingId: Swift.String? = nil,
+                calendarIds: [Swift.String]? = nil,
+                currency: Swift.String? = nil,
+                customerId: Swift.String? = nil,
+                customerName: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                services: Components.Schemas.CreateBookingCommand.ServicesPayload? = nil,
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.address = address
+                self.bookingId = bookingId
+                self.calendarIds = calendarIds
+                self.currency = currency
+                self.customerId = customerId
+                self.customerName = customerName
+                self.notes = notes
+                self.services = services
+                self.start = start
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case bookingId = "BookingId"
+                case calendarIds = "CalendarIds"
+                case currency = "Currency"
+                case customerId = "CustomerId"
+                case customerName = "CustomerName"
+                case notes = "Notes"
+                case services = "Services"
+                case start = "Start"
+                case timeZone = "TimeZone"
+                case title = "Title"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand`.
@@ -13391,6 +14571,23 @@ extension Components {
                 case is24Hours = "Is24Hours"
                 case isClosed = "IsClosed"
                 case periods = "Periods"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/DeclineBookingCommand`.
+        public struct DeclineBookingCommand: Codable, Hashable, Sendable {
+            /// Why, up to 500 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/DeclineBookingCommand/Reason`.
+            public var reason: Swift.String?
+            /// Creates a new `DeclineBookingCommand`.
+            ///
+            /// - Parameters:
+            ///   - reason: Why, up to 500 characters
+            public init(reason: Swift.String? = nil) {
+                self.reason = reason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case reason = "Reason"
             }
         }
         /// - Remark: Generated from `#/components/schemas/DeductionEntryResponseModel`.
@@ -20937,6 +22134,55 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/MediaId`.
             public var mediaId: Swift.String?
+            /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Preview`.
+            public struct PreviewPayload: Codable, Hashable, Sendable {
+                /// When the signed URL stops working.
+                ///
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/ExpiresAt`.
+                public var expiresAt: Foundation.Date?
+                /// File format of the preview.
+                ///
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/Format`.
+                public var format: Swift.String?
+                /// The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
+                ///
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/MaxSize`.
+                public var maxSize: Swift.Int?
+                /// Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
+                ///
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/Url`.
+                public var url: Swift.String?
+                /// Creates a new `PreviewPayload`.
+                ///
+                /// - Parameters:
+                ///   - expiresAt: When the signed URL stops working.
+                ///   - format: File format of the preview.
+                ///   - maxSize: The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
+                ///   - url: Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
+                public init(
+                    expiresAt: Foundation.Date? = nil,
+                    format: Swift.String? = nil,
+                    maxSize: Swift.Int? = nil,
+                    url: Swift.String? = nil
+                ) {
+                    self.expiresAt = expiresAt
+                    self.format = format
+                    self.maxSize = maxSize
+                    self.url = url
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case expiresAt = "ExpiresAt"
+                    case format = "Format"
+                    case maxSize = "MaxSize"
+                    case url = "Url"
+                }
+            }
+            /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Preview`.
+            public var preview: Components.Schemas.MediaDto.PreviewPayload?
             /// Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch or processing_failed. Set when the status is rejected.
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/RejectionReason`.
@@ -21016,6 +22262,7 @@ extension Components {
             ///   - height: Height of the oriented original in pixels. Set when the item is available.
             ///   - lastUpdatedAt:
             ///   - mediaId: Identifier of the item.
+            ///   - preview: The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
             ///   - rejectionReason: Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch or processing_failed. Set when the status is rejected.
             ///   - resourceId:
             ///   - resourceType:
@@ -21033,6 +22280,7 @@ extension Components {
                 height: Swift.Int? = nil,
                 lastUpdatedAt: Foundation.Date? = nil,
                 mediaId: Swift.String? = nil,
+                preview: Components.Schemas.MediaDto.PreviewPayload? = nil,
                 rejectionReason: Swift.String? = nil,
                 resourceId: Swift.String? = nil,
                 resourceType: Swift.String? = nil,
@@ -21050,6 +22298,7 @@ extension Components {
                 self.height = height
                 self.lastUpdatedAt = lastUpdatedAt
                 self.mediaId = mediaId
+                self.preview = preview
                 self.rejectionReason = rejectionReason
                 self.resourceId = resourceId
                 self.resourceType = resourceType
@@ -21068,6 +22317,7 @@ extension Components {
                 case height = "Height"
                 case lastUpdatedAt = "LastUpdatedAt"
                 case mediaId = "MediaId"
+                case preview = "Preview"
                 case rejectionReason = "RejectionReason"
                 case resourceId = "ResourceId"
                 case resourceType = "ResourceType"
@@ -21176,6 +22426,51 @@ extension Components {
                 case urlsExpiresAt = "UrlsExpiresAt"
                 case visibility = "Visibility"
                 case width = "Width"
+            }
+        }
+        /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
+        ///
+        /// - Remark: Generated from `#/components/schemas/MediaPreviewDto`.
+        public struct MediaPreviewDto: Codable, Hashable, Sendable {
+            /// When the signed URL stops working.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaPreviewDto/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// File format of the preview.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaPreviewDto/Format`.
+            public var format: Swift.String?
+            /// The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaPreviewDto/MaxSize`.
+            public var maxSize: Swift.Int?
+            /// Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaPreviewDto/Url`.
+            public var url: Swift.String?
+            /// Creates a new `MediaPreviewDto`.
+            ///
+            /// - Parameters:
+            ///   - expiresAt: When the signed URL stops working.
+            ///   - format: File format of the preview.
+            ///   - maxSize: The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
+            ///   - url: Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
+            public init(
+                expiresAt: Foundation.Date? = nil,
+                format: Swift.String? = nil,
+                maxSize: Swift.Int? = nil,
+                url: Swift.String? = nil
+            ) {
+                self.expiresAt = expiresAt
+                self.format = format
+                self.maxSize = maxSize
+                self.url = url
+            }
+            public enum CodingKeys: String, CodingKey {
+                case expiresAt = "ExpiresAt"
+                case format = "Format"
+                case maxSize = "MaxSize"
+                case url = "Url"
             }
         }
         /// - Remark: Generated from `#/components/schemas/MediaSlotRefDto`.
@@ -21364,6 +22659,33 @@ extension Components {
                 case distanceUnit = "DistanceUnit"
                 case effectiveDate = "EffectiveDate"
                 case rate = "Rate"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MoveBookingCommand`.
+        public struct MoveBookingCommand: Codable, Hashable, Sendable {
+            /// New wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/MoveBookingCommand/Start`.
+            public var start: Swift.String?
+            /// IANA time zone of the start. Default: the booking's
+            ///
+            /// - Remark: Generated from `#/components/schemas/MoveBookingCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// Creates a new `MoveBookingCommand`.
+            ///
+            /// - Parameters:
+            ///   - start: New wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///   - timeZone: IANA time zone of the start. Default: the booking's
+            public init(
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil
+            ) {
+                self.start = start
+                self.timeZone = timeZone
+            }
+            public enum CodingKeys: String, CodingKey {
+                case start = "Start"
+                case timeZone = "TimeZone"
             }
         }
         /// - Remark: Generated from `#/components/schemas/MyCalendarScheduleModel`.
@@ -21780,6 +23102,49 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case continuationToken = "ContinuationToken"
                 case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfBookingModel`.
+        public struct PaginatedResponseOfBookingModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfBookingModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfBookingModel/ItemsPayload/value1`.
+                public var value1: Components.Schemas.BookingModel
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfBookingModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PaginatedResponseOfBookingModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfBookingModel/Items`.
+            public var items: Components.Schemas.PaginatedResponseOfBookingModel.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfBookingModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfBookingModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: Components.Schemas.PaginatedResponseOfBookingModel.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCalendarGroupModel`.
@@ -23635,39 +25000,8 @@ extension Components {
                 public struct SettingsPayload: Codable, Hashable, Sendable {
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Acceptance`.
                     public var acceptance: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/AgreementsPayload`.
-                    public struct AgreementsPayloadPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/AgreementsPayload/AgreementId`.
-                        public var agreementId: Swift.String?
-                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/AgreementsPayload/Frequency`.
-                        public var frequency: Swift.String?
-                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/AgreementsPayload/Title`.
-                        public var title: Swift.String?
-                        /// Creates a new `AgreementsPayloadPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - agreementId:
-                        ///   - frequency:
-                        ///   - title:
-                        public init(
-                            agreementId: Swift.String? = nil,
-                            frequency: Swift.String? = nil,
-                            title: Swift.String? = nil
-                        ) {
-                            self.agreementId = agreementId
-                            self.frequency = frequency
-                            self.title = title
-                        }
-                        public enum CodingKeys: String, CodingKey {
-                            case agreementId = "AgreementId"
-                            case frequency = "Frequency"
-                            case title = "Title"
-                        }
-                    }
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Agreements`.
-                    public typealias AgreementsPayload = [Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.AgreementsPayloadPayload]
-                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Agreements`.
-                    public var agreements: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.AgreementsPayload?
+                    public var agreements: [Components.Schemas.AgreementRequirement]?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/BookAheadDays`.
                     public var bookAheadDays: Swift.Int?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Cancellation`.
@@ -23771,33 +25105,8 @@ extension Components {
                     public var ignoreGapMinutes: Swift.Int?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/MinimumNoticeMinutes`.
                     public var minimumNoticeMinutes: Swift.Int?
-                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocumentsPayload`.
-                    public struct RequiredDocumentsPayloadPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocumentsPayload/Key`.
-                        public var key: Swift.String?
-                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocumentsPayload/Name`.
-                        public var name: Swift.String?
-                        /// Creates a new `RequiredDocumentsPayloadPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - key:
-                        ///   - name:
-                        public init(
-                            key: Swift.String? = nil,
-                            name: Swift.String? = nil
-                        ) {
-                            self.key = key
-                            self.name = name
-                        }
-                        public enum CodingKeys: String, CodingKey {
-                            case key = "Key"
-                            case name = "Name"
-                        }
-                    }
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocuments`.
-                    public typealias RequiredDocumentsPayload = [Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayloadPayload]
-                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocuments`.
-                    public var requiredDocuments: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayload?
+                    public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequirementsDueHours`.
                     public var requirementsDueHours: Swift.Int?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/SmallestGapMinutes`.
@@ -23823,7 +25132,7 @@ extension Components {
                     ///   - startIntervalMinutes:
                     public init(
                         acceptance: Swift.String? = nil,
-                        agreements: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.AgreementsPayload? = nil,
+                        agreements: [Components.Schemas.AgreementRequirement]? = nil,
                         bookAheadDays: Swift.Int? = nil,
                         cancellation: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.CancellationPayload? = nil,
                         deposit: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.DepositPayload? = nil,
@@ -23832,7 +25141,7 @@ extension Components {
                         grouping: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.GroupingPayload? = nil,
                         ignoreGapMinutes: Swift.Int? = nil,
                         minimumNoticeMinutes: Swift.Int? = nil,
-                        requiredDocuments: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayload? = nil,
+                        requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                         requirementsDueHours: Swift.Int? = nil,
                         smallestGapMinutes: Swift.Int? = nil,
                         startIntervalMinutes: Swift.Int? = nil
@@ -24056,28 +25365,8 @@ extension Components {
         public struct PolicySettings: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PolicySettings/Acceptance`.
             public var acceptance: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/PolicySettings/AgreementsPayload`.
-            public struct AgreementsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/PolicySettings/AgreementsPayload/value1`.
-                public var value1: Components.Schemas.AgreementRequirement
-                /// Creates a new `AgreementsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.AgreementRequirement) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
             /// - Remark: Generated from `#/components/schemas/PolicySettings/Agreements`.
-            public typealias AgreementsPayload = [Components.Schemas.PolicySettings.AgreementsPayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/PolicySettings/Agreements`.
-            public var agreements: Components.Schemas.PolicySettings.AgreementsPayload?
+            public var agreements: [Components.Schemas.AgreementRequirement]?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/BookAheadDays`.
             public var bookAheadDays: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/Cancellation`.
@@ -24148,28 +25437,8 @@ extension Components {
             public var ignoreGapMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/MinimumNoticeMinutes`.
             public var minimumNoticeMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocumentsPayload`.
-            public struct RequiredDocumentsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocumentsPayload/value1`.
-                public var value1: Components.Schemas.DocumentRequirement
-                /// Creates a new `RequiredDocumentsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.DocumentRequirement) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
             /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocuments`.
-            public typealias RequiredDocumentsPayload = [Components.Schemas.PolicySettings.RequiredDocumentsPayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocuments`.
-            public var requiredDocuments: Components.Schemas.PolicySettings.RequiredDocumentsPayload?
+            public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/RequirementsDueHours`.
             public var requirementsDueHours: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/SmallestGapMinutes`.
@@ -24195,7 +25464,7 @@ extension Components {
             ///   - startIntervalMinutes:
             public init(
                 acceptance: Swift.String? = nil,
-                agreements: Components.Schemas.PolicySettings.AgreementsPayload? = nil,
+                agreements: [Components.Schemas.AgreementRequirement]? = nil,
                 bookAheadDays: Swift.Int? = nil,
                 cancellation: Components.Schemas.PolicySettings.CancellationPayload? = nil,
                 deposit: Components.Schemas.PolicySettings.DepositPayload? = nil,
@@ -24204,7 +25473,7 @@ extension Components {
                 grouping: Components.Schemas.PolicySettings.GroupingPayload? = nil,
                 ignoreGapMinutes: Swift.Int? = nil,
                 minimumNoticeMinutes: Swift.Int? = nil,
-                requiredDocuments: Components.Schemas.PolicySettings.RequiredDocumentsPayload? = nil,
+                requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                 requirementsDueHours: Swift.Int? = nil,
                 smallestGapMinutes: Swift.Int? = nil,
                 startIntervalMinutes: Swift.Int? = nil
@@ -27251,6 +28520,33 @@ extension Components {
                 case serviceId = "ServiceId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SetBookingRequirementCommand`.
+        public struct SetBookingRequirementCommand: Codable, Hashable, Sendable {
+            /// A note, up to 500 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetBookingRequirementCommand/Note`.
+            public var note: Swift.String?
+            /// met or waived
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetBookingRequirementCommand/Status`.
+            public var status: Swift.String?
+            /// Creates a new `SetBookingRequirementCommand`.
+            ///
+            /// - Parameters:
+            ///   - note: A note, up to 500 characters
+            ///   - status: met or waived
+            public init(
+                note: Swift.String? = nil,
+                status: Swift.String? = nil
+            ) {
+                self.note = note
+                self.status = status
+            }
+            public enum CodingKeys: String, CodingKey {
+                case note = "Note"
+                case status = "Status"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SetCalendarOverrideCommand`.
         public struct SetCalendarOverrideCommand: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SetCalendarOverrideCommand/Closed`.
@@ -27714,6 +29010,113 @@ extension Components {
                 case slots = "Slots"
                 case timeZone = "TimeZone"
                 case to = "To"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/StartTimeModel`.
+        public struct StartTimeModel: Codable, Hashable, Sendable {
+            /// The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimeModel/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/StartTimeModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// Creates a new `StartTimeModel`.
+            ///
+            /// - Parameters:
+            ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
+            ///   - startUtc:
+            public init(
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil
+            ) {
+                self.start = start
+                self.startUtc = startUtc
+            }
+            public enum CodingKeys: String, CodingKey {
+                case start = "Start"
+                case startUtc = "StartUtc"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/StartTimesModel`.
+        public struct StartTimesModel: Codable, Hashable, Sendable {
+            /// The cleanup after the visit, by the grouping rule of the policy
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// True when minimum notice and how far ahead were applied
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/ForCustomers`.
+            public var forCustomers: Swift.Bool?
+            /// The length of the visit: the total of the services
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// The setup before the visit, by the grouping rule of the policy
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload`.
+            public struct StartTimesPayloadPayload: Codable, Hashable, Sendable {
+                /// The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
+                ///
+                /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/Start`.
+                public var start: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// Creates a new `StartTimesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
+                ///   - startUtc:
+                public init(
+                    start: Swift.String? = nil,
+                    startUtc: Foundation.Date? = nil
+                ) {
+                    self.start = start
+                    self.startUtc = startUtc
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case start = "Start"
+                    case startUtc = "StartUtc"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimes`.
+            public typealias StartTimesPayload = [Components.Schemas.StartTimesModel.StartTimesPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimes`.
+            public var startTimes: Components.Schemas.StartTimesModel.StartTimesPayload?
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// Creates a new `StartTimesModel`.
+            ///
+            /// - Parameters:
+            ///   - cleanupMinutes: The cleanup after the visit, by the grouping rule of the policy
+            ///   - forCustomers: True when minimum notice and how far ahead were applied
+            ///   - lengthMinutes: The length of the visit: the total of the services
+            ///   - setupMinutes: The setup before the visit, by the grouping rule of the policy
+            ///   - startTimes:
+            ///   - timeZone:
+            public init(
+                cleanupMinutes: Swift.Int? = nil,
+                forCustomers: Swift.Bool? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                setupMinutes: Swift.Int? = nil,
+                startTimes: Components.Schemas.StartTimesModel.StartTimesPayload? = nil,
+                timeZone: Swift.String? = nil
+            ) {
+                self.cleanupMinutes = cleanupMinutes
+                self.forCustomers = forCustomers
+                self.lengthMinutes = lengthMinutes
+                self.setupMinutes = setupMinutes
+                self.startTimes = startTimes
+                self.timeZone = timeZone
+            }
+            public enum CodingKeys: String, CodingKey {
+                case cleanupMinutes = "CleanupMinutes"
+                case forCustomers = "ForCustomers"
+                case lengthMinutes = "LengthMinutes"
+                case setupMinutes = "SetupMinutes"
+                case startTimes = "StartTimes"
+                case timeZone = "TimeZone"
             }
         }
         /// - Remark: Generated from `#/components/schemas/StepResultResponse`.
