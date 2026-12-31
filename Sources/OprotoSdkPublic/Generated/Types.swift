@@ -1699,6 +1699,41 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /scheduling/calendars/{calendarId}/overrides/{date}`.
     /// - Remark: Generated from `#/paths//scheduling/calendars/{calendarId}/overrides/{date}/delete(DeleteCalendarOverride)`.
     func deleteCalendarOverride(_ input: Operations.DeleteCalendarOverride.Input) async throws -> Operations.DeleteCalendarOverride.Output
+    /// Hold a time
+    ///
+    /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 60, default 15) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 24 hours in all, however often it is extended.
+    ///
+    /// - Remark: HTTP `POST /scheduling/holds`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/post(CreateHold)`.
+    func createHold(_ input: Operations.CreateHold.Input) async throws -> Operations.CreateHold.Output
+    /// Get a hold
+    ///
+    /// Returns the hold with its state: held, expired (the expiry has passed, whether or not the record has been removed), confirmed or released. Compare expiresAt with the clock as well: the state is as of this read. A hold is kept for a day after it expires and for 7 days after it was confirmed or released, then it is not found.
+    ///
+    /// - Remark: HTTP `GET /scheduling/holds/{holdId}`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/get(GetHold)`.
+    func getHold(_ input: Operations.GetHold.Input) async throws -> Operations.GetHold.Output
+    /// Release a hold
+    ///
+    /// Gives the hold up: its time is free at once. Safe to repeat: releasing a hold that was released or has expired changes nothing and answers 200. A confirmed hold is an item now and answers 409 hold_confirmed; change or delete the item instead.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/holds/{holdId}`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/delete(ReleaseHold)`.
+    func releaseHold(_ input: Operations.ReleaseHold.Input) async throws -> Operations.ReleaseHold.Output
+    /// Confirm a hold into an item
+    ///
+    /// Turns a hold that has not expired into an item with the id of the hold, on the same calendars and at the same time, in one transaction with the calendar versions: no other item can have taken the time in between, nothing is checked against other items again, and the hold's copies on the calendars are replaced by the item's. The time, zone, length, setup and cleanup are the hold's. What an item has beyond a hold is given here: kind (default appointment), title (default the hold's), notes, address, customer and people. Safe to repeat: confirming a hold that was confirmed returns the item. A hold that has expired is refused with 409 hold_expired even when the record is still there; a released one with hold_released. Send {} to confirm as it is.
+    ///
+    /// - Remark: HTTP `POST /scheduling/holds/{holdId}/confirm`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/confirm/post(ConfirmHold)`.
+    func confirmHold(_ input: Operations.ConfirmHold.Input) async throws -> Operations.ConfirmHold.Output
+    /// Extend a hold
+    ///
+    /// Moves the expiry to lifetimeMinutes (1 to 60, default 15) from now. It never makes the hold shorter and never moves it past 24 hours after the hold was created; when the expiry would not move, the hold is returned as it is. A hold that has expired is refused with 409 hold_expired even when the record is still there, because its time may have been given to something else; a released one with hold_released and a confirmed one with hold_confirmed. Send {} for the default.
+    ///
+    /// - Remark: HTTP `POST /scheduling/holds/{holdId}/extend`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/extend/post(ExtendHold)`.
+    func extendHold(_ input: Operations.ExtendHold.Input) async throws -> Operations.ExtendHold.Output
     /// Create an item
     ///
     /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly, every interval 1 to 99 days, weeks, months or years, a weekly repeat counting weeks from the week, Monday to Sunday, of the start; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
@@ -6591,6 +6626,95 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Hold a time
+    ///
+    /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 60, default 15) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 24 hours in all, however often it is extended.
+    ///
+    /// - Remark: HTTP `POST /scheduling/holds`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/post(CreateHold)`.
+    public func createHold(
+        query: Operations.CreateHold.Input.Query,
+        headers: Operations.CreateHold.Input.Headers = .init(),
+        body: Operations.CreateHold.Input.Body
+    ) async throws -> Operations.CreateHold.Output {
+        try await createHold(Operations.CreateHold.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get a hold
+    ///
+    /// Returns the hold with its state: held, expired (the expiry has passed, whether or not the record has been removed), confirmed or released. Compare expiresAt with the clock as well: the state is as of this read. A hold is kept for a day after it expires and for 7 days after it was confirmed or released, then it is not found.
+    ///
+    /// - Remark: HTTP `GET /scheduling/holds/{holdId}`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/get(GetHold)`.
+    public func getHold(
+        path: Operations.GetHold.Input.Path,
+        query: Operations.GetHold.Input.Query,
+        headers: Operations.GetHold.Input.Headers = .init()
+    ) async throws -> Operations.GetHold.Output {
+        try await getHold(Operations.GetHold.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Release a hold
+    ///
+    /// Gives the hold up: its time is free at once. Safe to repeat: releasing a hold that was released or has expired changes nothing and answers 200. A confirmed hold is an item now and answers 409 hold_confirmed; change or delete the item instead.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/holds/{holdId}`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/delete(ReleaseHold)`.
+    public func releaseHold(
+        path: Operations.ReleaseHold.Input.Path,
+        query: Operations.ReleaseHold.Input.Query,
+        headers: Operations.ReleaseHold.Input.Headers = .init()
+    ) async throws -> Operations.ReleaseHold.Output {
+        try await releaseHold(Operations.ReleaseHold.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Confirm a hold into an item
+    ///
+    /// Turns a hold that has not expired into an item with the id of the hold, on the same calendars and at the same time, in one transaction with the calendar versions: no other item can have taken the time in between, nothing is checked against other items again, and the hold's copies on the calendars are replaced by the item's. The time, zone, length, setup and cleanup are the hold's. What an item has beyond a hold is given here: kind (default appointment), title (default the hold's), notes, address, customer and people. Safe to repeat: confirming a hold that was confirmed returns the item. A hold that has expired is refused with 409 hold_expired even when the record is still there; a released one with hold_released. Send {} to confirm as it is.
+    ///
+    /// - Remark: HTTP `POST /scheduling/holds/{holdId}/confirm`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/confirm/post(ConfirmHold)`.
+    public func confirmHold(
+        path: Operations.ConfirmHold.Input.Path,
+        query: Operations.ConfirmHold.Input.Query,
+        headers: Operations.ConfirmHold.Input.Headers = .init(),
+        body: Operations.ConfirmHold.Input.Body
+    ) async throws -> Operations.ConfirmHold.Output {
+        try await confirmHold(Operations.ConfirmHold.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Extend a hold
+    ///
+    /// Moves the expiry to lifetimeMinutes (1 to 60, default 15) from now. It never makes the hold shorter and never moves it past 24 hours after the hold was created; when the expiry would not move, the hold is returned as it is. A hold that has expired is refused with 409 hold_expired even when the record is still there, because its time may have been given to something else; a released one with hold_released and a confirmed one with hold_confirmed. Send {} for the default.
+    ///
+    /// - Remark: HTTP `POST /scheduling/holds/{holdId}/extend`.
+    /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/extend/post(ExtendHold)`.
+    public func extendHold(
+        path: Operations.ExtendHold.Input.Path,
+        query: Operations.ExtendHold.Input.Query,
+        headers: Operations.ExtendHold.Input.Headers = .init(),
+        body: Operations.ExtendHold.Input.Body
+    ) async throws -> Operations.ExtendHold.Output {
+        try await extendHold(Operations.ExtendHold.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// Create an item

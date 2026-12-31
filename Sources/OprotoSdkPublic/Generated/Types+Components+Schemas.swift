@@ -5196,9 +5196,115 @@ extension Components {
                 case labels = "Labels"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand`.
+        public struct ConfirmHoldCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Address`.
+            public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Customer`.
+            public struct CustomerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Customer/Detail`.
+                public var detail: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Customer/Id`.
+                public var id: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Customer/Name`.
+                public var name: Swift.String?
+                /// customer, vendor, employee, contractor or external
+                ///
+                /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Customer/Type`.
+                public var _type: Swift.String?
+                /// Creates a new `CustomerPayload`.
+                ///
+                /// - Parameters:
+                ///   - detail:
+                ///   - id:
+                ///   - name:
+                ///   - _type: customer, vendor, employee, contractor or external
+                public init(
+                    detail: Swift.String? = nil,
+                    id: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    _type: Swift.String? = nil
+                ) {
+                    self.detail = detail
+                    self.id = id
+                    self.name = name
+                    self._type = _type
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case detail = "Detail"
+                    case id = "Id"
+                    case name = "Name"
+                    case _type = "Type"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Customer`.
+            public var customer: Components.Schemas.ConfirmHoldCommand.CustomerPayload?
+            /// appointment, meeting, busy, blocked or class. Default appointment
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/PeoplePayload`.
+            public struct PeoplePayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/PeoplePayload/value1`.
+                public var value1: Components.Schemas.PartyInput
+                /// Creates a new `PeoplePayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PartyInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/People`.
+            public typealias PeoplePayload = [Components.Schemas.ConfirmHoldCommand.PeoplePayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/People`.
+            public var people: Components.Schemas.ConfirmHoldCommand.PeoplePayload?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `ConfirmHoldCommand`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - customer:
+            ///   - kind: appointment, meeting, busy, blocked or class. Default appointment
+            ///   - notes:
+            ///   - people:
+            ///   - title:
+            public init(
+                address: Swift.String? = nil,
+                customer: Components.Schemas.ConfirmHoldCommand.CustomerPayload? = nil,
+                kind: Swift.String? = nil,
+                notes: Swift.String? = nil,
+                people: Components.Schemas.ConfirmHoldCommand.PeoplePayload? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.address = address
+                self.customer = customer
+                self.kind = kind
+                self.notes = notes
+                self.people = people
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case customer = "Customer"
+                case kind = "Kind"
+                case notes = "Notes"
+                case people = "People"
+                case title = "Title"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ConflictModel`.
         public struct ConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
+            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
             public var code: Swift.String?
@@ -5237,7 +5343,7 @@ extension Components {
             /// Creates a new `ConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
+            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
             ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///   - message:
             ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
@@ -8286,6 +8392,101 @@ extension Components {
                 case sourceUserId = "SourceUserId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CreateHoldCommand`.
+        public struct CreateHoldCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/AllowConflicts`.
+            public var allowConflicts: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/HoldId`.
+            public var holdId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// How long the hold lasts from now, 1 to 60 minutes. Default 15
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/LifetimeMinutes`.
+            public var lifetimeMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/Reference`.
+            public var reference: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone. Must be in the future
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/Start`.
+            public var start: Swift.String?
+            /// IANA time zone of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `CreateHoldCommand`.
+            ///
+            /// - Parameters:
+            ///   - allowConflicts:
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - holdId:
+            ///   - lengthMinutes:
+            ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 60 minutes. Default 15
+            ///   - reference:
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone. Must be in the future
+            ///   - timeZone: IANA time zone of the start
+            ///   - title:
+            public init(
+                allowConflicts: Swift.Bool? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                holdId: Swift.String? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                lifetimeMinutes: Swift.Int? = nil,
+                reference: Swift.String? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.allowConflicts = allowConflicts
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.holdId = holdId
+                self.lengthMinutes = lengthMinutes
+                self.lifetimeMinutes = lifetimeMinutes
+                self.reference = reference
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case allowConflicts = "AllowConflicts"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case holdId = "HoldId"
+                case lengthMinutes = "LengthMinutes"
+                case lifetimeMinutes = "LifetimeMinutes"
+                case reference = "Reference"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case timeZone = "TimeZone"
+                case title = "Title"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CreateInvoiceCommand`.
         public struct CreateInvoiceCommand: Codable, Hashable, Sendable {
             /// Company identifier
@@ -8398,44 +8599,7 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CleanupOverlap`.
             public var cleanupOverlap: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer`.
-            public struct CustomerPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer/Detail`.
-                public var detail: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer/Id`.
-                public var id: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer/Name`.
-                public var name: Swift.String?
-                /// customer, vendor, employee, contractor or external
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer/Type`.
-                public var _type: Swift.String?
-                /// Creates a new `CustomerPayload`.
-                ///
-                /// - Parameters:
-                ///   - detail:
-                ///   - id:
-                ///   - name:
-                ///   - _type: customer, vendor, employee, contractor or external
-                public init(
-                    detail: Swift.String? = nil,
-                    id: Swift.String? = nil,
-                    name: Swift.String? = nil,
-                    _type: Swift.String? = nil
-                ) {
-                    self.detail = detail
-                    self.id = id
-                    self.name = name
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case detail = "Detail"
-                    case id = "Id"
-                    case name = "Name"
-                    case _type = "Type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer`.
-            public var customer: Components.Schemas.CreateItemCommand.CustomerPayload?
+            public var customer: Components.Schemas.PartyInput?
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/ItemId`.
             public var itemId: Swift.String?
             /// appointment, meeting, busy, blocked or class
@@ -8446,28 +8610,8 @@ extension Components {
             public var lengthMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Notes`.
             public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/PeoplePayload`.
-            public struct PeoplePayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/PeoplePayload/value1`.
-                public var value1: Components.Schemas.PartyInput
-                /// Creates a new `PeoplePayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.PartyInput) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/People`.
-            public typealias PeoplePayload = [Components.Schemas.CreateItemCommand.PeoplePayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/People`.
-            public var people: Components.Schemas.CreateItemCommand.PeoplePayload?
+            public var people: [Components.Schemas.PartyInput]?
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat`.
             public struct RepeatPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends`.
@@ -8584,12 +8728,12 @@ extension Components {
                 calendarIds: [Swift.String]? = nil,
                 cleanupMinutes: Swift.Int? = nil,
                 cleanupOverlap: Swift.Bool? = nil,
-                customer: Components.Schemas.CreateItemCommand.CustomerPayload? = nil,
+                customer: Components.Schemas.PartyInput? = nil,
                 itemId: Swift.String? = nil,
                 kind: Swift.String? = nil,
                 lengthMinutes: Swift.Int? = nil,
                 notes: Swift.String? = nil,
-                people: Components.Schemas.CreateItemCommand.PeoplePayload? = nil,
+                people: [Components.Schemas.PartyInput]? = nil,
                 _repeat: Components.Schemas.CreateItemCommand.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
@@ -15305,6 +15449,23 @@ extension Components {
                 case _type = "Type"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ExtendHoldCommand`.
+        public struct ExtendHoldCommand: Codable, Hashable, Sendable {
+            /// How long the hold lasts from now, 1 to 60 minutes. Default 15
+            ///
+            /// - Remark: Generated from `#/components/schemas/ExtendHoldCommand/LifetimeMinutes`.
+            public var lifetimeMinutes: Swift.Int?
+            /// Creates a new `ExtendHoldCommand`.
+            ///
+            /// - Parameters:
+            ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 60 minutes. Default 15
+            public init(lifetimeMinutes: Swift.Int? = nil) {
+                self.lifetimeMinutes = lifetimeMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case lifetimeMinutes = "LifetimeMinutes"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ExternalAccessGrantResponse`.
         public struct ExternalAccessGrantResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ExternalAccessGrantResponse/ExpiresAt`.
@@ -16593,6 +16754,211 @@ extension Components {
                 case version = "Version"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/HoldModel`.
+        public struct HoldModel: Codable, Hashable, Sendable {
+            /// The calendars the hold takes time on
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// The end of the appointment as an instant (UTC), without setup and cleanup
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// When the hold stops blocking (UTC). Compare it with the clock: a hold blocks nothing from this instant, whether or not the record has been removed
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/ExpiresAt`.
+            public var expiresAt: Foundation.Date?
+            /// The id of the hold, and of the item it becomes when confirmed
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/HoldId`.
+            public var holdId: Swift.String?
+            /// Set once the hold is confirmed: the item, which has the id of the hold
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/ItemId`.
+            public var itemId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// The latest the hold can last to however often it is extended: 24 hours after it was created (UTC)
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/MaxExpiresAt`.
+            public var maxExpiresAt: Foundation.Date?
+            /// The local date of the start. With the hold id it is the identifier {holdId}@{originalDate} of the occurrence of the item the hold becomes
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/OriginalDate`.
+            public var originalDate: Swift.String?
+            /// The caller's own reference, as it was given
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/Reference`.
+            public var reference: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/Start`.
+            public var start: Swift.String?
+            /// The start as an instant (UTC)
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// held (reserving its time), expired (the expiry has passed: it blocks nothing, and cannot be extended or confirmed), confirmed (it is the item with the same id) or released
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/State`.
+            public var state: Swift.String?
+            /// IANA time zone of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// What the time is held for
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/Title`.
+            public var title: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/WarningsPayload`.
+            public struct WarningsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/HoldModel/WarningsPayload/value1`.
+                public var value1: Components.Schemas.ItemWarningModel
+                /// Creates a new `WarningsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ItemWarningModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// What the create has to say (for example outside_working_hours). Empty on a read.
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/Warnings`.
+            public typealias WarningsPayload = [Components.Schemas.HoldModel.WarningsPayloadPayload]
+            /// What the create has to say (for example outside_working_hours). Empty on a read.
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/Warnings`.
+            public var warnings: Components.Schemas.HoldModel.WarningsPayload?
+            /// Creates a new `HoldModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarIds: The calendars the hold takes time on
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - endUtc: The end of the appointment as an instant (UTC), without setup and cleanup
+            ///   - expiresAt: When the hold stops blocking (UTC). Compare it with the clock: a hold blocks nothing from this instant, whether or not the record has been removed
+            ///   - holdId: The id of the hold, and of the item it becomes when confirmed
+            ///   - itemId: Set once the hold is confirmed: the item, which has the id of the hold
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - lengthMinutes:
+            ///   - maxExpiresAt: The latest the hold can last to however often it is extended: 24 hours after it was created (UTC)
+            ///   - originalDate: The local date of the start. With the hold id it is the identifier {holdId}@{originalDate} of the occurrence of the item the hold becomes
+            ///   - reference: The caller's own reference, as it was given
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///   - startUtc: The start as an instant (UTC)
+            ///   - state: held (reserving its time), expired (the expiry has passed: it blocks nothing, and cannot be extended or confirmed), confirmed (it is the item with the same id) or released
+            ///   - timeZone: IANA time zone of the start
+            ///   - title: What the time is held for
+            ///   - warnings: What the create has to say (for example outside_working_hours). Empty on a read.
+            public init(
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                endUtc: Foundation.Date? = nil,
+                expiresAt: Foundation.Date? = nil,
+                holdId: Swift.String? = nil,
+                itemId: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                maxExpiresAt: Foundation.Date? = nil,
+                originalDate: Swift.String? = nil,
+                reference: Swift.String? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                state: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil,
+                warnings: Components.Schemas.HoldModel.WarningsPayload? = nil
+            ) {
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.endUtc = endUtc
+                self.expiresAt = expiresAt
+                self.holdId = holdId
+                self.itemId = itemId
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.lengthMinutes = lengthMinutes
+                self.maxExpiresAt = maxExpiresAt
+                self.originalDate = originalDate
+                self.reference = reference
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.startUtc = startUtc
+                self.state = state
+                self.timeZone = timeZone
+                self.title = title
+                self.warnings = warnings
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case endUtc = "EndUtc"
+                case expiresAt = "ExpiresAt"
+                case holdId = "HoldId"
+                case itemId = "ItemId"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case lengthMinutes = "LengthMinutes"
+                case maxExpiresAt = "MaxExpiresAt"
+                case originalDate = "OriginalDate"
+                case reference = "Reference"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case startUtc = "StartUtc"
+                case state = "State"
+                case timeZone = "TimeZone"
+                case title = "Title"
+                case warnings = "Warnings"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ImportLegInput`.
         public struct ImportLegInput: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ImportLegInput/LegId`.
@@ -17110,32 +17476,10 @@ extension Components {
             public var title: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/Version`.
             public var version: Swift.Int64?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/WarningsPayload`.
-            public struct WarningsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ItemModel/WarningsPayload/value1`.
-                public var value1: Components.Schemas.ItemWarningModel
-                /// Creates a new `WarningsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ItemWarningModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
             /// What the save that returned the item has to say. Empty on a read.
             ///
             /// - Remark: Generated from `#/components/schemas/ItemModel/Warnings`.
-            public typealias WarningsPayload = [Components.Schemas.ItemModel.WarningsPayloadPayload]
-            /// What the save that returned the item has to say. Empty on a read.
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Warnings`.
-            public var warnings: Components.Schemas.ItemModel.WarningsPayload?
+            public var warnings: [Components.Schemas.ItemWarningModel]?
             /// Creates a new `ItemModel`.
             ///
             /// - Parameters:
@@ -17203,7 +17547,7 @@ extension Components {
                 timeZone: Swift.String? = nil,
                 title: Swift.String? = nil,
                 version: Swift.Int64? = nil,
-                warnings: Components.Schemas.ItemModel.WarningsPayload? = nil
+                warnings: [Components.Schemas.ItemWarningModel]? = nil
             ) {
                 self.address = address
                 self.calendarIds = calendarIds
@@ -23254,6 +23598,10 @@ extension Components {
             public var eTag: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/EndUtc`.
             public var endUtc: Foundation.Date?
+            /// Only on a hold (status held): when it stops blocking (UTC). It is not on the agenda once it has expired. A hold is not an item: itemId is the hold id, the item exists once the hold is confirmed, and version and eTag are 0, which no If-Match accepts
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/HoldExpiresAt`.
+            public var holdExpiresAt: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/ItemId`.
             public var itemId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Kind`.
@@ -23306,6 +23654,8 @@ extension Components {
             public var start: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/StartUtc`.
             public var startUtc: Foundation.Date?
+            /// scheduled or cancelled for an item; held for a hold that is reserving the time (kind is then hold)
+            ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Status`.
             public var status: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/TimeZone`.
@@ -23325,6 +23675,7 @@ extension Components {
             ///   - customerName:
             ///   - eTag: The item's ETag as of this read, to send in If-Match to change, cancel, restore or delete the item without reading it first. An item on several calendars has the same ETag under each
             ///   - endUtc:
+            ///   - holdExpiresAt: Only on a hold (status held): when it stops blocking (UTC). It is not on the agenda once it has expired. A hold is not an item: itemId is the hold id, the item exists once the hold is confirmed, and version and eTag are 0, which no If-Match accepts
             ///   - itemId:
             ///   - kind:
             ///   - occurrenceETag: Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
@@ -23336,7 +23687,7 @@ extension Components {
             ///   - setupOverlap:
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
             ///   - startUtc:
-            ///   - status:
+            ///   - status: scheduled or cancelled for an item; held for a hold that is reserving the time (kind is then hold)
             ///   - timeZone:
             ///   - title:
             ///   - version: Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
@@ -23347,6 +23698,7 @@ extension Components {
                 customerName: Swift.String? = nil,
                 eTag: Swift.String? = nil,
                 endUtc: Foundation.Date? = nil,
+                holdExpiresAt: Foundation.Date? = nil,
                 itemId: Swift.String? = nil,
                 kind: Swift.String? = nil,
                 occurrenceETag: Swift.String? = nil,
@@ -23369,6 +23721,7 @@ extension Components {
                 self.customerName = customerName
                 self.eTag = eTag
                 self.endUtc = endUtc
+                self.holdExpiresAt = holdExpiresAt
                 self.itemId = itemId
                 self.kind = kind
                 self.occurrenceETag = occurrenceETag
@@ -23392,6 +23745,7 @@ extension Components {
                 case customerName = "CustomerName"
                 case eTag = "ETag"
                 case endUtc = "EndUtc"
+                case holdExpiresAt = "HoldExpiresAt"
                 case itemId = "ItemId"
                 case kind = "Kind"
                 case occurrenceETag = "OccurrenceETag"
