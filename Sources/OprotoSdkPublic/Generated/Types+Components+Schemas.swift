@@ -2490,7 +2490,7 @@ extension Components {
         public struct CalendarHoursModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CalendarHoursModel/CalendarId`.
             public var calendarId: Swift.String?
-            /// False when the calendar has unset weekly hours (it follows its location, whose hours are not read yet) and a day in the range has no date override. No time is offered on such a day
+            /// False when a day in the range has no known hours: the calendar has unset weekly hours and no date override for the day, and the operating hours of its location could not be had (no location, no hours set there, or the Companies service did not answer). No time is offered on such a day
             ///
             /// - Remark: Generated from `#/components/schemas/CalendarHoursModel/HoursKnown`.
             public var hoursKnown: Swift.Bool?
@@ -2498,7 +2498,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - calendarId:
-            ///   - hoursKnown: False when the calendar has unset weekly hours (it follows its location, whose hours are not read yet) and a day in the range has no date override. No time is offered on such a day
+            ///   - hoursKnown: False when a day in the range has no known hours: the calendar has unset weekly hours and no date override for the day, and the operating hours of its location could not be had (no location, no hours set there, or the Companies service did not answer). No time is offered on such a day
             public init(
                 calendarId: Swift.String? = nil,
                 hoursKnown: Swift.Bool? = nil
@@ -23365,7 +23365,7 @@ extension Components {
             public struct CalendarsPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/SlotsModel/CalendarsPayload/CalendarId`.
                 public var calendarId: Swift.String?
-                /// False when the calendar has unset weekly hours (it follows its location, whose hours are not read yet) and a day in the range has no date override. No time is offered on such a day
+                /// False when a day in the range has no known hours: the calendar has unset weekly hours and no date override for the day, and the operating hours of its location could not be had (no location, no hours set there, or the Companies service did not answer). No time is offered on such a day
                 ///
                 /// - Remark: Generated from `#/components/schemas/SlotsModel/CalendarsPayload/HoursKnown`.
                 public var hoursKnown: Swift.Bool?
@@ -23373,7 +23373,7 @@ extension Components {
                 ///
                 /// - Parameters:
                 ///   - calendarId:
-                ///   - hoursKnown: False when the calendar has unset weekly hours (it follows its location, whose hours are not read yet) and a day in the range has no date override. No time is offered on such a day
+                ///   - hoursKnown: False when a day in the range has no known hours: the calendar has unset weekly hours and no date override for the day, and the operating hours of its location could not be had (no location, no hours set there, or the Companies service did not answer). No time is offered on such a day
                 public init(
                     calendarId: Swift.String? = nil,
                     hoursKnown: Swift.Bool? = nil
