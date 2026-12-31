@@ -8413,6 +8413,10 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Every`.
                 public var every: Swift.String?
+                /// Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Interval`.
+                public var interval: Swift.Int?
                 /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Weekdays`.
@@ -8422,19 +8426,23 @@ extension Components {
                 /// - Parameters:
                 ///   - ends:
                 ///   - every: daily, weekly, monthly or yearly
+                ///   - interval: Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
                 ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
                 public init(
                     ends: Components.Schemas.CreateItemCommand.RepeatPayload.EndsPayload? = nil,
                     every: Swift.String? = nil,
+                    interval: Swift.Int? = nil,
                     weekdays: [Swift.Int]? = nil
                 ) {
                     self.ends = ends
                     self.every = every
+                    self.interval = interval
                     self.weekdays = weekdays
                 }
                 public enum CodingKeys: String, CodingKey {
                     case ends = "Ends"
                     case every = "Every"
+                    case interval = "Interval"
                     case weekdays = "Weekdays"
                 }
             }
@@ -22044,6 +22052,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/RepeatInput/Every`.
             public var every: Swift.String?
+            /// Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatInput/Interval`.
+            public var interval: Swift.Int?
             /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
             ///
             /// - Remark: Generated from `#/components/schemas/RepeatInput/Weekdays`.
@@ -22053,19 +22065,23 @@ extension Components {
             /// - Parameters:
             ///   - ends:
             ///   - every: daily, weekly, monthly or yearly
+            ///   - interval: Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
             ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
             public init(
                 ends: Components.Schemas.RepeatInput.EndsPayload? = nil,
                 every: Swift.String? = nil,
+                interval: Swift.Int? = nil,
                 weekdays: [Swift.Int]? = nil
             ) {
                 self.ends = ends
                 self.every = every
+                self.interval = interval
                 self.weekdays = weekdays
             }
             public enum CodingKeys: String, CodingKey {
                 case ends = "Ends"
                 case every = "Every"
+                case interval = "Interval"
                 case weekdays = "Weekdays"
             }
         }
@@ -22095,6 +22111,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/RepeatModel/Every`.
             public var every: Swift.String?
+            /// Repeats every N days, weeks, months or years (1 to 99, 1 when the repeat was saved without one). A weekly repeat counts weeks (Monday to Sunday) from the week of the first occurrence
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatModel/Interval`.
+            public var interval: Swift.Int?
             /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
             ///
             /// - Remark: Generated from `#/components/schemas/RepeatModel/Weekdays`.
@@ -22104,19 +22124,23 @@ extension Components {
             /// - Parameters:
             ///   - ends:
             ///   - every: daily, weekly, monthly or yearly
+            ///   - interval: Repeats every N days, weeks, months or years (1 to 99, 1 when the repeat was saved without one). A weekly repeat counts weeks (Monday to Sunday) from the week of the first occurrence
             ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
             public init(
                 ends: Components.Schemas.RepeatModel.EndsPayload? = nil,
                 every: Swift.String? = nil,
+                interval: Swift.Int? = nil,
                 weekdays: [Swift.Int]? = nil
             ) {
                 self.ends = ends
                 self.every = every
+                self.interval = interval
                 self.weekdays = weekdays
             }
             public enum CodingKeys: String, CodingKey {
                 case ends = "Ends"
                 case every = "Every"
+                case interval = "Interval"
                 case weekdays = "Weekdays"
             }
         }
@@ -27144,6 +27168,8 @@ extension Components {
             public var notes: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/People`.
             public var people: [Components.Schemas.PartyInput]?
+            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+            ///
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
             public struct RepeatPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat/value1`.
@@ -27162,6 +27188,8 @@ extension Components {
                     try self.value1.encode(to: encoder)
                 }
             }
+            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+            ///
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
             public var _repeat: Components.Schemas.UpdateItemCommand.RepeatPayload?
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupMinutes`.
@@ -27187,7 +27215,7 @@ extension Components {
             ///   - lengthMinutes:
             ///   - notes:
             ///   - people:
-            ///   - _repeat:
+            ///   - _repeat: Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
             ///   - setupMinutes:
             ///   - setupOverlap:
             ///   - start:

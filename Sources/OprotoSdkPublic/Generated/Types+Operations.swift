@@ -96400,7 +96400,7 @@ public enum Operations {
     }
     /// Create an item
     ///
-    /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
+    /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly, every interval 1 to 99 days, weeks, months or years, a weekly repeat counting weeks from the week, Monday to Sunday, of the start; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
     ///
     /// - Remark: HTTP `POST /scheduling/items`.
     /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
@@ -96560,6 +96560,10 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Every`.
                         public var every: Swift.String?
+                        /// Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Interval`.
+                        public var interval: Swift.Int?
                         /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Weekdays`.
@@ -96569,19 +96573,23 @@ public enum Operations {
                         /// - Parameters:
                         ///   - ends:
                         ///   - every: daily, weekly, monthly or yearly
+                        ///   - interval: Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
                         ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
                         public init(
                             ends: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload.EndsPayload? = nil,
                             every: Swift.String? = nil,
+                            interval: Swift.Int? = nil,
                             weekdays: [Swift.Int]? = nil
                         ) {
                             self.ends = ends
                             self.every = every
+                            self.interval = interval
                             self.weekdays = weekdays
                         }
                         public enum CodingKeys: String, CodingKey {
                             case ends = "Ends"
                             case every = "Every"
+                            case interval = "Interval"
                             case weekdays = "Weekdays"
                         }
                     }
@@ -96724,6 +96732,10 @@ public enum Operations {
                             ///
                             /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Every`.
                             public var every: Swift.String?
+                            /// Repeats every N days, weeks, months or years (1 to 99, 1 when the repeat was saved without one). A weekly repeat counts weeks (Monday to Sunday) from the week of the first occurrence
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Interval`.
+                            public var interval: Swift.Int?
                             /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
                             ///
                             /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Weekdays`.
@@ -96769,19 +96781,23 @@ public enum Operations {
                             ///
                             /// - Parameters:
                             ///   - every: daily, weekly, monthly or yearly
+                            ///   - interval: Repeats every N days, weeks, months or years (1 to 99, 1 when the repeat was saved without one). A weekly repeat counts weeks (Monday to Sunday) from the week of the first occurrence
                             ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
                             ///   - ends:
                             public init(
                                 every: Swift.String? = nil,
+                                interval: Swift.Int? = nil,
                                 weekdays: [Swift.Int]? = nil,
                                 ends: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload.EndsPayload? = nil
                             ) {
                                 self.every = every
+                                self.interval = interval
                                 self.weekdays = weekdays
                                 self.ends = ends
                             }
                             public enum CodingKeys: String, CodingKey {
                                 case every = "Every"
+                                case interval = "Interval"
                                 case weekdays = "Weekdays"
                                 case ends = "Ends"
                             }
@@ -98078,7 +98094,7 @@ public enum Operations {
     }
     /// Change an item
     ///
-    /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create.
+    /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
@@ -98192,6 +98208,8 @@ public enum Operations {
                     public var notes: Swift.String?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/People`.
                     public var people: [Components.Schemas.PartyInput]?
+                    /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+                    ///
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Repeat`.
                     public struct RepeatPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Repeat/value1`.
@@ -98210,6 +98228,8 @@ public enum Operations {
                             try self.value1.encode(to: encoder)
                         }
                     }
+                    /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+                    ///
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Repeat`.
                     public var _repeat: Operations.UpdateItem.Input.Body.JsonPayload.RepeatPayload?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/SetupMinutes`.
@@ -98235,7 +98255,7 @@ public enum Operations {
                     ///   - lengthMinutes:
                     ///   - notes:
                     ///   - people:
-                    ///   - _repeat:
+                    ///   - _repeat: Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
                     ///   - setupMinutes:
                     ///   - setupOverlap:
                     ///   - start:
