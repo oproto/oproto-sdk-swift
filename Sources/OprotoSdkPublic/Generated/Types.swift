@@ -1309,11 +1309,18 @@ public protocol APIProtocol: Sendable {
     func updateLedger(_ input: Operations.UpdateLedger.Input) async throws -> Operations.UpdateLedger.Output
     /// Create media
     ///
-    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of the slot only when it becomes available.
+    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of a single slot (logo, avatar) only when it becomes available; a gallery slot (location gallery) takes it as one more photo, and answers 409 gallery_full when it already holds its maximum.
     ///
     /// - Remark: HTTP `POST /media`.
     /// - Remark: Generated from `#/paths//media/post(CreateMedia)`.
     func createMedia(_ input: Operations.CreateMedia.Input) async throws -> Operations.CreateMedia.Output
+    /// Batch media
+    ///
+    /// Returns the status, rejection reason and URLs of up to 100 items in request order (ADR-0003), so an uploader can follow a bulk upload with one call. Each id is authorized against the slot of its own item. Ids that do not exist, are deleted, belong to another tenant or to a record the caller may not see are listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /media/batch`.
+    /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)`.
+    func batchMedia(_ input: Operations.BatchMedia.Input) async throws -> Operations.BatchMedia.Output
     /// Get media
     ///
     /// Returns the status, rejection reason and crop of an item and, once it is available, the URLs of its derivatives. Public URLs do not expire; tenant and record URLs are signed and stop working at UrlsExpiresAt.
@@ -1321,16 +1328,16 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/get(GetMedia)`.
     func getMedia(_ input: Operations.GetMedia.Input) async throws -> Operations.GetMedia.Output
-    /// Update crop
+    /// Update media
     ///
-    /// Replaces the crop and focal point of an available item and queues new derivatives. The original is not moderated again. The crop shown by GET changes when the derivatives are written.
+    /// JSON merge patch (ADR-0002). Send a crop (X, Y, Width, Height and an optional focal point) to replace the crop of an available logo or avatar and queue new derivatives; the original is not moderated again and the crop shown by GET changes when the derivatives are written. Send Caption to set the caption of a gallery photo (null or an empty text removes it, leaving it out keeps it); a caption applies at once. A gallery photo cannot be cropped.
     ///
     /// - Remark: HTTP `PATCH /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/patch(UpdateMediaCrop)`.
     func updateMediaCrop(_ input: Operations.UpdateMediaCrop.Input) async throws -> Operations.UpdateMediaCrop.Output
     /// Delete media
     ///
-    /// Deletes an item: removes it from its slot and removes its derivatives and original. Deleting a deleted item succeeds and removes any object a failed attempt left behind.
+    /// Deletes an item: removes it from its slot or gallery and removes its derivatives. The item row and its original are kept for 30 days, then removed. Deleting a deleted item succeeds and removes any derivative a failed attempt left behind.
     ///
     /// - Remark: HTTP `DELETE /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/delete(DeleteMedia)`.
@@ -1342,6 +1349,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /media/{mediaId}/confirm`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/confirm/post(ConfirmMedia)`.
     func confirmMedia(_ input: Operations.ConfirmMedia.Input) async throws -> Operations.ConfirmMedia.Output
+    /// Move gallery photo
+    ///
+    /// Puts a gallery photo before or after another photo, or first or last (send exactly one of BeforeMediaId, AfterMediaId and Position). Only the moved photo is written. Moving a photo first makes it the primary one.
+    ///
+    /// - Remark: HTTP `POST /media/{mediaId}/move`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)`.
+    func moveMedia(_ input: Operations.MoveMedia.Input) async throws -> Operations.MoveMedia.Output
     /// Start device pairing
     ///
     /// Starts pairing a device with the OAuth 2.0 device authorization grant (RFC 8628). Returns a device code for the app to poll the token endpoint with and a user code for a person to approve in the web app. Accepts application/x-www-form-urlencoded with client_id, and optionally device_name_hint and platform.
@@ -1601,6 +1615,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/attachments`.
     /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/attachments/get(ListAttachments)`.
     func listAttachments(_ input: Operations.ListAttachments.Input) async throws -> Operations.ListAttachments.Output
+    /// List gallery
+    ///
+    /// Returns the published photos of a gallery in order, up to 100 per page (default 60), each with its caption, rank, dimensions and signed URLs, and the count and maximum of the gallery. The first photo is the primary one. A caller who may not view the owning record gets 404, as with lookup.
+    ///
+    /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/media`.
+    /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)`.
+    func listGallery(_ input: Operations.ListGallery.Input) async throws -> Operations.ListGallery.Output
     /// List roles
     ///
     /// Lists the tenant's roles, active and inactive. Deleted roles are not listed. Set isActive to true or false to list only active or only inactive roles; the filter applies to each page after it is read, so a page can hold fewer roles than limit.
@@ -5884,7 +5905,7 @@ extension APIProtocol {
     }
     /// Create media
     ///
-    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of the slot only when it becomes available.
+    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of a single slot (logo, avatar) only when it becomes available; a gallery slot (location gallery) takes it as one more photo, and answers 409 gallery_full when it already holds its maximum.
     ///
     /// - Remark: HTTP `POST /media`.
     /// - Remark: Generated from `#/paths//media/post(CreateMedia)`.
@@ -5893,6 +5914,21 @@ extension APIProtocol {
         body: Operations.CreateMedia.Input.Body
     ) async throws -> Operations.CreateMedia.Output {
         try await createMedia(Operations.CreateMedia.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Batch media
+    ///
+    /// Returns the status, rejection reason and URLs of up to 100 items in request order (ADR-0003), so an uploader can follow a bulk upload with one call. Each id is authorized against the slot of its own item. Ids that do not exist, are deleted, belong to another tenant or to a record the caller may not see are listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /media/batch`.
+    /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)`.
+    public func batchMedia(
+        headers: Operations.BatchMedia.Input.Headers = .init(),
+        body: Operations.BatchMedia.Input.Body
+    ) async throws -> Operations.BatchMedia.Output {
+        try await batchMedia(Operations.BatchMedia.Input(
             headers: headers,
             body: body
         ))
@@ -5912,9 +5948,9 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Update crop
+    /// Update media
     ///
-    /// Replaces the crop and focal point of an available item and queues new derivatives. The original is not moderated again. The crop shown by GET changes when the derivatives are written.
+    /// JSON merge patch (ADR-0002). Send a crop (X, Y, Width, Height and an optional focal point) to replace the crop of an available logo or avatar and queue new derivatives; the original is not moderated again and the crop shown by GET changes when the derivatives are written. Send Caption to set the caption of a gallery photo (null or an empty text removes it, leaving it out keeps it); a caption applies at once. A gallery photo cannot be cropped.
     ///
     /// - Remark: HTTP `PATCH /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/patch(UpdateMediaCrop)`.
@@ -5931,7 +5967,7 @@ extension APIProtocol {
     }
     /// Delete media
     ///
-    /// Deletes an item: removes it from its slot and removes its derivatives and original. Deleting a deleted item succeeds and removes any object a failed attempt left behind.
+    /// Deletes an item: removes it from its slot or gallery and removes its derivatives. The item row and its original are kept for 30 days, then removed. Deleting a deleted item succeeds and removes any derivative a failed attempt left behind.
     ///
     /// - Remark: HTTP `DELETE /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/delete(DeleteMedia)`.
@@ -5957,6 +5993,23 @@ extension APIProtocol {
         try await confirmMedia(Operations.ConfirmMedia.Input(
             path: path,
             headers: headers
+        ))
+    }
+    /// Move gallery photo
+    ///
+    /// Puts a gallery photo before or after another photo, or first or last (send exactly one of BeforeMediaId, AfterMediaId and Position). Only the moved photo is written. Moving a photo first makes it the primary one.
+    ///
+    /// - Remark: HTTP `POST /media/{mediaId}/move`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)`.
+    public func moveMedia(
+        path: Operations.MoveMedia.Input.Path,
+        headers: Operations.MoveMedia.Input.Headers = .init(),
+        body: Operations.MoveMedia.Input.Body
+    ) async throws -> Operations.MoveMedia.Output {
+        try await moveMedia(Operations.MoveMedia.Input(
+            path: path,
+            headers: headers,
+            body: body
         ))
     }
     /// Start device pairing
@@ -6555,6 +6608,23 @@ extension APIProtocol {
         headers: Operations.ListAttachments.Input.Headers = .init()
     ) async throws -> Operations.ListAttachments.Output {
         try await listAttachments(Operations.ListAttachments.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List gallery
+    ///
+    /// Returns the published photos of a gallery in order, up to 100 per page (default 60), each with its caption, rank, dimensions and signed URLs, and the count and maximum of the gallery. The first photo is the primary one. A caller who may not view the owning record gets 404, as with lookup.
+    ///
+    /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/media`.
+    /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)`.
+    public func listGallery(
+        path: Operations.ListGallery.Input.Path,
+        query: Operations.ListGallery.Input.Query = .init(),
+        headers: Operations.ListGallery.Input.Headers = .init()
+    ) async throws -> Operations.ListGallery.Output {
+        try await listGallery(Operations.ListGallery.Input(
             path: path,
             query: query,
             headers: headers

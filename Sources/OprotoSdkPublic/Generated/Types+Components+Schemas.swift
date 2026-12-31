@@ -1626,6 +1626,72 @@ extension Components {
                 case nodeId = "NodeId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BatchMediaQuery`.
+        public struct BatchMediaQuery: Codable, Hashable, Sendable {
+            /// The items to read, 1 to 100. Duplicates are collapsed.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BatchMediaQuery/Ids`.
+            public var ids: [Swift.String]?
+            /// Creates a new `BatchMediaQuery`.
+            ///
+            /// - Parameters:
+            ///   - ids: The items to read, 1 to 100. Duplicates are collapsed.
+            public init(ids: [Swift.String]? = nil) {
+                self.ids = ids
+            }
+            public enum CodingKeys: String, CodingKey {
+                case ids = "Ids"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BatchMediaResponse`.
+        public struct BatchMediaResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BatchMediaResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BatchMediaResponse/ItemsPayload/value1`.
+                public var value1: Components.Schemas.MediaDto
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.MediaDto) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The items found, in request order, as the single get returns them. Deleted items are not returned.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BatchMediaResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.BatchMediaResponse.ItemsPayloadPayload]
+            /// The items found, in request order, as the single get returns them. Deleted items are not returned.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BatchMediaResponse/Items`.
+            public var items: Components.Schemas.BatchMediaResponse.ItemsPayload?
+            /// The ids that are not items of the caller's tenant, are deleted, or belong to a record the caller may not see, in request order. The three cannot be told apart.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BatchMediaResponse/NotFound`.
+            public var notFound: [Swift.String]?
+            /// Creates a new `BatchMediaResponse`.
+            ///
+            /// - Parameters:
+            ///   - items: The items found, in request order, as the single get returns them. Deleted items are not returned.
+            ///   - notFound: The ids that are not items of the caller's tenant, are deleted, or belong to a record the caller may not see, in request order. The three cannot be told apart.
+            public init(
+                items: Components.Schemas.BatchMediaResponse.ItemsPayload? = nil,
+                notFound: [Swift.String]? = nil
+            ) {
+                self.items = items
+                self.notFound = notFound
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case notFound = "NotFound"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/BatchReservationResponse`.
         public struct BatchReservationResponse: Codable, Hashable, Sendable {
             /// Unique identifier for this batch reservation. Use this BatchId when creating transactions to enable batch optimization.
@@ -6878,6 +6944,33 @@ extension Components {
                 case conflicts = "Conflicts"
                 case message = "Message"
                 case totalConflicts = "TotalConflicts"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ConflictResponse`.
+        public struct ConflictResponse: Codable, Hashable, Sendable {
+            /// Why the request was refused: gallery_full or move_conflict.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictResponse/Code`.
+            public var code: Swift.String?
+            /// What happened, for a person
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictResponse/Message`.
+            public var message: Swift.String?
+            /// Creates a new `ConflictResponse`.
+            ///
+            /// - Parameters:
+            ///   - code: Why the request was refused: gallery_full or move_conflict.
+            ///   - message: What happened, for a person
+            public init(
+                code: Swift.String? = nil,
+                message: Swift.String? = nil
+            ) {
+                self.code = code
+                self.message = message
+            }
+            public enum CodingKeys: String, CodingKey {
+                case code = "Code"
+                case message = "Message"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ConflictingItemModel`.
@@ -17497,6 +17590,87 @@ extension Components {
                 case startUtc = "StartUtc"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/GalleryItemDto`.
+        public struct GalleryItemDto: Codable, Hashable, Sendable {
+            /// Caption of the photo, also its alt text. Null when there is none.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/Caption`.
+            public var caption: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/CreatedAt`.
+            public var createdAt: Foundation.Date?
+            /// Height of the oriented original in pixels.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/Height`.
+            public var height: Swift.Int?
+            /// Identifier of the photo.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/MediaId`.
+            public var mediaId: Swift.String?
+            /// Position in the gallery: an opaque ordering string. Photos are listed in this order.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/Rank`.
+            public var rank: Swift.String?
+            /// available. A gallery lists only published photos.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/Status`.
+            public var status: Swift.String?
+            /// Where to fetch the derivatives: 256, 1024 and 2048 px wide WebP.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/Urls`.
+            public var urls: [Components.Schemas.MediaUrlDto]?
+            /// When the signed URLs stop working.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/UrlsExpiresAt`.
+            public var urlsExpiresAt: Foundation.Date?
+            /// Width of the oriented original in pixels.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GalleryItemDto/Width`.
+            public var width: Swift.Int?
+            /// Creates a new `GalleryItemDto`.
+            ///
+            /// - Parameters:
+            ///   - caption: Caption of the photo, also its alt text. Null when there is none.
+            ///   - createdAt:
+            ///   - height: Height of the oriented original in pixels.
+            ///   - mediaId: Identifier of the photo.
+            ///   - rank: Position in the gallery: an opaque ordering string. Photos are listed in this order.
+            ///   - status: available. A gallery lists only published photos.
+            ///   - urls: Where to fetch the derivatives: 256, 1024 and 2048 px wide WebP.
+            ///   - urlsExpiresAt: When the signed URLs stop working.
+            ///   - width: Width of the oriented original in pixels.
+            public init(
+                caption: Swift.String? = nil,
+                createdAt: Foundation.Date? = nil,
+                height: Swift.Int? = nil,
+                mediaId: Swift.String? = nil,
+                rank: Swift.String? = nil,
+                status: Swift.String? = nil,
+                urls: [Components.Schemas.MediaUrlDto]? = nil,
+                urlsExpiresAt: Foundation.Date? = nil,
+                width: Swift.Int? = nil
+            ) {
+                self.caption = caption
+                self.createdAt = createdAt
+                self.height = height
+                self.mediaId = mediaId
+                self.rank = rank
+                self.status = status
+                self.urls = urls
+                self.urlsExpiresAt = urlsExpiresAt
+                self.width = width
+            }
+            public enum CodingKeys: String, CodingKey {
+                case caption = "Caption"
+                case createdAt = "CreatedAt"
+                case height = "Height"
+                case mediaId = "MediaId"
+                case rank = "Rank"
+                case status = "Status"
+                case urls = "Urls"
+                case urlsExpiresAt = "UrlsExpiresAt"
+                case width = "Width"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel`.
         public struct GarnishmentEntryResponseModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/Amount`.
@@ -20996,6 +21170,134 @@ extension Components {
                 case grants = "Grants"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ListGalleryResponse`.
+        public struct ListGalleryResponse: Codable, Hashable, Sendable {
+            /// Published photos in the whole gallery.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/Count`.
+            public var count: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// Caption of the photo, also its alt text. Null when there is none.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/Caption`.
+                public var caption: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/CreatedAt`.
+                public var createdAt: Foundation.Date?
+                /// Height of the oriented original in pixels.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/Height`.
+                public var height: Swift.Int?
+                /// Identifier of the photo.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/MediaId`.
+                public var mediaId: Swift.String?
+                /// Position in the gallery: an opaque ordering string. Photos are listed in this order.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/Rank`.
+                public var rank: Swift.String?
+                /// available. A gallery lists only published photos.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/Status`.
+                public var status: Swift.String?
+                /// Where to fetch the derivatives: 256, 1024 and 2048 px wide WebP.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/Urls`.
+                public var urls: [Components.Schemas.MediaUrlDto]?
+                /// When the signed URLs stop working.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/UrlsExpiresAt`.
+                public var urlsExpiresAt: Foundation.Date?
+                /// Width of the oriented original in pixels.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/ItemsPayload/Width`.
+                public var width: Swift.Int?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - caption: Caption of the photo, also its alt text. Null when there is none.
+                ///   - createdAt:
+                ///   - height: Height of the oriented original in pixels.
+                ///   - mediaId: Identifier of the photo.
+                ///   - rank: Position in the gallery: an opaque ordering string. Photos are listed in this order.
+                ///   - status: available. A gallery lists only published photos.
+                ///   - urls: Where to fetch the derivatives: 256, 1024 and 2048 px wide WebP.
+                ///   - urlsExpiresAt: When the signed URLs stop working.
+                ///   - width: Width of the oriented original in pixels.
+                public init(
+                    caption: Swift.String? = nil,
+                    createdAt: Foundation.Date? = nil,
+                    height: Swift.Int? = nil,
+                    mediaId: Swift.String? = nil,
+                    rank: Swift.String? = nil,
+                    status: Swift.String? = nil,
+                    urls: [Components.Schemas.MediaUrlDto]? = nil,
+                    urlsExpiresAt: Foundation.Date? = nil,
+                    width: Swift.Int? = nil
+                ) {
+                    self.caption = caption
+                    self.createdAt = createdAt
+                    self.height = height
+                    self.mediaId = mediaId
+                    self.rank = rank
+                    self.status = status
+                    self.urls = urls
+                    self.urlsExpiresAt = urlsExpiresAt
+                    self.width = width
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case caption = "Caption"
+                    case createdAt = "CreatedAt"
+                    case height = "Height"
+                    case mediaId = "MediaId"
+                    case rank = "Rank"
+                    case status = "Status"
+                    case urls = "Urls"
+                    case urlsExpiresAt = "UrlsExpiresAt"
+                    case width = "Width"
+                }
+            }
+            /// The photos of this page, in order. The first photo of the first page is the primary one.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/Items`.
+            public typealias ItemsPayload = [Components.Schemas.ListGalleryResponse.ItemsPayloadPayload]
+            /// The photos of this page, in order. The first photo of the first page is the primary one.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/Items`.
+            public var items: Components.Schemas.ListGalleryResponse.ItemsPayload?
+            /// The most photos the gallery holds.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/Max`.
+            public var max: Swift.Int?
+            /// Send this as PaginationToken to get the next page. Null on the last page.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ListGalleryResponse/NextPaginationToken`.
+            public var nextPaginationToken: Swift.String?
+            /// Creates a new `ListGalleryResponse`.
+            ///
+            /// - Parameters:
+            ///   - count: Published photos in the whole gallery.
+            ///   - items: The photos of this page, in order. The first photo of the first page is the primary one.
+            ///   - max: The most photos the gallery holds.
+            ///   - nextPaginationToken: Send this as PaginationToken to get the next page. Null on the last page.
+            public init(
+                count: Swift.Int? = nil,
+                items: Components.Schemas.ListGalleryResponse.ItemsPayload? = nil,
+                max: Swift.Int? = nil,
+                nextPaginationToken: Swift.String? = nil
+            ) {
+                self.count = count
+                self.items = items
+                self.max = max
+                self.nextPaginationToken = nextPaginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case count = "Count"
+                case items = "Items"
+                case max = "Max"
+                case nextPaginationToken = "NextPaginationToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ListResourceSharesResponse`.
         public struct ListResourceSharesResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ListResourceSharesResponse/Shares`.
@@ -22077,8 +22379,6 @@ extension Components {
                 case status = "Status"
             }
         }
-        /// The crop of the item. Null until one is set.
-        ///
         /// - Remark: Generated from `#/components/schemas/MediaCropDto`.
         public struct MediaCropDto: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/MediaCropDto/FocalX`.
@@ -22128,60 +22428,35 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/MediaDto`.
         public struct MediaDto: Codable, Hashable, Sendable {
+            /// Caption of a gallery photo, also its alt text. Null when there is none.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Caption`.
+            public var caption: Swift.String?
             /// - Remark: Generated from `#/components/schemas/MediaDto/ContentType`.
             public var contentType: Swift.String?
             /// - Remark: Generated from `#/components/schemas/MediaDto/CreatedAt`.
             public var createdAt: Foundation.Date?
-            /// The crop of the item. Null until one is set.
+            /// The crop of the item. Null until one is set. A gallery photo has none.
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/Crop`.
             public struct CropPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/FocalX`.
-                public var focalX: Swift.Double?
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/FocalY`.
-                public var focalY: Swift.Double?
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/Height`.
-                public var height: Swift.Double?
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/Width`.
-                public var width: Swift.Double?
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/X`.
-                public var x: Swift.Double?
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/Y`.
-                public var y: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/value1`.
+                public var value1: Components.Schemas.MediaCropDto
                 /// Creates a new `CropPayload`.
                 ///
                 /// - Parameters:
-                ///   - focalX:
-                ///   - focalY:
-                ///   - height:
-                ///   - width:
-                ///   - x:
-                ///   - y:
-                public init(
-                    focalX: Swift.Double? = nil,
-                    focalY: Swift.Double? = nil,
-                    height: Swift.Double? = nil,
-                    width: Swift.Double? = nil,
-                    x: Swift.Double? = nil,
-                    y: Swift.Double? = nil
-                ) {
-                    self.focalX = focalX
-                    self.focalY = focalY
-                    self.height = height
-                    self.width = width
-                    self.x = x
-                    self.y = y
+                ///   - value1:
+                public init(value1: Components.Schemas.MediaCropDto) {
+                    self.value1 = value1
                 }
-                public enum CodingKeys: String, CodingKey {
-                    case focalX = "FocalX"
-                    case focalY = "FocalY"
-                    case height = "Height"
-                    case width = "Width"
-                    case x = "X"
-                    case y = "Y"
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
                 }
             }
-            /// The crop of the item. Null until one is set.
+            /// The crop of the item. Null until one is set. A gallery photo has none.
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/Crop`.
             public var crop: Components.Schemas.MediaDto.CropPayload?
@@ -22201,52 +22476,27 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/Preview`.
             public struct PreviewPayload: Codable, Hashable, Sendable {
-                /// When the signed URL stops working.
-                ///
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/ExpiresAt`.
-                public var expiresAt: Foundation.Date?
-                /// File format of the preview.
-                ///
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/Format`.
-                public var format: Swift.String?
-                /// The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
-                ///
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/MaxSize`.
-                public var maxSize: Swift.Int?
-                /// Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
-                ///
-                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/Url`.
-                public var url: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Preview/value1`.
+                public var value1: Components.Schemas.MediaPreviewDto
                 /// Creates a new `PreviewPayload`.
                 ///
                 /// - Parameters:
-                ///   - expiresAt: When the signed URL stops working.
-                ///   - format: File format of the preview.
-                ///   - maxSize: The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
-                ///   - url: Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
-                public init(
-                    expiresAt: Foundation.Date? = nil,
-                    format: Swift.String? = nil,
-                    maxSize: Swift.Int? = nil,
-                    url: Swift.String? = nil
-                ) {
-                    self.expiresAt = expiresAt
-                    self.format = format
-                    self.maxSize = maxSize
-                    self.url = url
+                ///   - value1:
+                public init(value1: Components.Schemas.MediaPreviewDto) {
+                    self.value1 = value1
                 }
-                public enum CodingKeys: String, CodingKey {
-                    case expiresAt = "ExpiresAt"
-                    case format = "Format"
-                    case maxSize = "MaxSize"
-                    case url = "Url"
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
                 }
             }
             /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/Preview`.
             public var preview: Components.Schemas.MediaDto.PreviewPayload?
-            /// Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch or processing_failed. Set when the status is rejected.
+            /// Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch, processing_failed or gallery_full (the gallery held its maximum when the photo finished processing). Set when the status is rejected.
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/RejectionReason`.
             public var rejectionReason: Swift.String?
@@ -22260,49 +22510,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/Status`.
             public var status: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsPayload`.
-            public struct UrlsPayloadPayload: Codable, Hashable, Sendable {
-                /// File format: webp, or png (logos only, for invoices and email).
-                ///
-                /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsPayload/Format`.
-                public var format: Swift.String?
-                /// Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
-                ///
-                /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsPayload/Size`.
-                public var size: Swift.Int?
-                /// Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
-                ///
-                /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsPayload/Url`.
-                public var url: Swift.String?
-                /// Creates a new `UrlsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - format: File format: webp, or png (logos only, for invoices and email).
-                ///   - size: Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
-                ///   - url: Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
-                public init(
-                    format: Swift.String? = nil,
-                    size: Swift.Int? = nil,
-                    url: Swift.String? = nil
-                ) {
-                    self.format = format
-                    self.size = size
-                    self.url = url
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case format = "Format"
-                    case size = "Size"
-                    case url = "Url"
-                }
-            }
             /// Where to fetch the derivatives. Null unless the status is available.
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/Urls`.
-            public typealias UrlsPayload = [Components.Schemas.MediaDto.UrlsPayloadPayload]
-            /// Where to fetch the derivatives. Null unless the status is available.
-            ///
-            /// - Remark: Generated from `#/components/schemas/MediaDto/Urls`.
-            public var urls: Components.Schemas.MediaDto.UrlsPayload?
+            public var urls: [Components.Schemas.MediaUrlDto]?
             /// When the signed URLs stop working. Null for a public item (its URLs do not expire) and when there are no URLs.
             ///
             /// - Remark: Generated from `#/components/schemas/MediaDto/UrlsExpiresAt`.
@@ -22318,15 +22529,16 @@ extension Components {
             /// Creates a new `MediaDto`.
             ///
             /// - Parameters:
+            ///   - caption: Caption of a gallery photo, also its alt text. Null when there is none.
             ///   - contentType:
             ///   - createdAt:
-            ///   - crop: The crop of the item. Null until one is set.
+            ///   - crop: The crop of the item. Null until one is set. A gallery photo has none.
             ///   - fileSize:
             ///   - height: Height of the oriented original in pixels. Set when the item is available.
             ///   - lastUpdatedAt:
             ///   - mediaId: Identifier of the item.
             ///   - preview: The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
-            ///   - rejectionReason: Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch or processing_failed. Set when the status is rejected.
+            ///   - rejectionReason: Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch, processing_failed or gallery_full (the gallery held its maximum when the photo finished processing). Set when the status is rejected.
             ///   - resourceId:
             ///   - resourceType:
             ///   - role:
@@ -22336,6 +22548,7 @@ extension Components {
             ///   - visibility: public, tenant or record: who can fetch the derivatives.
             ///   - width: Width of the oriented original in pixels. Set when the item is available.
             public init(
+                caption: Swift.String? = nil,
                 contentType: Swift.String? = nil,
                 createdAt: Foundation.Date? = nil,
                 crop: Components.Schemas.MediaDto.CropPayload? = nil,
@@ -22349,11 +22562,12 @@ extension Components {
                 resourceType: Swift.String? = nil,
                 role: Swift.String? = nil,
                 status: Swift.String? = nil,
-                urls: Components.Schemas.MediaDto.UrlsPayload? = nil,
+                urls: [Components.Schemas.MediaUrlDto]? = nil,
                 urlsExpiresAt: Foundation.Date? = nil,
                 visibility: Swift.String? = nil,
                 width: Swift.Int? = nil
             ) {
+                self.caption = caption
                 self.contentType = contentType
                 self.createdAt = createdAt
                 self.crop = crop
@@ -22373,6 +22587,7 @@ extension Components {
                 self.width = width
             }
             public enum CodingKeys: String, CodingKey {
+                case caption = "Caption"
                 case contentType = "ContentType"
                 case createdAt = "CreatedAt"
                 case crop = "Crop"
@@ -22491,8 +22706,6 @@ extension Components {
                 case width = "Width"
             }
         }
-        /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
-        ///
         /// - Remark: Generated from `#/components/schemas/MediaPreviewDto`.
         public struct MediaPreviewDto: Codable, Hashable, Sendable {
             /// When the signed URL stops working.
@@ -22577,7 +22790,7 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/MediaUrlDto/Format`.
             public var format: Swift.String?
-            /// Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+            /// Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop, and gallery photos, which are never cropped). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
             ///
             /// - Remark: Generated from `#/components/schemas/MediaUrlDto/Size`.
             public var size: Swift.Int?
@@ -22589,7 +22802,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - format: File format: webp, or png (logos only, for invoices and email).
-            ///   - size: Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+            ///   - size: Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop, and gallery photos, which are never cropped). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
             ///   - url: Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
             public init(
                 format: Swift.String? = nil,
@@ -22749,6 +22962,74 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case start = "Start"
                 case timeZone = "TimeZone"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MoveMediaApiRequest`.
+        public struct MoveMediaApiRequest: Codable, Hashable, Sendable {
+            /// Put the photo right after this photo.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MoveMediaApiRequest/AfterMediaId`.
+            public var afterMediaId: Swift.String?
+            /// Put the photo right before this photo.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MoveMediaApiRequest/BeforeMediaId`.
+            public var beforeMediaId: Swift.String?
+            /// first or last. The first photo is the primary one.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MoveMediaApiRequest/Position`.
+            public var position: Swift.String?
+            /// Creates a new `MoveMediaApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - afterMediaId: Put the photo right after this photo.
+            ///   - beforeMediaId: Put the photo right before this photo.
+            ///   - position: first or last. The first photo is the primary one.
+            public init(
+                afterMediaId: Swift.String? = nil,
+                beforeMediaId: Swift.String? = nil,
+                position: Swift.String? = nil
+            ) {
+                self.afterMediaId = afterMediaId
+                self.beforeMediaId = beforeMediaId
+                self.position = position
+            }
+            public enum CodingKeys: String, CodingKey {
+                case afterMediaId = "AfterMediaId"
+                case beforeMediaId = "BeforeMediaId"
+                case position = "Position"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MoveMediaResponse`.
+        public struct MoveMediaResponse: Codable, Hashable, Sendable {
+            /// False when the photo already was where it was asked to go.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MoveMediaResponse/Changed`.
+            public var changed: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/MoveMediaResponse/MediaId`.
+            public var mediaId: Swift.String?
+            /// The photo's new position (an opaque ordering string).
+            ///
+            /// - Remark: Generated from `#/components/schemas/MoveMediaResponse/Rank`.
+            public var rank: Swift.String?
+            /// Creates a new `MoveMediaResponse`.
+            ///
+            /// - Parameters:
+            ///   - changed: False when the photo already was where it was asked to go.
+            ///   - mediaId:
+            ///   - rank: The photo's new position (an opaque ordering string).
+            public init(
+                changed: Swift.Bool? = nil,
+                mediaId: Swift.String? = nil,
+                rank: Swift.String? = nil
+            ) {
+                self.changed = changed
+                self.mediaId = mediaId
+                self.rank = rank
+            }
+            public enum CodingKeys: String, CodingKey {
+                case changed = "Changed"
+                case mediaId = "MediaId"
+                case rank = "Rank"
             }
         }
         /// - Remark: Generated from `#/components/schemas/MyCalendarScheduleModel`.
@@ -33747,42 +34028,48 @@ extension Components {
                 case locationType = "LocationType"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest`.
-        public struct UpdateMediaCropApiRequest: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/UpdateMediaApiRequest`.
+        public struct UpdateMediaApiRequest: Codable, Hashable, Sendable {
+            /// Caption of a gallery photo (also its alt text), plain text of at most 200 characters. null or an empty text removes it; leave it out to keep it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaApiRequest/Caption`.
+            public var caption: Swift.String?
             /// Horizontal focal point, 0 to 1. Omit both focal values to clear the focal point.
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/FocalX`.
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaApiRequest/FocalX`.
             public var focalX: Swift.Double?
             /// Vertical focal point, 0 to 1. Omit both focal values to clear the focal point.
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/FocalY`.
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaApiRequest/FocalY`.
             public var focalY: Swift.Double?
             /// Height of the crop, greater than 0, with y + height at most 1.
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/Height`.
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaApiRequest/Height`.
             public var height: Swift.Double?
             /// Width of the crop, greater than 0, with x + width at most 1.
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/Width`.
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaApiRequest/Width`.
             public var width: Swift.Double?
-            /// Left edge of the crop, 0 to 1 of the width of the oriented original.
+            /// Left edge of the crop, 0 to 1 of the width of the oriented original. Send X, Y, Width and Height together to change the crop.
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/X`.
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaApiRequest/X`.
             public var x: Swift.Double?
             /// Top edge of the crop, 0 to 1 of the height of the oriented original.
             ///
-            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/Y`.
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaApiRequest/Y`.
             public var y: Swift.Double?
-            /// Creates a new `UpdateMediaCropApiRequest`.
+            /// Creates a new `UpdateMediaApiRequest`.
             ///
             /// - Parameters:
+            ///   - caption: Caption of a gallery photo (also its alt text), plain text of at most 200 characters. null or an empty text removes it; leave it out to keep it.
             ///   - focalX: Horizontal focal point, 0 to 1. Omit both focal values to clear the focal point.
             ///   - focalY: Vertical focal point, 0 to 1. Omit both focal values to clear the focal point.
             ///   - height: Height of the crop, greater than 0, with y + height at most 1.
             ///   - width: Width of the crop, greater than 0, with x + width at most 1.
-            ///   - x: Left edge of the crop, 0 to 1 of the width of the oriented original.
+            ///   - x: Left edge of the crop, 0 to 1 of the width of the oriented original. Send X, Y, Width and Height together to change the crop.
             ///   - y: Top edge of the crop, 0 to 1 of the height of the oriented original.
             public init(
+                caption: Swift.String? = nil,
                 focalX: Swift.Double? = nil,
                 focalY: Swift.Double? = nil,
                 height: Swift.Double? = nil,
@@ -33790,6 +34077,7 @@ extension Components {
                 x: Swift.Double? = nil,
                 y: Swift.Double? = nil
             ) {
+                self.caption = caption
                 self.focalX = focalX
                 self.focalY = focalY
                 self.height = height
@@ -33798,6 +34086,7 @@ extension Components {
                 self.y = y
             }
             public enum CodingKeys: String, CodingKey {
+                case caption = "Caption"
                 case focalX = "FocalX"
                 case focalY = "FocalY"
                 case height = "Height"

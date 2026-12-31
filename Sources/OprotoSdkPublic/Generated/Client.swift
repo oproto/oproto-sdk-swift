@@ -23920,7 +23920,7 @@ public struct Client: APIProtocol {
     }
     /// Create media
     ///
-    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of the slot only when it becomes available.
+    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of a single slot (logo, avatar) only when it becomes available; a gallery slot (location gallery) takes it as one more photo, and answers 409 gallery_full when it already holds its maximum.
     ///
     /// - Remark: HTTP `POST /media`.
     /// - Remark: Generated from `#/paths//media/post(CreateMedia)`.
@@ -24023,6 +24023,127 @@ public struct Client: APIProtocol {
                         preconditionFailure("bestContentType chose an invalid content type.")
                     }
                     return .forbidden(.init(body: body))
+                case 409:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateMedia.Output.Conflict.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Operations.CreateMedia.Output.Conflict.Body.JsonPayload.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .conflict(.init(body: body))
+                case 500:
+                    return .internalServerError(.init())
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody
+                        )
+                    )
+                }
+            }
+        )
+    }
+    /// Batch media
+    ///
+    /// Returns the status, rejection reason and URLs of up to 100 items in request order (ADR-0003), so an uploader can follow a bulk upload with one call. Each id is authorized against the slot of its own item. Ids that do not exist, are deleted, belong to another tenant or to a record the caller may not see are listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /media/batch`.
+    /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)`.
+    public func batchMedia(_ input: Operations.BatchMedia.Input) async throws -> Operations.BatchMedia.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.BatchMedia.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/media/batch",
+                    parameters: []
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case let .json(value):
+                    body = try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.BatchMedia.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Operations.BatchMedia.Output.Ok.Body.JsonPayload.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                case 400:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.BatchMedia.Output.BadRequest.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.ErrorResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .badRequest(.init(body: body))
+                case 401:
+                    return .unauthorized(.init())
+                case 403:
+                    return .forbidden(.init())
                 case 500:
                     return .internalServerError(.init())
                 default:
@@ -24151,9 +24272,9 @@ public struct Client: APIProtocol {
             }
         )
     }
-    /// Update crop
+    /// Update media
     ///
-    /// Replaces the crop and focal point of an available item and queues new derivatives. The original is not moderated again. The crop shown by GET changes when the derivatives are written.
+    /// JSON merge patch (ADR-0002). Send a crop (X, Y, Width, Height and an optional focal point) to replace the crop of an available logo or avatar and queue new derivatives; the original is not moderated again and the crop shown by GET changes when the derivatives are written. Send Caption to set the caption of a gallery photo (null or an empty text removes it, leaving it out keeps it); a caption applies at once. A gallery photo cannot be cropped.
     ///
     /// - Remark: HTTP `PATCH /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/patch(UpdateMediaCrop)`.
@@ -24296,7 +24417,7 @@ public struct Client: APIProtocol {
     }
     /// Delete media
     ///
-    /// Deletes an item: removes it from its slot and removes its derivatives and original. Deleting a deleted item succeeds and removes any object a failed attempt left behind.
+    /// Deletes an item: removes it from its slot or gallery and removes its derivatives. The item row and its original are kept for 30 days, then removed. Deleting a deleted item succeeds and removes any derivative a failed attempt left behind.
     ///
     /// - Remark: HTTP `DELETE /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/delete(DeleteMedia)`.
@@ -24528,6 +24649,171 @@ public struct Client: APIProtocol {
                         preconditionFailure("bestContentType chose an invalid content type.")
                     }
                     return .notFound(.init(body: body))
+                case 500:
+                    return .internalServerError(.init())
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody
+                        )
+                    )
+                }
+            }
+        )
+    }
+    /// Move gallery photo
+    ///
+    /// Puts a gallery photo before or after another photo, or first or last (send exactly one of BeforeMediaId, AfterMediaId and Position). Only the moved photo is written. Moving a photo first makes it the primary one.
+    ///
+    /// - Remark: HTTP `POST /media/{mediaId}/move`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)`.
+    public func moveMedia(_ input: Operations.MoveMedia.Input) async throws -> Operations.MoveMedia.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.MoveMedia.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/media/{}/move",
+                    parameters: [
+                        input.path.mediaId
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case let .json(value):
+                    body = try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.MoveMedia.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Operations.MoveMedia.Output.Ok.Body.JsonPayload.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                case 400:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.MoveMedia.Output.BadRequest.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.ErrorResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .badRequest(.init(body: body))
+                case 401:
+                    return .unauthorized(.init())
+                case 403:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.MoveMedia.Output.Forbidden.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.ErrorResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .forbidden(.init(body: body))
+                case 404:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.MoveMedia.Output.NotFound.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.ErrorResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .notFound(.init(body: body))
+                case 409:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.MoveMedia.Output.Conflict.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Operations.MoveMedia.Output.Conflict.Body.JsonPayload?.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .conflict(.init(body: body))
                 case 500:
                     return .internalServerError(.init())
                 default:
@@ -29361,6 +29647,142 @@ public struct Client: APIProtocol {
                     return .unauthorized(.init())
                 case 403:
                     return .forbidden(.init())
+                case 500:
+                    return .internalServerError(.init())
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody
+                        )
+                    )
+                }
+            }
+        )
+    }
+    /// List gallery
+    ///
+    /// Returns the published photos of a gallery in order, up to 100 per page (default 60), each with its caption, rank, dimensions and signed URLs, and the count and maximum of the gallery. The first photo is the primary one. A caller who may not view the owning record gets 404, as with lookup.
+    ///
+    /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/media`.
+    /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)`.
+    public func listGallery(_ input: Operations.ListGallery.Input) async throws -> Operations.ListGallery.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.ListGallery.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/resources/{}/{}/media",
+                    parameters: [
+                        input.path.resourceType,
+                        input.path.resourceId
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .get
+                )
+                suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "role",
+                    value: input.query.role
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "pageSize",
+                    value: input.query.pageSize
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "paginationToken",
+                    value: input.query.paginationToken
+                )
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                return (request, nil)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.ListGallery.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Operations.ListGallery.Output.Ok.Body.JsonPayload.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                case 400:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.ListGallery.Output.BadRequest.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.ErrorResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .badRequest(.init(body: body))
+                case 401:
+                    return .unauthorized(.init())
+                case 403:
+                    return .forbidden(.init())
+                case 404:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.ListGallery.Output.NotFound.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.ErrorResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .notFound(.init(body: body))
                 case 500:
                     return .internalServerError(.init())
                 default:

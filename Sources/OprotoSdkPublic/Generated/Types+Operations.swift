@@ -79785,7 +79785,7 @@ public enum Operations {
     }
     /// Create media
     ///
-    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of the slot only when it becomes available.
+    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of a single slot (logo, avatar) only when it becomes available; a gallery slot (location gallery) takes it as one more photo, and answers 409 gallery_full when it already holds its maximum.
     ///
     /// - Remark: HTTP `POST /media`.
     /// - Remark: Generated from `#/paths//media/post(CreateMedia)`.
@@ -80169,6 +80169,84 @@ public enum Operations {
                     }
                 }
             }
+            public struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/POST/responses/409/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/media/POST/responses/409/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// Why the request was refused: gallery_full or move_conflict.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/POST/responses/409/content/json/Code`.
+                        public var code: Swift.String?
+                        /// What happened, for a person
+                        ///
+                        /// - Remark: Generated from `#/paths/media/POST/responses/409/content/json/Message`.
+                        public var message: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - code: Why the request was refused: gallery_full or move_conflict.
+                        ///   - message: What happened, for a person
+                        public init(
+                            code: Swift.String? = nil,
+                            message: Swift.String? = nil
+                        ) {
+                            self.code = code
+                            self.message = message
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case code = "Code"
+                            case message = "Message"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/media/POST/responses/409/content/application\/json`.
+                    case json(Operations.CreateMedia.Output.Conflict.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.CreateMedia.Output.Conflict.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateMedia.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateMedia.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// gallery_full: the gallery already holds its maximum number of photos
+            ///
+            /// - Remark: Generated from `#/paths//media/post(CreateMedia)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.CreateMedia.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            public var conflict: Operations.CreateMedia.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
             public struct InternalServerError: Sendable, Hashable {
                 /// Creates a new `InternalServerError`.
                 public init() {}
@@ -80192,6 +80270,351 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.CreateMedia.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Batch media
+    ///
+    /// Returns the status, rejection reason and URLs of up to 100 items in request order (ADR-0003), so an uploader can follow a bulk upload with one call. Each id is authorized against the slot of its own item. Ids that do not exist, are deleted, belong to another tenant or to a record the caller may not see are listed in NotFound.
+    ///
+    /// - Remark: HTTP `POST /media/batch`.
+    /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)`.
+    public enum BatchMedia {
+        public static let id: Swift.String = "BatchMedia"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/media/batch/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BatchMedia.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.BatchMedia.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.BatchMedia.Input.Headers
+            /// - Remark: Generated from `#/paths/media/batch/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/batch/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// The items to read, 1 to 100. Duplicates are collapsed.
+                    ///
+                    /// - Remark: Generated from `#/paths/media/batch/POST/requestBody/json/Ids`.
+                    public var ids: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - ids: The items to read, 1 to 100. Duplicates are collapsed.
+                    public init(ids: [Swift.String]? = nil) {
+                        self.ids = ids
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case ids = "Ids"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/media/batch/POST/requestBody/content/application\/json`.
+                case json(Operations.BatchMedia.Input.Body.JsonPayload)
+            }
+            public var body: Operations.BatchMedia.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.BatchMedia.Input.Headers = .init(),
+                body: Operations.BatchMedia.Input.Body
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/batch/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/media/batch/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/media/batch/POST/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/media/batch/POST/responses/200/content/json/ItemsPayload/value1`.
+                            public var value1: Components.Schemas.MediaDto
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - value1:
+                            public init(value1: Components.Schemas.MediaDto) {
+                                self.value1 = value1
+                            }
+                            public init(from decoder: any Swift.Decoder) throws {
+                                self.value1 = try .init(from: decoder)
+                            }
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try self.value1.encode(to: encoder)
+                            }
+                        }
+                        /// The items found, in request order, as the single get returns them. Deleted items are not returned.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/batch/POST/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.BatchMedia.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// The items found, in request order, as the single get returns them. Deleted items are not returned.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/batch/POST/responses/200/content/json/Items`.
+                        public var items: Operations.BatchMedia.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// The ids that are not items of the caller's tenant, are deleted, or belong to a record the caller may not see, in request order. The three cannot be told apart.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/batch/POST/responses/200/content/json/NotFound`.
+                        public var notFound: [Swift.String]?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items: The items found, in request order, as the single get returns them. Deleted items are not returned.
+                        ///   - notFound: The ids that are not items of the caller's tenant, are deleted, or belong to a record the caller may not see, in request order. The three cannot be told apart.
+                        public init(
+                            items: Operations.BatchMedia.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            notFound: [Swift.String]? = nil
+                        ) {
+                            self.items = items
+                            self.notFound = notFound
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                            case notFound = "NotFound"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/media/batch/POST/responses/200/content/application\/json`.
+                    case json(Operations.BatchMedia.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.BatchMedia.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchMedia.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchMedia.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Items found and ids not found
+            ///
+            /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.BatchMedia.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.BatchMedia.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/batch/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/media/batch/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.BatchMedia.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.BatchMedia.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// No id, or more than 100
+            ///
+            /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.BatchMedia.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.BatchMedia.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.BatchMedia.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.BatchMedia.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.BatchMedia.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.BatchMedia.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.BatchMedia.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//media/batch/post(BatchMedia)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.BatchMedia.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -80288,148 +80711,107 @@ public enum Operations {
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/ContentType`.
-                        public var contentType: Swift.String?
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/CreatedAt`.
-                        public var createdAt: Foundation.Date?
-                        /// The crop of the item. Null until one is set.
-                        ///
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop`.
-                        public struct CropPayload: Codable, Hashable, Sendable {
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/FocalX`.
-                            public var focalX: Swift.Double?
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/FocalY`.
-                            public var focalY: Swift.Double?
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/Height`.
-                            public var height: Swift.Double?
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/Width`.
-                            public var width: Swift.Double?
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/X`.
-                            public var x: Swift.Double?
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/Y`.
-                            public var y: Swift.Double?
-                            /// Creates a new `CropPayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - focalX:
-                            ///   - focalY:
-                            ///   - height:
-                            ///   - width:
-                            ///   - x:
-                            ///   - y:
-                            public init(
-                                focalX: Swift.Double? = nil,
-                                focalY: Swift.Double? = nil,
-                                height: Swift.Double? = nil,
-                                width: Swift.Double? = nil,
-                                x: Swift.Double? = nil,
-                                y: Swift.Double? = nil
-                            ) {
-                                self.focalX = focalX
-                                self.focalY = focalY
-                                self.height = height
-                                self.width = width
-                                self.x = x
-                                self.y = y
-                            }
-                            public enum CodingKeys: String, CodingKey {
-                                case focalX = "FocalX"
-                                case focalY = "FocalY"
-                                case height = "Height"
-                                case width = "Width"
-                                case x = "X"
-                                case y = "Y"
-                            }
-                        }
-                        /// The crop of the item. Null until one is set.
-                        ///
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop`.
-                        public var crop: Operations.GetMedia.Output.Ok.Body.JsonPayload.CropPayload?
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/FileSize`.
-                        public var fileSize: Swift.Int64?
-                        /// Height of the oriented original in pixels. Set when the item is available.
-                        ///
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Height`.
-                        public var height: Swift.Int?
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/LastUpdatedAt`.
-                        public var lastUpdatedAt: Foundation.Date?
                         /// Identifier of the item.
                         ///
                         /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/MediaId`.
                         public var mediaId: Swift.String?
-                        /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
-                        ///
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview`.
-                        public struct PreviewPayload: Codable, Hashable, Sendable {
-                            /// When the signed URL stops working.
-                            ///
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview/ExpiresAt`.
-                            public var expiresAt: Foundation.Date?
-                            /// File format of the preview.
-                            ///
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview/Format`.
-                            public var format: Swift.String?
-                            /// The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
-                            ///
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview/MaxSize`.
-                            public var maxSize: Swift.Int?
-                            /// Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
-                            ///
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview/Url`.
-                            public var url: Swift.String?
-                            /// Creates a new `PreviewPayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - expiresAt: When the signed URL stops working.
-                            ///   - format: File format of the preview.
-                            ///   - maxSize: The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
-                            ///   - url: Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
-                            public init(
-                                expiresAt: Foundation.Date? = nil,
-                                format: Swift.String? = nil,
-                                maxSize: Swift.Int? = nil,
-                                url: Swift.String? = nil
-                            ) {
-                                self.expiresAt = expiresAt
-                                self.format = format
-                                self.maxSize = maxSize
-                                self.url = url
-                            }
-                            public enum CodingKeys: String, CodingKey {
-                                case expiresAt = "ExpiresAt"
-                                case format = "Format"
-                                case maxSize = "MaxSize"
-                                case url = "Url"
-                            }
-                        }
-                        /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
-                        ///
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview`.
-                        public var preview: Operations.GetMedia.Output.Ok.Body.JsonPayload.PreviewPayload?
-                        /// Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch or processing_failed. Set when the status is rejected.
-                        ///
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/RejectionReason`.
-                        public var rejectionReason: Swift.String?
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/ResourceId`.
-                        public var resourceId: Swift.String?
                         /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/ResourceType`.
                         public var resourceType: Swift.String?
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/ResourceId`.
+                        public var resourceId: Swift.String?
                         /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Role`.
                         public var role: Swift.String?
                         /// pending_upload, processing, available, rejected or deleted. The client polls while the status is processing.
                         ///
                         /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Status`.
                         public var status: Swift.String?
+                        /// public, tenant or record: who can fetch the derivatives.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Visibility`.
+                        public var visibility: Swift.String?
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/ContentType`.
+                        public var contentType: Swift.String?
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/FileSize`.
+                        public var fileSize: Swift.Int64?
+                        /// Width of the oriented original in pixels. Set when the item is available.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Width`.
+                        public var width: Swift.Int?
+                        /// Height of the oriented original in pixels. Set when the item is available.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Height`.
+                        public var height: Swift.Int?
+                        /// Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch, processing_failed or gallery_full (the gallery held its maximum when the photo finished processing). Set when the status is rejected.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/RejectionReason`.
+                        public var rejectionReason: Swift.String?
+                        /// Caption of a gallery photo, also its alt text. Null when there is none.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Caption`.
+                        public var caption: Swift.String?
+                        /// The crop of the item. Null until one is set. A gallery photo has none.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop`.
+                        public struct CropPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/X`.
+                            public var x: Swift.Double?
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/Y`.
+                            public var y: Swift.Double?
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/Width`.
+                            public var width: Swift.Double?
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/Height`.
+                            public var height: Swift.Double?
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/FocalX`.
+                            public var focalX: Swift.Double?
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop/FocalY`.
+                            public var focalY: Swift.Double?
+                            /// Creates a new `CropPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - x:
+                            ///   - y:
+                            ///   - width:
+                            ///   - height:
+                            ///   - focalX:
+                            ///   - focalY:
+                            public init(
+                                x: Swift.Double? = nil,
+                                y: Swift.Double? = nil,
+                                width: Swift.Double? = nil,
+                                height: Swift.Double? = nil,
+                                focalX: Swift.Double? = nil,
+                                focalY: Swift.Double? = nil
+                            ) {
+                                self.x = x
+                                self.y = y
+                                self.width = width
+                                self.height = height
+                                self.focalX = focalX
+                                self.focalY = focalY
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case x = "X"
+                                case y = "Y"
+                                case width = "Width"
+                                case height = "Height"
+                                case focalX = "FocalX"
+                                case focalY = "FocalY"
+                            }
+                        }
+                        /// The crop of the item. Null until one is set. A gallery photo has none.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Crop`.
+                        public var crop: Operations.GetMedia.Output.Ok.Body.JsonPayload.CropPayload?
                         /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload`.
                         public struct UrlsPayloadPayload: Codable, Hashable, Sendable {
+                            /// Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop, and gallery photos, which are never cropped). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
+                            ///
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload/Size`.
+                            public var size: Swift.Int?
                             /// File format: webp, or png (logos only, for invoices and email).
                             ///
                             /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload/Format`.
                             public var format: Swift.String?
-                            /// Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
-                            ///
-                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload/Size`.
-                            public var size: Swift.Int?
                             /// Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
                             ///
                             /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsPayload/Url`.
@@ -80437,21 +80819,21 @@ public enum Operations {
                             /// Creates a new `UrlsPayloadPayload`.
                             ///
                             /// - Parameters:
+                            ///   - size: Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop, and gallery photos, which are never cropped). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
                             ///   - format: File format: webp, or png (logos only, for invoices and email).
-                            ///   - size: Side in pixels of a square derivative (avatars), or width in pixels (logos, which keep the aspect ratio of the crop). A derivative is never enlarged, so an image smaller than this is delivered at its own size.
                             ///   - url: Absolute URL. It changes when the crop changes. For a tenant or record image it is signed and stops working at UrlsExpiresAt: ask again when it does.
                             public init(
-                                format: Swift.String? = nil,
                                 size: Swift.Int? = nil,
+                                format: Swift.String? = nil,
                                 url: Swift.String? = nil
                             ) {
-                                self.format = format
                                 self.size = size
+                                self.format = format
                                 self.url = url
                             }
                             public enum CodingKeys: String, CodingKey {
-                                case format = "Format"
                                 case size = "Size"
+                                case format = "Format"
                                 case url = "Url"
                             }
                         }
@@ -80467,89 +80849,138 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/UrlsExpiresAt`.
                         public var urlsExpiresAt: Foundation.Date?
-                        /// public, tenant or record: who can fetch the derivatives.
+                        /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
                         ///
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Visibility`.
-                        public var visibility: Swift.String?
-                        /// Width of the oriented original in pixels. Set when the item is available.
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview`.
+                        public struct PreviewPayload: Codable, Hashable, Sendable {
+                            /// Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
+                            ///
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview/Url`.
+                            public var url: Swift.String?
+                            /// File format of the preview.
+                            ///
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview/Format`.
+                            public var format: Swift.String?
+                            /// The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
+                            ///
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview/MaxSize`.
+                            public var maxSize: Swift.Int?
+                            /// When the signed URL stops working.
+                            ///
+                            /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview/ExpiresAt`.
+                            public var expiresAt: Foundation.Date?
+                            /// Creates a new `PreviewPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - url: Absolute signed URL of the oriented image without the crop and without EXIF data. It stops working at ExpiresAt: ask again when it does. Load it in an img element; it needs no CORS headers unless a script reads its pixels.
+                            ///   - format: File format of the preview.
+                            ///   - maxSize: The longer side in pixels is at most this. An image smaller than this is not enlarged. The crop rectangle is normalized, so it applies to the preview at any size.
+                            ///   - expiresAt: When the signed URL stops working.
+                            public init(
+                                url: Swift.String? = nil,
+                                format: Swift.String? = nil,
+                                maxSize: Swift.Int? = nil,
+                                expiresAt: Foundation.Date? = nil
+                            ) {
+                                self.url = url
+                                self.format = format
+                                self.maxSize = maxSize
+                                self.expiresAt = expiresAt
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case url = "Url"
+                                case format = "Format"
+                                case maxSize = "MaxSize"
+                                case expiresAt = "ExpiresAt"
+                            }
+                        }
+                        /// The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
                         ///
-                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Width`.
-                        public var width: Swift.Int?
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/Preview`.
+                        public var preview: Operations.GetMedia.Output.Ok.Body.JsonPayload.PreviewPayload?
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/CreatedAt`.
+                        public var createdAt: Foundation.Date?
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/json/LastUpdatedAt`.
+                        public var lastUpdatedAt: Foundation.Date?
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
-                        ///   - contentType:
-                        ///   - createdAt:
-                        ///   - crop: The crop of the item. Null until one is set.
-                        ///   - fileSize:
-                        ///   - height: Height of the oriented original in pixels. Set when the item is available.
-                        ///   - lastUpdatedAt:
                         ///   - mediaId: Identifier of the item.
-                        ///   - preview: The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
-                        ///   - rejectionReason: Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch or processing_failed. Set when the status is rejected.
-                        ///   - resourceId:
                         ///   - resourceType:
+                        ///   - resourceId:
                         ///   - role:
                         ///   - status: pending_upload, processing, available, rejected or deleted. The client polls while the status is processing.
+                        ///   - visibility: public, tenant or record: who can fetch the derivatives.
+                        ///   - contentType:
+                        ///   - fileSize:
+                        ///   - width: Width of the oriented original in pixels. Set when the item is available.
+                        ///   - height: Height of the oriented original in pixels. Set when the item is available.
+                        ///   - rejectionReason: Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch, processing_failed or gallery_full (the gallery held its maximum when the photo finished processing). Set when the status is rejected.
+                        ///   - caption: Caption of a gallery photo, also its alt text. Null when there is none.
+                        ///   - crop: The crop of the item. Null until one is set. A gallery photo has none.
                         ///   - urls: Where to fetch the derivatives. Null unless the status is available.
                         ///   - urlsExpiresAt: When the signed URLs stop working. Null for a public item (its URLs do not expire) and when there are no URLs.
-                        ///   - visibility: public, tenant or record: who can fetch the derivatives.
-                        ///   - width: Width of the oriented original in pixels. Set when the item is available.
+                        ///   - preview: The whole image without the crop, for the crop editor. Null unless the status is available, the caller may change the slot, and the item has a preview. An item processed before previews existed has none until it is re-cropped once (PATCH with its current crop).
+                        ///   - createdAt:
+                        ///   - lastUpdatedAt:
                         public init(
-                            contentType: Swift.String? = nil,
-                            createdAt: Foundation.Date? = nil,
-                            crop: Operations.GetMedia.Output.Ok.Body.JsonPayload.CropPayload? = nil,
-                            fileSize: Swift.Int64? = nil,
-                            height: Swift.Int? = nil,
-                            lastUpdatedAt: Foundation.Date? = nil,
                             mediaId: Swift.String? = nil,
-                            preview: Operations.GetMedia.Output.Ok.Body.JsonPayload.PreviewPayload? = nil,
-                            rejectionReason: Swift.String? = nil,
-                            resourceId: Swift.String? = nil,
                             resourceType: Swift.String? = nil,
+                            resourceId: Swift.String? = nil,
                             role: Swift.String? = nil,
                             status: Swift.String? = nil,
+                            visibility: Swift.String? = nil,
+                            contentType: Swift.String? = nil,
+                            fileSize: Swift.Int64? = nil,
+                            width: Swift.Int? = nil,
+                            height: Swift.Int? = nil,
+                            rejectionReason: Swift.String? = nil,
+                            caption: Swift.String? = nil,
+                            crop: Operations.GetMedia.Output.Ok.Body.JsonPayload.CropPayload? = nil,
                             urls: Operations.GetMedia.Output.Ok.Body.JsonPayload.UrlsPayload? = nil,
                             urlsExpiresAt: Foundation.Date? = nil,
-                            visibility: Swift.String? = nil,
-                            width: Swift.Int? = nil
+                            preview: Operations.GetMedia.Output.Ok.Body.JsonPayload.PreviewPayload? = nil,
+                            createdAt: Foundation.Date? = nil,
+                            lastUpdatedAt: Foundation.Date? = nil
                         ) {
-                            self.contentType = contentType
-                            self.createdAt = createdAt
-                            self.crop = crop
-                            self.fileSize = fileSize
-                            self.height = height
-                            self.lastUpdatedAt = lastUpdatedAt
                             self.mediaId = mediaId
-                            self.preview = preview
-                            self.rejectionReason = rejectionReason
-                            self.resourceId = resourceId
                             self.resourceType = resourceType
+                            self.resourceId = resourceId
                             self.role = role
                             self.status = status
+                            self.visibility = visibility
+                            self.contentType = contentType
+                            self.fileSize = fileSize
+                            self.width = width
+                            self.height = height
+                            self.rejectionReason = rejectionReason
+                            self.caption = caption
+                            self.crop = crop
                             self.urls = urls
                             self.urlsExpiresAt = urlsExpiresAt
-                            self.visibility = visibility
-                            self.width = width
+                            self.preview = preview
+                            self.createdAt = createdAt
+                            self.lastUpdatedAt = lastUpdatedAt
                         }
                         public enum CodingKeys: String, CodingKey {
-                            case contentType = "ContentType"
-                            case createdAt = "CreatedAt"
-                            case crop = "Crop"
-                            case fileSize = "FileSize"
-                            case height = "Height"
-                            case lastUpdatedAt = "LastUpdatedAt"
                             case mediaId = "MediaId"
-                            case preview = "Preview"
-                            case rejectionReason = "RejectionReason"
-                            case resourceId = "ResourceId"
                             case resourceType = "ResourceType"
+                            case resourceId = "ResourceId"
                             case role = "Role"
                             case status = "Status"
+                            case visibility = "Visibility"
+                            case contentType = "ContentType"
+                            case fileSize = "FileSize"
+                            case width = "Width"
+                            case height = "Height"
+                            case rejectionReason = "RejectionReason"
+                            case caption = "Caption"
+                            case crop = "Crop"
                             case urls = "Urls"
                             case urlsExpiresAt = "UrlsExpiresAt"
-                            case visibility = "Visibility"
-                            case width = "Width"
+                            case preview = "Preview"
+                            case createdAt = "CreatedAt"
+                            case lastUpdatedAt = "LastUpdatedAt"
                         }
                     }
                     /// - Remark: Generated from `#/paths/media/{mediaId}/GET/responses/200/content/application\/json`.
@@ -80838,9 +81269,9 @@ public enum Operations {
             }
         }
     }
-    /// Update crop
+    /// Update media
     ///
-    /// Replaces the crop and focal point of an available item and queues new derivatives. The original is not moderated again. The crop shown by GET changes when the derivatives are written.
+    /// JSON merge patch (ADR-0002). Send a crop (X, Y, Width, Height and an optional focal point) to replace the crop of an available logo or avatar and queue new derivatives; the original is not moderated again and the crop shown by GET changes when the derivatives are written. Send Caption to set the caption of a gallery photo (null or an empty text removes it, leaving it out keeps it); a caption applies at once. A gallery photo cannot be cropped.
     ///
     /// - Remark: HTTP `PATCH /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/patch(UpdateMediaCrop)`.
@@ -80876,6 +81307,10 @@ public enum Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/media/{mediaId}/PATCH/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Caption of a gallery photo (also its alt text), plain text of at most 200 characters. null or an empty text removes it; leave it out to keep it.
+                    ///
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/PATCH/requestBody/json/Caption`.
+                    public var caption: Swift.String?
                     /// Horizontal focal point, 0 to 1. Omit both focal values to clear the focal point.
                     ///
                     /// - Remark: Generated from `#/paths/media/{mediaId}/PATCH/requestBody/json/FocalX`.
@@ -80892,7 +81327,7 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/media/{mediaId}/PATCH/requestBody/json/Width`.
                     public var width: Swift.Double?
-                    /// Left edge of the crop, 0 to 1 of the width of the oriented original.
+                    /// Left edge of the crop, 0 to 1 of the width of the oriented original. Send X, Y, Width and Height together to change the crop.
                     ///
                     /// - Remark: Generated from `#/paths/media/{mediaId}/PATCH/requestBody/json/X`.
                     public var x: Swift.Double?
@@ -80903,13 +81338,15 @@ public enum Operations {
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
+                    ///   - caption: Caption of a gallery photo (also its alt text), plain text of at most 200 characters. null or an empty text removes it; leave it out to keep it.
                     ///   - focalX: Horizontal focal point, 0 to 1. Omit both focal values to clear the focal point.
                     ///   - focalY: Vertical focal point, 0 to 1. Omit both focal values to clear the focal point.
                     ///   - height: Height of the crop, greater than 0, with y + height at most 1.
                     ///   - width: Width of the crop, greater than 0, with x + width at most 1.
-                    ///   - x: Left edge of the crop, 0 to 1 of the width of the oriented original.
+                    ///   - x: Left edge of the crop, 0 to 1 of the width of the oriented original. Send X, Y, Width and Height together to change the crop.
                     ///   - y: Top edge of the crop, 0 to 1 of the height of the oriented original.
                     public init(
+                        caption: Swift.String? = nil,
                         focalX: Swift.Double? = nil,
                         focalY: Swift.Double? = nil,
                         height: Swift.Double? = nil,
@@ -80917,6 +81354,7 @@ public enum Operations {
                         x: Swift.Double? = nil,
                         y: Swift.Double? = nil
                     ) {
+                        self.caption = caption
                         self.focalX = focalX
                         self.focalY = focalY
                         self.height = height
@@ -80925,6 +81363,7 @@ public enum Operations {
                         self.y = y
                     }
                     public enum CodingKeys: String, CodingKey {
+                        case caption = "Caption"
                         case focalX = "FocalX"
                         case focalY = "FocalY"
                         case height = "Height"
@@ -81000,7 +81439,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// New derivatives queued
+            /// Caption applied, new derivatives queued for a crop
             ///
             /// - Remark: Generated from `#/paths//media/{mediaId}/patch(UpdateMediaCrop)/responses/202`.
             ///
@@ -81051,7 +81490,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// Invalid crop, or the item is not available
+            /// Invalid crop or caption, nothing to change, the item is not available, or the item has no such property (a caption on a logo, a crop on a gallery photo)
             ///
             /// - Remark: Generated from `#/paths//media/{mediaId}/patch(UpdateMediaCrop)/responses/400`.
             ///
@@ -81279,7 +81718,7 @@ public enum Operations {
     }
     /// Delete media
     ///
-    /// Deletes an item: removes it from its slot and removes its derivatives and original. Deleting a deleted item succeeds and removes any object a failed attempt left behind.
+    /// Deletes an item: removes it from its slot or gallery and removes its derivatives. The item row and its original are kept for 30 days, then removed. Deleting a deleted item succeeds and removes any derivative a failed attempt left behind.
     ///
     /// - Remark: HTTP `DELETE /media/{mediaId}`.
     /// - Remark: Generated from `#/paths//media/{mediaId}/delete(DeleteMedia)`.
@@ -81949,6 +82388,505 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.ConfirmMedia.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Move gallery photo
+    ///
+    /// Puts a gallery photo before or after another photo, or first or last (send exactly one of BeforeMediaId, AfterMediaId and Position). Only the moved photo is written. Moving a photo first makes it the primary one.
+    ///
+    /// - Remark: HTTP `POST /media/{mediaId}/move`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)`.
+    public enum MoveMedia {
+        public static let id: Swift.String = "MoveMedia"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/path/mediaId`.
+                public var mediaId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - mediaId:
+                public init(mediaId: Swift.String) {
+                    self.mediaId = mediaId
+                }
+            }
+            public var path: Operations.MoveMedia.Input.Path
+            /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.MoveMedia.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.MoveMedia.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.MoveMedia.Input.Headers
+            /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Put the photo right after this photo.
+                    ///
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/requestBody/json/AfterMediaId`.
+                    public var afterMediaId: Swift.String?
+                    /// Put the photo right before this photo.
+                    ///
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/requestBody/json/BeforeMediaId`.
+                    public var beforeMediaId: Swift.String?
+                    /// first or last. The first photo is the primary one.
+                    ///
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/requestBody/json/Position`.
+                    public var position: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - afterMediaId: Put the photo right after this photo.
+                    ///   - beforeMediaId: Put the photo right before this photo.
+                    ///   - position: first or last. The first photo is the primary one.
+                    public init(
+                        afterMediaId: Swift.String? = nil,
+                        beforeMediaId: Swift.String? = nil,
+                        position: Swift.String? = nil
+                    ) {
+                        self.afterMediaId = afterMediaId
+                        self.beforeMediaId = beforeMediaId
+                        self.position = position
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case afterMediaId = "AfterMediaId"
+                        case beforeMediaId = "BeforeMediaId"
+                        case position = "Position"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/requestBody/content/application\/json`.
+                case json(Operations.MoveMedia.Input.Body.JsonPayload)
+            }
+            public var body: Operations.MoveMedia.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.MoveMedia.Input.Path,
+                headers: Operations.MoveMedia.Input.Headers = .init(),
+                body: Operations.MoveMedia.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// False when the photo already was where it was asked to go.
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/200/content/json/Changed`.
+                        public var changed: Swift.Bool?
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/200/content/json/MediaId`.
+                        public var mediaId: Swift.String?
+                        /// The photo's new position (an opaque ordering string).
+                        ///
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/200/content/json/Rank`.
+                        public var rank: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - changed: False when the photo already was where it was asked to go.
+                        ///   - mediaId:
+                        ///   - rank: The photo's new position (an opaque ordering string).
+                        public init(
+                            changed: Swift.Bool? = nil,
+                            mediaId: Swift.String? = nil,
+                            rank: Swift.String? = nil
+                        ) {
+                            self.changed = changed
+                            self.mediaId = mediaId
+                            self.rank = rank
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case changed = "Changed"
+                            case mediaId = "MediaId"
+                            case rank = "Rank"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/200/content/application\/json`.
+                    case json(Operations.MoveMedia.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.MoveMedia.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.MoveMedia.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.MoveMedia.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// The photo's new position
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.MoveMedia.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.MoveMedia.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.MoveMedia.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.MoveMedia.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Invalid request, or the item is not an available gallery photo
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.MoveMedia.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.MoveMedia.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.MoveMedia.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.MoveMedia.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.MoveMedia.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.MoveMedia.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// The caller may not update the owning record
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.MoveMedia.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.MoveMedia.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.MoveMedia.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.MoveMedia.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// Item not found
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.MoveMedia.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.MoveMedia.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/409/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/409/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/409/content/json/value1`.
+                        public var value1: Components.Schemas.ConflictResponse
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.ConflictResponse) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/media/{mediaId}/move/POST/responses/409/content/application\/json`.
+                    case json(Operations.MoveMedia.Output.Conflict.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.MoveMedia.Output.Conflict.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.MoveMedia.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.MoveMedia.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// move_conflict: the photo or its neighbor moved or was deleted meanwhile; reload the list
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.MoveMedia.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            public var conflict: Operations.MoveMedia.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.MoveMedia.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//media/{mediaId}/move/post(MoveMedia)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.MoveMedia.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -97562,6 +98500,512 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
             public var internalServerError: Operations.ListAttachments.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// List gallery
+    ///
+    /// Returns the published photos of a gallery in order, up to 100 per page (default 60), each with its caption, rank, dimensions and signed URLs, and the count and maximum of the gallery. The first photo is the primary one. A caller who may not view the owning record gets 404, as with lookup.
+    ///
+    /// - Remark: HTTP `GET /resources/{resourceType}/{resourceId}/media`.
+    /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)`.
+    public enum ListGallery {
+        public static let id: Swift.String = "ListGallery"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/path/resourceType`.
+                public var resourceType: Swift.String
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/path/resourceId`.
+                public var resourceId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - resourceType:
+                ///   - resourceId:
+                public init(
+                    resourceType: Swift.String,
+                    resourceId: Swift.String
+                ) {
+                    self.resourceType = resourceType
+                    self.resourceId = resourceId
+                }
+            }
+            public var path: Operations.ListGallery.Input.Path
+            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/query/role`.
+                public var role: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/query/pageSize`.
+                public var pageSize: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/query/paginationToken`.
+                public var paginationToken: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - role:
+                ///   - pageSize:
+                ///   - paginationToken:
+                public init(
+                    role: Swift.String? = nil,
+                    pageSize: Swift.Int? = nil,
+                    paginationToken: Swift.String? = nil
+                ) {
+                    self.role = role
+                    self.pageSize = pageSize
+                    self.paginationToken = paginationToken
+                }
+            }
+            public var query: Operations.ListGallery.Input.Query
+            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListGallery.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListGallery.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListGallery.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.ListGallery.Input.Path,
+                query: Operations.ListGallery.Input.Query = .init(),
+                headers: Operations.ListGallery.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// Published photos in the whole gallery.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/Count`.
+                        public var count: Swift.Int?
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// Caption of the photo, also its alt text. Null when there is none.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/Caption`.
+                            public var caption: Swift.String?
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/CreatedAt`.
+                            public var createdAt: Foundation.Date?
+                            /// Height of the oriented original in pixels.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/Height`.
+                            public var height: Swift.Int?
+                            /// Identifier of the photo.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/MediaId`.
+                            public var mediaId: Swift.String?
+                            /// Position in the gallery: an opaque ordering string. Photos are listed in this order.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/Rank`.
+                            public var rank: Swift.String?
+                            /// available. A gallery lists only published photos.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/Status`.
+                            public var status: Swift.String?
+                            /// Where to fetch the derivatives: 256, 1024 and 2048 px wide WebP.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/Urls`.
+                            public var urls: [Components.Schemas.MediaUrlDto]?
+                            /// When the signed URLs stop working.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/UrlsExpiresAt`.
+                            public var urlsExpiresAt: Foundation.Date?
+                            /// Width of the oriented original in pixels.
+                            ///
+                            /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/ItemsPayload/Width`.
+                            public var width: Swift.Int?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - caption: Caption of the photo, also its alt text. Null when there is none.
+                            ///   - createdAt:
+                            ///   - height: Height of the oriented original in pixels.
+                            ///   - mediaId: Identifier of the photo.
+                            ///   - rank: Position in the gallery: an opaque ordering string. Photos are listed in this order.
+                            ///   - status: available. A gallery lists only published photos.
+                            ///   - urls: Where to fetch the derivatives: 256, 1024 and 2048 px wide WebP.
+                            ///   - urlsExpiresAt: When the signed URLs stop working.
+                            ///   - width: Width of the oriented original in pixels.
+                            public init(
+                                caption: Swift.String? = nil,
+                                createdAt: Foundation.Date? = nil,
+                                height: Swift.Int? = nil,
+                                mediaId: Swift.String? = nil,
+                                rank: Swift.String? = nil,
+                                status: Swift.String? = nil,
+                                urls: [Components.Schemas.MediaUrlDto]? = nil,
+                                urlsExpiresAt: Foundation.Date? = nil,
+                                width: Swift.Int? = nil
+                            ) {
+                                self.caption = caption
+                                self.createdAt = createdAt
+                                self.height = height
+                                self.mediaId = mediaId
+                                self.rank = rank
+                                self.status = status
+                                self.urls = urls
+                                self.urlsExpiresAt = urlsExpiresAt
+                                self.width = width
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case caption = "Caption"
+                                case createdAt = "CreatedAt"
+                                case height = "Height"
+                                case mediaId = "MediaId"
+                                case rank = "Rank"
+                                case status = "Status"
+                                case urls = "Urls"
+                                case urlsExpiresAt = "UrlsExpiresAt"
+                                case width = "Width"
+                            }
+                        }
+                        /// The photos of this page, in order. The first photo of the first page is the primary one.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.ListGallery.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// The photos of this page, in order. The first photo of the first page is the primary one.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/Items`.
+                        public var items: Operations.ListGallery.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// The most photos the gallery holds.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/Max`.
+                        public var max: Swift.Int?
+                        /// Send this as PaginationToken to get the next page. Null on the last page.
+                        ///
+                        /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/json/NextPaginationToken`.
+                        public var nextPaginationToken: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - count: Published photos in the whole gallery.
+                        ///   - items: The photos of this page, in order. The first photo of the first page is the primary one.
+                        ///   - max: The most photos the gallery holds.
+                        ///   - nextPaginationToken: Send this as PaginationToken to get the next page. Null on the last page.
+                        public init(
+                            count: Swift.Int? = nil,
+                            items: Operations.ListGallery.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            max: Swift.Int? = nil,
+                            nextPaginationToken: Swift.String? = nil
+                        ) {
+                            self.count = count
+                            self.items = items
+                            self.max = max
+                            self.nextPaginationToken = nextPaginationToken
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case count = "Count"
+                            case items = "Items"
+                            case max = "Max"
+                            case nextPaginationToken = "NextPaginationToken"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListGallery.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListGallery.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListGallery.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListGallery.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// One page of the gallery
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.ListGallery.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.ListGallery.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListGallery.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListGallery.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Unknown gallery, bad page size or token
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.ListGallery.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.ListGallery.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// Creates a new `Unauthorized`.
+                public init() {}
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.ListGallery.Output.Unauthorized)
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            public static var unauthorized: Self {
+                .unauthorized(.init())
+            }
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.ListGallery.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// Creates a new `Forbidden`.
+                public init() {}
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.ListGallery.Output.Forbidden)
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            public static var forbidden: Self {
+                .forbidden(.init())
+            }
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.ListGallery.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/resources/{resourceType}/{resourceId}/media/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.ErrorResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.ErrorResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListGallery.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListGallery.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// The caller may not view the owning record
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.ListGallery.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.ListGallery.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.ListGallery.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//resources/{resourceType}/{resourceId}/media/get(ListGallery)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.ListGallery.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
