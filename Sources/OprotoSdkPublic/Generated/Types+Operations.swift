@@ -92379,7 +92379,7 @@ public enum Operations {
     }
     /// When calendars are busy
     ///
-    /// Free/busy of 1 to 30 calendars (calendarIds, comma separated) between from and to (at most 93 days; instants with an offset, for example 2027-03-02T00:00:00Z, a plus sign sent as %2B). Per calendar, in the order asked for, the busy spans in time order, clipped to the range: times only, no titles, customers or items. A busy span is an appointment with its setup and cleanup, except a setup or cleanup that allows other items to overlap it. Cancelled items are not busy. Archived calendars are left out. All times are UTC with a Z. Needs canViewAvailability.
+    /// Free/busy of 1 to 30 calendars (calendarIds, comma separated) between from and to (at most 93 days; instants with an offset, for example 2027-03-02T00:00:00Z, a plus sign sent as %2B). Per calendar, in the order asked for, the busy spans in time order, clipped to the range: times only, no titles, customers or items. A busy span is an appointment with its setup and cleanup, except a setup or cleanup that allows other items to overlap it. Cancelled items are not busy. Archived calendars are left out. excludeItemId (and excludeOccurrence) leaves one item, or one occurrence of it, out so an item that is being edited does not show its own time as busy. All times are UTC with a Z. Needs canViewAvailability.
     ///
     /// - Remark: HTTP `GET /scheduling/availability`.
     /// - Remark: Generated from `#/paths//scheduling/availability/get(GetAvailability)`.
@@ -92404,6 +92404,14 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/availability/GET/query/to`.
                 public var to: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/availability/GET/query/excludeItemId`.
+                public var excludeItemId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/availability/GET/query/excludeOccurrence`.
+                public var excludeOccurrence: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
@@ -92411,16 +92419,22 @@ public enum Operations {
                 ///   - calendarIds:
                 ///   - from:
                 ///   - to:
+                ///   - excludeItemId:
+                ///   - excludeOccurrence:
                 public init(
                     companyId: Swift.String,
                     calendarIds: Swift.String,
                     from: Swift.String,
-                    to: Swift.String
+                    to: Swift.String,
+                    excludeItemId: Swift.String? = nil,
+                    excludeOccurrence: Swift.String? = nil
                 ) {
                     self.companyId = companyId
                     self.calendarIds = calendarIds
                     self.from = from
                     self.to = to
+                    self.excludeItemId = excludeItemId
+                    self.excludeOccurrence = excludeOccurrence
                 }
             }
             public var query: Operations.GetAvailability.Input.Query
@@ -92878,7 +92892,7 @@ public enum Operations {
     }
     /// Times where an appointment fits
     ///
-    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment is assumed to have no setup or cleanup of its own. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window: the appointment may start at startUtc or later and must end by endUtc. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours follows the operating hours of its location (from the Companies service, read in the company's time zone) on a day without a date override of its own; a calendar with its own weekly hours is closed on a day its location is closed by a date override, unless it has an override for that date. When the location's hours cannot be had (no location, none set, Companies unavailable) a day of an unset calendar has no known hours: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. All times are UTC with a Z. Needs canViewAvailability.
+    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment is assumed to have no setup or cleanup of its own. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window: the appointment may start at startUtc or later and must end by endUtc. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours follows the operating hours of its location (from the Companies service, read in the company's time zone) on a day without a date override of its own; a calendar with its own weekly hours is closed on a day its location is closed by a date override, unless it has an override for that date. When the location's hours cannot be had (no location, none set, Companies unavailable) a day of an unset calendar has no known hours: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. excludeItemId (and excludeOccurrence) leaves one item, or one occurrence of it, out of the busy time, so editing an item does not hide its own current time. All times are UTC with a Z. Needs canViewAvailability.
     ///
     /// - Remark: HTTP `GET /scheduling/availability/slots`.
     /// - Remark: Generated from `#/paths//scheduling/availability/slots/get(GetAvailabilitySlots)`.
@@ -92915,6 +92929,14 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/availability/slots/GET/query/mode`.
                 public var mode: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/availability/slots/GET/query/excludeItemId`.
+                public var excludeItemId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/availability/slots/GET/query/excludeOccurrence`.
+                public var excludeOccurrence: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
@@ -92925,6 +92947,8 @@ public enum Operations {
                 ///   - minutes:
                 ///   - timeZone:
                 ///   - mode:
+                ///   - excludeItemId:
+                ///   - excludeOccurrence:
                 public init(
                     companyId: Swift.String,
                     calendarIds: Swift.String,
@@ -92932,7 +92956,9 @@ public enum Operations {
                     to: Swift.String,
                     minutes: Swift.Int,
                     timeZone: Swift.String,
-                    mode: Swift.String? = nil
+                    mode: Swift.String? = nil,
+                    excludeItemId: Swift.String? = nil,
+                    excludeOccurrence: Swift.String? = nil
                 ) {
                     self.companyId = companyId
                     self.calendarIds = calendarIds
@@ -92941,6 +92967,8 @@ public enum Operations {
                     self.minutes = minutes
                     self.timeZone = timeZone
                     self.mode = mode
+                    self.excludeItemId = excludeItemId
+                    self.excludeOccurrence = excludeOccurrence
                 }
             }
             public var query: Operations.GetAvailabilitySlots.Input.Query
@@ -96372,7 +96400,7 @@ public enum Operations {
     }
     /// Create an item
     ///
-    /// Creates an item that does not repeat on 1 to 10 calendars of the company. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
+    /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
     ///
     /// - Remark: HTTP `POST /scheduling/items`.
     /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
@@ -96491,6 +96519,74 @@ public enum Operations {
                     public typealias PeoplePayload = [Operations.CreateItem.Input.Body.JsonPayload.PeoplePayloadPayload]
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/People`.
                     public var people: Operations.CreateItem.Input.Body.JsonPayload.PeoplePayload?
+                    /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat`.
+                    public struct RepeatPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Ends`.
+                        public struct EndsPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Ends/Count`.
+                            public var count: Swift.Int?
+                            /// For on: the last date an occurrence starts on, yyyy-MM-dd
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Ends/Date`.
+                            public var date: Swift.String?
+                            /// never, on or after
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Ends/Type`.
+                            public var _type: Swift.String?
+                            /// Creates a new `EndsPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - count:
+                            ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd
+                            ///   - _type: never, on or after
+                            public init(
+                                count: Swift.Int? = nil,
+                                date: Swift.String? = nil,
+                                _type: Swift.String? = nil
+                            ) {
+                                self.count = count
+                                self.date = date
+                                self._type = _type
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case count = "Count"
+                                case date = "Date"
+                                case _type = "Type"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Ends`.
+                        public var ends: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload.EndsPayload?
+                        /// daily, weekly, monthly or yearly
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Every`.
+                        public var every: Swift.String?
+                        /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Weekdays`.
+                        public var weekdays: [Swift.Int]?
+                        /// Creates a new `RepeatPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - ends:
+                        ///   - every: daily, weekly, monthly or yearly
+                        ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+                        public init(
+                            ends: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload.EndsPayload? = nil,
+                            every: Swift.String? = nil,
+                            weekdays: [Swift.Int]? = nil
+                        ) {
+                            self.ends = ends
+                            self.every = every
+                            self.weekdays = weekdays
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case ends = "Ends"
+                            case every = "Every"
+                            case weekdays = "Weekdays"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat`.
+                    public var _repeat: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload?
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/SetupMinutes`.
                     public var setupMinutes: Swift.Int?
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/SetupOverlap`.
@@ -96519,6 +96615,7 @@ public enum Operations {
                     ///   - lengthMinutes:
                     ///   - notes:
                     ///   - people:
+                    ///   - _repeat:
                     ///   - setupMinutes:
                     ///   - setupOverlap:
                     ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
@@ -96536,6 +96633,7 @@ public enum Operations {
                         lengthMinutes: Swift.Int? = nil,
                         notes: Swift.String? = nil,
                         people: Operations.CreateItem.Input.Body.JsonPayload.PeoplePayload? = nil,
+                        _repeat: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload? = nil,
                         setupMinutes: Swift.Int? = nil,
                         setupOverlap: Swift.Bool? = nil,
                         start: Swift.String? = nil,
@@ -96553,6 +96651,7 @@ public enum Operations {
                         self.lengthMinutes = lengthMinutes
                         self.notes = notes
                         self.people = people
+                        self._repeat = _repeat
                         self.setupMinutes = setupMinutes
                         self.setupOverlap = setupOverlap
                         self.start = start
@@ -96571,6 +96670,7 @@ public enum Operations {
                         case lengthMinutes = "LengthMinutes"
                         case notes = "Notes"
                         case people = "People"
+                        case _repeat = "Repeat"
                         case setupMinutes = "SetupMinutes"
                         case setupOverlap = "SetupOverlap"
                         case start = "Start"
@@ -96612,10 +96712,96 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/OccurrenceId`.
                         public var occurrenceId: Swift.String?
-                        /// The local date of the start when the item was created. It does not change when the item moves.
+                        /// The local date of the start when the occurrence was created. It does not change when the occurrence moves.
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/OriginalDate`.
                         public var originalDate: Swift.String?
+                        /// The repeat rule when the item repeats; absent when it does not. For a repeating item this is the item (the series) and the occurrence fields are those of the occurrence named by occurrenceId
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat`.
+                        public struct RepeatPayload: Codable, Hashable, Sendable {
+                            /// daily, weekly, monthly or yearly
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Every`.
+                            public var every: Swift.String?
+                            /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Weekdays`.
+                            public var weekdays: [Swift.Int]?
+                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends`.
+                            public struct EndsPayload: Codable, Hashable, Sendable {
+                                /// never, on or after
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends/Type`.
+                                public var _type: Swift.String?
+                                /// For on: the last date an occurrence starts on, yyyy-MM-dd in the item's time zone
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends/Date`.
+                                public var date: Swift.String?
+                                /// For after: the number of occurrences, the first included
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends/Count`.
+                                public var count: Swift.Int?
+                                /// Creates a new `EndsPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - _type: never, on or after
+                                ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd in the item's time zone
+                                ///   - count: For after: the number of occurrences, the first included
+                                public init(
+                                    _type: Swift.String? = nil,
+                                    date: Swift.String? = nil,
+                                    count: Swift.Int? = nil
+                                ) {
+                                    self._type = _type
+                                    self.date = date
+                                    self.count = count
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case _type = "Type"
+                                    case date = "Date"
+                                    case count = "Count"
+                                }
+                            }
+                            /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat/Ends`.
+                            public var ends: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload.EndsPayload?
+                            /// Creates a new `RepeatPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - every: daily, weekly, monthly or yearly
+                            ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
+                            ///   - ends:
+                            public init(
+                                every: Swift.String? = nil,
+                                weekdays: [Swift.Int]? = nil,
+                                ends: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload.EndsPayload? = nil
+                            ) {
+                                self.every = every
+                                self.weekdays = weekdays
+                                self.ends = ends
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case every = "Every"
+                                case weekdays = "Weekdays"
+                                case ends = "Ends"
+                            }
+                        }
+                        /// The repeat rule when the item repeats; absent when it does not. For a repeating item this is the item (the series) and the occurrence fields are those of the occurrence named by occurrenceId
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Repeat`.
+                        public var _repeat: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload?
+                        /// Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/RepeatState`.
+                        public var repeatState: Swift.String?
+                        /// Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/OccurrenceVersion`.
+                        public var occurrenceVersion: Swift.Int64?
+                        /// Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/OccurrenceETag`.
+                        public var occurrenceETag: Swift.String?
                         /// appointment, meeting, busy, blocked or class
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/Kind`.
@@ -96786,7 +96972,11 @@ public enum Operations {
                         ///   - itemId:
                         ///   - companyId:
                         ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
-                        ///   - originalDate: The local date of the start when the item was created. It does not change when the item moves.
+                        ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
+                        ///   - _repeat: The repeat rule when the item repeats; absent when it does not. For a repeating item this is the item (the series) and the occurrence fields are those of the occurrence named by occurrenceId
+                        ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
+                        ///   - occurrenceVersion: Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
+                        ///   - occurrenceETag: Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
                         ///   - kind: appointment, meeting, busy, blocked or class
                         ///   - title:
                         ///   - status: scheduled or cancelled
@@ -96816,6 +97006,10 @@ public enum Operations {
                             companyId: Swift.String? = nil,
                             occurrenceId: Swift.String? = nil,
                             originalDate: Swift.String? = nil,
+                            _repeat: Operations.CreateItem.Output.Ok.Body.JsonPayload.RepeatPayload? = nil,
+                            repeatState: Swift.String? = nil,
+                            occurrenceVersion: Swift.Int64? = nil,
+                            occurrenceETag: Swift.String? = nil,
                             kind: Swift.String? = nil,
                             title: Swift.String? = nil,
                             status: Swift.String? = nil,
@@ -96845,6 +97039,10 @@ public enum Operations {
                             self.companyId = companyId
                             self.occurrenceId = occurrenceId
                             self.originalDate = originalDate
+                            self._repeat = _repeat
+                            self.repeatState = repeatState
+                            self.occurrenceVersion = occurrenceVersion
+                            self.occurrenceETag = occurrenceETag
                             self.kind = kind
                             self.title = title
                             self.status = status
@@ -96875,6 +97073,10 @@ public enum Operations {
                             case companyId = "CompanyId"
                             case occurrenceId = "OccurrenceId"
                             case originalDate = "OriginalDate"
+                            case _repeat = "Repeat"
+                            case repeatState = "RepeatState"
+                            case occurrenceVersion = "OccurrenceVersion"
+                            case occurrenceETag = "OccurrenceETag"
                             case kind = "Kind"
                             case title = "Title"
                             case status = "Status"
@@ -97107,7 +97309,7 @@ public enum Operations {
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// item_changed, schedule_conflict, calendar_busy or item_deleted
+                        /// item_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/Code`.
                         public var code: Swift.String?
@@ -97157,6 +97359,38 @@ public enum Operations {
                                 public var cleanupOverlap: Swift.Bool?
                                 /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/CustomerName`.
                                 public var customerName: Swift.String?
+                                /// The repeat rule as of this read when the item repeats; absent when it does not
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Repeat`.
+                                public struct RepeatPayload: Codable, Hashable, Sendable {
+                                    /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Repeat/value1`.
+                                    public var value1: Components.Schemas.RepeatModel
+                                    /// Creates a new `RepeatPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - value1:
+                                    public init(value1: Components.Schemas.RepeatModel) {
+                                        self.value1 = value1
+                                    }
+                                    public init(from decoder: any Swift.Decoder) throws {
+                                        self.value1 = try .init(from: decoder)
+                                    }
+                                    public func encode(to encoder: any Swift.Encoder) throws {
+                                        try self.value1.encode(to: encoder)
+                                    }
+                                }
+                                /// The repeat rule as of this read when the item repeats; absent when it does not
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Repeat`.
+                                public var _repeat: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload?
+                                /// Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/OccurrenceVersion`.
+                                public var occurrenceVersion: Swift.Int64?
+                                /// Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/OccurrenceETag`.
+                                public var occurrenceETag: Swift.String?
                                 /// Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
                                 ///
                                 /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/ConflictsPayload/Item/Version`.
@@ -97184,6 +97418,9 @@ public enum Operations {
                                 ///   - setupOverlap:
                                 ///   - cleanupOverlap:
                                 ///   - customerName:
+                                ///   - _repeat: The repeat rule as of this read when the item repeats; absent when it does not
+                                ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
+                                ///   - occurrenceETag: Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
                                 ///   - version: Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
                                 ///   - eTag: The item's ETag as of this read, to send in If-Match to change, cancel, restore or delete the item without reading it first. An item on several calendars has the same ETag under each
                                 public init(
@@ -97203,6 +97440,9 @@ public enum Operations {
                                     setupOverlap: Swift.Bool? = nil,
                                     cleanupOverlap: Swift.Bool? = nil,
                                     customerName: Swift.String? = nil,
+                                    _repeat: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload? = nil,
+                                    occurrenceVersion: Swift.Int64? = nil,
+                                    occurrenceETag: Swift.String? = nil,
                                     version: Swift.Int64? = nil,
                                     eTag: Swift.String? = nil
                                 ) {
@@ -97222,6 +97462,9 @@ public enum Operations {
                                     self.setupOverlap = setupOverlap
                                     self.cleanupOverlap = cleanupOverlap
                                     self.customerName = customerName
+                                    self._repeat = _repeat
+                                    self.occurrenceVersion = occurrenceVersion
+                                    self.occurrenceETag = occurrenceETag
                                     self.version = version
                                     self.eTag = eTag
                                 }
@@ -97242,6 +97485,9 @@ public enum Operations {
                                     case setupOverlap = "SetupOverlap"
                                     case cleanupOverlap = "CleanupOverlap"
                                     case customerName = "CustomerName"
+                                    case _repeat = "Repeat"
+                                    case occurrenceVersion = "OccurrenceVersion"
+                                    case occurrenceETag = "OccurrenceETag"
                                     case version = "Version"
                                     case eTag = "ETag"
                                 }
@@ -97273,25 +97519,33 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/Conflicts`.
                         public var conflicts: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayload?
+                        /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/json/TotalConflicts`.
+                        public var totalConflicts: Swift.Int?
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
-                        ///   - code: item_changed, schedule_conflict, calendar_busy or item_deleted
+                        ///   - code: item_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
                         ///   - message:
                         ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+                        ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
                         public init(
                             code: Swift.String? = nil,
                             message: Swift.String? = nil,
-                            conflicts: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayload? = nil
+                            conflicts: Operations.CreateItem.Output.Conflict.Body.JsonPayload.ConflictsPayload? = nil,
+                            totalConflicts: Swift.Int? = nil
                         ) {
                             self.code = code
                             self.message = message
                             self.conflicts = conflicts
+                            self.totalConflicts = totalConflicts
                         }
                         public enum CodingKeys: String, CodingKey {
                             case code = "Code"
                             case message = "Message"
                             case conflicts = "Conflicts"
+                            case totalConflicts = "TotalConflicts"
                         }
                     }
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/application\/json`.
@@ -97410,7 +97664,7 @@ public enum Operations {
     }
     /// Get an item
     ///
-    /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match.
+    /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match. For a repeating item the occurrence is the one named by occurrence (the next one that has not started when omitted), repeat is the rule, and occurrenceETag is the If-Match for scope this.
     ///
     /// - Remark: HTTP `GET /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)`.
@@ -97436,12 +97690,21 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/query/companyId`.
                 public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/query/occurrence`.
+                public var occurrence: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
                 ///   - companyId:
-                public init(companyId: Swift.String) {
+                ///   - occurrence:
+                public init(
+                    companyId: Swift.String,
+                    occurrence: Swift.String? = nil
+                ) {
                     self.companyId = companyId
+                    self.occurrence = occurrence
                 }
             }
             public var query: Operations.GetItem.Input.Query
@@ -97815,7 +98078,7 @@ public enum Operations {
     }
     /// Change an item
     ///
-    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create.
+    /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
@@ -97841,12 +98104,28 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/query/companyId`.
                 public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/query/scope`.
+                public var scope: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/query/occurrence`.
+                public var occurrence: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
                 ///   - companyId:
-                public init(companyId: Swift.String) {
+                ///   - scope:
+                ///   - occurrence:
+                public init(
+                    companyId: Swift.String,
+                    scope: Swift.String? = nil,
+                    occurrence: Swift.String? = nil
+                ) {
                     self.companyId = companyId
+                    self.scope = scope
+                    self.occurrence = occurrence
                 }
             }
             public var query: Operations.UpdateItem.Input.Query
@@ -97913,6 +98192,26 @@ public enum Operations {
                     public var notes: Swift.String?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/People`.
                     public var people: [Components.Schemas.PartyInput]?
+                    /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Repeat`.
+                    public struct RepeatPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Repeat/value1`.
+                        public var value1: Components.Schemas.RepeatInput
+                        /// Creates a new `RepeatPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.RepeatInput) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Repeat`.
+                    public var _repeat: Operations.UpdateItem.Input.Body.JsonPayload.RepeatPayload?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/SetupMinutes`.
                     public var setupMinutes: Swift.Int?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/SetupOverlap`.
@@ -97936,6 +98235,7 @@ public enum Operations {
                     ///   - lengthMinutes:
                     ///   - notes:
                     ///   - people:
+                    ///   - _repeat:
                     ///   - setupMinutes:
                     ///   - setupOverlap:
                     ///   - start:
@@ -97952,6 +98252,7 @@ public enum Operations {
                         lengthMinutes: Swift.Int? = nil,
                         notes: Swift.String? = nil,
                         people: [Components.Schemas.PartyInput]? = nil,
+                        _repeat: Operations.UpdateItem.Input.Body.JsonPayload.RepeatPayload? = nil,
                         setupMinutes: Swift.Int? = nil,
                         setupOverlap: Swift.Bool? = nil,
                         start: Swift.String? = nil,
@@ -97968,6 +98269,7 @@ public enum Operations {
                         self.lengthMinutes = lengthMinutes
                         self.notes = notes
                         self.people = people
+                        self._repeat = _repeat
                         self.setupMinutes = setupMinutes
                         self.setupOverlap = setupOverlap
                         self.start = start
@@ -97985,6 +98287,7 @@ public enum Operations {
                         case lengthMinutes = "LengthMinutes"
                         case notes = "Notes"
                         case people = "People"
+                        case _repeat = "Repeat"
                         case setupMinutes = "SetupMinutes"
                         case setupOverlap = "SetupOverlap"
                         case start = "Start"
@@ -98408,7 +98711,7 @@ public enum Operations {
     }
     /// Delete an item
     ///
-    /// Removes the item and frees its time. A tombstone stays for 90 days. Needs the ETag of the last read in If-Match.
+    /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match.
     ///
     /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
@@ -98434,12 +98737,28 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/query/companyId`.
                 public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/query/scope`.
+                public var scope: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/query/occurrence`.
+                public var occurrence: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
                 ///   - companyId:
-                public init(companyId: Swift.String) {
+                ///   - scope:
+                ///   - occurrence:
+                public init(
+                    companyId: Swift.String,
+                    scope: Swift.String? = nil,
+                    occurrence: Swift.String? = nil
+                ) {
                     self.companyId = companyId
+                    self.scope = scope
+                    self.occurrence = occurrence
                 }
             }
             public var query: Operations.DeleteItem.Input.Query
@@ -98855,7 +99174,7 @@ public enum Operations {
     }
     /// Cancel an item
     ///
-    /// The item stays and its time is free. Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing.
+    /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
@@ -98881,12 +99200,28 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/query/companyId`.
                 public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/query/scope`.
+                public var scope: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/query/occurrence`.
+                public var occurrence: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
                 ///   - companyId:
-                public init(companyId: Swift.String) {
+                ///   - scope:
+                ///   - occurrence:
+                public init(
+                    companyId: Swift.String,
+                    scope: Swift.String? = nil,
+                    occurrence: Swift.String? = nil
+                ) {
                     self.companyId = companyId
+                    self.scope = scope
+                    self.occurrence = occurrence
                 }
             }
             public var query: Operations.CancelItem.Input.Query
@@ -99302,7 +99637,7 @@ public enum Operations {
     }
     /// Restore a cancelled item
     ///
-    /// The item takes its time again, so it is checked like a new item. Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match.
+    /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
@@ -99328,12 +99663,28 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/query/companyId`.
                 public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/query/scope`.
+                public var scope: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/query/occurrence`.
+                public var occurrence: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
                 ///   - companyId:
-                public init(companyId: Swift.String) {
+                ///   - scope:
+                ///   - occurrence:
+                public init(
+                    companyId: Swift.String,
+                    scope: Swift.String? = nil,
+                    occurrence: Swift.String? = nil
+                ) {
                     self.companyId = companyId
+                    self.scope = scope
+                    self.occurrence = occurrence
                 }
             }
             public var query: Operations.RestoreItem.Input.Query

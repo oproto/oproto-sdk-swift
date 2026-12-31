@@ -5125,7 +5125,7 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ConflictModel`.
         public struct ConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, schedule_conflict, calendar_busy or item_deleted
+            /// item_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
             public var code: Swift.String?
@@ -5157,25 +5157,33 @@ extension Components {
             public var conflicts: Components.Schemas.ConflictModel.ConflictsPayload?
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Message`.
             public var message: Swift.String?
+            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/TotalConflicts`.
+            public var totalConflicts: Swift.Int?
             /// Creates a new `ConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: item_changed, schedule_conflict, calendar_busy or item_deleted
+            ///   - code: item_changed, schedule_conflict, calendar_busy, series_busy or item_deleted
             ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///   - message:
+            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
             public init(
                 code: Swift.String? = nil,
                 conflicts: Components.Schemas.ConflictModel.ConflictsPayload? = nil,
-                message: Swift.String? = nil
+                message: Swift.String? = nil,
+                totalConflicts: Swift.Int? = nil
             ) {
                 self.code = code
                 self.conflicts = conflicts
                 self.message = message
+                self.totalConflicts = totalConflicts
             }
             public enum CodingKeys: String, CodingKey {
                 case code = "Code"
                 case conflicts = "Conflicts"
                 case message = "Message"
+                case totalConflicts = "TotalConflicts"
             }
         }
         /// - Remark: Generated from `#/components/schemas/Contact`.
@@ -8364,6 +8372,74 @@ extension Components {
             public typealias PeoplePayload = [Components.Schemas.CreateItemCommand.PeoplePayloadPayload]
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/People`.
             public var people: Components.Schemas.CreateItemCommand.PeoplePayload?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat`.
+            public struct RepeatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends`.
+                public struct EndsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Count`.
+                    public var count: Swift.Int?
+                    /// For on: the last date an occurrence starts on, yyyy-MM-dd
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Date`.
+                    public var date: Swift.String?
+                    /// never, on or after
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Type`.
+                    public var _type: Swift.String?
+                    /// Creates a new `EndsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - count:
+                    ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd
+                    ///   - _type: never, on or after
+                    public init(
+                        count: Swift.Int? = nil,
+                        date: Swift.String? = nil,
+                        _type: Swift.String? = nil
+                    ) {
+                        self.count = count
+                        self.date = date
+                        self._type = _type
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case count = "Count"
+                        case date = "Date"
+                        case _type = "Type"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends`.
+                public var ends: Components.Schemas.CreateItemCommand.RepeatPayload.EndsPayload?
+                /// daily, weekly, monthly or yearly
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Every`.
+                public var every: Swift.String?
+                /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Weekdays`.
+                public var weekdays: [Swift.Int]?
+                /// Creates a new `RepeatPayload`.
+                ///
+                /// - Parameters:
+                ///   - ends:
+                ///   - every: daily, weekly, monthly or yearly
+                ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+                public init(
+                    ends: Components.Schemas.CreateItemCommand.RepeatPayload.EndsPayload? = nil,
+                    every: Swift.String? = nil,
+                    weekdays: [Swift.Int]? = nil
+                ) {
+                    self.ends = ends
+                    self.every = every
+                    self.weekdays = weekdays
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case ends = "Ends"
+                    case every = "Every"
+                    case weekdays = "Weekdays"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat`.
+            public var _repeat: Components.Schemas.CreateItemCommand.RepeatPayload?
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/SetupMinutes`.
             public var setupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/SetupOverlap`.
@@ -8392,6 +8468,7 @@ extension Components {
             ///   - lengthMinutes:
             ///   - notes:
             ///   - people:
+            ///   - _repeat:
             ///   - setupMinutes:
             ///   - setupOverlap:
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
@@ -8409,6 +8486,7 @@ extension Components {
                 lengthMinutes: Swift.Int? = nil,
                 notes: Swift.String? = nil,
                 people: Components.Schemas.CreateItemCommand.PeoplePayload? = nil,
+                _repeat: Components.Schemas.CreateItemCommand.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
                 start: Swift.String? = nil,
@@ -8426,6 +8504,7 @@ extension Components {
                 self.lengthMinutes = lengthMinutes
                 self.notes = notes
                 self.people = people
+                self._repeat = _repeat
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
                 self.start = start
@@ -8444,6 +8523,7 @@ extension Components {
                 case lengthMinutes = "LengthMinutes"
                 case notes = "Notes"
                 case people = "People"
+                case _repeat = "Repeat"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
                 case start = "Start"
@@ -16756,16 +16836,30 @@ extension Components {
             public var lengthMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/ItemModel/Notes`.
             public var notes: Swift.String?
+            /// Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceETag`.
+            public var occurrenceETag: Swift.String?
             /// Stable identifier of the occurrence, {itemId}@{originalDate}
             ///
             /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceId`.
             public var occurrenceId: Swift.String?
-            /// The local date of the start when the item was created. It does not change when the item moves.
+            /// Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceVersion`.
+            public var occurrenceVersion: Swift.Int64?
+            /// The local date of the start when the occurrence was created. It does not change when the occurrence moves.
             ///
             /// - Remark: Generated from `#/components/schemas/ItemModel/OriginalDate`.
             public var originalDate: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/People`.
             public var people: [Components.Schemas.PartyModel]?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Repeat`.
+            public var _repeat: Components.Schemas.RepeatModel?
+            /// Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/RepeatState`.
+            public var repeatState: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/SetupMinutes`.
             public var setupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/ItemModel/SetupOverlap`.
@@ -16835,9 +16929,13 @@ extension Components {
             ///   - lastUpdatedDate:
             ///   - lengthMinutes:
             ///   - notes:
+            ///   - occurrenceETag: Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
             ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
-            ///   - originalDate: The local date of the start when the item was created. It does not change when the item moves.
+            ///   - occurrenceVersion: Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
+            ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
             ///   - people:
+            ///   - _repeat:
+            ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
             ///   - setupMinutes:
             ///   - setupOverlap:
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
@@ -16864,9 +16962,13 @@ extension Components {
                 lastUpdatedDate: Foundation.Date? = nil,
                 lengthMinutes: Swift.Int? = nil,
                 notes: Swift.String? = nil,
+                occurrenceETag: Swift.String? = nil,
                 occurrenceId: Swift.String? = nil,
+                occurrenceVersion: Swift.Int64? = nil,
                 originalDate: Swift.String? = nil,
                 people: [Components.Schemas.PartyModel]? = nil,
+                _repeat: Components.Schemas.RepeatModel? = nil,
+                repeatState: Swift.String? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
                 start: Swift.String? = nil,
@@ -16893,9 +16995,13 @@ extension Components {
                 self.lastUpdatedDate = lastUpdatedDate
                 self.lengthMinutes = lengthMinutes
                 self.notes = notes
+                self.occurrenceETag = occurrenceETag
                 self.occurrenceId = occurrenceId
+                self.occurrenceVersion = occurrenceVersion
                 self.originalDate = originalDate
                 self.people = people
+                self._repeat = _repeat
+                self.repeatState = repeatState
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
                 self.start = start
@@ -16923,9 +17029,13 @@ extension Components {
                 case lastUpdatedDate = "LastUpdatedDate"
                 case lengthMinutes = "LengthMinutes"
                 case notes = "Notes"
+                case occurrenceETag = "OccurrenceETag"
                 case occurrenceId = "OccurrenceId"
+                case occurrenceVersion = "OccurrenceVersion"
                 case originalDate = "OriginalDate"
                 case people = "People"
+                case _repeat = "Repeat"
+                case repeatState = "RepeatState"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
                 case start = "Start"
@@ -21840,6 +21950,176 @@ extension Components {
                 case title = "Title"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/RepeatEndsInput`.
+        public struct RepeatEndsInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RepeatEndsInput/Count`.
+            public var count: Swift.Int?
+            /// For on: the last date an occurrence starts on, yyyy-MM-dd
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatEndsInput/Date`.
+            public var date: Swift.String?
+            /// never, on or after
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatEndsInput/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `RepeatEndsInput`.
+            ///
+            /// - Parameters:
+            ///   - count:
+            ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd
+            ///   - _type: never, on or after
+            public init(
+                count: Swift.Int? = nil,
+                date: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.count = count
+                self.date = date
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case count = "Count"
+                case date = "Date"
+                case _type = "Type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/RepeatEndsModel`.
+        public struct RepeatEndsModel: Codable, Hashable, Sendable {
+            /// For after: the number of occurrences, the first included
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatEndsModel/Count`.
+            public var count: Swift.Int?
+            /// For on: the last date an occurrence starts on, yyyy-MM-dd in the item's time zone
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatEndsModel/Date`.
+            public var date: Swift.String?
+            /// never, on or after
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatEndsModel/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `RepeatEndsModel`.
+            ///
+            /// - Parameters:
+            ///   - count: For after: the number of occurrences, the first included
+            ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd in the item's time zone
+            ///   - _type: never, on or after
+            public init(
+                count: Swift.Int? = nil,
+                date: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.count = count
+                self.date = date
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case count = "Count"
+                case date = "Date"
+                case _type = "Type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/RepeatInput`.
+        public struct RepeatInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RepeatInput/Ends`.
+            public struct EndsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/RepeatInput/Ends/value1`.
+                public var value1: Components.Schemas.RepeatEndsInput
+                /// Creates a new `EndsPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RepeatEndsInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/RepeatInput/Ends`.
+            public var ends: Components.Schemas.RepeatInput.EndsPayload?
+            /// daily, weekly, monthly or yearly
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatInput/Every`.
+            public var every: Swift.String?
+            /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatInput/Weekdays`.
+            public var weekdays: [Swift.Int]?
+            /// Creates a new `RepeatInput`.
+            ///
+            /// - Parameters:
+            ///   - ends:
+            ///   - every: daily, weekly, monthly or yearly
+            ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+            public init(
+                ends: Components.Schemas.RepeatInput.EndsPayload? = nil,
+                every: Swift.String? = nil,
+                weekdays: [Swift.Int]? = nil
+            ) {
+                self.ends = ends
+                self.every = every
+                self.weekdays = weekdays
+            }
+            public enum CodingKeys: String, CodingKey {
+                case ends = "Ends"
+                case every = "Every"
+                case weekdays = "Weekdays"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/RepeatModel`.
+        public struct RepeatModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RepeatModel/Ends`.
+            public struct EndsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/RepeatModel/Ends/value1`.
+                public var value1: Components.Schemas.RepeatEndsModel
+                /// Creates a new `EndsPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RepeatEndsModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/RepeatModel/Ends`.
+            public var ends: Components.Schemas.RepeatModel.EndsPayload?
+            /// daily, weekly, monthly or yearly
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatModel/Every`.
+            public var every: Swift.String?
+            /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
+            ///
+            /// - Remark: Generated from `#/components/schemas/RepeatModel/Weekdays`.
+            public var weekdays: [Swift.Int]?
+            /// Creates a new `RepeatModel`.
+            ///
+            /// - Parameters:
+            ///   - ends:
+            ///   - every: daily, weekly, monthly or yearly
+            ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday)
+            public init(
+                ends: Components.Schemas.RepeatModel.EndsPayload? = nil,
+                every: Swift.String? = nil,
+                weekdays: [Swift.Int]? = nil
+            ) {
+                self.ends = ends
+                self.every = every
+                self.weekdays = weekdays
+            }
+            public enum CodingKeys: String, CodingKey {
+                case ends = "Ends"
+                case every = "Every"
+                case weekdays = "Weekdays"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ResourceListResponse`.
         public struct ResourceListResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ResourceListResponse/ItemsPayload`.
@@ -22461,12 +22741,22 @@ extension Components {
             public var itemId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Kind`.
             public var kind: Swift.String?
+            /// Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/OccurrenceETag`.
+            public var occurrenceETag: Swift.String?
             /// Stable identifier of the occurrence, {itemId}@{originalDate}
             ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/OccurrenceId`.
             public var occurrenceId: Swift.String?
+            /// Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/OccurrenceVersion`.
+            public var occurrenceVersion: Swift.Int64?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/OriginalDate`.
             public var originalDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Repeat`.
+            public var _repeat: Components.Schemas.RepeatModel?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/SetupMinutes`.
             public var setupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/SetupOverlap`.
@@ -22498,8 +22788,11 @@ extension Components {
             ///   - endUtc:
             ///   - itemId:
             ///   - kind:
+            ///   - occurrenceETag: Repeating items: the occurrence's ETag as of this read, the value for If-Match with scope this. eTag is then the series' ETag, for scope following and all; an occurrence in the past may carry an older series ETag, and a 409 means read the item
             ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
             ///   - originalDate:
+            ///   - _repeat:
             ///   - setupMinutes:
             ///   - setupOverlap:
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
@@ -22517,8 +22810,11 @@ extension Components {
                 endUtc: Foundation.Date? = nil,
                 itemId: Swift.String? = nil,
                 kind: Swift.String? = nil,
+                occurrenceETag: Swift.String? = nil,
                 occurrenceId: Swift.String? = nil,
+                occurrenceVersion: Swift.Int64? = nil,
                 originalDate: Swift.String? = nil,
+                _repeat: Components.Schemas.RepeatModel? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
                 start: Swift.String? = nil,
@@ -22536,8 +22832,11 @@ extension Components {
                 self.endUtc = endUtc
                 self.itemId = itemId
                 self.kind = kind
+                self.occurrenceETag = occurrenceETag
                 self.occurrenceId = occurrenceId
+                self.occurrenceVersion = occurrenceVersion
                 self.originalDate = originalDate
+                self._repeat = _repeat
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
                 self.start = start
@@ -22556,8 +22855,11 @@ extension Components {
                 case endUtc = "EndUtc"
                 case itemId = "ItemId"
                 case kind = "Kind"
+                case occurrenceETag = "OccurrenceETag"
                 case occurrenceId = "OccurrenceId"
+                case occurrenceVersion = "OccurrenceVersion"
                 case originalDate = "OriginalDate"
+                case _repeat = "Repeat"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
                 case start = "Start"
@@ -26842,6 +27144,26 @@ extension Components {
             public var notes: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/People`.
             public var people: [Components.Schemas.PartyInput]?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
+            public struct RepeatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat/value1`.
+                public var value1: Components.Schemas.RepeatInput
+                /// Creates a new `RepeatPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RepeatInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
+            public var _repeat: Components.Schemas.UpdateItemCommand.RepeatPayload?
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupMinutes`.
             public var setupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupOverlap`.
@@ -26865,6 +27187,7 @@ extension Components {
             ///   - lengthMinutes:
             ///   - notes:
             ///   - people:
+            ///   - _repeat:
             ///   - setupMinutes:
             ///   - setupOverlap:
             ///   - start:
@@ -26881,6 +27204,7 @@ extension Components {
                 lengthMinutes: Swift.Int? = nil,
                 notes: Swift.String? = nil,
                 people: [Components.Schemas.PartyInput]? = nil,
+                _repeat: Components.Schemas.UpdateItemCommand.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
                 start: Swift.String? = nil,
@@ -26897,6 +27221,7 @@ extension Components {
                 self.lengthMinutes = lengthMinutes
                 self.notes = notes
                 self.people = people
+                self._repeat = _repeat
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
                 self.start = start
@@ -26914,6 +27239,7 @@ extension Components {
                 case lengthMinutes = "LengthMinutes"
                 case notes = "Notes"
                 case people = "People"
+                case _repeat = "Repeat"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
                 case start = "Start"

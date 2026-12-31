@@ -28270,7 +28270,7 @@ public struct Client: APIProtocol {
     }
     /// When calendars are busy
     ///
-    /// Free/busy of 1 to 30 calendars (calendarIds, comma separated) between from and to (at most 93 days; instants with an offset, for example 2027-03-02T00:00:00Z, a plus sign sent as %2B). Per calendar, in the order asked for, the busy spans in time order, clipped to the range: times only, no titles, customers or items. A busy span is an appointment with its setup and cleanup, except a setup or cleanup that allows other items to overlap it. Cancelled items are not busy. Archived calendars are left out. All times are UTC with a Z. Needs canViewAvailability.
+    /// Free/busy of 1 to 30 calendars (calendarIds, comma separated) between from and to (at most 93 days; instants with an offset, for example 2027-03-02T00:00:00Z, a plus sign sent as %2B). Per calendar, in the order asked for, the busy spans in time order, clipped to the range: times only, no titles, customers or items. A busy span is an appointment with its setup and cleanup, except a setup or cleanup that allows other items to overlap it. Cancelled items are not busy. Archived calendars are left out. excludeItemId (and excludeOccurrence) leaves one item, or one occurrence of it, out so an item that is being edited does not show its own time as busy. All times are UTC with a Z. Needs canViewAvailability.
     ///
     /// - Remark: HTTP `GET /scheduling/availability`.
     /// - Remark: Generated from `#/paths//scheduling/availability/get(GetAvailability)`.
@@ -28315,6 +28315,20 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "to",
                     value: input.query.to
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "excludeItemId",
+                    value: input.query.excludeItemId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "excludeOccurrence",
+                    value: input.query.excludeOccurrence
                 )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
@@ -28450,7 +28464,7 @@ public struct Client: APIProtocol {
     }
     /// Times where an appointment fits
     ///
-    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment is assumed to have no setup or cleanup of its own. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window: the appointment may start at startUtc or later and must end by endUtc. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours follows the operating hours of its location (from the Companies service, read in the company's time zone) on a day without a date override of its own; a calendar with its own weekly hours is closed on a day its location is closed by a date override, unless it has an override for that date. When the location's hours cannot be had (no location, none set, Companies unavailable) a day of an unset calendar has no known hours: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. All times are UTC with a Z. Needs canViewAvailability.
+    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment is assumed to have no setup or cleanup of its own. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window: the appointment may start at startUtc or later and must end by endUtc. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours follows the operating hours of its location (from the Companies service, read in the company's time zone) on a day without a date override of its own; a calendar with its own weekly hours is closed on a day its location is closed by a date override, unless it has an override for that date. When the location's hours cannot be had (no location, none set, Companies unavailable) a day of an unset calendar has no known hours: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. excludeItemId (and excludeOccurrence) leaves one item, or one occurrence of it, out of the busy time, so editing an item does not hide its own current time. All times are UTC with a Z. Needs canViewAvailability.
     ///
     /// - Remark: HTTP `GET /scheduling/availability/slots`.
     /// - Remark: Generated from `#/paths//scheduling/availability/slots/get(GetAvailabilitySlots)`.
@@ -28516,6 +28530,20 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "mode",
                     value: input.query.mode
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "excludeItemId",
+                    value: input.query.excludeItemId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "excludeOccurrence",
+                    value: input.query.excludeOccurrence
                 )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
@@ -29626,7 +29654,7 @@ public struct Client: APIProtocol {
     }
     /// Create an item
     ///
-    /// Creates an item that does not repeat on 1 to 10 calendars of the company. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
+    /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
     ///
     /// - Remark: HTTP `POST /scheduling/items`.
     /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
@@ -29794,7 +29822,7 @@ public struct Client: APIProtocol {
     }
     /// Get an item
     ///
-    /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match.
+    /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match. For a repeating item the occurrence is the one named by occurrence (the next one that has not started when omitted), repeat is the rule, and occurrenceETag is the If-Match for scope this.
     ///
     /// - Remark: HTTP `GET /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)`.
@@ -29820,6 +29848,13 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "companyId",
                     value: input.query.companyId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "occurrence",
+                    value: input.query.occurrence
                 )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
@@ -29955,7 +29990,7 @@ public struct Client: APIProtocol {
     }
     /// Change an item
     ///
-    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create.
+    /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
@@ -29981,6 +30016,20 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "companyId",
                     value: input.query.companyId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "scope",
+                    value: input.query.scope
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "occurrence",
+                    value: input.query.occurrence
                 )
                 try converter.setHeaderFieldAsURI(
                     in: &request.headerFields,
@@ -30152,7 +30201,7 @@ public struct Client: APIProtocol {
     }
     /// Delete an item
     ///
-    /// Removes the item and frees its time. A tombstone stays for 90 days. Needs the ETag of the last read in If-Match.
+    /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match.
     ///
     /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
@@ -30178,6 +30227,20 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "companyId",
                     value: input.query.companyId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "scope",
+                    value: input.query.scope
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "occurrence",
+                    value: input.query.occurrence
                 )
                 try converter.setHeaderFieldAsURI(
                     in: &request.headerFields,
@@ -30340,7 +30403,7 @@ public struct Client: APIProtocol {
     }
     /// Cancel an item
     ///
-    /// The item stays and its time is free. Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing.
+    /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
@@ -30366,6 +30429,20 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "companyId",
                     value: input.query.companyId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "scope",
+                    value: input.query.scope
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "occurrence",
+                    value: input.query.occurrence
                 )
                 try converter.setHeaderFieldAsURI(
                     in: &request.headerFields,
@@ -30528,7 +30605,7 @@ public struct Client: APIProtocol {
     }
     /// Restore a cancelled item
     ///
-    /// The item takes its time again, so it is checked like a new item. Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match.
+    /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
@@ -30554,6 +30631,20 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "companyId",
                     value: input.query.companyId
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "scope",
+                    value: input.query.scope
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "occurrence",
+                    value: input.query.occurrence
                 )
                 try converter.setHeaderFieldAsURI(
                     in: &request.headerFields,
