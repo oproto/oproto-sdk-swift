@@ -97960,7 +97960,7 @@ public enum Operations {
     }
     /// Times where an appointment fits
     ///
-    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment is assumed to have no setup or cleanup of its own. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window: the appointment may start at startUtc or later and must end by endUtc. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours follows the operating hours of its location (from the Companies service, read in the company's time zone) on a day without a date override of its own; a calendar with its own weekly hours is closed on a day its location is closed by a date override, unless it has an override for that date. When the location's hours cannot be had (no location, none set, Companies unavailable) a day of an unset calendar has no known hours: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. excludeItemId (and excludeOccurrence) leaves one item, or one occurrence of it, out of the busy time, so editing an item does not hide its own current time. All times are UTC with a Z. Needs canViewAvailability.
+    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment may have a setup before it and a cleanup after it (setupMinutes, cleanupMinutes, 0 to 1440, default 0, with setupOverlap and cleanupOverlap as on an item): the times offered leave room for them, by the rules of the conflict check of an item. The setup, the appointment and the cleanup must all lie inside the open time of the calendar, and they must not collide with another item or hold: two appointments never overlap, a setup or cleanup that overlaps another appointment collides unless it allows overlap, and two setups or cleanups overlap only when both allow it. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window of possible starts: the appointment (without its setup and cleanup) may start at startUtc or at any later instant that ends by endUtc, that is, at any start from startUtc to endUtc minus minutes, and every such start leaves room for the setup before it and the cleanup after it. A window is as long as the appointment at least. Only the starts inside a window are possible: offer a start from within one window and do not join windows, because the time between two windows is not. Setup and cleanup are not part of the window: the setup runs from start minus setupMinutes and the cleanup to end plus cleanupMinutes. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours follows the operating hours of its location (from the Companies service, read in the company's time zone) on a day without a date override of its own; a calendar with its own weekly hours is closed on a day its location is closed by a date override, unless it has an override for that date. When the location's hours cannot be had (no location, none set, Companies unavailable) a day of an unset calendar has no known hours: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. excludeItemId (and excludeOccurrence) leaves one item, or one occurrence of it, out of the busy time, so editing an item does not hide its own current time. All times are UTC with a Z. Needs canViewAvailability.
     ///
     /// - Remark: HTTP `GET /scheduling/availability/slots`.
     /// - Remark: Generated from `#/paths//scheduling/availability/slots/get(GetAvailabilitySlots)`.
@@ -97999,6 +97999,22 @@ public enum Operations {
                 public var mode: Swift.String?
                 ///
                 ///
+                /// - Remark: Generated from `#/paths/scheduling/availability/slots/GET/query/setupMinutes`.
+                public var setupMinutes: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/availability/slots/GET/query/cleanupMinutes`.
+                public var cleanupMinutes: Swift.Int?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/availability/slots/GET/query/setupOverlap`.
+                public var setupOverlap: Swift.Bool?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/scheduling/availability/slots/GET/query/cleanupOverlap`.
+                public var cleanupOverlap: Swift.Bool?
+                ///
+                ///
                 /// - Remark: Generated from `#/paths/scheduling/availability/slots/GET/query/excludeItemId`.
                 public var excludeItemId: Swift.String?
                 ///
@@ -98015,6 +98031,10 @@ public enum Operations {
                 ///   - minutes:
                 ///   - timeZone:
                 ///   - mode:
+                ///   - setupMinutes:
+                ///   - cleanupMinutes:
+                ///   - setupOverlap:
+                ///   - cleanupOverlap:
                 ///   - excludeItemId:
                 ///   - excludeOccurrence:
                 public init(
@@ -98025,6 +98045,10 @@ public enum Operations {
                     minutes: Swift.Int,
                     timeZone: Swift.String,
                     mode: Swift.String? = nil,
+                    setupMinutes: Swift.Int? = nil,
+                    cleanupMinutes: Swift.Int? = nil,
+                    setupOverlap: Swift.Bool? = nil,
+                    cleanupOverlap: Swift.Bool? = nil,
                     excludeItemId: Swift.String? = nil,
                     excludeOccurrence: Swift.String? = nil
                 ) {
@@ -98035,6 +98059,10 @@ public enum Operations {
                     self.minutes = minutes
                     self.timeZone = timeZone
                     self.mode = mode
+                    self.setupMinutes = setupMinutes
+                    self.cleanupMinutes = cleanupMinutes
+                    self.setupOverlap = setupOverlap
+                    self.cleanupOverlap = cleanupOverlap
                     self.excludeItemId = excludeItemId
                     self.excludeOccurrence = excludeOccurrence
                 }
@@ -100072,7 +100100,7 @@ public enum Operations {
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
+                        /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/Code`.
                         public var code: Swift.String?
@@ -100124,6 +100152,14 @@ public enum Operations {
                                 public var cleanupOverlap: Swift.Bool?
                                 /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/CustomerName`.
                                 public var customerName: Swift.String?
+                                /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/BookingId`.
+                                public var bookingId: Swift.String?
+                                /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+                                ///
+                                /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/Pending`.
+                                public var pending: Swift.Bool?
                                 /// Only on a hold (status held): when it stops blocking (UTC). It is not on the agenda once it has expired. A hold is not an item: itemId is the hold id, the item exists once the hold is confirmed, and version and eTag are 0, which no If-Match accepts
                                 ///
                                 /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/PATCH/responses/409/content/json/ConflictsPayload/Item/HoldExpiresAt`.
@@ -100245,6 +100281,8 @@ public enum Operations {
                                 ///   - setupOverlap:
                                 ///   - cleanupOverlap:
                                 ///   - customerName:
+                                ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+                                ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
                                 ///   - holdExpiresAt: Only on a hold (status held): when it stops blocking (UTC). It is not on the agenda once it has expired. A hold is not an item: itemId is the hold id, the item exists once the hold is confirmed, and version and eTag are 0, which no If-Match accepts
                                 ///   - _repeat: The repeat rule as of this read when the item repeats; absent when it does not
                                 ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
@@ -100268,6 +100306,8 @@ public enum Operations {
                                     setupOverlap: Swift.Bool? = nil,
                                     cleanupOverlap: Swift.Bool? = nil,
                                     customerName: Swift.String? = nil,
+                                    bookingId: Swift.String? = nil,
+                                    pending: Swift.Bool? = nil,
                                     holdExpiresAt: Foundation.Date? = nil,
                                     _repeat: Operations.UpdateCalendarGroup.Output.Conflict.Body.JsonPayload.ConflictsPayloadPayload.ItemPayload.RepeatPayload? = nil,
                                     occurrenceVersion: Swift.Int64? = nil,
@@ -100291,6 +100331,8 @@ public enum Operations {
                                     self.setupOverlap = setupOverlap
                                     self.cleanupOverlap = cleanupOverlap
                                     self.customerName = customerName
+                                    self.bookingId = bookingId
+                                    self.pending = pending
                                     self.holdExpiresAt = holdExpiresAt
                                     self._repeat = _repeat
                                     self.occurrenceVersion = occurrenceVersion
@@ -100315,6 +100357,8 @@ public enum Operations {
                                     case setupOverlap = "SetupOverlap"
                                     case cleanupOverlap = "CleanupOverlap"
                                     case customerName = "CustomerName"
+                                    case bookingId = "BookingId"
+                                    case pending = "Pending"
                                     case holdExpiresAt = "HoldExpiresAt"
                                     case _repeat = "Repeat"
                                     case occurrenceVersion = "OccurrenceVersion"
@@ -100357,7 +100401,7 @@ public enum Operations {
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
-                        ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
+                        ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
                         ///   - message:
                         ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
                         ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
@@ -104370,7 +104414,7 @@ public enum Operations {
     }
     /// Hold a time
     ///
-    /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 60, default 15) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 24 hours in all, however often it is extended.
+    /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 30, default 10) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 30 minutes in all, however often it is extended: it is for checkout only, and a booking that waits on something longer becomes an item. A hold made by the booking service carries its booking id and cannot be extended, released or confirmed here (409 managed_by_booking).
     ///
     /// - Remark: HTTP `POST /scheduling/holds`.
     /// - Remark: Generated from `#/paths//scheduling/holds/post(CreateHold)`.
@@ -104420,7 +104464,7 @@ public enum Operations {
                     public var holdId: Swift.String?
                     /// - Remark: Generated from `#/paths/scheduling/holds/POST/requestBody/json/LengthMinutes`.
                     public var lengthMinutes: Swift.Int?
-                    /// How long the hold lasts from now, 1 to 60 minutes. Default 15
+                    /// How long the hold lasts from now, 1 to 30 minutes. Default 10
                     ///
                     /// - Remark: Generated from `#/paths/scheduling/holds/POST/requestBody/json/LifetimeMinutes`.
                     public var lifetimeMinutes: Swift.Int?
@@ -104449,7 +104493,7 @@ public enum Operations {
                     ///   - cleanupOverlap:
                     ///   - holdId:
                     ///   - lengthMinutes:
-                    ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 60 minutes. Default 15
+                    ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 30 minutes. Default 10
                     ///   - reference:
                     ///   - setupMinutes:
                     ///   - setupOverlap:
@@ -104583,7 +104627,7 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/200/content/json/ExpiresAt`.
                         public var expiresAt: Foundation.Date?
-                        /// The latest the hold can last to however often it is extended: 24 hours after it was created (UTC)
+                        /// The latest the hold can last to however often it is extended: 30 minutes after it was created (UTC)
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/200/content/json/MaxExpiresAt`.
                         public var maxExpiresAt: Foundation.Date?
@@ -104591,6 +104635,10 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/200/content/json/ItemId`.
                         public var itemId: Swift.String?
+                        /// The booking that owns the hold and the item it becomes, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/200/content/json/BookingId`.
+                        public var bookingId: Swift.String?
                         /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/200/content/json/WarningsPayload`.
                         public struct WarningsPayloadPayload: Codable, Hashable, Sendable {
                             /// outside_working_hours, start_moved_forward or start_ambiguous
@@ -104660,8 +104708,9 @@ public enum Operations {
                         ///   - cleanupOverlap:
                         ///   - originalDate: The local date of the start. With the hold id it is the identifier {holdId}@{originalDate} of the occurrence of the item the hold becomes
                         ///   - expiresAt: When the hold stops blocking (UTC). Compare it with the clock: a hold blocks nothing from this instant, whether or not the record has been removed
-                        ///   - maxExpiresAt: The latest the hold can last to however often it is extended: 24 hours after it was created (UTC)
+                        ///   - maxExpiresAt: The latest the hold can last to however often it is extended: 30 minutes after it was created (UTC)
                         ///   - itemId: Set once the hold is confirmed: the item, which has the id of the hold
+                        ///   - bookingId: The booking that owns the hold and the item it becomes, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
                         ///   - warnings: What the create has to say (for example outside_working_hours). Empty on a read.
                         ///   - createdDate:
                         ///   - createdBy:
@@ -104687,6 +104736,7 @@ public enum Operations {
                             expiresAt: Foundation.Date? = nil,
                             maxExpiresAt: Foundation.Date? = nil,
                             itemId: Swift.String? = nil,
+                            bookingId: Swift.String? = nil,
                             warnings: Operations.CreateHold.Output.Ok.Body.JsonPayload.WarningsPayload? = nil,
                             createdDate: Foundation.Date? = nil,
                             createdBy: Swift.String? = nil,
@@ -104712,6 +104762,7 @@ public enum Operations {
                             self.expiresAt = expiresAt
                             self.maxExpiresAt = maxExpiresAt
                             self.itemId = itemId
+                            self.bookingId = bookingId
                             self.warnings = warnings
                             self.createdDate = createdDate
                             self.createdBy = createdBy
@@ -104738,6 +104789,7 @@ public enum Operations {
                             case expiresAt = "ExpiresAt"
                             case maxExpiresAt = "MaxExpiresAt"
                             case itemId = "ItemId"
+                            case bookingId = "BookingId"
                             case warnings = "Warnings"
                             case createdDate = "CreatedDate"
                             case createdBy = "CreatedBy"
@@ -105470,7 +105522,7 @@ public enum Operations {
     }
     /// Release a hold
     ///
-    /// Gives the hold up: its time is free at once. Safe to repeat: releasing a hold that was released or has expired changes nothing and answers 200. A confirmed hold is an item now and answers 409 hold_confirmed; change or delete the item instead.
+    /// Gives the hold up: its time is free at once. Safe to repeat: releasing a hold that was released or has expired changes nothing and answers 200. A confirmed hold is an item now and answers 409 hold_confirmed; change or delete the item instead. A hold owned by a booking answers 409 managed_by_booking.
     ///
     /// - Remark: HTTP `DELETE /scheduling/holds/{holdId}`.
     /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/delete(ReleaseHold)`.
@@ -105817,7 +105869,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// The hold was confirmed (hold_confirmed), or it changed under the write (calendar_busy)
+            /// The hold is owned by a booking (managed_by_booking), was confirmed (hold_confirmed), or changed under the write (calendar_busy)
             ///
             /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/delete(ReleaseHold)/responses/409`.
             ///
@@ -105908,7 +105960,7 @@ public enum Operations {
     }
     /// Confirm a hold into an item
     ///
-    /// Turns a hold that has not expired into an item with the id of the hold, on the same calendars and at the same time, in one transaction with the calendar versions: no other item can have taken the time in between, nothing is checked against other items again, and the hold's copies on the calendars are replaced by the item's. The time, zone, length, setup and cleanup are the hold's. What an item has beyond a hold is given here: kind (default appointment), title (default the hold's), notes, address, customer and people. Safe to repeat: confirming a hold that was confirmed returns the item. A hold that has expired is refused with 409 hold_expired even when the record is still there; a released one with hold_released. Send {} to confirm as it is.
+    /// Turns a hold that has not expired into an item with the id of the hold, on the same calendars and at the same time, in one transaction with the calendar versions: no other item can have taken the time in between, nothing is checked against other items again, and the hold's copies on the calendars are replaced by the item's. The time, zone, length, setup and cleanup are the hold's. What an item has beyond a hold is given here: kind (default appointment), title (default the hold's), notes, address, customer and people. Safe to repeat: confirming a hold that was confirmed returns the item. A hold that has expired is refused with 409 hold_expired even when the record is still there; a released one with hold_released. Send {} to confirm as it is. A hold owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/holds/{holdId}/confirm`.
     /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/confirm/post(ConfirmHold)`.
@@ -106227,6 +106279,14 @@ public enum Operations {
                         public typealias PeoplePayload = [Operations.ConfirmHold.Output.Ok.Body.JsonPayload.PeoplePayloadPayload]
                         /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/200/content/json/People`.
                         public var people: Operations.ConfirmHold.Output.Ok.Body.JsonPayload.PeoplePayload?
+                        /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/200/content/json/BookingId`.
+                        public var bookingId: Swift.String?
+                        /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+                        ///
+                        /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/200/content/json/Pending`.
+                        public var pending: Swift.Bool?
                         /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/200/content/json/Version`.
                         public var version: Swift.Int64?
                         /// The value for If-Match: the version in quotes
@@ -106273,6 +106333,8 @@ public enum Operations {
                         ///   - calendarIds: The calendars the item is on
                         ///   - customer:
                         ///   - people:
+                        ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+                        ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
                         ///   - version:
                         ///   - eTag: The value for If-Match: the version in quotes
                         ///   - warnings: What the save that returned the item has to say. Empty on a read.
@@ -106306,6 +106368,8 @@ public enum Operations {
                             calendarIds: [Swift.String]? = nil,
                             customer: Operations.ConfirmHold.Output.Ok.Body.JsonPayload.CustomerPayload? = nil,
                             people: Operations.ConfirmHold.Output.Ok.Body.JsonPayload.PeoplePayload? = nil,
+                            bookingId: Swift.String? = nil,
+                            pending: Swift.Bool? = nil,
                             version: Swift.Int64? = nil,
                             eTag: Swift.String? = nil,
                             warnings: [Components.Schemas.ItemWarningModel]? = nil,
@@ -106339,6 +106403,8 @@ public enum Operations {
                             self.calendarIds = calendarIds
                             self.customer = customer
                             self.people = people
+                            self.bookingId = bookingId
+                            self.pending = pending
                             self.version = version
                             self.eTag = eTag
                             self.warnings = warnings
@@ -106373,6 +106439,8 @@ public enum Operations {
                             case calendarIds = "CalendarIds"
                             case customer = "Customer"
                             case people = "People"
+                            case bookingId = "BookingId"
+                            case pending = "Pending"
                             case version = "Version"
                             case eTag = "ETag"
                             case warnings = "Warnings"
@@ -106662,7 +106730,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// The hold expired (hold_expired) or was released (hold_released), the item was deleted (item_deleted), or a calendar changed under the write (calendar_busy)
+            /// The hold is owned by a booking (managed_by_booking), expired (hold_expired) or was released (hold_released), the item was deleted (item_deleted), or a calendar changed under the write (calendar_busy)
             ///
             /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/confirm/post(ConfirmHold)/responses/409`.
             ///
@@ -106753,7 +106821,7 @@ public enum Operations {
     }
     /// Extend a hold
     ///
-    /// Moves the expiry to lifetimeMinutes (1 to 60, default 15) from now. It never makes the hold shorter and never moves it past 24 hours after the hold was created; when the expiry would not move, the hold is returned as it is. A hold that has expired is refused with 409 hold_expired even when the record is still there, because its time may have been given to something else; a released one with hold_released and a confirmed one with hold_confirmed. Send {} for the default.
+    /// Moves the expiry to lifetimeMinutes (1 to 30, default 10) from now. It never makes the hold shorter and never moves it past 30 minutes after the hold was created; when the expiry would not move, the hold is returned as it is. A hold that has expired is refused with 409 hold_expired even when the record is still there, because its time may have been given to something else; a released one with hold_released and a confirmed one with hold_confirmed. Send {} for the default. A hold owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/holds/{holdId}/extend`.
     /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/extend/post(ExtendHold)`.
@@ -106804,14 +106872,14 @@ public enum Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/extend/POST/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
-                    /// How long the hold lasts from now, 1 to 60 minutes. Default 15
+                    /// How long the hold lasts from now, 1 to 30 minutes. Default 10
                     ///
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/extend/POST/requestBody/json/LifetimeMinutes`.
                     public var lifetimeMinutes: Swift.Int?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
-                    ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 60 minutes. Default 15
+                    ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 30 minutes. Default 10
                     public init(lifetimeMinutes: Swift.Int? = nil) {
                         self.lifetimeMinutes = lifetimeMinutes
                     }
@@ -107126,7 +107194,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// The hold expired (hold_expired), was released (hold_released) or was confirmed (hold_confirmed), or a calendar changed under the write (calendar_busy)
+            /// The hold is owned by a booking (managed_by_booking), expired (hold_expired), was released (hold_released) or was confirmed (hold_confirmed), or a calendar changed under the write (calendar_busy)
             ///
             /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/extend/post(ExtendHold)/responses/409`.
             ///
@@ -108204,7 +108272,7 @@ public enum Operations {
     }
     /// Change an item
     ///
-    /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing.
+    /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing. An item owned by a booking (bookingId is set) is changed through the booking: here only its title, notes, address and other people can change, and a request that changes the kind, the time, the length, the setup or cleanup, the calendars, the customer or the repeat answers 409 managed_by_booking. A value equal to the stored one is not a change.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
@@ -108732,7 +108800,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// Version moved on (item_changed), collision (schedule_conflict) or calendar_busy
+            /// The item is owned by a booking and the change would move it or change its calendars or customer (managed_by_booking), the version moved on (item_changed), a collision (schedule_conflict) or calendar_busy
             ///
             /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/409`.
             ///
@@ -108823,7 +108891,7 @@ public enum Operations {
     }
     /// Delete an item
     ///
-    /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match.
+    /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
@@ -109195,7 +109263,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// Version moved on (item_changed) or calendar_busy
+            /// The item is owned by a booking (managed_by_booking), the version moved on (item_changed) or calendar_busy
             ///
             /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/409`.
             ///
@@ -109286,7 +109354,7 @@ public enum Operations {
     }
     /// Cancel an item
     ///
-    /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing.
+    /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing. An item owned by a booking is refused with 409 managed_by_booking: cancel the booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
@@ -109658,7 +109726,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// Version moved on (item_changed) or calendar_busy
+            /// The item is owned by a booking (managed_by_booking), the version moved on (item_changed) or calendar_busy
             ///
             /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/409`.
             ///
@@ -109749,7 +109817,7 @@ public enum Operations {
     }
     /// Restore a cancelled item
     ///
-    /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match.
+    /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
@@ -110145,7 +110213,7 @@ public enum Operations {
                     self.body = body
                 }
             }
-            /// Version moved on (item_changed), collision (schedule_conflict) or calendar_busy
+            /// The item is owned by a booking (managed_by_booking), the version moved on (item_changed), a collision (schedule_conflict) or calendar_busy
             ///
             /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/409`.
             ///
@@ -110717,6 +110785,10 @@ public enum Operations {
                         public var from: Foundation.Date?
                         /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload`.
                         public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/BookingId`.
+                            public var bookingId: Swift.String?
                             /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/CleanupMinutes`.
                             public var cleanupMinutes: Swift.Int?
                             /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/CleanupOverlap`.
@@ -110739,6 +110811,10 @@ public enum Operations {
                             public var occurrenceId: Swift.String?
                             /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/OriginalDate`.
                             public var originalDate: Swift.String?
+                            /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+                            ///
+                            /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/Pending`.
+                            public var pending: Swift.Bool?
                             /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/SetupMinutes`.
                             public var setupMinutes: Swift.Int?
                             /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/ItemsPayload/SetupOverlap`.
@@ -110764,6 +110840,7 @@ public enum Operations {
                             /// Creates a new `ItemsPayloadPayload`.
                             ///
                             /// - Parameters:
+                            ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
                             ///   - cleanupMinutes:
                             ///   - cleanupOverlap:
                             ///   - customerName:
@@ -110773,6 +110850,7 @@ public enum Operations {
                             ///   - kind:
                             ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
                             ///   - originalDate:
+                            ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
                             ///   - setupMinutes:
                             ///   - setupOverlap:
                             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
@@ -110782,6 +110860,7 @@ public enum Operations {
                             ///   - title:
                             ///   - version: Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
                             public init(
+                                bookingId: Swift.String? = nil,
                                 cleanupMinutes: Swift.Int? = nil,
                                 cleanupOverlap: Swift.Bool? = nil,
                                 customerName: Swift.String? = nil,
@@ -110791,6 +110870,7 @@ public enum Operations {
                                 kind: Swift.String? = nil,
                                 occurrenceId: Swift.String? = nil,
                                 originalDate: Swift.String? = nil,
+                                pending: Swift.Bool? = nil,
                                 setupMinutes: Swift.Int? = nil,
                                 setupOverlap: Swift.Bool? = nil,
                                 start: Swift.String? = nil,
@@ -110800,6 +110880,7 @@ public enum Operations {
                                 title: Swift.String? = nil,
                                 version: Swift.Int64? = nil
                             ) {
+                                self.bookingId = bookingId
                                 self.cleanupMinutes = cleanupMinutes
                                 self.cleanupOverlap = cleanupOverlap
                                 self.customerName = customerName
@@ -110809,6 +110890,7 @@ public enum Operations {
                                 self.kind = kind
                                 self.occurrenceId = occurrenceId
                                 self.originalDate = originalDate
+                                self.pending = pending
                                 self.setupMinutes = setupMinutes
                                 self.setupOverlap = setupOverlap
                                 self.start = start
@@ -110819,6 +110901,7 @@ public enum Operations {
                                 self.version = version
                             }
                             public enum CodingKeys: String, CodingKey {
+                                case bookingId = "BookingId"
                                 case cleanupMinutes = "CleanupMinutes"
                                 case cleanupOverlap = "CleanupOverlap"
                                 case customerName = "CustomerName"
@@ -110828,6 +110911,7 @@ public enum Operations {
                                 case kind = "Kind"
                                 case occurrenceId = "OccurrenceId"
                                 case originalDate = "OriginalDate"
+                                case pending = "Pending"
                                 case setupMinutes = "SetupMinutes"
                                 case setupOverlap = "SetupOverlap"
                                 case start = "Start"

@@ -8901,7 +8901,7 @@ extension Components {
             public var holdId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/LengthMinutes`.
             public var lengthMinutes: Swift.Int?
-            /// How long the hold lasts from now, 1 to 60 minutes. Default 15
+            /// How long the hold lasts from now, 1 to 30 minutes. Default 10
             ///
             /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/LifetimeMinutes`.
             public var lifetimeMinutes: Swift.Int?
@@ -8930,7 +8930,7 @@ extension Components {
             ///   - cleanupOverlap:
             ///   - holdId:
             ///   - lengthMinutes:
-            ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 60 minutes. Default 15
+            ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 30 minutes. Default 10
             ///   - reference:
             ///   - setupMinutes:
             ///   - setupOverlap:
@@ -15998,14 +15998,14 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ExtendHoldCommand`.
         public struct ExtendHoldCommand: Codable, Hashable, Sendable {
-            /// How long the hold lasts from now, 1 to 60 minutes. Default 15
+            /// How long the hold lasts from now, 1 to 30 minutes. Default 10
             ///
             /// - Remark: Generated from `#/components/schemas/ExtendHoldCommand/LifetimeMinutes`.
             public var lifetimeMinutes: Swift.Int?
             /// Creates a new `ExtendHoldCommand`.
             ///
             /// - Parameters:
-            ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 60 minutes. Default 15
+            ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 30 minutes. Default 10
             public init(lifetimeMinutes: Swift.Int? = nil) {
                 self.lifetimeMinutes = lifetimeMinutes
             }
@@ -17326,6 +17326,10 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/HoldModel`.
         public struct HoldModel: Codable, Hashable, Sendable {
+            /// The booking that owns the hold and the item it becomes, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+            ///
+            /// - Remark: Generated from `#/components/schemas/HoldModel/BookingId`.
+            public var bookingId: Swift.String?
             /// The calendars the hold takes time on
             ///
             /// - Remark: Generated from `#/components/schemas/HoldModel/CalendarIds`.
@@ -17362,7 +17366,7 @@ extension Components {
             public var lastUpdatedDate: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/HoldModel/LengthMinutes`.
             public var lengthMinutes: Swift.Int?
-            /// The latest the hold can last to however often it is extended: 24 hours after it was created (UTC)
+            /// The latest the hold can last to however often it is extended: 30 minutes after it was created (UTC)
             ///
             /// - Remark: Generated from `#/components/schemas/HoldModel/MaxExpiresAt`.
             public var maxExpiresAt: Foundation.Date?
@@ -17427,6 +17431,7 @@ extension Components {
             /// Creates a new `HoldModel`.
             ///
             /// - Parameters:
+            ///   - bookingId: The booking that owns the hold and the item it becomes, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
             ///   - calendarIds: The calendars the hold takes time on
             ///   - cleanupMinutes:
             ///   - cleanupOverlap:
@@ -17440,7 +17445,7 @@ extension Components {
             ///   - lastUpdatedBy:
             ///   - lastUpdatedDate:
             ///   - lengthMinutes:
-            ///   - maxExpiresAt: The latest the hold can last to however often it is extended: 24 hours after it was created (UTC)
+            ///   - maxExpiresAt: The latest the hold can last to however often it is extended: 30 minutes after it was created (UTC)
             ///   - originalDate: The local date of the start. With the hold id it is the identifier {holdId}@{originalDate} of the occurrence of the item the hold becomes
             ///   - reference: The caller's own reference, as it was given
             ///   - setupMinutes:
@@ -17452,6 +17457,7 @@ extension Components {
             ///   - title: What the time is held for
             ///   - warnings: What the create has to say (for example outside_working_hours). Empty on a read.
             public init(
+                bookingId: Swift.String? = nil,
                 calendarIds: [Swift.String]? = nil,
                 cleanupMinutes: Swift.Int? = nil,
                 cleanupOverlap: Swift.Bool? = nil,
@@ -17477,6 +17483,7 @@ extension Components {
                 title: Swift.String? = nil,
                 warnings: Components.Schemas.HoldModel.WarningsPayload? = nil
             ) {
+                self.bookingId = bookingId
                 self.calendarIds = calendarIds
                 self.cleanupMinutes = cleanupMinutes
                 self.cleanupOverlap = cleanupOverlap
@@ -17503,6 +17510,7 @@ extension Components {
                 self.warnings = warnings
             }
             public enum CodingKeys: String, CodingKey {
+                case bookingId = "BookingId"
                 case calendarIds = "CalendarIds"
                 case cleanupMinutes = "CleanupMinutes"
                 case cleanupOverlap = "CleanupOverlap"
@@ -17989,6 +17997,10 @@ extension Components {
         public struct ItemModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ItemModel/Address`.
             public var address: Swift.String?
+            /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/BookingId`.
+            public var bookingId: Swift.String?
             /// The calendars the item is on
             ///
             /// - Remark: Generated from `#/components/schemas/ItemModel/CalendarIds`.
@@ -18043,6 +18055,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ItemModel/OriginalDate`.
             public var originalDate: Swift.String?
+            /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Pending`.
+            public var pending: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/ItemModel/People`.
             public var people: [Components.Schemas.PartyModel]?
             /// - Remark: Generated from `#/components/schemas/ItemModel/Repeat`.
@@ -18083,6 +18099,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - address:
+            ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
             ///   - calendarIds: The calendars the item is on
             ///   - cleanupMinutes:
             ///   - cleanupOverlap:
@@ -18102,6 +18119,7 @@ extension Components {
             ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
             ///   - occurrenceVersion: Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
             ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
+            ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
             ///   - people:
             ///   - _repeat:
             ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
@@ -18116,6 +18134,7 @@ extension Components {
             ///   - warnings: What the save that returned the item has to say. Empty on a read.
             public init(
                 address: Swift.String? = nil,
+                bookingId: Swift.String? = nil,
                 calendarIds: [Swift.String]? = nil,
                 cleanupMinutes: Swift.Int? = nil,
                 cleanupOverlap: Swift.Bool? = nil,
@@ -18135,6 +18154,7 @@ extension Components {
                 occurrenceId: Swift.String? = nil,
                 occurrenceVersion: Swift.Int64? = nil,
                 originalDate: Swift.String? = nil,
+                pending: Swift.Bool? = nil,
                 people: [Components.Schemas.PartyModel]? = nil,
                 _repeat: Components.Schemas.RepeatModel? = nil,
                 repeatState: Swift.String? = nil,
@@ -18149,6 +18169,7 @@ extension Components {
                 warnings: [Components.Schemas.ItemWarningModel]? = nil
             ) {
                 self.address = address
+                self.bookingId = bookingId
                 self.calendarIds = calendarIds
                 self.cleanupMinutes = cleanupMinutes
                 self.cleanupOverlap = cleanupOverlap
@@ -18168,6 +18189,7 @@ extension Components {
                 self.occurrenceId = occurrenceId
                 self.occurrenceVersion = occurrenceVersion
                 self.originalDate = originalDate
+                self.pending = pending
                 self.people = people
                 self._repeat = _repeat
                 self.repeatState = repeatState
@@ -18183,6 +18205,7 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case address = "Address"
+                case bookingId = "BookingId"
                 case calendarIds = "CalendarIds"
                 case cleanupMinutes = "CleanupMinutes"
                 case cleanupOverlap = "CleanupOverlap"
@@ -18202,6 +18225,7 @@ extension Components {
                 case occurrenceId = "OccurrenceId"
                 case occurrenceVersion = "OccurrenceVersion"
                 case originalDate = "OriginalDate"
+                case pending = "Pending"
                 case people = "People"
                 case _repeat = "Repeat"
                 case repeatState = "RepeatState"
@@ -22180,6 +22204,10 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/PartyItemModel`.
         public struct PartyItemModel: Codable, Hashable, Sendable {
+            /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/BookingId`.
+            public var bookingId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/CleanupMinutes`.
             public var cleanupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/CleanupOverlap`.
@@ -22202,6 +22230,10 @@ extension Components {
             public var occurrenceId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/OriginalDate`.
             public var originalDate: Swift.String?
+            /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/Pending`.
+            public var pending: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/SetupMinutes`.
             public var setupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/SetupOverlap`.
@@ -22227,6 +22259,7 @@ extension Components {
             /// Creates a new `PartyItemModel`.
             ///
             /// - Parameters:
+            ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
             ///   - cleanupMinutes:
             ///   - cleanupOverlap:
             ///   - customerName:
@@ -22236,6 +22269,7 @@ extension Components {
             ///   - kind:
             ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
             ///   - originalDate:
+            ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
             ///   - setupMinutes:
             ///   - setupOverlap:
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
@@ -22245,6 +22279,7 @@ extension Components {
             ///   - title:
             ///   - version: Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
             public init(
+                bookingId: Swift.String? = nil,
                 cleanupMinutes: Swift.Int? = nil,
                 cleanupOverlap: Swift.Bool? = nil,
                 customerName: Swift.String? = nil,
@@ -22254,6 +22289,7 @@ extension Components {
                 kind: Swift.String? = nil,
                 occurrenceId: Swift.String? = nil,
                 originalDate: Swift.String? = nil,
+                pending: Swift.Bool? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
                 start: Swift.String? = nil,
@@ -22263,6 +22299,7 @@ extension Components {
                 title: Swift.String? = nil,
                 version: Swift.Int64? = nil
             ) {
+                self.bookingId = bookingId
                 self.cleanupMinutes = cleanupMinutes
                 self.cleanupOverlap = cleanupOverlap
                 self.customerName = customerName
@@ -22272,6 +22309,7 @@ extension Components {
                 self.kind = kind
                 self.occurrenceId = occurrenceId
                 self.originalDate = originalDate
+                self.pending = pending
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
                 self.start = start
@@ -22282,6 +22320,7 @@ extension Components {
                 self.version = version
             }
             public enum CodingKeys: String, CodingKey {
+                case bookingId = "BookingId"
                 case cleanupMinutes = "CleanupMinutes"
                 case cleanupOverlap = "CleanupOverlap"
                 case customerName = "CustomerName"
@@ -22291,6 +22330,7 @@ extension Components {
                 case kind = "Kind"
                 case occurrenceId = "OccurrenceId"
                 case originalDate = "OriginalDate"
+                case pending = "Pending"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
                 case start = "Start"
@@ -22307,6 +22347,10 @@ extension Components {
             public var from: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload`.
             public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/BookingId`.
+                public var bookingId: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/CleanupMinutes`.
                 public var cleanupMinutes: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/CleanupOverlap`.
@@ -22329,6 +22373,10 @@ extension Components {
                 public var occurrenceId: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/OriginalDate`.
                 public var originalDate: Swift.String?
+                /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Pending`.
+                public var pending: Swift.Bool?
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/SetupMinutes`.
                 public var setupMinutes: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/SetupOverlap`.
@@ -22354,6 +22402,7 @@ extension Components {
                 /// Creates a new `ItemsPayloadPayload`.
                 ///
                 /// - Parameters:
+                ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
                 ///   - cleanupMinutes:
                 ///   - cleanupOverlap:
                 ///   - customerName:
@@ -22363,6 +22412,7 @@ extension Components {
                 ///   - kind:
                 ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
                 ///   - originalDate:
+                ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
                 ///   - setupMinutes:
                 ///   - setupOverlap:
                 ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
@@ -22372,6 +22422,7 @@ extension Components {
                 ///   - title:
                 ///   - version: Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
                 public init(
+                    bookingId: Swift.String? = nil,
                     cleanupMinutes: Swift.Int? = nil,
                     cleanupOverlap: Swift.Bool? = nil,
                     customerName: Swift.String? = nil,
@@ -22381,6 +22432,7 @@ extension Components {
                     kind: Swift.String? = nil,
                     occurrenceId: Swift.String? = nil,
                     originalDate: Swift.String? = nil,
+                    pending: Swift.Bool? = nil,
                     setupMinutes: Swift.Int? = nil,
                     setupOverlap: Swift.Bool? = nil,
                     start: Swift.String? = nil,
@@ -22390,6 +22442,7 @@ extension Components {
                     title: Swift.String? = nil,
                     version: Swift.Int64? = nil
                 ) {
+                    self.bookingId = bookingId
                     self.cleanupMinutes = cleanupMinutes
                     self.cleanupOverlap = cleanupOverlap
                     self.customerName = customerName
@@ -22399,6 +22452,7 @@ extension Components {
                     self.kind = kind
                     self.occurrenceId = occurrenceId
                     self.originalDate = originalDate
+                    self.pending = pending
                     self.setupMinutes = setupMinutes
                     self.setupOverlap = setupOverlap
                     self.start = start
@@ -22409,6 +22463,7 @@ extension Components {
                     self.version = version
                 }
                 public enum CodingKeys: String, CodingKey {
+                    case bookingId = "BookingId"
                     case cleanupMinutes = "CleanupMinutes"
                     case cleanupOverlap = "CleanupOverlap"
                     case customerName = "CustomerName"
@@ -22418,6 +22473,7 @@ extension Components {
                     case kind = "Kind"
                     case occurrenceId = "OccurrenceId"
                     case originalDate = "OriginalDate"
+                    case pending = "Pending"
                     case setupMinutes = "SetupMinutes"
                     case setupOverlap = "SetupOverlap"
                     case start = "Start"
@@ -26547,6 +26603,10 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ScheduleItemModel`.
         public struct ScheduleItemModel: Codable, Hashable, Sendable {
+            /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/BookingId`.
+            public var bookingId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/CalendarId`.
             public var calendarId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/CleanupMinutes`.
@@ -26583,6 +26643,10 @@ extension Components {
             public var occurrenceVersion: Swift.Int64?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/OriginalDate`.
             public var originalDate: Swift.String?
+            /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Pending`.
+            public var pending: Swift.Bool?
             /// The repeat rule as of this read when the item repeats; absent when it does not
             ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Repeat`.
@@ -26632,6 +26696,7 @@ extension Components {
             /// Creates a new `ScheduleItemModel`.
             ///
             /// - Parameters:
+            ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
             ///   - calendarId:
             ///   - cleanupMinutes:
             ///   - cleanupOverlap:
@@ -26645,6 +26710,7 @@ extension Components {
             ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
             ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
             ///   - originalDate:
+            ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
             ///   - _repeat: The repeat rule as of this read when the item repeats; absent when it does not
             ///   - setupMinutes:
             ///   - setupOverlap:
@@ -26655,6 +26721,7 @@ extension Components {
             ///   - title:
             ///   - version: Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
             public init(
+                bookingId: Swift.String? = nil,
                 calendarId: Swift.String? = nil,
                 cleanupMinutes: Swift.Int? = nil,
                 cleanupOverlap: Swift.Bool? = nil,
@@ -26668,6 +26735,7 @@ extension Components {
                 occurrenceId: Swift.String? = nil,
                 occurrenceVersion: Swift.Int64? = nil,
                 originalDate: Swift.String? = nil,
+                pending: Swift.Bool? = nil,
                 _repeat: Components.Schemas.ScheduleItemModel.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
@@ -26678,6 +26746,7 @@ extension Components {
                 title: Swift.String? = nil,
                 version: Swift.Int64? = nil
             ) {
+                self.bookingId = bookingId
                 self.calendarId = calendarId
                 self.cleanupMinutes = cleanupMinutes
                 self.cleanupOverlap = cleanupOverlap
@@ -26691,6 +26760,7 @@ extension Components {
                 self.occurrenceId = occurrenceId
                 self.occurrenceVersion = occurrenceVersion
                 self.originalDate = originalDate
+                self.pending = pending
                 self._repeat = _repeat
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
@@ -26702,6 +26772,7 @@ extension Components {
                 self.version = version
             }
             public enum CodingKeys: String, CodingKey {
+                case bookingId = "BookingId"
                 case calendarId = "CalendarId"
                 case cleanupMinutes = "CleanupMinutes"
                 case cleanupOverlap = "CleanupOverlap"
@@ -26715,6 +26786,7 @@ extension Components {
                 case occurrenceId = "OccurrenceId"
                 case occurrenceVersion = "OccurrenceVersion"
                 case originalDate = "OriginalDate"
+                case pending = "Pending"
                 case _repeat = "Repeat"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
@@ -33838,7 +33910,7 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel`.
         public struct SchedulingConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
+            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
             ///
             /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Code`.
             public var code: Swift.String?
@@ -33877,7 +33949,7 @@ extension Components {
             /// Creates a new `SchedulingConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
+            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
             ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///   - message:
             ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed

@@ -29871,7 +29871,7 @@ public struct Client: APIProtocol {
     }
     /// Times where an appointment fits
     ///
-    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment is assumed to have no setup or cleanup of its own. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window: the appointment may start at startUtc or later and must end by endUtc. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours follows the operating hours of its location (from the Companies service, read in the company's time zone) on a day without a date override of its own; a calendar with its own weekly hours is closed on a day its location is closed by a date override, unless it has an override for that date. When the location's hours cannot be had (no location, none set, Companies unavailable) a day of an unset calendar has no known hours: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. excludeItemId (and excludeOccurrence) leaves one item, or one occurrence of it, out of the busy time, so editing an item does not hide its own current time. All times are UTC with a Z. Needs canViewAvailability.
+    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment may have a setup before it and a cleanup after it (setupMinutes, cleanupMinutes, 0 to 1440, default 0, with setupOverlap and cleanupOverlap as on an item): the times offered leave room for them, by the rules of the conflict check of an item. The setup, the appointment and the cleanup must all lie inside the open time of the calendar, and they must not collide with another item or hold: two appointments never overlap, a setup or cleanup that overlaps another appointment collides unless it allows overlap, and two setups or cleanups overlap only when both allow it. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window of possible starts: the appointment (without its setup and cleanup) may start at startUtc or at any later instant that ends by endUtc, that is, at any start from startUtc to endUtc minus minutes, and every such start leaves room for the setup before it and the cleanup after it. A window is as long as the appointment at least. Only the starts inside a window are possible: offer a start from within one window and do not join windows, because the time between two windows is not. Setup and cleanup are not part of the window: the setup runs from start minus setupMinutes and the cleanup to end plus cleanupMinutes. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours follows the operating hours of its location (from the Companies service, read in the company's time zone) on a day without a date override of its own; a calendar with its own weekly hours is closed on a day its location is closed by a date override, unless it has an override for that date. When the location's hours cannot be had (no location, none set, Companies unavailable) a day of an unset calendar has no known hours: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. excludeItemId (and excludeOccurrence) leaves one item, or one occurrence of it, out of the busy time, so editing an item does not hide its own current time. All times are UTC with a Z. Needs canViewAvailability.
     ///
     /// - Remark: HTTP `GET /scheduling/availability/slots`.
     /// - Remark: Generated from `#/paths//scheduling/availability/slots/get(GetAvailabilitySlots)`.
@@ -29937,6 +29937,34 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "mode",
                     value: input.query.mode
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "setupMinutes",
+                    value: input.query.setupMinutes
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "cleanupMinutes",
+                    value: input.query.cleanupMinutes
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "setupOverlap",
+                    value: input.query.setupOverlap
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "cleanupOverlap",
+                    value: input.query.cleanupOverlap
                 )
                 try converter.setQueryItemAsURI(
                     in: &request,
@@ -32055,7 +32083,7 @@ public struct Client: APIProtocol {
     }
     /// Hold a time
     ///
-    /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 60, default 15) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 24 hours in all, however often it is extended.
+    /// Reserves a time on 1 to 10 calendars of the company for lifetimeMinutes (1 to 30, default 10) from now, checked like a new item: a collision with an item or another hold that has not expired answers 409 with the colliding items, all or nothing across the calendars; allowConflicts true holds anyway and needs canOverrideSchedule. The hold blocks other items and holds, free/busy and free times until it expires, is released or is confirmed, and shows on the agenda with status held and holdExpiresAt. The start is a wall-clock time in the IANA zone given with it and must be in the future. The client may give the hold id (a ULID it made), which is also the id of the item the hold becomes: the same id with the same content again returns the hold, and starts no new lifetime. Outside working hours is a warning in the response, not an error. A hold lasts at most 30 minutes in all, however often it is extended: it is for checkout only, and a booking that waits on something longer becomes an item. A hold made by the booking service carries its booking id and cannot be extended, released or confirmed here (409 managed_by_booking).
     ///
     /// - Remark: HTTP `POST /scheduling/holds`.
     /// - Remark: Generated from `#/paths//scheduling/holds/post(CreateHold)`.
@@ -32384,7 +32412,7 @@ public struct Client: APIProtocol {
     }
     /// Release a hold
     ///
-    /// Gives the hold up: its time is free at once. Safe to repeat: releasing a hold that was released or has expired changes nothing and answers 200. A confirmed hold is an item now and answers 409 hold_confirmed; change or delete the item instead.
+    /// Gives the hold up: its time is free at once. Safe to repeat: releasing a hold that was released or has expired changes nothing and answers 200. A confirmed hold is an item now and answers 409 hold_confirmed; change or delete the item instead. A hold owned by a booking answers 409 managed_by_booking.
     ///
     /// - Remark: HTTP `DELETE /scheduling/holds/{holdId}`.
     /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/delete(ReleaseHold)`.
@@ -32567,7 +32595,7 @@ public struct Client: APIProtocol {
     }
     /// Confirm a hold into an item
     ///
-    /// Turns a hold that has not expired into an item with the id of the hold, on the same calendars and at the same time, in one transaction with the calendar versions: no other item can have taken the time in between, nothing is checked against other items again, and the hold's copies on the calendars are replaced by the item's. The time, zone, length, setup and cleanup are the hold's. What an item has beyond a hold is given here: kind (default appointment), title (default the hold's), notes, address, customer and people. Safe to repeat: confirming a hold that was confirmed returns the item. A hold that has expired is refused with 409 hold_expired even when the record is still there; a released one with hold_released. Send {} to confirm as it is.
+    /// Turns a hold that has not expired into an item with the id of the hold, on the same calendars and at the same time, in one transaction with the calendar versions: no other item can have taken the time in between, nothing is checked against other items again, and the hold's copies on the calendars are replaced by the item's. The time, zone, length, setup and cleanup are the hold's. What an item has beyond a hold is given here: kind (default appointment), title (default the hold's), notes, address, customer and people. Safe to repeat: confirming a hold that was confirmed returns the item. A hold that has expired is refused with 409 hold_expired even when the record is still there; a released one with hold_released. Send {} to confirm as it is. A hold owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/holds/{holdId}/confirm`.
     /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/confirm/post(ConfirmHold)`.
@@ -32759,7 +32787,7 @@ public struct Client: APIProtocol {
     }
     /// Extend a hold
     ///
-    /// Moves the expiry to lifetimeMinutes (1 to 60, default 15) from now. It never makes the hold shorter and never moves it past 24 hours after the hold was created; when the expiry would not move, the hold is returned as it is. A hold that has expired is refused with 409 hold_expired even when the record is still there, because its time may have been given to something else; a released one with hold_released and a confirmed one with hold_confirmed. Send {} for the default.
+    /// Moves the expiry to lifetimeMinutes (1 to 30, default 10) from now. It never makes the hold shorter and never moves it past 30 minutes after the hold was created; when the expiry would not move, the hold is returned as it is. A hold that has expired is refused with 409 hold_expired even when the record is still there, because its time may have been given to something else; a released one with hold_released and a confirmed one with hold_confirmed. Send {} for the default. A hold owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/holds/{holdId}/extend`.
     /// - Remark: Generated from `#/paths//scheduling/holds/{holdId}/extend/post(ExtendHold)`.
@@ -33287,7 +33315,7 @@ public struct Client: APIProtocol {
     }
     /// Change an item
     ///
-    /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing.
+    /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing. An item owned by a booking (bookingId is set) is changed through the booking: here only its title, notes, address and other people can change, and a request that changes the kind, the time, the length, the setup or cleanup, the calendars, the customer or the repeat answers 409 managed_by_booking. A value equal to the stored one is not a change.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
@@ -33498,7 +33526,7 @@ public struct Client: APIProtocol {
     }
     /// Delete an item
     ///
-    /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match.
+    /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
@@ -33700,7 +33728,7 @@ public struct Client: APIProtocol {
     }
     /// Cancel an item
     ///
-    /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing.
+    /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing. An item owned by a booking is refused with 409 managed_by_booking: cancel the booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
@@ -33902,7 +33930,7 @@ public struct Client: APIProtocol {
     }
     /// Restore a cancelled item
     ///
-    /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match.
+    /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
     /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
