@@ -1573,6 +1573,20 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /scheduling/agenda`.
     /// - Remark: Generated from `#/paths//scheduling/agenda/get(GetSchedule)`.
     func getSchedule(_ input: Operations.GetSchedule.Input) async throws -> Operations.GetSchedule.Output
+    /// When calendars are busy
+    ///
+    /// Free/busy of 1 to 30 calendars (calendarIds, comma separated) between from and to (at most 93 days; instants with an offset, for example 2027-03-02T00:00:00Z, a plus sign sent as %2B). Per calendar, in the order asked for, the busy spans in time order, clipped to the range: times only, no titles, customers or items. A busy span is an appointment with its setup and cleanup, except a setup or cleanup that allows other items to overlap it. Cancelled items are not busy. Archived calendars are left out. All times are UTC with a Z. Needs canViewAvailability.
+    ///
+    /// - Remark: HTTP `GET /scheduling/availability`.
+    /// - Remark: Generated from `#/paths//scheduling/availability/get(GetAvailability)`.
+    func getAvailability(_ input: Operations.GetAvailability.Input) async throws -> Operations.GetAvailability.Output
+    /// Times where an appointment fits
+    ///
+    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment is assumed to have no setup or cleanup of its own. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window: the appointment may start at startUtc or later and must end by endUtc. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours has no known hours on a day without a date override: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. All times are UTC with a Z. Needs canViewAvailability.
+    ///
+    /// - Remark: HTTP `GET /scheduling/availability/slots`.
+    /// - Remark: Generated from `#/paths//scheduling/availability/slots/get(GetAvailabilitySlots)`.
+    func getAvailabilitySlots(_ input: Operations.GetAvailabilitySlots.Input) async throws -> Operations.GetAvailabilitySlots.Output
     /// List calendars
     ///
     /// Returns a page of the company's calendars, archived ones included, ordered by calendar id. Date overrides are not included; read one calendar for them.
@@ -6209,6 +6223,36 @@ extension APIProtocol {
         headers: Operations.GetSchedule.Input.Headers = .init()
     ) async throws -> Operations.GetSchedule.Output {
         try await getSchedule(Operations.GetSchedule.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// When calendars are busy
+    ///
+    /// Free/busy of 1 to 30 calendars (calendarIds, comma separated) between from and to (at most 93 days; instants with an offset, for example 2027-03-02T00:00:00Z, a plus sign sent as %2B). Per calendar, in the order asked for, the busy spans in time order, clipped to the range: times only, no titles, customers or items. A busy span is an appointment with its setup and cleanup, except a setup or cleanup that allows other items to overlap it. Cancelled items are not busy. Archived calendars are left out. All times are UTC with a Z. Needs canViewAvailability.
+    ///
+    /// - Remark: HTTP `GET /scheduling/availability`.
+    /// - Remark: Generated from `#/paths//scheduling/availability/get(GetAvailability)`.
+    public func getAvailability(
+        query: Operations.GetAvailability.Input.Query,
+        headers: Operations.GetAvailability.Input.Headers = .init()
+    ) async throws -> Operations.GetAvailability.Output {
+        try await getAvailability(Operations.GetAvailability.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Times where an appointment fits
+    ///
+    /// The times between from and to (as for availability) where an appointment of minutes (1 to 10080) fits, inside the working hours of the calendars and outside their busy time. The appointment is assumed to have no setup or cleanup of its own. mode all (default): times free on every requested calendar at once. mode any: the free times of each calendar, one entry per calendar, so an appointment always fits on the one calendar named. Each time is a window: the appointment may start at startUtc or later and must end by endUtc. Working hours (weekly hours and date overrides) are read in timeZone (an IANA id, required: calendars have no zone yet); a wall-clock hour range keeps its wall-clock time across daylight saving changes. A calendar with unset weekly hours has no known hours on a day without a date override: no time is offered on that day and the calendar is listed with hoursKnown false. Archived calendars are left out. All times are UTC with a Z. Needs canViewAvailability.
+    ///
+    /// - Remark: HTTP `GET /scheduling/availability/slots`.
+    /// - Remark: Generated from `#/paths//scheduling/availability/slots/get(GetAvailabilitySlots)`.
+    public func getAvailabilitySlots(
+        query: Operations.GetAvailabilitySlots.Input.Query,
+        headers: Operations.GetAvailabilitySlots.Input.Headers = .init()
+    ) async throws -> Operations.GetAvailabilitySlots.Output {
+        try await getAvailabilitySlots(Operations.GetAvailabilitySlots.Input(
             query: query,
             headers: headers
         ))

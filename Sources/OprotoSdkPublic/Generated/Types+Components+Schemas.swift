@@ -1175,6 +1175,93 @@ extension Components {
                 case resourceType = "ResourceType"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/AvailabilityModel`.
+        public struct AvailabilityModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AvailabilityModel/CalendarsPayload`.
+            public struct CalendarsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AvailabilityModel/CalendarsPayload/BusyPayload`.
+                public struct BusyPayloadPayload: Codable, Hashable, Sendable {
+                    /// End of the span, excluded. UTC, always with a Z
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/AvailabilityModel/CalendarsPayload/BusyPayload/EndUtc`.
+                    public var endUtc: Foundation.Date?
+                    /// Start of the span, included. UTC, always with a Z
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/AvailabilityModel/CalendarsPayload/BusyPayload/StartUtc`.
+                    public var startUtc: Foundation.Date?
+                    /// Creates a new `BusyPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - endUtc: End of the span, excluded. UTC, always with a Z
+                    ///   - startUtc: Start of the span, included. UTC, always with a Z
+                    public init(
+                        endUtc: Foundation.Date? = nil,
+                        startUtc: Foundation.Date? = nil
+                    ) {
+                        self.endUtc = endUtc
+                        self.startUtc = startUtc
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case endUtc = "EndUtc"
+                        case startUtc = "StartUtc"
+                    }
+                }
+                /// Busy spans in time order, clipped to the range, without overlap. A busy span is an appointment plus its setup and cleanup where those do not allow other items to overlap them. Cancelled items are not busy
+                ///
+                /// - Remark: Generated from `#/components/schemas/AvailabilityModel/CalendarsPayload/Busy`.
+                public typealias BusyPayload = [Components.Schemas.AvailabilityModel.CalendarsPayloadPayload.BusyPayloadPayload]
+                /// Busy spans in time order, clipped to the range, without overlap. A busy span is an appointment plus its setup and cleanup where those do not allow other items to overlap them. Cancelled items are not busy
+                ///
+                /// - Remark: Generated from `#/components/schemas/AvailabilityModel/CalendarsPayload/Busy`.
+                public var busy: Components.Schemas.AvailabilityModel.CalendarsPayloadPayload.BusyPayload?
+                /// - Remark: Generated from `#/components/schemas/AvailabilityModel/CalendarsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// Creates a new `CalendarsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - busy: Busy spans in time order, clipped to the range, without overlap. A busy span is an appointment plus its setup and cleanup where those do not allow other items to overlap them. Cancelled items are not busy
+                ///   - calendarId:
+                public init(
+                    busy: Components.Schemas.AvailabilityModel.CalendarsPayloadPayload.BusyPayload? = nil,
+                    calendarId: Swift.String? = nil
+                ) {
+                    self.busy = busy
+                    self.calendarId = calendarId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case busy = "Busy"
+                    case calendarId = "CalendarId"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/AvailabilityModel/Calendars`.
+            public typealias CalendarsPayload = [Components.Schemas.AvailabilityModel.CalendarsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/AvailabilityModel/Calendars`.
+            public var calendars: Components.Schemas.AvailabilityModel.CalendarsPayload?
+            /// - Remark: Generated from `#/components/schemas/AvailabilityModel/From`.
+            public var from: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/AvailabilityModel/To`.
+            public var to: Foundation.Date?
+            /// Creates a new `AvailabilityModel`.
+            ///
+            /// - Parameters:
+            ///   - calendars:
+            ///   - from:
+            ///   - to:
+            public init(
+                calendars: Components.Schemas.AvailabilityModel.CalendarsPayload? = nil,
+                from: Foundation.Date? = nil,
+                to: Foundation.Date? = nil
+            ) {
+                self.calendars = calendars
+                self.from = from
+                self.to = to
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendars = "Calendars"
+                case from = "From"
+                case to = "To"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/AvailablePlatformRoleResponse`.
         public struct AvailablePlatformRoleResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/AvailablePlatformRoleResponse/Capabilities`.
@@ -2171,6 +2258,62 @@ extension Components {
                 case tagIds = "TagIds"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CalendarBusyModel`.
+        public struct CalendarBusyModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CalendarBusyModel/BusyPayload`.
+            public struct BusyPayloadPayload: Codable, Hashable, Sendable {
+                /// End of the span, excluded. UTC, always with a Z
+                ///
+                /// - Remark: Generated from `#/components/schemas/CalendarBusyModel/BusyPayload/EndUtc`.
+                public var endUtc: Foundation.Date?
+                /// Start of the span, included. UTC, always with a Z
+                ///
+                /// - Remark: Generated from `#/components/schemas/CalendarBusyModel/BusyPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// Creates a new `BusyPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - endUtc: End of the span, excluded. UTC, always with a Z
+                ///   - startUtc: Start of the span, included. UTC, always with a Z
+                public init(
+                    endUtc: Foundation.Date? = nil,
+                    startUtc: Foundation.Date? = nil
+                ) {
+                    self.endUtc = endUtc
+                    self.startUtc = startUtc
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case endUtc = "EndUtc"
+                    case startUtc = "StartUtc"
+                }
+            }
+            /// Busy spans in time order, clipped to the range, without overlap. A busy span is an appointment plus its setup and cleanup where those do not allow other items to overlap them. Cancelled items are not busy
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarBusyModel/Busy`.
+            public typealias BusyPayload = [Components.Schemas.CalendarBusyModel.BusyPayloadPayload]
+            /// Busy spans in time order, clipped to the range, without overlap. A busy span is an appointment plus its setup and cleanup where those do not allow other items to overlap them. Cancelled items are not busy
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarBusyModel/Busy`.
+            public var busy: Components.Schemas.CalendarBusyModel.BusyPayload?
+            /// - Remark: Generated from `#/components/schemas/CalendarBusyModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// Creates a new `CalendarBusyModel`.
+            ///
+            /// - Parameters:
+            ///   - busy: Busy spans in time order, clipped to the range, without overlap. A busy span is an appointment plus its setup and cleanup where those do not allow other items to overlap them. Cancelled items are not busy
+            ///   - calendarId:
+            public init(
+                busy: Components.Schemas.CalendarBusyModel.BusyPayload? = nil,
+                calendarId: Swift.String? = nil
+            ) {
+                self.busy = busy
+                self.calendarId = calendarId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case busy = "Busy"
+                case calendarId = "CalendarId"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CalendarDetailModel`.
         public struct CalendarDetailModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Archived`.
@@ -2341,6 +2484,31 @@ extension Components {
                 case _type = "Type"
                 case version = "Version"
                 case weeklyHours = "WeeklyHours"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CalendarHoursModel`.
+        public struct CalendarHoursModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CalendarHoursModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// False when the calendar has unset weekly hours (it follows its location, whose hours are not read yet) and a day in the range has no date override. No time is offered on such a day
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarHoursModel/HoursKnown`.
+            public var hoursKnown: Swift.Bool?
+            /// Creates a new `CalendarHoursModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - hoursKnown: False when the calendar has unset weekly hours (it follows its location, whose hours are not read yet) and a day in the range has no date override. No time is offered on such a day
+            public init(
+                calendarId: Swift.String? = nil,
+                hoursKnown: Swift.Bool? = nil
+            ) {
+                self.calendarId = calendarId
+                self.hoursKnown = hoursKnown
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case hoursKnown = "HoursKnown"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CalendarModel`.
@@ -15020,6 +15188,41 @@ extension Components {
                 case startMonth = "StartMonth"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/FreeSlotModel`.
+        public struct FreeSlotModel: Codable, Hashable, Sendable {
+            /// mode all: every requested calendar that is not archived. mode any: the one calendar this time is free on
+            ///
+            /// - Remark: Generated from `#/components/schemas/FreeSlotModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// The appointment must end by this instant. UTC, always with a Z
+            ///
+            /// - Remark: Generated from `#/components/schemas/FreeSlotModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// The appointment may start at this instant or later. UTC, always with a Z
+            ///
+            /// - Remark: Generated from `#/components/schemas/FreeSlotModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// Creates a new `FreeSlotModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarIds: mode all: every requested calendar that is not archived. mode any: the one calendar this time is free on
+            ///   - endUtc: The appointment must end by this instant. UTC, always with a Z
+            ///   - startUtc: The appointment may start at this instant or later. UTC, always with a Z
+            public init(
+                calendarIds: [Swift.String]? = nil,
+                endUtc: Foundation.Date? = nil,
+                startUtc: Foundation.Date? = nil
+            ) {
+                self.calendarIds = calendarIds
+                self.endUtc = endUtc
+                self.startUtc = startUtc
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarIds = "CalendarIds"
+                case endUtc = "EndUtc"
+                case startUtc = "StartUtc"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel`.
         public struct GarnishmentEntryResponseModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/GarnishmentEntryResponseModel/Amount`.
@@ -22248,6 +22451,10 @@ extension Components {
             public var cleanupOverlap: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/CustomerName`.
             public var customerName: Swift.String?
+            /// The item's ETag as of this read, to send in If-Match to change, cancel, restore or delete the item without reading it first. An item on several calendars has the same ETag under each
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/ETag`.
+            public var eTag: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/EndUtc`.
             public var endUtc: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/ItemId`.
@@ -22276,6 +22483,10 @@ extension Components {
             public var timeZone: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Title`.
             public var title: Swift.String?
+            /// Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Version`.
+            public var version: Swift.Int64?
             /// Creates a new `ScheduleItemModel`.
             ///
             /// - Parameters:
@@ -22283,6 +22494,7 @@ extension Components {
             ///   - cleanupMinutes:
             ///   - cleanupOverlap:
             ///   - customerName:
+            ///   - eTag: The item's ETag as of this read, to send in If-Match to change, cancel, restore or delete the item without reading it first. An item on several calendars has the same ETag under each
             ///   - endUtc:
             ///   - itemId:
             ///   - kind:
@@ -22295,11 +22507,13 @@ extension Components {
             ///   - status:
             ///   - timeZone:
             ///   - title:
+            ///   - version: Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
             public init(
                 calendarId: Swift.String? = nil,
                 cleanupMinutes: Swift.Int? = nil,
                 cleanupOverlap: Swift.Bool? = nil,
                 customerName: Swift.String? = nil,
+                eTag: Swift.String? = nil,
                 endUtc: Foundation.Date? = nil,
                 itemId: Swift.String? = nil,
                 kind: Swift.String? = nil,
@@ -22311,12 +22525,14 @@ extension Components {
                 startUtc: Foundation.Date? = nil,
                 status: Swift.String? = nil,
                 timeZone: Swift.String? = nil,
-                title: Swift.String? = nil
+                title: Swift.String? = nil,
+                version: Swift.Int64? = nil
             ) {
                 self.calendarId = calendarId
                 self.cleanupMinutes = cleanupMinutes
                 self.cleanupOverlap = cleanupOverlap
                 self.customerName = customerName
+                self.eTag = eTag
                 self.endUtc = endUtc
                 self.itemId = itemId
                 self.kind = kind
@@ -22329,12 +22545,14 @@ extension Components {
                 self.status = status
                 self.timeZone = timeZone
                 self.title = title
+                self.version = version
             }
             public enum CodingKeys: String, CodingKey {
                 case calendarId = "CalendarId"
                 case cleanupMinutes = "CleanupMinutes"
                 case cleanupOverlap = "CleanupOverlap"
                 case customerName = "CustomerName"
+                case eTag = "ETag"
                 case endUtc = "EndUtc"
                 case itemId = "ItemId"
                 case kind = "Kind"
@@ -22347,6 +22565,7 @@ extension Components {
                 case status = "Status"
                 case timeZone = "TimeZone"
                 case title = "Title"
+                case version = "Version"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ScheduleModel`.
@@ -23138,6 +23357,133 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case showDocuments = "ShowDocuments"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SlotsModel`.
+        public struct SlotsModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/CalendarsPayload`.
+            public struct CalendarsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SlotsModel/CalendarsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// False when the calendar has unset weekly hours (it follows its location, whose hours are not read yet) and a day in the range has no date override. No time is offered on such a day
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotsModel/CalendarsPayload/HoursKnown`.
+                public var hoursKnown: Swift.Bool?
+                /// Creates a new `CalendarsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId:
+                ///   - hoursKnown: False when the calendar has unset weekly hours (it follows its location, whose hours are not read yet) and a day in the range has no date override. No time is offered on such a day
+                public init(
+                    calendarId: Swift.String? = nil,
+                    hoursKnown: Swift.Bool? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.hoursKnown = hoursKnown
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case hoursKnown = "HoursKnown"
+                }
+            }
+            /// Whether the hours of each calendar were known, in the order asked for. Archived calendars are left out
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/Calendars`.
+            public typealias CalendarsPayload = [Components.Schemas.SlotsModel.CalendarsPayloadPayload]
+            /// Whether the hours of each calendar were known, in the order asked for. Archived calendars are left out
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/Calendars`.
+            public var calendars: Components.Schemas.SlotsModel.CalendarsPayload?
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/From`.
+            public var from: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/Minutes`.
+            public var minutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/Mode`.
+            public var mode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload`.
+            public struct SlotsPayloadPayload: Codable, Hashable, Sendable {
+                /// mode all: every requested calendar that is not archived. mode any: the one calendar this time is free on
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/CalendarIds`.
+                public var calendarIds: [Swift.String]?
+                /// The appointment must end by this instant. UTC, always with a Z
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/EndUtc`.
+                public var endUtc: Foundation.Date?
+                /// The appointment may start at this instant or later. UTC, always with a Z
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// Creates a new `SlotsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarIds: mode all: every requested calendar that is not archived. mode any: the one calendar this time is free on
+                ///   - endUtc: The appointment must end by this instant. UTC, always with a Z
+                ///   - startUtc: The appointment may start at this instant or later. UTC, always with a Z
+                public init(
+                    calendarIds: [Swift.String]? = nil,
+                    endUtc: Foundation.Date? = nil,
+                    startUtc: Foundation.Date? = nil
+                ) {
+                    self.calendarIds = calendarIds
+                    self.endUtc = endUtc
+                    self.startUtc = startUtc
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarIds = "CalendarIds"
+                    case endUtc = "EndUtc"
+                    case startUtc = "StartUtc"
+                }
+            }
+            /// In time order, then calendar order
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/Slots`.
+            public typealias SlotsPayload = [Components.Schemas.SlotsModel.SlotsPayloadPayload]
+            /// In time order, then calendar order
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/Slots`.
+            public var slots: Components.Schemas.SlotsModel.SlotsPayload?
+            /// The time zone the working hours were read in
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/SlotsModel/To`.
+            public var to: Foundation.Date?
+            /// Creates a new `SlotsModel`.
+            ///
+            /// - Parameters:
+            ///   - calendars: Whether the hours of each calendar were known, in the order asked for. Archived calendars are left out
+            ///   - from:
+            ///   - minutes:
+            ///   - mode:
+            ///   - slots: In time order, then calendar order
+            ///   - timeZone: The time zone the working hours were read in
+            ///   - to:
+            public init(
+                calendars: Components.Schemas.SlotsModel.CalendarsPayload? = nil,
+                from: Foundation.Date? = nil,
+                minutes: Swift.Int? = nil,
+                mode: Swift.String? = nil,
+                slots: Components.Schemas.SlotsModel.SlotsPayload? = nil,
+                timeZone: Swift.String? = nil,
+                to: Foundation.Date? = nil
+            ) {
+                self.calendars = calendars
+                self.from = from
+                self.minutes = minutes
+                self.mode = mode
+                self.slots = slots
+                self.timeZone = timeZone
+                self.to = to
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendars = "Calendars"
+                case from = "From"
+                case minutes = "Minutes"
+                case mode = "Mode"
+                case slots = "Slots"
+                case timeZone = "TimeZone"
+                case to = "To"
             }
         }
         /// - Remark: Generated from `#/components/schemas/StepResultResponse`.
@@ -24467,6 +24813,33 @@ extension Components {
                 case totalMinutes = "TotalMinutes"
                 case totalNanoseconds = "TotalNanoseconds"
                 case totalSeconds = "TotalSeconds"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TimeSpanModel`.
+        public struct TimeSpanModel: Codable, Hashable, Sendable {
+            /// End of the span, excluded. UTC, always with a Z
+            ///
+            /// - Remark: Generated from `#/components/schemas/TimeSpanModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// Start of the span, included. UTC, always with a Z
+            ///
+            /// - Remark: Generated from `#/components/schemas/TimeSpanModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// Creates a new `TimeSpanModel`.
+            ///
+            /// - Parameters:
+            ///   - endUtc: End of the span, excluded. UTC, always with a Z
+            ///   - startUtc: Start of the span, included. UTC, always with a Z
+            public init(
+                endUtc: Foundation.Date? = nil,
+                startUtc: Foundation.Date? = nil
+            ) {
+                self.endUtc = endUtc
+                self.startUtc = startUtc
+            }
+            public enum CodingKeys: String, CodingKey {
+                case endUtc = "EndUtc"
+                case startUtc = "StartUtc"
             }
         }
         /// - Remark: Generated from `#/components/schemas/TransactionLedgerEntryInput`.
