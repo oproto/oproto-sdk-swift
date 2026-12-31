@@ -487,6 +487,35 @@ extension Components {
                 case street = "Street"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/AgreementRequirement`.
+        public struct AgreementRequirement: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AgreementRequirement/AgreementId`.
+            public var agreementId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AgreementRequirement/Frequency`.
+            public var frequency: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AgreementRequirement/Title`.
+            public var title: Swift.String?
+            /// Creates a new `AgreementRequirement`.
+            ///
+            /// - Parameters:
+            ///   - agreementId:
+            ///   - frequency:
+            ///   - title:
+            public init(
+                agreementId: Swift.String? = nil,
+                frequency: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.agreementId = agreementId
+                self.frequency = frequency
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case agreementId = "AgreementId"
+                case frequency = "Frequency"
+                case title = "Title"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/AllCapabilitiesResponse`.
         public struct AllCapabilitiesResponse: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/AllCapabilitiesResponse/ServicesPayload`.
@@ -2894,6 +2923,41 @@ extension Components {
                 case status = "Status"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CancellationSetting`.
+        public struct CancellationSetting: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CancellationSetting/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CancellationSetting/Percentage`.
+            public var percentage: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CancellationSetting/Type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CancellationSetting/WindowMinutes`.
+            public var windowMinutes: Swift.Int?
+            /// Creates a new `CancellationSetting`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - percentage:
+            ///   - _type:
+            ///   - windowMinutes:
+            public init(
+                amount: Swift.Double? = nil,
+                percentage: Swift.Double? = nil,
+                _type: Swift.String? = nil,
+                windowMinutes: Swift.Int? = nil
+            ) {
+                self.amount = amount
+                self.percentage = percentage
+                self._type = _type
+                self.windowMinutes = windowMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case percentage = "Percentage"
+                case _type = "Type"
+                case windowMinutes = "WindowMinutes"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CapabilityCategory`.
         public struct CapabilityCategory: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CapabilityCategory/CapabilitiesPayload`.
@@ -3999,6 +4063,286 @@ extension Components {
                 case payeeAddress = "PayeeAddress"
                 case payeeName = "PayeeName"
                 case routingNumber = "RoutingNumber"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CombinedCancellationModel`.
+        public struct CombinedCancellationModel: Codable, Hashable, Sendable {
+            /// The largest fixed fee. When a percentage is also set, the fee due is the larger of the two.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedCancellationModel/FixedAmount`.
+            public var fixedAmount: Swift.Double?
+            /// The largest percentage fee, of the price.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedCancellationModel/Percentage`.
+            public var percentage: Swift.Double?
+            /// The longest window of the services that have a fee, in minutes before the start. 0 when none has a fee.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedCancellationModel/WindowMinutes`.
+            public var windowMinutes: Swift.Int?
+            /// Creates a new `CombinedCancellationModel`.
+            ///
+            /// - Parameters:
+            ///   - fixedAmount: The largest fixed fee. When a percentage is also set, the fee due is the larger of the two.
+            ///   - percentage: The largest percentage fee, of the price.
+            ///   - windowMinutes: The longest window of the services that have a fee, in minutes before the start. 0 when none has a fee.
+            public init(
+                fixedAmount: Swift.Double? = nil,
+                percentage: Swift.Double? = nil,
+                windowMinutes: Swift.Int? = nil
+            ) {
+                self.fixedAmount = fixedAmount
+                self.percentage = percentage
+                self.windowMinutes = windowMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case fixedAmount = "FixedAmount"
+                case percentage = "Percentage"
+                case windowMinutes = "WindowMinutes"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CombinedGroupingModel`.
+        public struct CombinedGroupingModel: Codable, Hashable, Sendable {
+            /// False if any service does not allow grouping.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedGroupingModel/Allowed`.
+            public var allowed: Swift.Bool?
+            /// The smallest limit per visit. Absent when grouping is not allowed.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedGroupingModel/Limit`.
+            public var limit: Swift.Int?
+            /// Creates a new `CombinedGroupingModel`.
+            ///
+            /// - Parameters:
+            ///   - allowed: False if any service does not allow grouping.
+            ///   - limit: The smallest limit per visit. Absent when grouping is not allowed.
+            public init(
+                allowed: Swift.Bool? = nil,
+                limit: Swift.Int? = nil
+            ) {
+                self.allowed = allowed
+                self.limit = limit
+            }
+            public enum CodingKeys: String, CodingKey {
+                case allowed = "Allowed"
+                case limit = "Limit"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel`.
+        public struct CombinedSettingsModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Acceptance`.
+            public var acceptance: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Agreements`.
+            public var agreements: [Components.Schemas.AgreementRequirement]?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/BookAheadDays`.
+            public var bookAheadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Cancellation`.
+            public struct CancellationPayload: Codable, Hashable, Sendable {
+                /// The largest fixed fee. When a percentage is also set, the fee due is the larger of the two.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Cancellation/FixedAmount`.
+                public var fixedAmount: Swift.Double?
+                /// The largest percentage fee, of the price.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Cancellation/Percentage`.
+                public var percentage: Swift.Double?
+                /// The longest window of the services that have a fee, in minutes before the start. 0 when none has a fee.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Cancellation/WindowMinutes`.
+                public var windowMinutes: Swift.Int?
+                /// Creates a new `CancellationPayload`.
+                ///
+                /// - Parameters:
+                ///   - fixedAmount: The largest fixed fee. When a percentage is also set, the fee due is the larger of the two.
+                ///   - percentage: The largest percentage fee, of the price.
+                ///   - windowMinutes: The longest window of the services that have a fee, in minutes before the start. 0 when none has a fee.
+                public init(
+                    fixedAmount: Swift.Double? = nil,
+                    percentage: Swift.Double? = nil,
+                    windowMinutes: Swift.Int? = nil
+                ) {
+                    self.fixedAmount = fixedAmount
+                    self.percentage = percentage
+                    self.windowMinutes = windowMinutes
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case fixedAmount = "FixedAmount"
+                    case percentage = "Percentage"
+                    case windowMinutes = "WindowMinutes"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Cancellation`.
+            public var cancellation: Components.Schemas.CombinedSettingsModel.CancellationPayload?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/DepositsPayload`.
+            public struct DepositsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/DepositsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/DepositsPayload/Deposit`.
+                public var deposit: Components.Schemas.DepositSetting?
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/DepositsPayload/ServiceId`.
+                public var serviceId: Swift.String?
+                /// Creates a new `DepositsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId:
+                ///   - deposit:
+                ///   - serviceId:
+                public init(
+                    calendarId: Swift.String? = nil,
+                    deposit: Components.Schemas.DepositSetting? = nil,
+                    serviceId: Swift.String? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.deposit = deposit
+                    self.serviceId = serviceId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case deposit = "Deposit"
+                    case serviceId = "ServiceId"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Deposits`.
+            public typealias DepositsPayload = [Components.Schemas.CombinedSettingsModel.DepositsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Deposits`.
+            public var deposits: Components.Schemas.CombinedSettingsModel.DepositsPayload?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/GroupedCleanup`.
+            public var groupedCleanup: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/GroupedSetup`.
+            public var groupedSetup: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Grouping`.
+            public struct GroupingPayload: Codable, Hashable, Sendable {
+                /// False if any service does not allow grouping.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Grouping/Allowed`.
+                public var allowed: Swift.Bool?
+                /// The smallest limit per visit. Absent when grouping is not allowed.
+                ///
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Grouping/Limit`.
+                public var limit: Swift.Int?
+                /// Creates a new `GroupingPayload`.
+                ///
+                /// - Parameters:
+                ///   - allowed: False if any service does not allow grouping.
+                ///   - limit: The smallest limit per visit. Absent when grouping is not allowed.
+                public init(
+                    allowed: Swift.Bool? = nil,
+                    limit: Swift.Int? = nil
+                ) {
+                    self.allowed = allowed
+                    self.limit = limit
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case allowed = "Allowed"
+                    case limit = "Limit"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Grouping`.
+            public var grouping: Components.Schemas.CombinedSettingsModel.GroupingPayload?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/IgnoreGapMinutes`.
+            public var ignoreGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/MinimumNoticeMinutes`.
+            public var minimumNoticeMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/PolicyVersionsPayload`.
+            public struct PolicyVersionsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/PolicyVersionsPayload/value1`.
+                public var value1: Components.Schemas.PolicySourceModel
+                /// Creates a new `PolicyVersionsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PolicySourceModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The policy versions the settings came from, each once. A booking stores them.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/PolicyVersions`.
+            public typealias PolicyVersionsPayload = [Components.Schemas.CombinedSettingsModel.PolicyVersionsPayloadPayload]
+            /// The policy versions the settings came from, each once. A booking stores them.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/PolicyVersions`.
+            public var policyVersions: Components.Schemas.CombinedSettingsModel.PolicyVersionsPayload?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/RequiredDocuments`.
+            public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/RequirementsDueHours`.
+            public var requirementsDueHours: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/SmallestGapMinutes`.
+            public var smallestGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/StartIntervalMinutes`.
+            public var startIntervalMinutes: Swift.Int?
+            /// Creates a new `CombinedSettingsModel`.
+            ///
+            /// - Parameters:
+            ///   - acceptance:
+            ///   - agreements:
+            ///   - bookAheadDays:
+            ///   - cancellation:
+            ///   - deposits:
+            ///   - groupedCleanup:
+            ///   - groupedSetup:
+            ///   - grouping:
+            ///   - ignoreGapMinutes:
+            ///   - minimumNoticeMinutes:
+            ///   - policyVersions: The policy versions the settings came from, each once. A booking stores them.
+            ///   - requiredDocuments:
+            ///   - requirementsDueHours:
+            ///   - smallestGapMinutes:
+            ///   - startIntervalMinutes:
+            public init(
+                acceptance: Swift.String? = nil,
+                agreements: [Components.Schemas.AgreementRequirement]? = nil,
+                bookAheadDays: Swift.Int? = nil,
+                cancellation: Components.Schemas.CombinedSettingsModel.CancellationPayload? = nil,
+                deposits: Components.Schemas.CombinedSettingsModel.DepositsPayload? = nil,
+                groupedCleanup: Swift.String? = nil,
+                groupedSetup: Swift.String? = nil,
+                grouping: Components.Schemas.CombinedSettingsModel.GroupingPayload? = nil,
+                ignoreGapMinutes: Swift.Int? = nil,
+                minimumNoticeMinutes: Swift.Int? = nil,
+                policyVersions: Components.Schemas.CombinedSettingsModel.PolicyVersionsPayload? = nil,
+                requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
+                requirementsDueHours: Swift.Int? = nil,
+                smallestGapMinutes: Swift.Int? = nil,
+                startIntervalMinutes: Swift.Int? = nil
+            ) {
+                self.acceptance = acceptance
+                self.agreements = agreements
+                self.bookAheadDays = bookAheadDays
+                self.cancellation = cancellation
+                self.deposits = deposits
+                self.groupedCleanup = groupedCleanup
+                self.groupedSetup = groupedSetup
+                self.grouping = grouping
+                self.ignoreGapMinutes = ignoreGapMinutes
+                self.minimumNoticeMinutes = minimumNoticeMinutes
+                self.policyVersions = policyVersions
+                self.requiredDocuments = requiredDocuments
+                self.requirementsDueHours = requirementsDueHours
+                self.smallestGapMinutes = smallestGapMinutes
+                self.startIntervalMinutes = startIntervalMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case acceptance = "Acceptance"
+                case agreements = "Agreements"
+                case bookAheadDays = "BookAheadDays"
+                case cancellation = "Cancellation"
+                case deposits = "Deposits"
+                case groupedCleanup = "GroupedCleanup"
+                case groupedSetup = "GroupedSetup"
+                case grouping = "Grouping"
+                case ignoreGapMinutes = "IgnoreGapMinutes"
+                case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                case policyVersions = "PolicyVersions"
+                case requiredDocuments = "RequiredDocuments"
+                case requirementsDueHours = "RequirementsDueHours"
+                case smallestGapMinutes = "SmallestGapMinutes"
+                case startIntervalMinutes = "StartIntervalMinutes"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CommitDraftTransactionCommand`.
@@ -5493,65 +5837,27 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ConflictModel`.
         public struct ConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
+            /// policy_changed
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
             public var code: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload`.
-            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload/value1`.
-                public var value1: Components.Schemas.ItemConflictModel
-                /// Creates a new `ConflictsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ItemConflictModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
-            public typealias ConflictsPayload = [Components.Schemas.ConflictModel.ConflictsPayloadPayload]
-            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
-            public var conflicts: Components.Schemas.ConflictModel.ConflictsPayload?
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Message`.
             public var message: Swift.String?
-            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-            ///
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/TotalConflicts`.
-            public var totalConflicts: Swift.Int?
             /// Creates a new `ConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
-            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///   - code: policy_changed
             ///   - message:
-            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
             public init(
                 code: Swift.String? = nil,
-                conflicts: Components.Schemas.ConflictModel.ConflictsPayload? = nil,
-                message: Swift.String? = nil,
-                totalConflicts: Swift.Int? = nil
+                message: Swift.String? = nil
             ) {
                 self.code = code
-                self.conflicts = conflicts
                 self.message = message
-                self.totalConflicts = totalConflicts
             }
             public enum CodingKeys: String, CodingKey {
                 case code = "Code"
-                case conflicts = "Conflicts"
                 case message = "Message"
-                case totalConflicts = "TotalConflicts"
             }
         }
         /// - Remark: Generated from `#/components/schemas/Contact`.
@@ -13635,6 +13941,35 @@ extension Components {
                 case nextToken = "NextToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/DepositSetting`.
+        public struct DepositSetting: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DepositSetting/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/DepositSetting/Percentage`.
+            public var percentage: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/DepositSetting/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `DepositSetting`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - percentage:
+            ///   - _type:
+            public init(
+                amount: Swift.Double? = nil,
+                percentage: Swift.Double? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self.percentage = percentage
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case percentage = "Percentage"
+                case _type = "Type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/DetachTagRequest`.
         public struct DetachTagRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/DetachTagRequest/ResourceRef`.
@@ -14780,6 +15115,29 @@ extension Components {
                 case field = "Field"
                 case message = "Message"
                 case operationIndex = "OperationIndex"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/DocumentRequirement`.
+        public struct DocumentRequirement: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DocumentRequirement/Key`.
+            public var key: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DocumentRequirement/Name`.
+            public var name: Swift.String?
+            /// Creates a new `DocumentRequirement`.
+            ///
+            /// - Parameters:
+            ///   - key:
+            ///   - name:
+            public init(
+                key: Swift.String? = nil,
+                name: Swift.String? = nil
+            ) {
+                self.key = key
+                self.name = name
+            }
+            public enum CodingKeys: String, CodingKey {
+                case key = "Key"
+                case name = "Name"
             }
         }
         /// - Remark: Generated from `#/components/schemas/DocumentTotalsApiModel`.
@@ -16920,6 +17278,29 @@ extension Components {
                 case paginationToken = "PaginationToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/GroupingSetting`.
+        public struct GroupingSetting: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/GroupingSetting/Allowed`.
+            public var allowed: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/GroupingSetting/Limit`.
+            public var limit: Swift.Int?
+            /// Creates a new `GroupingSetting`.
+            ///
+            /// - Parameters:
+            ///   - allowed:
+            ///   - limit:
+            public init(
+                allowed: Swift.Bool? = nil,
+                limit: Swift.Int? = nil
+            ) {
+                self.allowed = allowed
+                self.limit = limit
+            }
+            public enum CodingKeys: String, CodingKey {
+                case allowed = "Allowed"
+                case limit = "Limit"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/Guid`.
         public struct Guid: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/Guid/Variant`.
@@ -17573,6 +17954,35 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case item = "Item"
                 case severity = "Severity"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ItemDepositModel`.
+        public struct ItemDepositModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ItemDepositModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemDepositModel/Deposit`.
+            public var deposit: Components.Schemas.DepositSetting?
+            /// - Remark: Generated from `#/components/schemas/ItemDepositModel/ServiceId`.
+            public var serviceId: Swift.String?
+            /// Creates a new `ItemDepositModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - deposit:
+            ///   - serviceId:
+            public init(
+                calendarId: Swift.String? = nil,
+                deposit: Components.Schemas.DepositSetting? = nil,
+                serviceId: Swift.String? = nil
+            ) {
+                self.calendarId = calendarId
+                self.deposit = deposit
+                self.serviceId = serviceId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case deposit = "Deposit"
+                case serviceId = "ServiceId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ItemModel`.
@@ -23135,6 +23545,696 @@ extension Components {
                 case holdReason = "HoldReason"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PolicyListModel`.
+        public struct PolicyListModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// The calendar the policy is for. Absent for a company or service policy.
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/CompanyId`.
+                public var companyId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/CreatedBy`.
+                public var createdBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/CreatedDate`.
+                public var createdDate: Foundation.Date?
+                /// The value for If-Match: the version in quotes
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/ETag`.
+                public var eTag: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/LastUpdatedBy`.
+                public var lastUpdatedBy: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/LastUpdatedDate`.
+                public var lastUpdatedDate: Foundation.Date?
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/PolicyId`.
+                public var policyId: Swift.String?
+                /// The service the policy is for. Absent for a company or calendar policy.
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/ServiceId`.
+                public var serviceId: Swift.String?
+                /// What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings`.
+                public struct SettingsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Acceptance`.
+                    public var acceptance: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/AgreementsPayload`.
+                    public struct AgreementsPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/AgreementsPayload/AgreementId`.
+                        public var agreementId: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/AgreementsPayload/Frequency`.
+                        public var frequency: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/AgreementsPayload/Title`.
+                        public var title: Swift.String?
+                        /// Creates a new `AgreementsPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - agreementId:
+                        ///   - frequency:
+                        ///   - title:
+                        public init(
+                            agreementId: Swift.String? = nil,
+                            frequency: Swift.String? = nil,
+                            title: Swift.String? = nil
+                        ) {
+                            self.agreementId = agreementId
+                            self.frequency = frequency
+                            self.title = title
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case agreementId = "AgreementId"
+                            case frequency = "Frequency"
+                            case title = "Title"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Agreements`.
+                    public typealias AgreementsPayload = [Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.AgreementsPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Agreements`.
+                    public var agreements: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.AgreementsPayload?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/BookAheadDays`.
+                    public var bookAheadDays: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Cancellation`.
+                    public struct CancellationPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Cancellation/Amount`.
+                        public var amount: Swift.Double?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Cancellation/Percentage`.
+                        public var percentage: Swift.Double?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Cancellation/Type`.
+                        public var _type: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Cancellation/WindowMinutes`.
+                        public var windowMinutes: Swift.Int?
+                        /// Creates a new `CancellationPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - amount:
+                        ///   - percentage:
+                        ///   - _type:
+                        ///   - windowMinutes:
+                        public init(
+                            amount: Swift.Double? = nil,
+                            percentage: Swift.Double? = nil,
+                            _type: Swift.String? = nil,
+                            windowMinutes: Swift.Int? = nil
+                        ) {
+                            self.amount = amount
+                            self.percentage = percentage
+                            self._type = _type
+                            self.windowMinutes = windowMinutes
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case amount = "Amount"
+                            case percentage = "Percentage"
+                            case _type = "Type"
+                            case windowMinutes = "WindowMinutes"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Cancellation`.
+                    public var cancellation: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.CancellationPayload?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Deposit`.
+                    public struct DepositPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Deposit/Amount`.
+                        public var amount: Swift.Double?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Deposit/Percentage`.
+                        public var percentage: Swift.Double?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Deposit/Type`.
+                        public var _type: Swift.String?
+                        /// Creates a new `DepositPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - amount:
+                        ///   - percentage:
+                        ///   - _type:
+                        public init(
+                            amount: Swift.Double? = nil,
+                            percentage: Swift.Double? = nil,
+                            _type: Swift.String? = nil
+                        ) {
+                            self.amount = amount
+                            self.percentage = percentage
+                            self._type = _type
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case amount = "Amount"
+                            case percentage = "Percentage"
+                            case _type = "Type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Deposit`.
+                    public var deposit: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.DepositPayload?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/GroupedCleanup`.
+                    public var groupedCleanup: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/GroupedSetup`.
+                    public var groupedSetup: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Grouping`.
+                    public struct GroupingPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Grouping/Allowed`.
+                        public var allowed: Swift.Bool?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Grouping/Limit`.
+                        public var limit: Swift.Int?
+                        /// Creates a new `GroupingPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - allowed:
+                        ///   - limit:
+                        public init(
+                            allowed: Swift.Bool? = nil,
+                            limit: Swift.Int? = nil
+                        ) {
+                            self.allowed = allowed
+                            self.limit = limit
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case allowed = "Allowed"
+                            case limit = "Limit"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Grouping`.
+                    public var grouping: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.GroupingPayload?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/IgnoreGapMinutes`.
+                    public var ignoreGapMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/MinimumNoticeMinutes`.
+                    public var minimumNoticeMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocumentsPayload`.
+                    public struct RequiredDocumentsPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocumentsPayload/Key`.
+                        public var key: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocumentsPayload/Name`.
+                        public var name: Swift.String?
+                        /// Creates a new `RequiredDocumentsPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - key:
+                        ///   - name:
+                        public init(
+                            key: Swift.String? = nil,
+                            name: Swift.String? = nil
+                        ) {
+                            self.key = key
+                            self.name = name
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case key = "Key"
+                            case name = "Name"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocuments`.
+                    public typealias RequiredDocumentsPayload = [Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocuments`.
+                    public var requiredDocuments: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayload?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequirementsDueHours`.
+                    public var requirementsDueHours: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/SmallestGapMinutes`.
+                    public var smallestGapMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/StartIntervalMinutes`.
+                    public var startIntervalMinutes: Swift.Int?
+                    /// Creates a new `SettingsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - acceptance:
+                    ///   - agreements:
+                    ///   - bookAheadDays:
+                    ///   - cancellation:
+                    ///   - deposit:
+                    ///   - groupedCleanup:
+                    ///   - groupedSetup:
+                    ///   - grouping:
+                    ///   - ignoreGapMinutes:
+                    ///   - minimumNoticeMinutes:
+                    ///   - requiredDocuments:
+                    ///   - requirementsDueHours:
+                    ///   - smallestGapMinutes:
+                    ///   - startIntervalMinutes:
+                    public init(
+                        acceptance: Swift.String? = nil,
+                        agreements: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.AgreementsPayload? = nil,
+                        bookAheadDays: Swift.Int? = nil,
+                        cancellation: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.CancellationPayload? = nil,
+                        deposit: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.DepositPayload? = nil,
+                        groupedCleanup: Swift.String? = nil,
+                        groupedSetup: Swift.String? = nil,
+                        grouping: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.GroupingPayload? = nil,
+                        ignoreGapMinutes: Swift.Int? = nil,
+                        minimumNoticeMinutes: Swift.Int? = nil,
+                        requiredDocuments: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayload? = nil,
+                        requirementsDueHours: Swift.Int? = nil,
+                        smallestGapMinutes: Swift.Int? = nil,
+                        startIntervalMinutes: Swift.Int? = nil
+                    ) {
+                        self.acceptance = acceptance
+                        self.agreements = agreements
+                        self.bookAheadDays = bookAheadDays
+                        self.cancellation = cancellation
+                        self.deposit = deposit
+                        self.groupedCleanup = groupedCleanup
+                        self.groupedSetup = groupedSetup
+                        self.grouping = grouping
+                        self.ignoreGapMinutes = ignoreGapMinutes
+                        self.minimumNoticeMinutes = minimumNoticeMinutes
+                        self.requiredDocuments = requiredDocuments
+                        self.requirementsDueHours = requirementsDueHours
+                        self.smallestGapMinutes = smallestGapMinutes
+                        self.startIntervalMinutes = startIntervalMinutes
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case acceptance = "Acceptance"
+                        case agreements = "Agreements"
+                        case bookAheadDays = "BookAheadDays"
+                        case cancellation = "Cancellation"
+                        case deposit = "Deposit"
+                        case groupedCleanup = "GroupedCleanup"
+                        case groupedSetup = "GroupedSetup"
+                        case grouping = "Grouping"
+                        case ignoreGapMinutes = "IgnoreGapMinutes"
+                        case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                        case requiredDocuments = "RequiredDocuments"
+                        case requirementsDueHours = "RequirementsDueHours"
+                        case smallestGapMinutes = "SmallestGapMinutes"
+                        case startIntervalMinutes = "StartIntervalMinutes"
+                    }
+                }
+                /// What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings`.
+                public var settings: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload?
+                /// The number of the current version. Every save writes a new, immutable version; a booking stores the version its settings came from.
+                ///
+                /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Version`.
+                public var version: Swift.Int64?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId: The calendar the policy is for. Absent for a company or service policy.
+                ///   - companyId:
+                ///   - createdBy:
+                ///   - createdDate:
+                ///   - eTag: The value for If-Match: the version in quotes
+                ///   - lastUpdatedBy:
+                ///   - lastUpdatedDate:
+                ///   - policyId:
+                ///   - serviceId: The service the policy is for. Absent for a company or calendar policy.
+                ///   - settings: What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+                ///   - version: The number of the current version. Every save writes a new, immutable version; a booking stores the version its settings came from.
+                public init(
+                    calendarId: Swift.String? = nil,
+                    companyId: Swift.String? = nil,
+                    createdBy: Swift.String? = nil,
+                    createdDate: Foundation.Date? = nil,
+                    eTag: Swift.String? = nil,
+                    lastUpdatedBy: Swift.String? = nil,
+                    lastUpdatedDate: Foundation.Date? = nil,
+                    policyId: Swift.String? = nil,
+                    serviceId: Swift.String? = nil,
+                    settings: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload? = nil,
+                    version: Swift.Int64? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.companyId = companyId
+                    self.createdBy = createdBy
+                    self.createdDate = createdDate
+                    self.eTag = eTag
+                    self.lastUpdatedBy = lastUpdatedBy
+                    self.lastUpdatedDate = lastUpdatedDate
+                    self.policyId = policyId
+                    self.serviceId = serviceId
+                    self.settings = settings
+                    self.version = version
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case companyId = "CompanyId"
+                    case createdBy = "CreatedBy"
+                    case createdDate = "CreatedDate"
+                    case eTag = "ETag"
+                    case lastUpdatedBy = "LastUpdatedBy"
+                    case lastUpdatedDate = "LastUpdatedDate"
+                    case policyId = "PolicyId"
+                    case serviceId = "ServiceId"
+                    case settings = "Settings"
+                    case version = "Version"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PolicyListModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PolicyListModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PolicyListModel/Items`.
+            public var items: Components.Schemas.PolicyListModel.ItemsPayload?
+            /// Creates a new `PolicyListModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            public init(items: Components.Schemas.PolicyListModel.ItemsPayload? = nil) {
+                self.items = items
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PolicyModel`.
+        public struct PolicyModel: Codable, Hashable, Sendable {
+            /// The calendar the policy is for. Absent for a company or service policy.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// The value for If-Match: the version in quotes
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/ETag`.
+            public var eTag: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/PolicyId`.
+            public var policyId: Swift.String?
+            /// The service the policy is for. Absent for a company or calendar policy.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/ServiceId`.
+            public var serviceId: Swift.String?
+            /// What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/Settings`.
+            public struct SettingsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicyModel/Settings/value1`.
+                public var value1: Components.Schemas.PolicySettings
+                /// Creates a new `SettingsPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PolicySettings) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/Settings`.
+            public var settings: Components.Schemas.PolicyModel.SettingsPayload?
+            /// The number of the current version. Every save writes a new, immutable version; a booking stores the version its settings came from.
+            ///
+            /// - Remark: Generated from `#/components/schemas/PolicyModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `PolicyModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId: The calendar the policy is for. Absent for a company or service policy.
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - eTag: The value for If-Match: the version in quotes
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - policyId:
+            ///   - serviceId: The service the policy is for. Absent for a company or calendar policy.
+            ///   - settings: What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+            ///   - version: The number of the current version. Every save writes a new, immutable version; a booking stores the version its settings came from.
+            public init(
+                calendarId: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                eTag: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                policyId: Swift.String? = nil,
+                serviceId: Swift.String? = nil,
+                settings: Components.Schemas.PolicyModel.SettingsPayload? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.calendarId = calendarId
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.eTag = eTag
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.policyId = policyId
+                self.serviceId = serviceId
+                self.settings = settings
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case eTag = "ETag"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case policyId = "PolicyId"
+                case serviceId = "ServiceId"
+                case settings = "Settings"
+                case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PolicySettings`.
+        public struct PolicySettings: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Acceptance`.
+            public var acceptance: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/AgreementsPayload`.
+            public struct AgreementsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicySettings/AgreementsPayload/value1`.
+                public var value1: Components.Schemas.AgreementRequirement
+                /// Creates a new `AgreementsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AgreementRequirement) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Agreements`.
+            public typealias AgreementsPayload = [Components.Schemas.PolicySettings.AgreementsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Agreements`.
+            public var agreements: Components.Schemas.PolicySettings.AgreementsPayload?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/BookAheadDays`.
+            public var bookAheadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Cancellation`.
+            public struct CancellationPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicySettings/Cancellation/value1`.
+                public var value1: Components.Schemas.CancellationSetting
+                /// Creates a new `CancellationPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CancellationSetting) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Cancellation`.
+            public var cancellation: Components.Schemas.PolicySettings.CancellationPayload?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Deposit`.
+            public struct DepositPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicySettings/Deposit/value1`.
+                public var value1: Components.Schemas.DepositSetting
+                /// Creates a new `DepositPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DepositSetting) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Deposit`.
+            public var deposit: Components.Schemas.PolicySettings.DepositPayload?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/GroupedCleanup`.
+            public var groupedCleanup: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/GroupedSetup`.
+            public var groupedSetup: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Grouping`.
+            public struct GroupingPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicySettings/Grouping/value1`.
+                public var value1: Components.Schemas.GroupingSetting
+                /// Creates a new `GroupingPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.GroupingSetting) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Grouping`.
+            public var grouping: Components.Schemas.PolicySettings.GroupingPayload?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/IgnoreGapMinutes`.
+            public var ignoreGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/MinimumNoticeMinutes`.
+            public var minimumNoticeMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocumentsPayload`.
+            public struct RequiredDocumentsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocumentsPayload/value1`.
+                public var value1: Components.Schemas.DocumentRequirement
+                /// Creates a new `RequiredDocumentsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DocumentRequirement) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocuments`.
+            public typealias RequiredDocumentsPayload = [Components.Schemas.PolicySettings.RequiredDocumentsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocuments`.
+            public var requiredDocuments: Components.Schemas.PolicySettings.RequiredDocumentsPayload?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/RequirementsDueHours`.
+            public var requirementsDueHours: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/SmallestGapMinutes`.
+            public var smallestGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/StartIntervalMinutes`.
+            public var startIntervalMinutes: Swift.Int?
+            /// Creates a new `PolicySettings`.
+            ///
+            /// - Parameters:
+            ///   - acceptance:
+            ///   - agreements:
+            ///   - bookAheadDays:
+            ///   - cancellation:
+            ///   - deposit:
+            ///   - groupedCleanup:
+            ///   - groupedSetup:
+            ///   - grouping:
+            ///   - ignoreGapMinutes:
+            ///   - minimumNoticeMinutes:
+            ///   - requiredDocuments:
+            ///   - requirementsDueHours:
+            ///   - smallestGapMinutes:
+            ///   - startIntervalMinutes:
+            public init(
+                acceptance: Swift.String? = nil,
+                agreements: Components.Schemas.PolicySettings.AgreementsPayload? = nil,
+                bookAheadDays: Swift.Int? = nil,
+                cancellation: Components.Schemas.PolicySettings.CancellationPayload? = nil,
+                deposit: Components.Schemas.PolicySettings.DepositPayload? = nil,
+                groupedCleanup: Swift.String? = nil,
+                groupedSetup: Swift.String? = nil,
+                grouping: Components.Schemas.PolicySettings.GroupingPayload? = nil,
+                ignoreGapMinutes: Swift.Int? = nil,
+                minimumNoticeMinutes: Swift.Int? = nil,
+                requiredDocuments: Components.Schemas.PolicySettings.RequiredDocumentsPayload? = nil,
+                requirementsDueHours: Swift.Int? = nil,
+                smallestGapMinutes: Swift.Int? = nil,
+                startIntervalMinutes: Swift.Int? = nil
+            ) {
+                self.acceptance = acceptance
+                self.agreements = agreements
+                self.bookAheadDays = bookAheadDays
+                self.cancellation = cancellation
+                self.deposit = deposit
+                self.groupedCleanup = groupedCleanup
+                self.groupedSetup = groupedSetup
+                self.grouping = grouping
+                self.ignoreGapMinutes = ignoreGapMinutes
+                self.minimumNoticeMinutes = minimumNoticeMinutes
+                self.requiredDocuments = requiredDocuments
+                self.requirementsDueHours = requirementsDueHours
+                self.smallestGapMinutes = smallestGapMinutes
+                self.startIntervalMinutes = startIntervalMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case acceptance = "Acceptance"
+                case agreements = "Agreements"
+                case bookAheadDays = "BookAheadDays"
+                case cancellation = "Cancellation"
+                case deposit = "Deposit"
+                case groupedCleanup = "GroupedCleanup"
+                case groupedSetup = "GroupedSetup"
+                case grouping = "Grouping"
+                case ignoreGapMinutes = "IgnoreGapMinutes"
+                case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                case requiredDocuments = "RequiredDocuments"
+                case requirementsDueHours = "RequirementsDueHours"
+                case smallestGapMinutes = "SmallestGapMinutes"
+                case startIntervalMinutes = "StartIntervalMinutes"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PolicySourceModel`.
+        public struct PolicySourceModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PolicySourceModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicySourceModel/PolicyId`.
+            public var policyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicySourceModel/ServiceId`.
+            public var serviceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicySourceModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `PolicySourceModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - policyId:
+            ///   - serviceId:
+            ///   - version:
+            public init(
+                calendarId: Swift.String? = nil,
+                policyId: Swift.String? = nil,
+                serviceId: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.calendarId = calendarId
+                self.policyId = policyId
+                self.serviceId = serviceId
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case policyId = "PolicyId"
+                case serviceId = "ServiceId"
+                case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PutBookingPolicyCommand`.
+        public struct PutBookingPolicyCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PutBookingPolicyCommand/Settings`.
+            public var settings: Components.Schemas.PolicySettings?
+            /// Creates a new `PutBookingPolicyCommand`.
+            ///
+            /// - Parameters:
+            ///   - settings:
+            public init(settings: Components.Schemas.PolicySettings? = nil) {
+                self.settings = settings
+            }
+            public enum CodingKeys: String, CodingKey {
+                case settings = "Settings"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ReceiptApiModel`.
         public struct ReceiptApiModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ReceiptApiModel/ApplicationsPayload`.
@@ -24004,6 +25104,844 @@ extension Components {
                 case every = "Every"
                 case interval = "Interval"
                 case weekdays = "Weekdays"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand`.
+        public struct ResolveBookingPoliciesCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/ItemsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/ItemsPayload/ServiceId`.
+                public var serviceId: Swift.String?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId:
+                ///   - serviceId:
+                public init(
+                    calendarId: Swift.String? = nil,
+                    serviceId: Swift.String? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.serviceId = serviceId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case serviceId = "ServiceId"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/Items`.
+            public typealias ItemsPayload = [Components.Schemas.ResolveBookingPoliciesCommand.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/Items`.
+            public var items: Components.Schemas.ResolveBookingPoliciesCommand.ItemsPayload?
+            /// Creates a new `ResolveBookingPoliciesCommand`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            public init(items: Components.Schemas.ResolveBookingPoliciesCommand.ItemsPayload? = nil) {
+                self.items = items
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ResolveModel`.
+        public struct ResolveModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined`.
+            public struct CombinedPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Acceptance`.
+                public var acceptance: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Agreements`.
+                public var agreements: [Components.Schemas.AgreementRequirement]?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/BookAheadDays`.
+                public var bookAheadDays: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Cancellation`.
+                public struct CancellationPayload: Codable, Hashable, Sendable {
+                    /// The largest fixed fee. When a percentage is also set, the fee due is the larger of the two.
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Cancellation/FixedAmount`.
+                    public var fixedAmount: Swift.Double?
+                    /// The largest percentage fee, of the price.
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Cancellation/Percentage`.
+                    public var percentage: Swift.Double?
+                    /// The longest window of the services that have a fee, in minutes before the start. 0 when none has a fee.
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Cancellation/WindowMinutes`.
+                    public var windowMinutes: Swift.Int?
+                    /// Creates a new `CancellationPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - fixedAmount: The largest fixed fee. When a percentage is also set, the fee due is the larger of the two.
+                    ///   - percentage: The largest percentage fee, of the price.
+                    ///   - windowMinutes: The longest window of the services that have a fee, in minutes before the start. 0 when none has a fee.
+                    public init(
+                        fixedAmount: Swift.Double? = nil,
+                        percentage: Swift.Double? = nil,
+                        windowMinutes: Swift.Int? = nil
+                    ) {
+                        self.fixedAmount = fixedAmount
+                        self.percentage = percentage
+                        self.windowMinutes = windowMinutes
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case fixedAmount = "FixedAmount"
+                        case percentage = "Percentage"
+                        case windowMinutes = "WindowMinutes"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Cancellation`.
+                public var cancellation: Components.Schemas.ResolveModel.CombinedPayload.CancellationPayload?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/DepositsPayload`.
+                public struct DepositsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/DepositsPayload/CalendarId`.
+                    public var calendarId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/DepositsPayload/Deposit`.
+                    public var deposit: Components.Schemas.DepositSetting?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/DepositsPayload/ServiceId`.
+                    public var serviceId: Swift.String?
+                    /// Creates a new `DepositsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - calendarId:
+                    ///   - deposit:
+                    ///   - serviceId:
+                    public init(
+                        calendarId: Swift.String? = nil,
+                        deposit: Components.Schemas.DepositSetting? = nil,
+                        serviceId: Swift.String? = nil
+                    ) {
+                        self.calendarId = calendarId
+                        self.deposit = deposit
+                        self.serviceId = serviceId
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case calendarId = "CalendarId"
+                        case deposit = "Deposit"
+                        case serviceId = "ServiceId"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Deposits`.
+                public typealias DepositsPayload = [Components.Schemas.ResolveModel.CombinedPayload.DepositsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Deposits`.
+                public var deposits: Components.Schemas.ResolveModel.CombinedPayload.DepositsPayload?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/GroupedCleanup`.
+                public var groupedCleanup: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/GroupedSetup`.
+                public var groupedSetup: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Grouping`.
+                public struct GroupingPayload: Codable, Hashable, Sendable {
+                    /// False if any service does not allow grouping.
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Grouping/Allowed`.
+                    public var allowed: Swift.Bool?
+                    /// The smallest limit per visit. Absent when grouping is not allowed.
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Grouping/Limit`.
+                    public var limit: Swift.Int?
+                    /// Creates a new `GroupingPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - allowed: False if any service does not allow grouping.
+                    ///   - limit: The smallest limit per visit. Absent when grouping is not allowed.
+                    public init(
+                        allowed: Swift.Bool? = nil,
+                        limit: Swift.Int? = nil
+                    ) {
+                        self.allowed = allowed
+                        self.limit = limit
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case allowed = "Allowed"
+                        case limit = "Limit"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Grouping`.
+                public var grouping: Components.Schemas.ResolveModel.CombinedPayload.GroupingPayload?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/IgnoreGapMinutes`.
+                public var ignoreGapMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/MinimumNoticeMinutes`.
+                public var minimumNoticeMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/PolicyVersionsPayload`.
+                public struct PolicyVersionsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/PolicyVersionsPayload/value1`.
+                    public var value1: Components.Schemas.PolicySourceModel
+                    /// Creates a new `PolicyVersionsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.PolicySourceModel) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// The policy versions the settings came from, each once. A booking stores them.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/PolicyVersions`.
+                public typealias PolicyVersionsPayload = [Components.Schemas.ResolveModel.CombinedPayload.PolicyVersionsPayloadPayload]
+                /// The policy versions the settings came from, each once. A booking stores them.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/PolicyVersions`.
+                public var policyVersions: Components.Schemas.ResolveModel.CombinedPayload.PolicyVersionsPayload?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/RequiredDocuments`.
+                public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/RequirementsDueHours`.
+                public var requirementsDueHours: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/SmallestGapMinutes`.
+                public var smallestGapMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/StartIntervalMinutes`.
+                public var startIntervalMinutes: Swift.Int?
+                /// Creates a new `CombinedPayload`.
+                ///
+                /// - Parameters:
+                ///   - acceptance:
+                ///   - agreements:
+                ///   - bookAheadDays:
+                ///   - cancellation:
+                ///   - deposits:
+                ///   - groupedCleanup:
+                ///   - groupedSetup:
+                ///   - grouping:
+                ///   - ignoreGapMinutes:
+                ///   - minimumNoticeMinutes:
+                ///   - policyVersions: The policy versions the settings came from, each once. A booking stores them.
+                ///   - requiredDocuments:
+                ///   - requirementsDueHours:
+                ///   - smallestGapMinutes:
+                ///   - startIntervalMinutes:
+                public init(
+                    acceptance: Swift.String? = nil,
+                    agreements: [Components.Schemas.AgreementRequirement]? = nil,
+                    bookAheadDays: Swift.Int? = nil,
+                    cancellation: Components.Schemas.ResolveModel.CombinedPayload.CancellationPayload? = nil,
+                    deposits: Components.Schemas.ResolveModel.CombinedPayload.DepositsPayload? = nil,
+                    groupedCleanup: Swift.String? = nil,
+                    groupedSetup: Swift.String? = nil,
+                    grouping: Components.Schemas.ResolveModel.CombinedPayload.GroupingPayload? = nil,
+                    ignoreGapMinutes: Swift.Int? = nil,
+                    minimumNoticeMinutes: Swift.Int? = nil,
+                    policyVersions: Components.Schemas.ResolveModel.CombinedPayload.PolicyVersionsPayload? = nil,
+                    requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
+                    requirementsDueHours: Swift.Int? = nil,
+                    smallestGapMinutes: Swift.Int? = nil,
+                    startIntervalMinutes: Swift.Int? = nil
+                ) {
+                    self.acceptance = acceptance
+                    self.agreements = agreements
+                    self.bookAheadDays = bookAheadDays
+                    self.cancellation = cancellation
+                    self.deposits = deposits
+                    self.groupedCleanup = groupedCleanup
+                    self.groupedSetup = groupedSetup
+                    self.grouping = grouping
+                    self.ignoreGapMinutes = ignoreGapMinutes
+                    self.minimumNoticeMinutes = minimumNoticeMinutes
+                    self.policyVersions = policyVersions
+                    self.requiredDocuments = requiredDocuments
+                    self.requirementsDueHours = requirementsDueHours
+                    self.smallestGapMinutes = smallestGapMinutes
+                    self.startIntervalMinutes = startIntervalMinutes
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case acceptance = "Acceptance"
+                    case agreements = "Agreements"
+                    case bookAheadDays = "BookAheadDays"
+                    case cancellation = "Cancellation"
+                    case deposits = "Deposits"
+                    case groupedCleanup = "GroupedCleanup"
+                    case groupedSetup = "GroupedSetup"
+                    case grouping = "Grouping"
+                    case ignoreGapMinutes = "IgnoreGapMinutes"
+                    case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                    case policyVersions = "PolicyVersions"
+                    case requiredDocuments = "RequiredDocuments"
+                    case requirementsDueHours = "RequirementsDueHours"
+                    case smallestGapMinutes = "SmallestGapMinutes"
+                    case startIntervalMinutes = "StartIntervalMinutes"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined`.
+            public var combined: Components.Schemas.ResolveModel.CombinedPayload?
+            /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/ServiceId`.
+                public var serviceId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings`.
+                public struct SettingsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Acceptance`.
+                    public var acceptance: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Agreements`.
+                    public var agreements: [Components.Schemas.AgreementRequirement]?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/BookAheadDays`.
+                    public var bookAheadDays: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Cancellation`.
+                    public var cancellation: Components.Schemas.CancellationSetting?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Deposit`.
+                    public var deposit: Components.Schemas.DepositSetting?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/GroupedCleanup`.
+                    public var groupedCleanup: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/GroupedSetup`.
+                    public var groupedSetup: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Grouping`.
+                    public var grouping: Components.Schemas.GroupingSetting?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/IgnoreGapMinutes`.
+                    public var ignoreGapMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/MinimumNoticeMinutes`.
+                    public var minimumNoticeMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/RequiredDocuments`.
+                    public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/RequirementsDueHours`.
+                    public var requirementsDueHours: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/SmallestGapMinutes`.
+                    public var smallestGapMinutes: Swift.Int?
+                    /// The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Sources`.
+                    public struct SourcesPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Sources/additionalProperties`.
+                        public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Sources/additionalProperties/CalendarId`.
+                            public var calendarId: Swift.String?
+                            /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Sources/additionalProperties/PolicyId`.
+                            public var policyId: Swift.String?
+                            /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Sources/additionalProperties/ServiceId`.
+                            public var serviceId: Swift.String?
+                            /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Sources/additionalProperties/Version`.
+                            public var version: Swift.Int64?
+                            /// Creates a new `AdditionalPropertiesPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - calendarId:
+                            ///   - policyId:
+                            ///   - serviceId:
+                            ///   - version:
+                            public init(
+                                calendarId: Swift.String? = nil,
+                                policyId: Swift.String? = nil,
+                                serviceId: Swift.String? = nil,
+                                version: Swift.Int64? = nil
+                            ) {
+                                self.calendarId = calendarId
+                                self.policyId = policyId
+                                self.serviceId = serviceId
+                                self.version = version
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case calendarId = "CalendarId"
+                                case policyId = "PolicyId"
+                                case serviceId = "ServiceId"
+                                case version = "Version"
+                            }
+                        }
+                        /// A container of undocumented properties.
+                        public var additionalProperties: [String: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload.SourcesPayload.AdditionalPropertiesPayload]
+                        /// Creates a new `SourcesPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - additionalProperties: A container of undocumented properties.
+                        public init(additionalProperties: [String: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload.SourcesPayload.AdditionalPropertiesPayload] = .init()) {
+                            self.additionalProperties = additionalProperties
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try encoder.encodeAdditionalProperties(additionalProperties)
+                        }
+                    }
+                    /// The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Sources`.
+                    public var sources: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload.SourcesPayload?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/StartIntervalMinutes`.
+                    public var startIntervalMinutes: Swift.Int?
+                    /// Creates a new `SettingsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - acceptance:
+                    ///   - agreements:
+                    ///   - bookAheadDays:
+                    ///   - cancellation:
+                    ///   - deposit:
+                    ///   - groupedCleanup:
+                    ///   - groupedSetup:
+                    ///   - grouping:
+                    ///   - ignoreGapMinutes:
+                    ///   - minimumNoticeMinutes:
+                    ///   - requiredDocuments:
+                    ///   - requirementsDueHours:
+                    ///   - smallestGapMinutes:
+                    ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                    ///   - startIntervalMinutes:
+                    public init(
+                        acceptance: Swift.String? = nil,
+                        agreements: [Components.Schemas.AgreementRequirement]? = nil,
+                        bookAheadDays: Swift.Int? = nil,
+                        cancellation: Components.Schemas.CancellationSetting? = nil,
+                        deposit: Components.Schemas.DepositSetting? = nil,
+                        groupedCleanup: Swift.String? = nil,
+                        groupedSetup: Swift.String? = nil,
+                        grouping: Components.Schemas.GroupingSetting? = nil,
+                        ignoreGapMinutes: Swift.Int? = nil,
+                        minimumNoticeMinutes: Swift.Int? = nil,
+                        requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
+                        requirementsDueHours: Swift.Int? = nil,
+                        smallestGapMinutes: Swift.Int? = nil,
+                        sources: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload.SourcesPayload? = nil,
+                        startIntervalMinutes: Swift.Int? = nil
+                    ) {
+                        self.acceptance = acceptance
+                        self.agreements = agreements
+                        self.bookAheadDays = bookAheadDays
+                        self.cancellation = cancellation
+                        self.deposit = deposit
+                        self.groupedCleanup = groupedCleanup
+                        self.groupedSetup = groupedSetup
+                        self.grouping = grouping
+                        self.ignoreGapMinutes = ignoreGapMinutes
+                        self.minimumNoticeMinutes = minimumNoticeMinutes
+                        self.requiredDocuments = requiredDocuments
+                        self.requirementsDueHours = requirementsDueHours
+                        self.smallestGapMinutes = smallestGapMinutes
+                        self.sources = sources
+                        self.startIntervalMinutes = startIntervalMinutes
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case acceptance = "Acceptance"
+                        case agreements = "Agreements"
+                        case bookAheadDays = "BookAheadDays"
+                        case cancellation = "Cancellation"
+                        case deposit = "Deposit"
+                        case groupedCleanup = "GroupedCleanup"
+                        case groupedSetup = "GroupedSetup"
+                        case grouping = "Grouping"
+                        case ignoreGapMinutes = "IgnoreGapMinutes"
+                        case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                        case requiredDocuments = "RequiredDocuments"
+                        case requirementsDueHours = "RequirementsDueHours"
+                        case smallestGapMinutes = "SmallestGapMinutes"
+                        case sources = "Sources"
+                        case startIntervalMinutes = "StartIntervalMinutes"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings`.
+                public var settings: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload?
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId:
+                ///   - serviceId:
+                ///   - settings:
+                public init(
+                    calendarId: Swift.String? = nil,
+                    serviceId: Swift.String? = nil,
+                    settings: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.serviceId = serviceId
+                    self.settings = settings
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case serviceId = "ServiceId"
+                    case settings = "Settings"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ResolveModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.ResolveModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ResolveModel/Items`.
+            public var items: Components.Schemas.ResolveModel.ItemsPayload?
+            /// Creates a new `ResolveModel`.
+            ///
+            /// - Parameters:
+            ///   - combined:
+            ///   - items:
+            public init(
+                combined: Components.Schemas.ResolveModel.CombinedPayload? = nil,
+                items: Components.Schemas.ResolveModel.ItemsPayload? = nil
+            ) {
+                self.combined = combined
+                self.items = items
+            }
+            public enum CodingKeys: String, CodingKey {
+                case combined = "Combined"
+                case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ResolveTarget`.
+        public struct ResolveTarget: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ResolveTarget/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResolveTarget/ServiceId`.
+            public var serviceId: Swift.String?
+            /// Creates a new `ResolveTarget`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - serviceId:
+            public init(
+                calendarId: Swift.String? = nil,
+                serviceId: Swift.String? = nil
+            ) {
+                self.calendarId = calendarId
+                self.serviceId = serviceId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case serviceId = "ServiceId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ResolvedItemModel`.
+        public struct ResolvedItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/ServiceId`.
+            public var serviceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings`.
+            public struct SettingsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Acceptance`.
+                public var acceptance: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Agreements`.
+                public var agreements: [Components.Schemas.AgreementRequirement]?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/BookAheadDays`.
+                public var bookAheadDays: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Cancellation`.
+                public var cancellation: Components.Schemas.CancellationSetting?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Deposit`.
+                public var deposit: Components.Schemas.DepositSetting?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/GroupedCleanup`.
+                public var groupedCleanup: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/GroupedSetup`.
+                public var groupedSetup: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Grouping`.
+                public var grouping: Components.Schemas.GroupingSetting?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/IgnoreGapMinutes`.
+                public var ignoreGapMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/MinimumNoticeMinutes`.
+                public var minimumNoticeMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/RequiredDocuments`.
+                public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/RequirementsDueHours`.
+                public var requirementsDueHours: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/SmallestGapMinutes`.
+                public var smallestGapMinutes: Swift.Int?
+                /// The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Sources`.
+                public struct SourcesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Sources/additionalProperties`.
+                    public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Sources/additionalProperties/CalendarId`.
+                        public var calendarId: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Sources/additionalProperties/PolicyId`.
+                        public var policyId: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Sources/additionalProperties/ServiceId`.
+                        public var serviceId: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Sources/additionalProperties/Version`.
+                        public var version: Swift.Int64?
+                        /// Creates a new `AdditionalPropertiesPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - calendarId:
+                        ///   - policyId:
+                        ///   - serviceId:
+                        ///   - version:
+                        public init(
+                            calendarId: Swift.String? = nil,
+                            policyId: Swift.String? = nil,
+                            serviceId: Swift.String? = nil,
+                            version: Swift.Int64? = nil
+                        ) {
+                            self.calendarId = calendarId
+                            self.policyId = policyId
+                            self.serviceId = serviceId
+                            self.version = version
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case calendarId = "CalendarId"
+                            case policyId = "PolicyId"
+                            case serviceId = "ServiceId"
+                            case version = "Version"
+                        }
+                    }
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Components.Schemas.ResolvedItemModel.SettingsPayload.SourcesPayload.AdditionalPropertiesPayload]
+                    /// Creates a new `SourcesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Components.Schemas.ResolvedItemModel.SettingsPayload.SourcesPayload.AdditionalPropertiesPayload] = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+                /// The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Sources`.
+                public var sources: Components.Schemas.ResolvedItemModel.SettingsPayload.SourcesPayload?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/StartIntervalMinutes`.
+                public var startIntervalMinutes: Swift.Int?
+                /// Creates a new `SettingsPayload`.
+                ///
+                /// - Parameters:
+                ///   - acceptance:
+                ///   - agreements:
+                ///   - bookAheadDays:
+                ///   - cancellation:
+                ///   - deposit:
+                ///   - groupedCleanup:
+                ///   - groupedSetup:
+                ///   - grouping:
+                ///   - ignoreGapMinutes:
+                ///   - minimumNoticeMinutes:
+                ///   - requiredDocuments:
+                ///   - requirementsDueHours:
+                ///   - smallestGapMinutes:
+                ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                ///   - startIntervalMinutes:
+                public init(
+                    acceptance: Swift.String? = nil,
+                    agreements: [Components.Schemas.AgreementRequirement]? = nil,
+                    bookAheadDays: Swift.Int? = nil,
+                    cancellation: Components.Schemas.CancellationSetting? = nil,
+                    deposit: Components.Schemas.DepositSetting? = nil,
+                    groupedCleanup: Swift.String? = nil,
+                    groupedSetup: Swift.String? = nil,
+                    grouping: Components.Schemas.GroupingSetting? = nil,
+                    ignoreGapMinutes: Swift.Int? = nil,
+                    minimumNoticeMinutes: Swift.Int? = nil,
+                    requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
+                    requirementsDueHours: Swift.Int? = nil,
+                    smallestGapMinutes: Swift.Int? = nil,
+                    sources: Components.Schemas.ResolvedItemModel.SettingsPayload.SourcesPayload? = nil,
+                    startIntervalMinutes: Swift.Int? = nil
+                ) {
+                    self.acceptance = acceptance
+                    self.agreements = agreements
+                    self.bookAheadDays = bookAheadDays
+                    self.cancellation = cancellation
+                    self.deposit = deposit
+                    self.groupedCleanup = groupedCleanup
+                    self.groupedSetup = groupedSetup
+                    self.grouping = grouping
+                    self.ignoreGapMinutes = ignoreGapMinutes
+                    self.minimumNoticeMinutes = minimumNoticeMinutes
+                    self.requiredDocuments = requiredDocuments
+                    self.requirementsDueHours = requirementsDueHours
+                    self.smallestGapMinutes = smallestGapMinutes
+                    self.sources = sources
+                    self.startIntervalMinutes = startIntervalMinutes
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case acceptance = "Acceptance"
+                    case agreements = "Agreements"
+                    case bookAheadDays = "BookAheadDays"
+                    case cancellation = "Cancellation"
+                    case deposit = "Deposit"
+                    case groupedCleanup = "GroupedCleanup"
+                    case groupedSetup = "GroupedSetup"
+                    case grouping = "Grouping"
+                    case ignoreGapMinutes = "IgnoreGapMinutes"
+                    case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                    case requiredDocuments = "RequiredDocuments"
+                    case requirementsDueHours = "RequirementsDueHours"
+                    case smallestGapMinutes = "SmallestGapMinutes"
+                    case sources = "Sources"
+                    case startIntervalMinutes = "StartIntervalMinutes"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings`.
+            public var settings: Components.Schemas.ResolvedItemModel.SettingsPayload?
+            /// Creates a new `ResolvedItemModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - serviceId:
+            ///   - settings:
+            public init(
+                calendarId: Swift.String? = nil,
+                serviceId: Swift.String? = nil,
+                settings: Components.Schemas.ResolvedItemModel.SettingsPayload? = nil
+            ) {
+                self.calendarId = calendarId
+                self.serviceId = serviceId
+                self.settings = settings
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case serviceId = "ServiceId"
+                case settings = "Settings"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel`.
+        public struct ResolvedSettingsModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Acceptance`.
+            public var acceptance: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Agreements`.
+            public var agreements: [Components.Schemas.AgreementRequirement]?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/BookAheadDays`.
+            public var bookAheadDays: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Cancellation`.
+            public var cancellation: Components.Schemas.CancellationSetting?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Deposit`.
+            public var deposit: Components.Schemas.DepositSetting?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/GroupedCleanup`.
+            public var groupedCleanup: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/GroupedSetup`.
+            public var groupedSetup: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Grouping`.
+            public var grouping: Components.Schemas.GroupingSetting?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/IgnoreGapMinutes`.
+            public var ignoreGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/MinimumNoticeMinutes`.
+            public var minimumNoticeMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/RequiredDocuments`.
+            public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/RequirementsDueHours`.
+            public var requirementsDueHours: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/SmallestGapMinutes`.
+            public var smallestGapMinutes: Swift.Int?
+            /// The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources`.
+            public struct SourcesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties`.
+                public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties/CalendarId`.
+                    public var calendarId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties/PolicyId`.
+                    public var policyId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties/ServiceId`.
+                    public var serviceId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources/additionalProperties/Version`.
+                    public var version: Swift.Int64?
+                    /// Creates a new `AdditionalPropertiesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - calendarId:
+                    ///   - policyId:
+                    ///   - serviceId:
+                    ///   - version:
+                    public init(
+                        calendarId: Swift.String? = nil,
+                        policyId: Swift.String? = nil,
+                        serviceId: Swift.String? = nil,
+                        version: Swift.Int64? = nil
+                    ) {
+                        self.calendarId = calendarId
+                        self.policyId = policyId
+                        self.serviceId = serviceId
+                        self.version = version
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case calendarId = "CalendarId"
+                        case policyId = "PolicyId"
+                        case serviceId = "ServiceId"
+                        case version = "Version"
+                    }
+                }
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Components.Schemas.ResolvedSettingsModel.SourcesPayload.AdditionalPropertiesPayload]
+                /// Creates a new `SourcesPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Components.Schemas.ResolvedSettingsModel.SourcesPayload.AdditionalPropertiesPayload] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Sources`.
+            public var sources: Components.Schemas.ResolvedSettingsModel.SourcesPayload?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/StartIntervalMinutes`.
+            public var startIntervalMinutes: Swift.Int?
+            /// Creates a new `ResolvedSettingsModel`.
+            ///
+            /// - Parameters:
+            ///   - acceptance:
+            ///   - agreements:
+            ///   - bookAheadDays:
+            ///   - cancellation:
+            ///   - deposit:
+            ///   - groupedCleanup:
+            ///   - groupedSetup:
+            ///   - grouping:
+            ///   - ignoreGapMinutes:
+            ///   - minimumNoticeMinutes:
+            ///   - requiredDocuments:
+            ///   - requirementsDueHours:
+            ///   - smallestGapMinutes:
+            ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+            ///   - startIntervalMinutes:
+            public init(
+                acceptance: Swift.String? = nil,
+                agreements: [Components.Schemas.AgreementRequirement]? = nil,
+                bookAheadDays: Swift.Int? = nil,
+                cancellation: Components.Schemas.CancellationSetting? = nil,
+                deposit: Components.Schemas.DepositSetting? = nil,
+                groupedCleanup: Swift.String? = nil,
+                groupedSetup: Swift.String? = nil,
+                grouping: Components.Schemas.GroupingSetting? = nil,
+                ignoreGapMinutes: Swift.Int? = nil,
+                minimumNoticeMinutes: Swift.Int? = nil,
+                requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
+                requirementsDueHours: Swift.Int? = nil,
+                smallestGapMinutes: Swift.Int? = nil,
+                sources: Components.Schemas.ResolvedSettingsModel.SourcesPayload? = nil,
+                startIntervalMinutes: Swift.Int? = nil
+            ) {
+                self.acceptance = acceptance
+                self.agreements = agreements
+                self.bookAheadDays = bookAheadDays
+                self.cancellation = cancellation
+                self.deposit = deposit
+                self.groupedCleanup = groupedCleanup
+                self.groupedSetup = groupedSetup
+                self.grouping = grouping
+                self.ignoreGapMinutes = ignoreGapMinutes
+                self.minimumNoticeMinutes = minimumNoticeMinutes
+                self.requiredDocuments = requiredDocuments
+                self.requirementsDueHours = requirementsDueHours
+                self.smallestGapMinutes = smallestGapMinutes
+                self.sources = sources
+                self.startIntervalMinutes = startIntervalMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case acceptance = "Acceptance"
+                case agreements = "Agreements"
+                case bookAheadDays = "BookAheadDays"
+                case cancellation = "Cancellation"
+                case deposit = "Deposit"
+                case groupedCleanup = "GroupedCleanup"
+                case groupedSetup = "GroupedSetup"
+                case grouping = "Grouping"
+                case ignoreGapMinutes = "IgnoreGapMinutes"
+                case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                case requiredDocuments = "RequiredDocuments"
+                case requirementsDueHours = "RequirementsDueHours"
+                case smallestGapMinutes = "SmallestGapMinutes"
+                case sources = "Sources"
+                case startIntervalMinutes = "StartIntervalMinutes"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ResourceListResponse`.
@@ -31896,6 +33834,69 @@ extension Components {
                 case name = "Name"
                 case phone = "Phone"
                 case title = "Title"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel`.
+        public struct SchedulingConflictModel: Codable, Hashable, Sendable {
+            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
+            ///
+            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Code`.
+            public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/ConflictsPayload`.
+            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/ConflictsPayload/value1`.
+                public var value1: Components.Schemas.ItemConflictModel
+                /// Creates a new `ConflictsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ItemConflictModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///
+            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Conflicts`.
+            public typealias ConflictsPayload = [Components.Schemas.SchedulingConflictModel.ConflictsPayloadPayload]
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///
+            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Conflicts`.
+            public var conflicts: Components.Schemas.SchedulingConflictModel.ConflictsPayload?
+            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Message`.
+            public var message: Swift.String?
+            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+            ///
+            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/TotalConflicts`.
+            public var totalConflicts: Swift.Int?
+            /// Creates a new `SchedulingConflictModel`.
+            ///
+            /// - Parameters:
+            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released or hold_confirmed
+            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///   - message:
+            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+            public init(
+                code: Swift.String? = nil,
+                conflicts: Components.Schemas.SchedulingConflictModel.ConflictsPayload? = nil,
+                message: Swift.String? = nil,
+                totalConflicts: Swift.Int? = nil
+            ) {
+                self.code = code
+                self.conflicts = conflicts
+                self.message = message
+                self.totalConflicts = totalConflicts
+            }
+            public enum CodingKeys: String, CodingKey {
+                case code = "Code"
+                case conflicts = "Conflicts"
+                case message = "Message"
+                case totalConflicts = "TotalConflicts"
             }
         }
     }

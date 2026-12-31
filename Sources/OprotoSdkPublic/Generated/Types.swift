@@ -220,6 +220,34 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /bills/{id}/commit`.
     /// - Remark: Generated from `#/paths//bills/{id}/commit/post(CommitBill)`.
     func commitBill(_ input: Operations.CommitBill.Input) async throws -> Operations.CommitBill.Output
+    /// List booking policies
+    ///
+    /// Returns the company's current policies, one per target: the company, a calendar, a service, or a calendar and service together. Each carries only the settings it sets; the rest is inherited (see resolve). With calendarId or serviceId, only the policies that name it. Each policy's eTag property is the value for If-Match. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)`.
+    func listBookingPolicies(_ input: Operations.ListBookingPolicies.Input) async throws -> Operations.ListBookingPolicies.Output
+    /// Save a booking policy
+    ///
+    /// Sets the policy of a target and writes a new, immutable version (the first save is version 1). The body replaces the policy as a whole: a setting that is absent is not set by this policy and is inherited, one setting at a time, from the most specific policy that sets it (calendar and service, service, calendar, company), then from the built-in default. To override an inherited list with nothing, send an empty list. Grouped setup and cleanup can be set only by a company or calendar policy. Needs canManageBookingPolicies. The ETag header is the value for If-Match. If-Match is optional: with the ETag of the last read, a policy that changed answers 409 policy_changed; without it the policy is replaced as it is now.
+    ///
+    /// - Remark: HTTP `PUT /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)`.
+    func saveBookingPolicy(_ input: Operations.SaveBookingPolicy.Input) async throws -> Operations.SaveBookingPolicy.Output
+    /// Delete a booking policy
+    ///
+    /// Deletes the policy of a target; the target then inherits everything from a less specific policy or the built-in default. The policy's versions stay, so bookings that name them keep their settings. Needs canManageBookingPolicies. If-Match is optional: with the ETag of the last read, a policy that changed answers 409 policy_changed.
+    ///
+    /// - Remark: HTTP `DELETE /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)`.
+    func deleteBookingPolicy(_ input: Operations.DeleteBookingPolicy.Input) async throws -> Operations.DeleteBookingPolicy.Output
+    /// Resolve the policies of a booking
+    ///
+    /// Works out what applies to the services of a booking. Each item is one service on one calendar (either can be left out). For each item every setting comes from the most specific policy that sets it (calendar and service, service, calendar, company), else the built-in default; the grouped setup and cleanup come from the calendar or company policy only. The response gives each item's settings with the policy version each came from, and the combined settings of the whole booking, taking the stricter value across the services: deposits stay per service, to be added once prices are known; the longest cancellation window and the largest fee; manual acceptance if any; all agreements (every time wins over once) and documents; no grouping if any forbids it, and the smallest limit; the strictest setup and cleanup mode; the earliest requirements due time (the most hours before the start); the longest start interval (back to back counts as the longest); the largest smallest gap; the smallest gap too small to matter; the longest minimum notice; the shortest booking horizon. It reads and writes nothing. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `POST /booking/policies/resolve`.
+    /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)`.
+    func resolveBookingPolicies(_ input: Operations.ResolveBookingPolicies.Input) async throws -> Operations.ResolveBookingPolicies.Output
     /// List available capabilities
     ///
     /// Lists all available service capabilities for the tenant.
@@ -3197,6 +3225,70 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// List booking policies
+    ///
+    /// Returns the company's current policies, one per target: the company, a calendar, a service, or a calendar and service together. Each carries only the settings it sets; the rest is inherited (see resolve). With calendarId or serviceId, only the policies that name it. Each policy's eTag property is the value for If-Match. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)`.
+    public func listBookingPolicies(
+        query: Operations.ListBookingPolicies.Input.Query,
+        headers: Operations.ListBookingPolicies.Input.Headers = .init()
+    ) async throws -> Operations.ListBookingPolicies.Output {
+        try await listBookingPolicies(Operations.ListBookingPolicies.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Save a booking policy
+    ///
+    /// Sets the policy of a target and writes a new, immutable version (the first save is version 1). The body replaces the policy as a whole: a setting that is absent is not set by this policy and is inherited, one setting at a time, from the most specific policy that sets it (calendar and service, service, calendar, company), then from the built-in default. To override an inherited list with nothing, send an empty list. Grouped setup and cleanup can be set only by a company or calendar policy. Needs canManageBookingPolicies. The ETag header is the value for If-Match. If-Match is optional: with the ETag of the last read, a policy that changed answers 409 policy_changed; without it the policy is replaced as it is now.
+    ///
+    /// - Remark: HTTP `PUT /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)`.
+    public func saveBookingPolicy(
+        query: Operations.SaveBookingPolicy.Input.Query,
+        headers: Operations.SaveBookingPolicy.Input.Headers = .init(),
+        body: Operations.SaveBookingPolicy.Input.Body
+    ) async throws -> Operations.SaveBookingPolicy.Output {
+        try await saveBookingPolicy(Operations.SaveBookingPolicy.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete a booking policy
+    ///
+    /// Deletes the policy of a target; the target then inherits everything from a less specific policy or the built-in default. The policy's versions stay, so bookings that name them keep their settings. Needs canManageBookingPolicies. If-Match is optional: with the ETag of the last read, a policy that changed answers 409 policy_changed.
+    ///
+    /// - Remark: HTTP `DELETE /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)`.
+    public func deleteBookingPolicy(
+        query: Operations.DeleteBookingPolicy.Input.Query,
+        headers: Operations.DeleteBookingPolicy.Input.Headers = .init()
+    ) async throws -> Operations.DeleteBookingPolicy.Output {
+        try await deleteBookingPolicy(Operations.DeleteBookingPolicy.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Resolve the policies of a booking
+    ///
+    /// Works out what applies to the services of a booking. Each item is one service on one calendar (either can be left out). For each item every setting comes from the most specific policy that sets it (calendar and service, service, calendar, company), else the built-in default; the grouped setup and cleanup come from the calendar or company policy only. The response gives each item's settings with the policy version each came from, and the combined settings of the whole booking, taking the stricter value across the services: deposits stay per service, to be added once prices are known; the longest cancellation window and the largest fee; manual acceptance if any; all agreements (every time wins over once) and documents; no grouping if any forbids it, and the smallest limit; the strictest setup and cleanup mode; the earliest requirements due time (the most hours before the start); the longest start interval (back to back counts as the longest); the largest smallest gap; the smallest gap too small to matter; the longest minimum notice; the shortest booking horizon. It reads and writes nothing. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `POST /booking/policies/resolve`.
+    /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)`.
+    public func resolveBookingPolicies(
+        query: Operations.ResolveBookingPolicies.Input.Query,
+        headers: Operations.ResolveBookingPolicies.Input.Headers = .init(),
+        body: Operations.ResolveBookingPolicies.Input.Body
+    ) async throws -> Operations.ResolveBookingPolicies.Output {
+        try await resolveBookingPolicies(Operations.ResolveBookingPolicies.Input(
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List available capabilities

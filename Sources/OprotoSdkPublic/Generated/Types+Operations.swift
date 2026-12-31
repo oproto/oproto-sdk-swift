@@ -12205,6 +12205,2431 @@ public enum Operations {
             }
         }
     }
+    /// List booking policies
+    ///
+    /// Returns the company's current policies, one per target: the company, a calendar, a service, or a calendar and service together. Each carries only the settings it sets; the rest is inherited (see resolve). With calendarId or serviceId, only the policies that name it. Each policy's eTag property is the value for If-Match. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)`.
+    public enum ListBookingPolicies {
+        public static let id: Swift.String = "ListBookingPolicies"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/booking/policies/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/GET/query/companyId`.
+                public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/GET/query/calendarId`.
+                public var calendarId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/GET/query/serviceId`.
+                public var serviceId: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                ///   - calendarId:
+                ///   - serviceId:
+                public init(
+                    companyId: Swift.String,
+                    calendarId: Swift.String? = nil,
+                    serviceId: Swift.String? = nil
+                ) {
+                    self.companyId = companyId
+                    self.calendarId = calendarId
+                    self.serviceId = serviceId
+                }
+            }
+            public var query: Operations.ListBookingPolicies.Input.Query
+            /// - Remark: Generated from `#/paths/booking/policies/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListBookingPolicies.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListBookingPolicies.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListBookingPolicies.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            public init(
+                query: Operations.ListBookingPolicies.Input.Query,
+                headers: Operations.ListBookingPolicies.Input.Headers = .init()
+            ) {
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// The calendar the policy is for. Absent for a company or service policy.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/CalendarId`.
+                            public var calendarId: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/CompanyId`.
+                            public var companyId: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/CreatedBy`.
+                            public var createdBy: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/CreatedDate`.
+                            public var createdDate: Foundation.Date?
+                            /// The value for If-Match: the version in quotes
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/ETag`.
+                            public var eTag: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/LastUpdatedBy`.
+                            public var lastUpdatedBy: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/LastUpdatedDate`.
+                            public var lastUpdatedDate: Foundation.Date?
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/PolicyId`.
+                            public var policyId: Swift.String?
+                            /// The service the policy is for. Absent for a company or calendar policy.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/ServiceId`.
+                            public var serviceId: Swift.String?
+                            /// What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings`.
+                            public struct SettingsPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Acceptance`.
+                                public var acceptance: Swift.String?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/AgreementsPayload`.
+                                public struct AgreementsPayloadPayload: Codable, Hashable, Sendable {
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/AgreementsPayload/AgreementId`.
+                                    public var agreementId: Swift.String?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/AgreementsPayload/Frequency`.
+                                    public var frequency: Swift.String?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/AgreementsPayload/Title`.
+                                    public var title: Swift.String?
+                                    /// Creates a new `AgreementsPayloadPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - agreementId:
+                                    ///   - frequency:
+                                    ///   - title:
+                                    public init(
+                                        agreementId: Swift.String? = nil,
+                                        frequency: Swift.String? = nil,
+                                        title: Swift.String? = nil
+                                    ) {
+                                        self.agreementId = agreementId
+                                        self.frequency = frequency
+                                        self.title = title
+                                    }
+                                    public enum CodingKeys: String, CodingKey {
+                                        case agreementId = "AgreementId"
+                                        case frequency = "Frequency"
+                                        case title = "Title"
+                                    }
+                                }
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Agreements`.
+                                public typealias AgreementsPayload = [Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.AgreementsPayloadPayload]
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Agreements`.
+                                public var agreements: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.AgreementsPayload?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/BookAheadDays`.
+                                public var bookAheadDays: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Cancellation`.
+                                public struct CancellationPayload: Codable, Hashable, Sendable {
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Cancellation/Amount`.
+                                    public var amount: Swift.Double?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Cancellation/Percentage`.
+                                    public var percentage: Swift.Double?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Cancellation/Type`.
+                                    public var _type: Swift.String?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Cancellation/WindowMinutes`.
+                                    public var windowMinutes: Swift.Int?
+                                    /// Creates a new `CancellationPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - amount:
+                                    ///   - percentage:
+                                    ///   - _type:
+                                    ///   - windowMinutes:
+                                    public init(
+                                        amount: Swift.Double? = nil,
+                                        percentage: Swift.Double? = nil,
+                                        _type: Swift.String? = nil,
+                                        windowMinutes: Swift.Int? = nil
+                                    ) {
+                                        self.amount = amount
+                                        self.percentage = percentage
+                                        self._type = _type
+                                        self.windowMinutes = windowMinutes
+                                    }
+                                    public enum CodingKeys: String, CodingKey {
+                                        case amount = "Amount"
+                                        case percentage = "Percentage"
+                                        case _type = "Type"
+                                        case windowMinutes = "WindowMinutes"
+                                    }
+                                }
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Cancellation`.
+                                public var cancellation: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.CancellationPayload?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Deposit`.
+                                public struct DepositPayload: Codable, Hashable, Sendable {
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Deposit/Amount`.
+                                    public var amount: Swift.Double?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Deposit/Percentage`.
+                                    public var percentage: Swift.Double?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Deposit/Type`.
+                                    public var _type: Swift.String?
+                                    /// Creates a new `DepositPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - amount:
+                                    ///   - percentage:
+                                    ///   - _type:
+                                    public init(
+                                        amount: Swift.Double? = nil,
+                                        percentage: Swift.Double? = nil,
+                                        _type: Swift.String? = nil
+                                    ) {
+                                        self.amount = amount
+                                        self.percentage = percentage
+                                        self._type = _type
+                                    }
+                                    public enum CodingKeys: String, CodingKey {
+                                        case amount = "Amount"
+                                        case percentage = "Percentage"
+                                        case _type = "Type"
+                                    }
+                                }
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Deposit`.
+                                public var deposit: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.DepositPayload?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/GroupedCleanup`.
+                                public var groupedCleanup: Swift.String?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/GroupedSetup`.
+                                public var groupedSetup: Swift.String?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Grouping`.
+                                public struct GroupingPayload: Codable, Hashable, Sendable {
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Grouping/Allowed`.
+                                    public var allowed: Swift.Bool?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Grouping/Limit`.
+                                    public var limit: Swift.Int?
+                                    /// Creates a new `GroupingPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - allowed:
+                                    ///   - limit:
+                                    public init(
+                                        allowed: Swift.Bool? = nil,
+                                        limit: Swift.Int? = nil
+                                    ) {
+                                        self.allowed = allowed
+                                        self.limit = limit
+                                    }
+                                    public enum CodingKeys: String, CodingKey {
+                                        case allowed = "Allowed"
+                                        case limit = "Limit"
+                                    }
+                                }
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Grouping`.
+                                public var grouping: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.GroupingPayload?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/IgnoreGapMinutes`.
+                                public var ignoreGapMinutes: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/MinimumNoticeMinutes`.
+                                public var minimumNoticeMinutes: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/RequiredDocumentsPayload`.
+                                public struct RequiredDocumentsPayloadPayload: Codable, Hashable, Sendable {
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/RequiredDocumentsPayload/Key`.
+                                    public var key: Swift.String?
+                                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/RequiredDocumentsPayload/Name`.
+                                    public var name: Swift.String?
+                                    /// Creates a new `RequiredDocumentsPayloadPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - key:
+                                    ///   - name:
+                                    public init(
+                                        key: Swift.String? = nil,
+                                        name: Swift.String? = nil
+                                    ) {
+                                        self.key = key
+                                        self.name = name
+                                    }
+                                    public enum CodingKeys: String, CodingKey {
+                                        case key = "Key"
+                                        case name = "Name"
+                                    }
+                                }
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/RequiredDocuments`.
+                                public typealias RequiredDocumentsPayload = [Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayloadPayload]
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/RequiredDocuments`.
+                                public var requiredDocuments: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayload?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/RequirementsDueHours`.
+                                public var requirementsDueHours: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/SmallestGapMinutes`.
+                                public var smallestGapMinutes: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/StartIntervalMinutes`.
+                                public var startIntervalMinutes: Swift.Int?
+                                /// Creates a new `SettingsPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - acceptance:
+                                ///   - agreements:
+                                ///   - bookAheadDays:
+                                ///   - cancellation:
+                                ///   - deposit:
+                                ///   - groupedCleanup:
+                                ///   - groupedSetup:
+                                ///   - grouping:
+                                ///   - ignoreGapMinutes:
+                                ///   - minimumNoticeMinutes:
+                                ///   - requiredDocuments:
+                                ///   - requirementsDueHours:
+                                ///   - smallestGapMinutes:
+                                ///   - startIntervalMinutes:
+                                public init(
+                                    acceptance: Swift.String? = nil,
+                                    agreements: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.AgreementsPayload? = nil,
+                                    bookAheadDays: Swift.Int? = nil,
+                                    cancellation: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.CancellationPayload? = nil,
+                                    deposit: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.DepositPayload? = nil,
+                                    groupedCleanup: Swift.String? = nil,
+                                    groupedSetup: Swift.String? = nil,
+                                    grouping: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.GroupingPayload? = nil,
+                                    ignoreGapMinutes: Swift.Int? = nil,
+                                    minimumNoticeMinutes: Swift.Int? = nil,
+                                    requiredDocuments: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.RequiredDocumentsPayload? = nil,
+                                    requirementsDueHours: Swift.Int? = nil,
+                                    smallestGapMinutes: Swift.Int? = nil,
+                                    startIntervalMinutes: Swift.Int? = nil
+                                ) {
+                                    self.acceptance = acceptance
+                                    self.agreements = agreements
+                                    self.bookAheadDays = bookAheadDays
+                                    self.cancellation = cancellation
+                                    self.deposit = deposit
+                                    self.groupedCleanup = groupedCleanup
+                                    self.groupedSetup = groupedSetup
+                                    self.grouping = grouping
+                                    self.ignoreGapMinutes = ignoreGapMinutes
+                                    self.minimumNoticeMinutes = minimumNoticeMinutes
+                                    self.requiredDocuments = requiredDocuments
+                                    self.requirementsDueHours = requirementsDueHours
+                                    self.smallestGapMinutes = smallestGapMinutes
+                                    self.startIntervalMinutes = startIntervalMinutes
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case acceptance = "Acceptance"
+                                    case agreements = "Agreements"
+                                    case bookAheadDays = "BookAheadDays"
+                                    case cancellation = "Cancellation"
+                                    case deposit = "Deposit"
+                                    case groupedCleanup = "GroupedCleanup"
+                                    case groupedSetup = "GroupedSetup"
+                                    case grouping = "Grouping"
+                                    case ignoreGapMinutes = "IgnoreGapMinutes"
+                                    case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                                    case requiredDocuments = "RequiredDocuments"
+                                    case requirementsDueHours = "RequirementsDueHours"
+                                    case smallestGapMinutes = "SmallestGapMinutes"
+                                    case startIntervalMinutes = "StartIntervalMinutes"
+                                }
+                            }
+                            /// What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings`.
+                            public var settings: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload?
+                            /// The number of the current version. Every save writes a new, immutable version; a booking stores the version its settings came from.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Version`.
+                            public var version: Swift.Int64?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - calendarId: The calendar the policy is for. Absent for a company or service policy.
+                            ///   - companyId:
+                            ///   - createdBy:
+                            ///   - createdDate:
+                            ///   - eTag: The value for If-Match: the version in quotes
+                            ///   - lastUpdatedBy:
+                            ///   - lastUpdatedDate:
+                            ///   - policyId:
+                            ///   - serviceId: The service the policy is for. Absent for a company or calendar policy.
+                            ///   - settings: What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
+                            ///   - version: The number of the current version. Every save writes a new, immutable version; a booking stores the version its settings came from.
+                            public init(
+                                calendarId: Swift.String? = nil,
+                                companyId: Swift.String? = nil,
+                                createdBy: Swift.String? = nil,
+                                createdDate: Foundation.Date? = nil,
+                                eTag: Swift.String? = nil,
+                                lastUpdatedBy: Swift.String? = nil,
+                                lastUpdatedDate: Foundation.Date? = nil,
+                                policyId: Swift.String? = nil,
+                                serviceId: Swift.String? = nil,
+                                settings: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload? = nil,
+                                version: Swift.Int64? = nil
+                            ) {
+                                self.calendarId = calendarId
+                                self.companyId = companyId
+                                self.createdBy = createdBy
+                                self.createdDate = createdDate
+                                self.eTag = eTag
+                                self.lastUpdatedBy = lastUpdatedBy
+                                self.lastUpdatedDate = lastUpdatedDate
+                                self.policyId = policyId
+                                self.serviceId = serviceId
+                                self.settings = settings
+                                self.version = version
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case calendarId = "CalendarId"
+                                case companyId = "CompanyId"
+                                case createdBy = "CreatedBy"
+                                case createdDate = "CreatedDate"
+                                case eTag = "ETag"
+                                case lastUpdatedBy = "LastUpdatedBy"
+                                case lastUpdatedDate = "LastUpdatedDate"
+                                case policyId = "PolicyId"
+                                case serviceId = "ServiceId"
+                                case settings = "Settings"
+                                case version = "Version"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/Items`.
+                        public var items: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - items:
+                        public init(items: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayload? = nil) {
+                            self.items = items
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case items = "Items"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/application\/json`.
+                    case json(Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListBookingPolicies.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListBookingPolicies.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// The policies
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.ListBookingPolicies.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.ListBookingPolicies.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/400/content/application\/json`.
+                    case json(OpenAPIRuntime.OpenAPIObjectContainer)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: OpenAPIRuntime.OpenAPIObjectContainer {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListBookingPolicies.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListBookingPolicies.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Missing or malformed companyId, calendarId or serviceId
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.ListBookingPolicies.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.ListBookingPolicies.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/401/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/GET/responses/401/content/json/value1`.
+                        public var value1: Components.Schemas.Void
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.Void) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/401/content/application\/json`.
+                    case json(Operations.ListBookingPolicies.Output.Unauthorized.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ListBookingPolicies.Output.Unauthorized.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListBookingPolicies.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListBookingPolicies.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.ListBookingPolicies.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.ListBookingPolicies.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListBookingPolicies.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListBookingPolicies.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.ListBookingPolicies.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.ListBookingPolicies.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.ListBookingPolicies.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/get(ListBookingPolicies)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.ListBookingPolicies.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Save a booking policy
+    ///
+    /// Sets the policy of a target and writes a new, immutable version (the first save is version 1). The body replaces the policy as a whole: a setting that is absent is not set by this policy and is inherited, one setting at a time, from the most specific policy that sets it (calendar and service, service, calendar, company), then from the built-in default. To override an inherited list with nothing, send an empty list. Grouped setup and cleanup can be set only by a company or calendar policy. Needs canManageBookingPolicies. The ETag header is the value for If-Match. If-Match is optional: with the ETag of the last read, a policy that changed answers 409 policy_changed; without it the policy is replaced as it is now.
+    ///
+    /// - Remark: HTTP `PUT /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)`.
+    public enum SaveBookingPolicy {
+        public static let id: Swift.String = "SaveBookingPolicy"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/booking/policies/PUT/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/query/companyId`.
+                public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/query/calendarId`.
+                public var calendarId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/query/serviceId`.
+                public var serviceId: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                ///   - calendarId:
+                ///   - serviceId:
+                public init(
+                    companyId: Swift.String,
+                    calendarId: Swift.String? = nil,
+                    serviceId: Swift.String? = nil
+                ) {
+                    self.companyId = companyId
+                    self.calendarId = calendarId
+                    self.serviceId = serviceId
+                }
+            }
+            public var query: Operations.SaveBookingPolicy.Input.Query
+            /// - Remark: Generated from `#/paths/booking/policies/PUT/header`.
+            public struct Headers: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/header/If-Match`.
+                public var ifMatch: Swift.String?
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.SaveBookingPolicy.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - ifMatch:
+                ///   - accept:
+                public init(
+                    ifMatch: Swift.String? = nil,
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.SaveBookingPolicy.AcceptableContentType>] = .defaultValues()
+                ) {
+                    self.ifMatch = ifMatch
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.SaveBookingPolicy.Input.Headers
+            /// - Remark: Generated from `#/paths/booking/policies/PUT/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/booking/policies/PUT/requestBody/json/Settings`.
+                    public var settings: Components.Schemas.PolicySettings?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - settings:
+                    public init(settings: Components.Schemas.PolicySettings? = nil) {
+                        self.settings = settings
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case settings = "Settings"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/requestBody/content/application\/json`.
+                case json(Operations.SaveBookingPolicy.Input.Body.JsonPayload)
+            }
+            public var body: Operations.SaveBookingPolicy.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                query: Operations.SaveBookingPolicy.Input.Query,
+                headers: Operations.SaveBookingPolicy.Input.Headers = .init(),
+                body: Operations.SaveBookingPolicy.Input.Body
+            ) {
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/200/content/json/value1`.
+                        public var value1: Components.Schemas.PolicyModel
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.PolicyModel) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/200/content/application\/json`.
+                    case json(Operations.SaveBookingPolicy.Output.Ok.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.SaveBookingPolicy.Output.Ok.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.SaveBookingPolicy.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.SaveBookingPolicy.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Policy saved
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.SaveBookingPolicy.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.SaveBookingPolicy.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.SaveBookingPolicy.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.SaveBookingPolicy.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error, or a missing or malformed companyId, calendarId or serviceId
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.SaveBookingPolicy.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.SaveBookingPolicy.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.SaveBookingPolicy.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.SaveBookingPolicy.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.SaveBookingPolicy.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.SaveBookingPolicy.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.SaveBookingPolicy.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.SaveBookingPolicy.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.SaveBookingPolicy.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.SaveBookingPolicy.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/409/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/409/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// policy_changed
+                        ///
+                        /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/409/content/json/Code`.
+                        public var code: Swift.String?
+                        /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/409/content/json/Message`.
+                        public var message: Swift.String?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - code: policy_changed
+                        ///   - message:
+                        public init(
+                            code: Swift.String? = nil,
+                            message: Swift.String? = nil
+                        ) {
+                            self.code = code
+                            self.message = message
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case code = "Code"
+                            case message = "Message"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/booking/policies/PUT/responses/409/content/application\/json`.
+                    case json(Operations.SaveBookingPolicy.Output.Conflict.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.SaveBookingPolicy.Output.Conflict.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.SaveBookingPolicy.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.SaveBookingPolicy.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// The policy changed since the If-Match version (policy_changed)
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.SaveBookingPolicy.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            public var conflict: Operations.SaveBookingPolicy.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.SaveBookingPolicy.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/put(SaveBookingPolicy)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.SaveBookingPolicy.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Delete a booking policy
+    ///
+    /// Deletes the policy of a target; the target then inherits everything from a less specific policy or the built-in default. The policy's versions stay, so bookings that name them keep their settings. Needs canManageBookingPolicies. If-Match is optional: with the ETag of the last read, a policy that changed answers 409 policy_changed.
+    ///
+    /// - Remark: HTTP `DELETE /booking/policies`.
+    /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)`.
+    public enum DeleteBookingPolicy {
+        public static let id: Swift.String = "DeleteBookingPolicy"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/booking/policies/DELETE/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/query/companyId`.
+                public var companyId: Swift.String
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/query/calendarId`.
+                public var calendarId: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/query/serviceId`.
+                public var serviceId: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                ///   - calendarId:
+                ///   - serviceId:
+                public init(
+                    companyId: Swift.String,
+                    calendarId: Swift.String? = nil,
+                    serviceId: Swift.String? = nil
+                ) {
+                    self.companyId = companyId
+                    self.calendarId = calendarId
+                    self.serviceId = serviceId
+                }
+            }
+            public var query: Operations.DeleteBookingPolicy.Input.Query
+            /// - Remark: Generated from `#/paths/booking/policies/DELETE/header`.
+            public struct Headers: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/header/If-Match`.
+                public var ifMatch: Swift.String?
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteBookingPolicy.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - ifMatch:
+                ///   - accept:
+                public init(
+                    ifMatch: Swift.String? = nil,
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteBookingPolicy.AcceptableContentType>] = .defaultValues()
+                ) {
+                    self.ifMatch = ifMatch
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DeleteBookingPolicy.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            public init(
+                query: Operations.DeleteBookingPolicy.Input.Query,
+                headers: Operations.DeleteBookingPolicy.Input.Headers = .init()
+            ) {
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/200/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteBookingPolicy.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteBookingPolicy.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// Policy deleted
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.DeleteBookingPolicy.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.DeleteBookingPolicy.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteBookingPolicy.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteBookingPolicy.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Malformed companyId, calendarId, serviceId or If-Match
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.DeleteBookingPolicy.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.DeleteBookingPolicy.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteBookingPolicy.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteBookingPolicy.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.DeleteBookingPolicy.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.DeleteBookingPolicy.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteBookingPolicy.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteBookingPolicy.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.DeleteBookingPolicy.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.DeleteBookingPolicy.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteBookingPolicy.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteBookingPolicy.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// The target has no policy
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.DeleteBookingPolicy.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.DeleteBookingPolicy.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Conflict: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/409/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/409/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/409/content/json/value1`.
+                        public var value1: Components.Schemas.ConflictModel
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.ConflictModel) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/booking/policies/DELETE/responses/409/content/application\/json`.
+                    case json(Operations.DeleteBookingPolicy.Output.Conflict.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.DeleteBookingPolicy.Output.Conflict.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteBookingPolicy.Output.Conflict.Body
+                /// Creates a new `Conflict`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteBookingPolicy.Output.Conflict.Body) {
+                    self.body = body
+                }
+            }
+            /// The policy changed since the If-Match version (policy_changed)
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)/responses/409`.
+            ///
+            /// HTTP response code: `409 conflict`.
+            case conflict(Operations.DeleteBookingPolicy.Output.Conflict)
+            /// The associated value of the enum case if `self` is `.conflict`.
+            ///
+            /// - Throws: An error if `self` is not `.conflict`.
+            /// - SeeAlso: `.conflict`.
+            public var conflict: Operations.DeleteBookingPolicy.Output.Conflict {
+                get throws {
+                    switch self {
+                    case let .conflict(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "conflict",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.DeleteBookingPolicy.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/delete(DeleteBookingPolicy)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.DeleteBookingPolicy.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Resolve the policies of a booking
+    ///
+    /// Works out what applies to the services of a booking. Each item is one service on one calendar (either can be left out). For each item every setting comes from the most specific policy that sets it (calendar and service, service, calendar, company), else the built-in default; the grouped setup and cleanup come from the calendar or company policy only. The response gives each item's settings with the policy version each came from, and the combined settings of the whole booking, taking the stricter value across the services: deposits stay per service, to be added once prices are known; the longest cancellation window and the largest fee; manual acceptance if any; all agreements (every time wins over once) and documents; no grouping if any forbids it, and the smallest limit; the strictest setup and cleanup mode; the earliest requirements due time (the most hours before the start); the longest start interval (back to back counts as the longest); the largest smallest gap; the smallest gap too small to matter; the longest minimum notice; the shortest booking horizon. It reads and writes nothing. Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `POST /booking/policies/resolve`.
+    /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)`.
+    public enum ResolveBookingPolicies {
+        public static let id: Swift.String = "ResolveBookingPolicies"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/query/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.ResolveBookingPolicies.Input.Query
+            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ResolveBookingPolicies.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ResolveBookingPolicies.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ResolveBookingPolicies.Input.Headers
+            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/ItemsPayload`.
+                    public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/ItemsPayload/CalendarId`.
+                        public var calendarId: Swift.String?
+                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/ItemsPayload/ServiceId`.
+                        public var serviceId: Swift.String?
+                        /// Creates a new `ItemsPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - calendarId:
+                        ///   - serviceId:
+                        public init(
+                            calendarId: Swift.String? = nil,
+                            serviceId: Swift.String? = nil
+                        ) {
+                            self.calendarId = calendarId
+                            self.serviceId = serviceId
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case calendarId = "CalendarId"
+                            case serviceId = "ServiceId"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/Items`.
+                    public typealias ItemsPayload = [Operations.ResolveBookingPolicies.Input.Body.JsonPayload.ItemsPayloadPayload]
+                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/Items`.
+                    public var items: Operations.ResolveBookingPolicies.Input.Body.JsonPayload.ItemsPayload?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - items:
+                    public init(items: Operations.ResolveBookingPolicies.Input.Body.JsonPayload.ItemsPayload? = nil) {
+                        self.items = items
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case items = "Items"
+                    }
+                }
+                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/content/application\/json`.
+                case json(Operations.ResolveBookingPolicies.Input.Body.JsonPayload)
+            }
+            public var body: Operations.ResolveBookingPolicies.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                query: Operations.ResolveBookingPolicies.Input.Query,
+                headers: Operations.ResolveBookingPolicies.Input.Headers = .init(),
+                body: Operations.ResolveBookingPolicies.Input.Body
+            ) {
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined`.
+                        public struct CombinedPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Acceptance`.
+                            public var acceptance: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Agreements`.
+                            public var agreements: [Components.Schemas.AgreementRequirement]?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/BookAheadDays`.
+                            public var bookAheadDays: Swift.Int?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Cancellation`.
+                            public struct CancellationPayload: Codable, Hashable, Sendable {
+                                /// The largest fixed fee. When a percentage is also set, the fee due is the larger of the two.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Cancellation/FixedAmount`.
+                                public var fixedAmount: Swift.Double?
+                                /// The largest percentage fee, of the price.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Cancellation/Percentage`.
+                                public var percentage: Swift.Double?
+                                /// The longest window of the services that have a fee, in minutes before the start. 0 when none has a fee.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Cancellation/WindowMinutes`.
+                                public var windowMinutes: Swift.Int?
+                                /// Creates a new `CancellationPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - fixedAmount: The largest fixed fee. When a percentage is also set, the fee due is the larger of the two.
+                                ///   - percentage: The largest percentage fee, of the price.
+                                ///   - windowMinutes: The longest window of the services that have a fee, in minutes before the start. 0 when none has a fee.
+                                public init(
+                                    fixedAmount: Swift.Double? = nil,
+                                    percentage: Swift.Double? = nil,
+                                    windowMinutes: Swift.Int? = nil
+                                ) {
+                                    self.fixedAmount = fixedAmount
+                                    self.percentage = percentage
+                                    self.windowMinutes = windowMinutes
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case fixedAmount = "FixedAmount"
+                                    case percentage = "Percentage"
+                                    case windowMinutes = "WindowMinutes"
+                                }
+                            }
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Cancellation`.
+                            public var cancellation: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.CancellationPayload?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositsPayload`.
+                            public struct DepositsPayloadPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositsPayload/CalendarId`.
+                                public var calendarId: Swift.String?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositsPayload/Deposit`.
+                                public var deposit: Components.Schemas.DepositSetting?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositsPayload/ServiceId`.
+                                public var serviceId: Swift.String?
+                                /// Creates a new `DepositsPayloadPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - calendarId:
+                                ///   - deposit:
+                                ///   - serviceId:
+                                public init(
+                                    calendarId: Swift.String? = nil,
+                                    deposit: Components.Schemas.DepositSetting? = nil,
+                                    serviceId: Swift.String? = nil
+                                ) {
+                                    self.calendarId = calendarId
+                                    self.deposit = deposit
+                                    self.serviceId = serviceId
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case calendarId = "CalendarId"
+                                    case deposit = "Deposit"
+                                    case serviceId = "ServiceId"
+                                }
+                            }
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Deposits`.
+                            public typealias DepositsPayload = [Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.DepositsPayloadPayload]
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Deposits`.
+                            public var deposits: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.DepositsPayload?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/GroupedCleanup`.
+                            public var groupedCleanup: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/GroupedSetup`.
+                            public var groupedSetup: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Grouping`.
+                            public struct GroupingPayload: Codable, Hashable, Sendable {
+                                /// False if any service does not allow grouping.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Grouping/Allowed`.
+                                public var allowed: Swift.Bool?
+                                /// The smallest limit per visit. Absent when grouping is not allowed.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Grouping/Limit`.
+                                public var limit: Swift.Int?
+                                /// Creates a new `GroupingPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - allowed: False if any service does not allow grouping.
+                                ///   - limit: The smallest limit per visit. Absent when grouping is not allowed.
+                                public init(
+                                    allowed: Swift.Bool? = nil,
+                                    limit: Swift.Int? = nil
+                                ) {
+                                    self.allowed = allowed
+                                    self.limit = limit
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case allowed = "Allowed"
+                                    case limit = "Limit"
+                                }
+                            }
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Grouping`.
+                            public var grouping: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.GroupingPayload?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/IgnoreGapMinutes`.
+                            public var ignoreGapMinutes: Swift.Int?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/MinimumNoticeMinutes`.
+                            public var minimumNoticeMinutes: Swift.Int?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/PolicyVersionsPayload`.
+                            public struct PolicyVersionsPayloadPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/PolicyVersionsPayload/value1`.
+                                public var value1: Components.Schemas.PolicySourceModel
+                                /// Creates a new `PolicyVersionsPayloadPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - value1:
+                                public init(value1: Components.Schemas.PolicySourceModel) {
+                                    self.value1 = value1
+                                }
+                                public init(from decoder: any Swift.Decoder) throws {
+                                    self.value1 = try .init(from: decoder)
+                                }
+                                public func encode(to encoder: any Swift.Encoder) throws {
+                                    try self.value1.encode(to: encoder)
+                                }
+                            }
+                            /// The policy versions the settings came from, each once. A booking stores them.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/PolicyVersions`.
+                            public typealias PolicyVersionsPayload = [Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.PolicyVersionsPayloadPayload]
+                            /// The policy versions the settings came from, each once. A booking stores them.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/PolicyVersions`.
+                            public var policyVersions: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.PolicyVersionsPayload?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/RequiredDocuments`.
+                            public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/RequirementsDueHours`.
+                            public var requirementsDueHours: Swift.Int?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/SmallestGapMinutes`.
+                            public var smallestGapMinutes: Swift.Int?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/StartIntervalMinutes`.
+                            public var startIntervalMinutes: Swift.Int?
+                            /// Creates a new `CombinedPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - acceptance:
+                            ///   - agreements:
+                            ///   - bookAheadDays:
+                            ///   - cancellation:
+                            ///   - deposits:
+                            ///   - groupedCleanup:
+                            ///   - groupedSetup:
+                            ///   - grouping:
+                            ///   - ignoreGapMinutes:
+                            ///   - minimumNoticeMinutes:
+                            ///   - policyVersions: The policy versions the settings came from, each once. A booking stores them.
+                            ///   - requiredDocuments:
+                            ///   - requirementsDueHours:
+                            ///   - smallestGapMinutes:
+                            ///   - startIntervalMinutes:
+                            public init(
+                                acceptance: Swift.String? = nil,
+                                agreements: [Components.Schemas.AgreementRequirement]? = nil,
+                                bookAheadDays: Swift.Int? = nil,
+                                cancellation: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.CancellationPayload? = nil,
+                                deposits: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.DepositsPayload? = nil,
+                                groupedCleanup: Swift.String? = nil,
+                                groupedSetup: Swift.String? = nil,
+                                grouping: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.GroupingPayload? = nil,
+                                ignoreGapMinutes: Swift.Int? = nil,
+                                minimumNoticeMinutes: Swift.Int? = nil,
+                                policyVersions: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.PolicyVersionsPayload? = nil,
+                                requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
+                                requirementsDueHours: Swift.Int? = nil,
+                                smallestGapMinutes: Swift.Int? = nil,
+                                startIntervalMinutes: Swift.Int? = nil
+                            ) {
+                                self.acceptance = acceptance
+                                self.agreements = agreements
+                                self.bookAheadDays = bookAheadDays
+                                self.cancellation = cancellation
+                                self.deposits = deposits
+                                self.groupedCleanup = groupedCleanup
+                                self.groupedSetup = groupedSetup
+                                self.grouping = grouping
+                                self.ignoreGapMinutes = ignoreGapMinutes
+                                self.minimumNoticeMinutes = minimumNoticeMinutes
+                                self.policyVersions = policyVersions
+                                self.requiredDocuments = requiredDocuments
+                                self.requirementsDueHours = requirementsDueHours
+                                self.smallestGapMinutes = smallestGapMinutes
+                                self.startIntervalMinutes = startIntervalMinutes
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case acceptance = "Acceptance"
+                                case agreements = "Agreements"
+                                case bookAheadDays = "BookAheadDays"
+                                case cancellation = "Cancellation"
+                                case deposits = "Deposits"
+                                case groupedCleanup = "GroupedCleanup"
+                                case groupedSetup = "GroupedSetup"
+                                case grouping = "Grouping"
+                                case ignoreGapMinutes = "IgnoreGapMinutes"
+                                case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                                case policyVersions = "PolicyVersions"
+                                case requiredDocuments = "RequiredDocuments"
+                                case requirementsDueHours = "RequirementsDueHours"
+                                case smallestGapMinutes = "SmallestGapMinutes"
+                                case startIntervalMinutes = "StartIntervalMinutes"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined`.
+                        public var combined: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload?
+                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload`.
+                        public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/CalendarId`.
+                            public var calendarId: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/ServiceId`.
+                            public var serviceId: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings`.
+                            public struct SettingsPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Acceptance`.
+                                public var acceptance: Swift.String?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Agreements`.
+                                public var agreements: [Components.Schemas.AgreementRequirement]?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/BookAheadDays`.
+                                public var bookAheadDays: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Cancellation`.
+                                public var cancellation: Components.Schemas.CancellationSetting?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Deposit`.
+                                public var deposit: Components.Schemas.DepositSetting?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/GroupedCleanup`.
+                                public var groupedCleanup: Swift.String?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/GroupedSetup`.
+                                public var groupedSetup: Swift.String?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Grouping`.
+                                public var grouping: Components.Schemas.GroupingSetting?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/IgnoreGapMinutes`.
+                                public var ignoreGapMinutes: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/MinimumNoticeMinutes`.
+                                public var minimumNoticeMinutes: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/RequiredDocuments`.
+                                public var requiredDocuments: [Components.Schemas.DocumentRequirement]?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/RequirementsDueHours`.
+                                public var requirementsDueHours: Swift.Int?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/SmallestGapMinutes`.
+                                public var smallestGapMinutes: Swift.Int?
+                                /// The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Sources`.
+                                public struct SourcesPayload: Codable, Hashable, Sendable {
+                                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Sources/additionalProperties`.
+                                    public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Sources/additionalProperties/CalendarId`.
+                                        public var calendarId: Swift.String?
+                                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Sources/additionalProperties/PolicyId`.
+                                        public var policyId: Swift.String?
+                                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Sources/additionalProperties/ServiceId`.
+                                        public var serviceId: Swift.String?
+                                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Sources/additionalProperties/Version`.
+                                        public var version: Swift.Int64?
+                                        /// Creates a new `AdditionalPropertiesPayload`.
+                                        ///
+                                        /// - Parameters:
+                                        ///   - calendarId:
+                                        ///   - policyId:
+                                        ///   - serviceId:
+                                        ///   - version:
+                                        public init(
+                                            calendarId: Swift.String? = nil,
+                                            policyId: Swift.String? = nil,
+                                            serviceId: Swift.String? = nil,
+                                            version: Swift.Int64? = nil
+                                        ) {
+                                            self.calendarId = calendarId
+                                            self.policyId = policyId
+                                            self.serviceId = serviceId
+                                            self.version = version
+                                        }
+                                        public enum CodingKeys: String, CodingKey {
+                                            case calendarId = "CalendarId"
+                                            case policyId = "PolicyId"
+                                            case serviceId = "ServiceId"
+                                            case version = "Version"
+                                        }
+                                    }
+                                    /// A container of undocumented properties.
+                                    public var additionalProperties: [String: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.SourcesPayload.AdditionalPropertiesPayload]
+                                    /// Creates a new `SourcesPayload`.
+                                    ///
+                                    /// - Parameters:
+                                    ///   - additionalProperties: A container of undocumented properties.
+                                    public init(additionalProperties: [String: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.SourcesPayload.AdditionalPropertiesPayload] = .init()) {
+                                        self.additionalProperties = additionalProperties
+                                    }
+                                    public init(from decoder: any Swift.Decoder) throws {
+                                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                                    }
+                                    public func encode(to encoder: any Swift.Encoder) throws {
+                                        try encoder.encodeAdditionalProperties(additionalProperties)
+                                    }
+                                }
+                                /// The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Sources`.
+                                public var sources: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.SourcesPayload?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/StartIntervalMinutes`.
+                                public var startIntervalMinutes: Swift.Int?
+                                /// Creates a new `SettingsPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - acceptance:
+                                ///   - agreements:
+                                ///   - bookAheadDays:
+                                ///   - cancellation:
+                                ///   - deposit:
+                                ///   - groupedCleanup:
+                                ///   - groupedSetup:
+                                ///   - grouping:
+                                ///   - ignoreGapMinutes:
+                                ///   - minimumNoticeMinutes:
+                                ///   - requiredDocuments:
+                                ///   - requirementsDueHours:
+                                ///   - smallestGapMinutes:
+                                ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
+                                ///   - startIntervalMinutes:
+                                public init(
+                                    acceptance: Swift.String? = nil,
+                                    agreements: [Components.Schemas.AgreementRequirement]? = nil,
+                                    bookAheadDays: Swift.Int? = nil,
+                                    cancellation: Components.Schemas.CancellationSetting? = nil,
+                                    deposit: Components.Schemas.DepositSetting? = nil,
+                                    groupedCleanup: Swift.String? = nil,
+                                    groupedSetup: Swift.String? = nil,
+                                    grouping: Components.Schemas.GroupingSetting? = nil,
+                                    ignoreGapMinutes: Swift.Int? = nil,
+                                    minimumNoticeMinutes: Swift.Int? = nil,
+                                    requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
+                                    requirementsDueHours: Swift.Int? = nil,
+                                    smallestGapMinutes: Swift.Int? = nil,
+                                    sources: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.SourcesPayload? = nil,
+                                    startIntervalMinutes: Swift.Int? = nil
+                                ) {
+                                    self.acceptance = acceptance
+                                    self.agreements = agreements
+                                    self.bookAheadDays = bookAheadDays
+                                    self.cancellation = cancellation
+                                    self.deposit = deposit
+                                    self.groupedCleanup = groupedCleanup
+                                    self.groupedSetup = groupedSetup
+                                    self.grouping = grouping
+                                    self.ignoreGapMinutes = ignoreGapMinutes
+                                    self.minimumNoticeMinutes = minimumNoticeMinutes
+                                    self.requiredDocuments = requiredDocuments
+                                    self.requirementsDueHours = requirementsDueHours
+                                    self.smallestGapMinutes = smallestGapMinutes
+                                    self.sources = sources
+                                    self.startIntervalMinutes = startIntervalMinutes
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case acceptance = "Acceptance"
+                                    case agreements = "Agreements"
+                                    case bookAheadDays = "BookAheadDays"
+                                    case cancellation = "Cancellation"
+                                    case deposit = "Deposit"
+                                    case groupedCleanup = "GroupedCleanup"
+                                    case groupedSetup = "GroupedSetup"
+                                    case grouping = "Grouping"
+                                    case ignoreGapMinutes = "IgnoreGapMinutes"
+                                    case minimumNoticeMinutes = "MinimumNoticeMinutes"
+                                    case requiredDocuments = "RequiredDocuments"
+                                    case requirementsDueHours = "RequirementsDueHours"
+                                    case smallestGapMinutes = "SmallestGapMinutes"
+                                    case sources = "Sources"
+                                    case startIntervalMinutes = "StartIntervalMinutes"
+                                }
+                            }
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings`.
+                            public var settings: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload?
+                            /// Creates a new `ItemsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - calendarId:
+                            ///   - serviceId:
+                            ///   - settings:
+                            public init(
+                                calendarId: Swift.String? = nil,
+                                serviceId: Swift.String? = nil,
+                                settings: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload? = nil
+                            ) {
+                                self.calendarId = calendarId
+                                self.serviceId = serviceId
+                                self.settings = settings
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case calendarId = "CalendarId"
+                                case serviceId = "ServiceId"
+                                case settings = "Settings"
+                            }
+                        }
+                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Items`.
+                        public typealias ItemsPayload = [Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Items`.
+                        public var items: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - combined:
+                        ///   - items:
+                        public init(
+                            combined: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload? = nil,
+                            items: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayload? = nil
+                        ) {
+                            self.combined = combined
+                            self.items = items
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case combined = "Combined"
+                            case items = "Items"
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/application\/json`.
+                    case json(Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ResolveBookingPolicies.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ResolveBookingPolicies.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// What applies
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.ResolveBookingPolicies.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.ResolveBookingPolicies.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ResolveBookingPolicies.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ResolveBookingPolicies.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Validation error or missing companyId
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.ResolveBookingPolicies.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.ResolveBookingPolicies.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ResolveBookingPolicies.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ResolveBookingPolicies.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.ResolveBookingPolicies.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.ResolveBookingPolicies.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ResolveBookingPolicies.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ResolveBookingPolicies.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.ResolveBookingPolicies.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.ResolveBookingPolicies.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.ResolveBookingPolicies.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//booking/policies/resolve/post(ResolveBookingPolicies)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.ResolveBookingPolicies.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// List available capabilities
     ///
     /// Lists all available service capabilities for the tenant.
@@ -98404,12 +100829,12 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/json/value1`.
-                        public var value1: Components.Schemas.ConflictModel
+                        public var value1: Components.Schemas.SchedulingConflictModel
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
                         ///   - value1:
-                        public init(value1: Components.Schemas.ConflictModel) {
+                        public init(value1: Components.Schemas.SchedulingConflictModel) {
                             self.value1 = value1
                         }
                         public init(from decoder: any Swift.Decoder) throws {
@@ -102525,12 +104950,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -103368,12 +105793,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/DELETE/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/DELETE/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -104213,12 +106638,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -104677,12 +107102,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/extend/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/extend/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -105268,12 +107693,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -106283,12 +108708,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -106746,12 +109171,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -107209,12 +109634,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -107696,12 +110121,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
