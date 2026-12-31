@@ -9070,6 +9070,128 @@ extension Components {
                 case locationId = "LocationId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CreateMediaCommand`.
+        public struct CreateMediaCommand: Codable, Hashable, Sendable {
+            /// SHA-256 of the file as a 64-character hex string.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaCommand/Checksum`.
+            public var checksum: Swift.String?
+            /// Content type of the file: image/jpeg, image/png or image/webp. The format is detected from the content, not from this value.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaCommand/ContentType`.
+            public var contentType: Swift.String?
+            /// Size of the file in bytes, at most 25 MB.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaCommand/FileSize`.
+            public var fileSize: Swift.Int64?
+            /// Identifier of the record that owns the slot.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaCommand/ResourceId`.
+            public var resourceId: Swift.String?
+            /// Type of the record that owns the slot: company, user, customer, vendor, customer-contact or company-contact.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaCommand/ResourceType`.
+            public var resourceType: Swift.String?
+            /// Role of the image on the record: logo for a company, avatar for everything else.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaCommand/Role`.
+            public var role: Swift.String?
+            /// Creates a new `CreateMediaCommand`.
+            ///
+            /// - Parameters:
+            ///   - checksum: SHA-256 of the file as a 64-character hex string.
+            ///   - contentType: Content type of the file: image/jpeg, image/png or image/webp. The format is detected from the content, not from this value.
+            ///   - fileSize: Size of the file in bytes, at most 25 MB.
+            ///   - resourceId: Identifier of the record that owns the slot.
+            ///   - resourceType: Type of the record that owns the slot: company, user, customer, vendor, customer-contact or company-contact.
+            ///   - role: Role of the image on the record: logo for a company, avatar for everything else.
+            public init(
+                checksum: Swift.String? = nil,
+                contentType: Swift.String? = nil,
+                fileSize: Swift.Int64? = nil,
+                resourceId: Swift.String? = nil,
+                resourceType: Swift.String? = nil,
+                role: Swift.String? = nil
+            ) {
+                self.checksum = checksum
+                self.contentType = contentType
+                self.fileSize = fileSize
+                self.resourceId = resourceId
+                self.resourceType = resourceType
+                self.role = role
+            }
+            public enum CodingKeys: String, CodingKey {
+                case checksum = "Checksum"
+                case contentType = "ContentType"
+                case fileSize = "FileSize"
+                case resourceId = "ResourceId"
+                case resourceType = "ResourceType"
+                case role = "Role"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateMediaResponse`.
+        public struct CreateMediaResponse: Codable, Hashable, Sendable {
+            /// Identifier of the new item.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaResponse/MediaId`.
+            public var mediaId: Swift.String?
+            /// Headers the upload must carry: the content type and the base64 SHA-256 of the file.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaResponse/UploadHeaders`.
+            public struct UploadHeadersPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `UploadHeadersPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Headers the upload must carry: the content type and the base64 SHA-256 of the file.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaResponse/UploadHeaders`.
+            public var uploadHeaders: Components.Schemas.CreateMediaResponse.UploadHeadersPayload?
+            /// Presigned URL to PUT the file to. Send every header of UploadHeaders with it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaResponse/UploadUrl`.
+            public var uploadUrl: Swift.String?
+            /// When UploadUrl stops working.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateMediaResponse/UploadUrlExpiresAt`.
+            public var uploadUrlExpiresAt: Foundation.Date?
+            /// Creates a new `CreateMediaResponse`.
+            ///
+            /// - Parameters:
+            ///   - mediaId: Identifier of the new item.
+            ///   - uploadHeaders: Headers the upload must carry: the content type and the base64 SHA-256 of the file.
+            ///   - uploadUrl: Presigned URL to PUT the file to. Send every header of UploadHeaders with it.
+            ///   - uploadUrlExpiresAt: When UploadUrl stops working.
+            public init(
+                mediaId: Swift.String? = nil,
+                uploadHeaders: Components.Schemas.CreateMediaResponse.UploadHeadersPayload? = nil,
+                uploadUrl: Swift.String? = nil,
+                uploadUrlExpiresAt: Foundation.Date? = nil
+            ) {
+                self.mediaId = mediaId
+                self.uploadHeaders = uploadHeaders
+                self.uploadUrl = uploadUrl
+                self.uploadUrlExpiresAt = uploadUrlExpiresAt
+            }
+            public enum CodingKeys: String, CodingKey {
+                case mediaId = "MediaId"
+                case uploadHeaders = "UploadHeaders"
+                case uploadUrl = "UploadUrl"
+                case uploadUrlExpiresAt = "UploadUrlExpiresAt"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand`.
         public struct CreateMyManualTripCommand: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CreateMyManualTripCommand/Date`.
@@ -19495,6 +19617,238 @@ extension Components {
                 case trackingNumber = "TrackingNumber"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/MediaAcceptedResponse`.
+        public struct MediaAcceptedResponse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/MediaAcceptedResponse/MediaId`.
+            public var mediaId: Swift.String?
+            /// Status of the item: processing after a confirm, available after a crop change (the crop applies when processing finishes).
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaAcceptedResponse/Status`.
+            public var status: Swift.String?
+            /// Creates a new `MediaAcceptedResponse`.
+            ///
+            /// - Parameters:
+            ///   - mediaId:
+            ///   - status: Status of the item: processing after a confirm, available after a crop change (the crop applies when processing finishes).
+            public init(
+                mediaId: Swift.String? = nil,
+                status: Swift.String? = nil
+            ) {
+                self.mediaId = mediaId
+                self.status = status
+            }
+            public enum CodingKeys: String, CodingKey {
+                case mediaId = "MediaId"
+                case status = "Status"
+            }
+        }
+        /// The crop of the item. Null until one is set.
+        ///
+        /// - Remark: Generated from `#/components/schemas/MediaCropDto`.
+        public struct MediaCropDto: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/MediaCropDto/FocalX`.
+            public var focalX: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/MediaCropDto/FocalY`.
+            public var focalY: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/MediaCropDto/Height`.
+            public var height: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/MediaCropDto/Width`.
+            public var width: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/MediaCropDto/X`.
+            public var x: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/MediaCropDto/Y`.
+            public var y: Swift.Double?
+            /// Creates a new `MediaCropDto`.
+            ///
+            /// - Parameters:
+            ///   - focalX:
+            ///   - focalY:
+            ///   - height:
+            ///   - width:
+            ///   - x:
+            ///   - y:
+            public init(
+                focalX: Swift.Double? = nil,
+                focalY: Swift.Double? = nil,
+                height: Swift.Double? = nil,
+                width: Swift.Double? = nil,
+                x: Swift.Double? = nil,
+                y: Swift.Double? = nil
+            ) {
+                self.focalX = focalX
+                self.focalY = focalY
+                self.height = height
+                self.width = width
+                self.x = x
+                self.y = y
+            }
+            public enum CodingKeys: String, CodingKey {
+                case focalX = "FocalX"
+                case focalY = "FocalY"
+                case height = "Height"
+                case width = "Width"
+                case x = "X"
+                case y = "Y"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/MediaDto`.
+        public struct MediaDto: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/MediaDto/ContentType`.
+            public var contentType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaDto/CreatedAt`.
+            public var createdAt: Foundation.Date?
+            /// The crop of the item. Null until one is set.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Crop`.
+            public struct CropPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/FocalX`.
+                public var focalX: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/FocalY`.
+                public var focalY: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/Height`.
+                public var height: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/Width`.
+                public var width: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/X`.
+                public var x: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/MediaDto/Crop/Y`.
+                public var y: Swift.Double?
+                /// Creates a new `CropPayload`.
+                ///
+                /// - Parameters:
+                ///   - focalX:
+                ///   - focalY:
+                ///   - height:
+                ///   - width:
+                ///   - x:
+                ///   - y:
+                public init(
+                    focalX: Swift.Double? = nil,
+                    focalY: Swift.Double? = nil,
+                    height: Swift.Double? = nil,
+                    width: Swift.Double? = nil,
+                    x: Swift.Double? = nil,
+                    y: Swift.Double? = nil
+                ) {
+                    self.focalX = focalX
+                    self.focalY = focalY
+                    self.height = height
+                    self.width = width
+                    self.x = x
+                    self.y = y
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case focalX = "FocalX"
+                    case focalY = "FocalY"
+                    case height = "Height"
+                    case width = "Width"
+                    case x = "X"
+                    case y = "Y"
+                }
+            }
+            /// The crop of the item. Null until one is set.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Crop`.
+            public var crop: Components.Schemas.MediaDto.CropPayload?
+            /// - Remark: Generated from `#/components/schemas/MediaDto/FileSize`.
+            public var fileSize: Swift.Int64?
+            /// Height of the oriented original in pixels. Set when the item is available.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Height`.
+            public var height: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/MediaDto/LastUpdatedAt`.
+            public var lastUpdatedAt: Foundation.Date?
+            /// Identifier of the item.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/MediaId`.
+            public var mediaId: Swift.String?
+            /// Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch or processing_failed. Set when the status is rejected.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/RejectionReason`.
+            public var rejectionReason: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaDto/ResourceId`.
+            public var resourceId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaDto/ResourceType`.
+            public var resourceType: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Role`.
+            public var role: Swift.String?
+            /// pending_upload, processing, available, rejected or deleted. The client polls while the status is processing.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Status`.
+            public var status: Swift.String?
+            /// public, tenant or record: who can fetch the derivatives.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Visibility`.
+            public var visibility: Swift.String?
+            /// Width of the oriented original in pixels. Set when the item is available.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MediaDto/Width`.
+            public var width: Swift.Int?
+            /// Creates a new `MediaDto`.
+            ///
+            /// - Parameters:
+            ///   - contentType:
+            ///   - createdAt:
+            ///   - crop: The crop of the item. Null until one is set.
+            ///   - fileSize:
+            ///   - height: Height of the oriented original in pixels. Set when the item is available.
+            ///   - lastUpdatedAt:
+            ///   - mediaId: Identifier of the item.
+            ///   - rejectionReason: Why the upload was rejected: moderation, unsupported_format, too_large, too_many_pixels, checksum_mismatch or processing_failed. Set when the status is rejected.
+            ///   - resourceId:
+            ///   - resourceType:
+            ///   - role:
+            ///   - status: pending_upload, processing, available, rejected or deleted. The client polls while the status is processing.
+            ///   - visibility: public, tenant or record: who can fetch the derivatives.
+            ///   - width: Width of the oriented original in pixels. Set when the item is available.
+            public init(
+                contentType: Swift.String? = nil,
+                createdAt: Foundation.Date? = nil,
+                crop: Components.Schemas.MediaDto.CropPayload? = nil,
+                fileSize: Swift.Int64? = nil,
+                height: Swift.Int? = nil,
+                lastUpdatedAt: Foundation.Date? = nil,
+                mediaId: Swift.String? = nil,
+                rejectionReason: Swift.String? = nil,
+                resourceId: Swift.String? = nil,
+                resourceType: Swift.String? = nil,
+                role: Swift.String? = nil,
+                status: Swift.String? = nil,
+                visibility: Swift.String? = nil,
+                width: Swift.Int? = nil
+            ) {
+                self.contentType = contentType
+                self.createdAt = createdAt
+                self.crop = crop
+                self.fileSize = fileSize
+                self.height = height
+                self.lastUpdatedAt = lastUpdatedAt
+                self.mediaId = mediaId
+                self.rejectionReason = rejectionReason
+                self.resourceId = resourceId
+                self.resourceType = resourceType
+                self.role = role
+                self.status = status
+                self.visibility = visibility
+                self.width = width
+            }
+            public enum CodingKeys: String, CodingKey {
+                case contentType = "ContentType"
+                case createdAt = "CreatedAt"
+                case crop = "Crop"
+                case fileSize = "FileSize"
+                case height = "Height"
+                case lastUpdatedAt = "LastUpdatedAt"
+                case mediaId = "MediaId"
+                case rejectionReason = "RejectionReason"
+                case resourceId = "ResourceId"
+                case resourceType = "ResourceType"
+                case role = "Role"
+                case status = "Status"
+                case visibility = "Visibility"
+                case width = "Width"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/MileageSettingsModel`.
         public struct MileageSettingsModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/MileageSettingsModel/Defaults`.
@@ -27598,6 +27952,65 @@ extension Components {
                 case isActive = "IsActive"
                 case locationName = "LocationName"
                 case locationType = "LocationType"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest`.
+        public struct UpdateMediaCropApiRequest: Codable, Hashable, Sendable {
+            /// Horizontal focal point, 0 to 1. Omit both focal values to clear the focal point.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/FocalX`.
+            public var focalX: Swift.Double?
+            /// Vertical focal point, 0 to 1. Omit both focal values to clear the focal point.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/FocalY`.
+            public var focalY: Swift.Double?
+            /// Height of the crop, greater than 0, with y + height at most 1.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/Height`.
+            public var height: Swift.Double?
+            /// Width of the crop, greater than 0, with x + width at most 1.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/Width`.
+            public var width: Swift.Double?
+            /// Left edge of the crop, 0 to 1 of the width of the oriented original.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/X`.
+            public var x: Swift.Double?
+            /// Top edge of the crop, 0 to 1 of the height of the oriented original.
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateMediaCropApiRequest/Y`.
+            public var y: Swift.Double?
+            /// Creates a new `UpdateMediaCropApiRequest`.
+            ///
+            /// - Parameters:
+            ///   - focalX: Horizontal focal point, 0 to 1. Omit both focal values to clear the focal point.
+            ///   - focalY: Vertical focal point, 0 to 1. Omit both focal values to clear the focal point.
+            ///   - height: Height of the crop, greater than 0, with y + height at most 1.
+            ///   - width: Width of the crop, greater than 0, with x + width at most 1.
+            ///   - x: Left edge of the crop, 0 to 1 of the width of the oriented original.
+            ///   - y: Top edge of the crop, 0 to 1 of the height of the oriented original.
+            public init(
+                focalX: Swift.Double? = nil,
+                focalY: Swift.Double? = nil,
+                height: Swift.Double? = nil,
+                width: Swift.Double? = nil,
+                x: Swift.Double? = nil,
+                y: Swift.Double? = nil
+            ) {
+                self.focalX = focalX
+                self.focalY = focalY
+                self.height = height
+                self.width = width
+                self.x = x
+                self.y = y
+            }
+            public enum CodingKeys: String, CodingKey {
+                case focalX = "FocalX"
+                case focalY = "FocalY"
+                case height = "Height"
+                case width = "Width"
+                case x = "X"
+                case y = "Y"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateMileageSettingsCommand`.

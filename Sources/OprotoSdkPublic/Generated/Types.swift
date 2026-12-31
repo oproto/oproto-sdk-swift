@@ -1195,6 +1195,41 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PUT /ledgers/{id}`.
     /// - Remark: Generated from `#/paths//ledgers/{id}/put(UpdateLedger)`.
     func updateLedger(_ input: Operations.UpdateLedger.Input) async throws -> Operations.UpdateLedger.Output
+    /// Create media
+    ///
+    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of the slot only when it becomes available.
+    ///
+    /// - Remark: HTTP `POST /media`.
+    /// - Remark: Generated from `#/paths//media/post(CreateMedia)`.
+    func createMedia(_ input: Operations.CreateMedia.Input) async throws -> Operations.CreateMedia.Output
+    /// Get media
+    ///
+    /// Returns the status, rejection reason and crop of an item. Delivery URLs are not part of the response yet.
+    ///
+    /// - Remark: HTTP `GET /media/{mediaId}`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/get(GetMedia)`.
+    func getMedia(_ input: Operations.GetMedia.Input) async throws -> Operations.GetMedia.Output
+    /// Update crop
+    ///
+    /// Replaces the crop and focal point of an available item and queues new derivatives. The original is not moderated again. The crop shown by GET changes when the derivatives are written.
+    ///
+    /// - Remark: HTTP `PATCH /media/{mediaId}`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/patch(UpdateMediaCrop)`.
+    func updateMediaCrop(_ input: Operations.UpdateMediaCrop.Input) async throws -> Operations.UpdateMediaCrop.Output
+    /// Delete media
+    ///
+    /// Deletes an item: removes it from its slot and removes its derivatives and original. Deleting a deleted item succeeds and removes any object a failed attempt left behind.
+    ///
+    /// - Remark: HTTP `DELETE /media/{mediaId}`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/delete(DeleteMedia)`.
+    func deleteMedia(_ input: Operations.DeleteMedia.Input) async throws -> Operations.DeleteMedia.Output
+    /// Confirm upload
+    ///
+    /// Checks the size and checksum of the uploaded file and queues it for processing (format check, moderation, derivatives). Poll the item until it is available or rejected. Confirming again is safe: it queues the item again while it is processing and changes nothing once it is available.
+    ///
+    /// - Remark: HTTP `POST /media/{mediaId}/confirm`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/confirm/post(ConfirmMedia)`.
+    func confirmMedia(_ input: Operations.ConfirmMedia.Input) async throws -> Operations.ConfirmMedia.Output
     /// Start device pairing
     ///
     /// Starts pairing a device with the OAuth 2.0 device authorization grant (RFC 8628). Returns a device code for the app to poll the token endpoint with and a user code for a person to approve in the web app. Accepts application/x-www-form-urlencoded with client_id, and optionally device_name_hint and platform.
@@ -5396,6 +5431,83 @@ extension APIProtocol {
             query: query,
             headers: headers,
             body: body
+        ))
+    }
+    /// Create media
+    ///
+    /// Creates an item for a slot (a record and a role) and returns a presigned upload URL. Unconfirmed items expire after 24 hours. A new item replaces the current image of the slot only when it becomes available.
+    ///
+    /// - Remark: HTTP `POST /media`.
+    /// - Remark: Generated from `#/paths//media/post(CreateMedia)`.
+    public func createMedia(
+        headers: Operations.CreateMedia.Input.Headers = .init(),
+        body: Operations.CreateMedia.Input.Body
+    ) async throws -> Operations.CreateMedia.Output {
+        try await createMedia(Operations.CreateMedia.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get media
+    ///
+    /// Returns the status, rejection reason and crop of an item. Delivery URLs are not part of the response yet.
+    ///
+    /// - Remark: HTTP `GET /media/{mediaId}`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/get(GetMedia)`.
+    public func getMedia(
+        path: Operations.GetMedia.Input.Path,
+        headers: Operations.GetMedia.Input.Headers = .init()
+    ) async throws -> Operations.GetMedia.Output {
+        try await getMedia(Operations.GetMedia.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Update crop
+    ///
+    /// Replaces the crop and focal point of an available item and queues new derivatives. The original is not moderated again. The crop shown by GET changes when the derivatives are written.
+    ///
+    /// - Remark: HTTP `PATCH /media/{mediaId}`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/patch(UpdateMediaCrop)`.
+    public func updateMediaCrop(
+        path: Operations.UpdateMediaCrop.Input.Path,
+        headers: Operations.UpdateMediaCrop.Input.Headers = .init(),
+        body: Operations.UpdateMediaCrop.Input.Body
+    ) async throws -> Operations.UpdateMediaCrop.Output {
+        try await updateMediaCrop(Operations.UpdateMediaCrop.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete media
+    ///
+    /// Deletes an item: removes it from its slot and removes its derivatives and original. Deleting a deleted item succeeds and removes any object a failed attempt left behind.
+    ///
+    /// - Remark: HTTP `DELETE /media/{mediaId}`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/delete(DeleteMedia)`.
+    public func deleteMedia(
+        path: Operations.DeleteMedia.Input.Path,
+        headers: Operations.DeleteMedia.Input.Headers = .init()
+    ) async throws -> Operations.DeleteMedia.Output {
+        try await deleteMedia(Operations.DeleteMedia.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Confirm upload
+    ///
+    /// Checks the size and checksum of the uploaded file and queues it for processing (format check, moderation, derivatives). Poll the item until it is available or rejected. Confirming again is safe: it queues the item again while it is processing and changes nothing once it is available.
+    ///
+    /// - Remark: HTTP `POST /media/{mediaId}/confirm`.
+    /// - Remark: Generated from `#/paths//media/{mediaId}/confirm/post(ConfirmMedia)`.
+    public func confirmMedia(
+        path: Operations.ConfirmMedia.Input.Path,
+        headers: Operations.ConfirmMedia.Input.Headers = .init()
+    ) async throws -> Operations.ConfirmMedia.Output {
+        try await confirmMedia(Operations.ConfirmMedia.Input(
+            path: path,
+            headers: headers
         ))
     }
     /// Start device pairing
