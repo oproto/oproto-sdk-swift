@@ -12349,6 +12349,8 @@ public enum Operations {
                                 }
                                 /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Cancellation`.
                                 public var cancellation: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.CancellationPayload?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/CancellationFeeCombine`.
+                                public var cancellationFeeCombine: Swift.String?
                                 /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Deposit`.
                                 public struct DepositPayload: Codable, Hashable, Sendable {
                                     /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Deposit/Amount`.
@@ -12380,6 +12382,8 @@ public enum Operations {
                                 }
                                 /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/Deposit`.
                                 public var deposit: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.DepositPayload?
+                                /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/DepositCombine`.
+                                public var depositCombine: Swift.String?
                                 /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/GroupedCleanup`.
                                 public var groupedCleanup: Swift.String?
                                 /// - Remark: Generated from `#/paths/booking/policies/GET/responses/200/content/json/ItemsPayload/Settings/GroupedSetup`.
@@ -12436,7 +12440,9 @@ public enum Operations {
                                 ///   - agreements:
                                 ///   - bookAheadDays:
                                 ///   - cancellation:
+                                ///   - cancellationFeeCombine:
                                 ///   - deposit:
+                                ///   - depositCombine:
                                 ///   - groupedCleanup:
                                 ///   - groupedSetup:
                                 ///   - grouping:
@@ -12455,7 +12461,9 @@ public enum Operations {
                                     agreements: [Components.Schemas.AgreementRequirement]? = nil,
                                     bookAheadDays: Swift.Int? = nil,
                                     cancellation: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.CancellationPayload? = nil,
+                                    cancellationFeeCombine: Swift.String? = nil,
                                     deposit: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.DepositPayload? = nil,
+                                    depositCombine: Swift.String? = nil,
                                     groupedCleanup: Swift.String? = nil,
                                     groupedSetup: Swift.String? = nil,
                                     grouping: Operations.ListBookingPolicies.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.SettingsPayload.GroupingPayload? = nil,
@@ -12474,7 +12482,9 @@ public enum Operations {
                                     self.agreements = agreements
                                     self.bookAheadDays = bookAheadDays
                                     self.cancellation = cancellation
+                                    self.cancellationFeeCombine = cancellationFeeCombine
                                     self.deposit = deposit
+                                    self.depositCombine = depositCombine
                                     self.groupedCleanup = groupedCleanup
                                     self.groupedSetup = groupedSetup
                                     self.grouping = grouping
@@ -12494,7 +12504,9 @@ public enum Operations {
                                     case agreements = "Agreements"
                                     case bookAheadDays = "BookAheadDays"
                                     case cancellation = "Cancellation"
+                                    case cancellationFeeCombine = "CancellationFeeCombine"
                                     case deposit = "Deposit"
+                                    case depositCombine = "DepositCombine"
                                     case groupedCleanup = "GroupedCleanup"
                                     case groupedSetup = "GroupedSetup"
                                     case grouping = "Grouping"
@@ -14690,22 +14702,28 @@ public enum Operations {
                     public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/ItemsPayload/CalendarId`.
                         public var calendarId: Swift.String?
+                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/ItemsPayload/Price`.
+                        public var price: Swift.Double?
                         /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/ItemsPayload/ServiceId`.
                         public var serviceId: Swift.String?
                         /// Creates a new `ItemsPayloadPayload`.
                         ///
                         /// - Parameters:
                         ///   - calendarId:
+                        ///   - price:
                         ///   - serviceId:
                         public init(
                             calendarId: Swift.String? = nil,
+                            price: Swift.Double? = nil,
                             serviceId: Swift.String? = nil
                         ) {
                             self.calendarId = calendarId
+                            self.price = price
                             self.serviceId = serviceId
                         }
                         public enum CodingKeys: String, CodingKey {
                             case calendarId = "CalendarId"
+                            case price = "Price"
                             case serviceId = "ServiceId"
                         }
                     }
@@ -14795,8 +14813,67 @@ public enum Operations {
                             }
                             /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/Cancellation`.
                             public var cancellation: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.CancellationPayload?
+                            /// The cancellation fee due if the visit is cancelled inside the cancellation window, combined by cancellationFeeCombine. Absent when no fee would be due.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/CancellationFee`.
+                            public var cancellationFee: Swift.Double?
+                            /// How the cancellation fees of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/CancellationFeeCombine`.
+                            public var cancellationFeeCombine: Swift.String?
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/CancellationFeesPayload`.
+                            public struct CancellationFeesPayloadPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/CancellationFeesPayload/CalendarId`.
+                                public var calendarId: Swift.String?
+                                /// The fee of this service: its fixed amount or its percentage of its price. Absent when its policy has no fee.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/CancellationFeesPayload/Fee`.
+                                public var fee: Swift.Double?
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/CancellationFeesPayload/ServiceId`.
+                                public var serviceId: Swift.String?
+                                /// Creates a new `CancellationFeesPayloadPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - calendarId:
+                                ///   - fee: The fee of this service: its fixed amount or its percentage of its price. Absent when its policy has no fee.
+                                ///   - serviceId:
+                                public init(
+                                    calendarId: Swift.String? = nil,
+                                    fee: Swift.Double? = nil,
+                                    serviceId: Swift.String? = nil
+                                ) {
+                                    self.calendarId = calendarId
+                                    self.fee = fee
+                                    self.serviceId = serviceId
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case calendarId = "CalendarId"
+                                    case fee = "Fee"
+                                    case serviceId = "ServiceId"
+                                }
+                            }
+                            /// The fee of each service, which sum and smallest of cancellationFeeCombine work from.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/CancellationFees`.
+                            public typealias CancellationFeesPayload = [Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.CancellationFeesPayloadPayload]
+                            /// The fee of each service, which sum and smallest of cancellationFeeCombine work from.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/CancellationFees`.
+                            public var cancellationFees: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.CancellationFeesPayload?
+                            /// How the deposits of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositCombine`.
+                            public var depositCombine: Swift.String?
+                            /// The deposit due for the visit: the deposits of the services combined by depositCombine (by default added). Use it as it is; do not add the deposits again.
+                            ///
+                            /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositTotal`.
+                            public var depositTotal: Swift.Double?
                             /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositsPayload`.
                             public struct DepositsPayloadPayload: Codable, Hashable, Sendable {
+                                /// The deposit of this service at the price sent for it, in the currency of the booking. 0 when the service has no deposit, or the deposit is a percentage and no price was sent.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositsPayload/Amount`.
+                                public var amount: Swift.Double?
                                 /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositsPayload/CalendarId`.
                                 public var calendarId: Swift.String?
                                 /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/Combined/DepositsPayload/Deposit`.
@@ -14806,19 +14883,23 @@ public enum Operations {
                                 /// Creates a new `DepositsPayloadPayload`.
                                 ///
                                 /// - Parameters:
+                                ///   - amount: The deposit of this service at the price sent for it, in the currency of the booking. 0 when the service has no deposit, or the deposit is a percentage and no price was sent.
                                 ///   - calendarId:
                                 ///   - deposit:
                                 ///   - serviceId:
                                 public init(
+                                    amount: Swift.Double? = nil,
                                     calendarId: Swift.String? = nil,
                                     deposit: Components.Schemas.DepositSetting? = nil,
                                     serviceId: Swift.String? = nil
                                 ) {
+                                    self.amount = amount
                                     self.calendarId = calendarId
                                     self.deposit = deposit
                                     self.serviceId = serviceId
                                 }
                                 public enum CodingKeys: String, CodingKey {
+                                    case amount = "Amount"
                                     case calendarId = "CalendarId"
                                     case deposit = "Deposit"
                                     case serviceId = "ServiceId"
@@ -14922,6 +15003,11 @@ public enum Operations {
                             ///   - agreements:
                             ///   - bookAheadDays:
                             ///   - cancellation:
+                            ///   - cancellationFee: The cancellation fee due if the visit is cancelled inside the cancellation window, combined by cancellationFeeCombine. Absent when no fee would be due.
+                            ///   - cancellationFeeCombine: How the cancellation fees of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+                            ///   - cancellationFees: The fee of each service, which sum and smallest of cancellationFeeCombine work from.
+                            ///   - depositCombine: How the deposits of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+                            ///   - depositTotal: The deposit due for the visit: the deposits of the services combined by depositCombine (by default added). Use it as it is; do not add the deposits again.
                             ///   - deposits:
                             ///   - groupedCleanup:
                             ///   - groupedSetup:
@@ -14942,6 +15028,11 @@ public enum Operations {
                                 agreements: [Components.Schemas.AgreementRequirement]? = nil,
                                 bookAheadDays: Swift.Int? = nil,
                                 cancellation: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.CancellationPayload? = nil,
+                                cancellationFee: Swift.Double? = nil,
+                                cancellationFeeCombine: Swift.String? = nil,
+                                cancellationFees: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.CancellationFeesPayload? = nil,
+                                depositCombine: Swift.String? = nil,
+                                depositTotal: Swift.Double? = nil,
                                 deposits: Operations.ResolveBookingPolicies.Output.Ok.Body.JsonPayload.CombinedPayload.DepositsPayload? = nil,
                                 groupedCleanup: Swift.String? = nil,
                                 groupedSetup: Swift.String? = nil,
@@ -14962,6 +15053,11 @@ public enum Operations {
                                 self.agreements = agreements
                                 self.bookAheadDays = bookAheadDays
                                 self.cancellation = cancellation
+                                self.cancellationFee = cancellationFee
+                                self.cancellationFeeCombine = cancellationFeeCombine
+                                self.cancellationFees = cancellationFees
+                                self.depositCombine = depositCombine
+                                self.depositTotal = depositTotal
                                 self.deposits = deposits
                                 self.groupedCleanup = groupedCleanup
                                 self.groupedSetup = groupedSetup
@@ -14983,6 +15079,11 @@ public enum Operations {
                                 case agreements = "Agreements"
                                 case bookAheadDays = "BookAheadDays"
                                 case cancellation = "Cancellation"
+                                case cancellationFee = "CancellationFee"
+                                case cancellationFeeCombine = "CancellationFeeCombine"
+                                case cancellationFees = "CancellationFees"
+                                case depositCombine = "DepositCombine"
+                                case depositTotal = "DepositTotal"
                                 case deposits = "Deposits"
                                 case groupedCleanup = "GroupedCleanup"
                                 case groupedSetup = "GroupedSetup"
@@ -15018,8 +15119,16 @@ public enum Operations {
                                 public var bookAheadDays: Swift.Int?
                                 /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Cancellation`.
                                 public var cancellation: Components.Schemas.CancellationSetting?
+                                /// How the cancellation fees of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/CancellationFeeCombine`.
+                                public var cancellationFeeCombine: Swift.String?
                                 /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/Deposit`.
                                 public var deposit: Components.Schemas.DepositSetting?
+                                /// How the deposits of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+                                ///
+                                /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/DepositCombine`.
+                                public var depositCombine: Swift.String?
                                 /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/GroupedCleanup`.
                                 public var groupedCleanup: Swift.String?
                                 /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/responses/200/content/json/ItemsPayload/Settings/GroupedSetup`.
@@ -15120,7 +15229,9 @@ public enum Operations {
                                 ///   - agreements:
                                 ///   - bookAheadDays:
                                 ///   - cancellation:
+                                ///   - cancellationFeeCombine: How the cancellation fees of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
                                 ///   - deposit:
+                                ///   - depositCombine: How the deposits of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
                                 ///   - groupedCleanup:
                                 ///   - groupedSetup:
                                 ///   - grouping:
@@ -15140,7 +15251,9 @@ public enum Operations {
                                     agreements: [Components.Schemas.AgreementRequirement]? = nil,
                                     bookAheadDays: Swift.Int? = nil,
                                     cancellation: Components.Schemas.CancellationSetting? = nil,
+                                    cancellationFeeCombine: Swift.String? = nil,
                                     deposit: Components.Schemas.DepositSetting? = nil,
+                                    depositCombine: Swift.String? = nil,
                                     groupedCleanup: Swift.String? = nil,
                                     groupedSetup: Swift.String? = nil,
                                     grouping: Components.Schemas.GroupingSetting? = nil,
@@ -15160,7 +15273,9 @@ public enum Operations {
                                     self.agreements = agreements
                                     self.bookAheadDays = bookAheadDays
                                     self.cancellation = cancellation
+                                    self.cancellationFeeCombine = cancellationFeeCombine
                                     self.deposit = deposit
+                                    self.depositCombine = depositCombine
                                     self.groupedCleanup = groupedCleanup
                                     self.groupedSetup = groupedSetup
                                     self.grouping = grouping
@@ -15181,7 +15296,9 @@ public enum Operations {
                                     case agreements = "Agreements"
                                     case bookAheadDays = "BookAheadDays"
                                     case cancellation = "Cancellation"
+                                    case cancellationFeeCombine = "CancellationFeeCombine"
                                     case deposit = "Deposit"
+                                    case depositCombine = "DepositCombine"
                                     case groupedCleanup = "GroupedCleanup"
                                     case groupedSetup = "GroupedSetup"
                                     case grouping = "Grouping"
@@ -17064,6 +17181,57 @@ public enum Operations {
                             public var cancellationFixedAmount: Swift.Double?
                             /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationPercentage`.
                             public var cancellationPercentage: Swift.Double?
+                            /// How the deposits of the services combined: sum, largest or smallest. A booking made before the setting existed reads sum.
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/DepositCombine`.
+                            public var depositCombine: Swift.String?
+                            /// How the cancellation fees of the services combine: sum, largest or smallest. A booking made before the setting existed reads largest.
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationFeeCombine`.
+                            public var cancellationFeeCombine: Swift.String?
+                            /// The fee a cancellation inside the window (cancellationWindowMinutes before the start) would record, so a client can show it before cancelling. Absent when the policy has no fee. Not the fee actually recorded: see the fee requirement of a cancelled booking.
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationFee`.
+                            public var cancellationFee: Swift.Double?
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationFeesPayload`.
+                            public struct CancellationFeesPayloadPayload: Codable, Hashable, Sendable {
+                                /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationFeesPayload/ServiceId`.
+                                public var serviceId: Swift.String?
+                                /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationFeesPayload/CalendarId`.
+                                public var calendarId: Swift.String?
+                                /// The fee of this service. Absent when its policy had no fee.
+                                ///
+                                /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationFeesPayload/Fee`.
+                                public var fee: Swift.Double?
+                                /// Creates a new `CancellationFeesPayloadPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - serviceId:
+                                ///   - calendarId:
+                                ///   - fee: The fee of this service. Absent when its policy had no fee.
+                                public init(
+                                    serviceId: Swift.String? = nil,
+                                    calendarId: Swift.String? = nil,
+                                    fee: Swift.Double? = nil
+                                ) {
+                                    self.serviceId = serviceId
+                                    self.calendarId = calendarId
+                                    self.fee = fee
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case serviceId = "ServiceId"
+                                    case calendarId = "CalendarId"
+                                    case fee = "Fee"
+                                }
+                            }
+                            /// The fee of each service at its price, in the order of the booking's services. Empty on a booking made before the setting existed.
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationFees`.
+                            public typealias CancellationFeesPayload = [Operations.CreateBooking.Output.Ok.Body.JsonPayload.PolicyPayload.CancellationFeesPayloadPayload]
+                            /// The fee of each service at its price, in the order of the booking's services. Empty on a booking made before the setting existed.
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/CancellationFees`.
+                            public var cancellationFees: Operations.CreateBooking.Output.Ok.Body.JsonPayload.PolicyPayload.CancellationFeesPayload?
                             /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/Acceptance`.
                             public var acceptance: Swift.String?
                             /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Policy/AgreementsPayload`.
@@ -17192,6 +17360,10 @@ public enum Operations {
                             ///   - cancellationWindowMinutes:
                             ///   - cancellationFixedAmount:
                             ///   - cancellationPercentage:
+                            ///   - depositCombine: How the deposits of the services combined: sum, largest or smallest. A booking made before the setting existed reads sum.
+                            ///   - cancellationFeeCombine: How the cancellation fees of the services combine: sum, largest or smallest. A booking made before the setting existed reads largest.
+                            ///   - cancellationFee: The fee a cancellation inside the window (cancellationWindowMinutes before the start) would record, so a client can show it before cancelling. Absent when the policy has no fee. Not the fee actually recorded: see the fee requirement of a cancelled booking.
+                            ///   - cancellationFees: The fee of each service at its price, in the order of the booking's services. Empty on a booking made before the setting existed.
                             ///   - acceptance:
                             ///   - agreements:
                             ///   - requiredDocuments:
@@ -17211,6 +17383,10 @@ public enum Operations {
                                 cancellationWindowMinutes: Swift.Int? = nil,
                                 cancellationFixedAmount: Swift.Double? = nil,
                                 cancellationPercentage: Swift.Double? = nil,
+                                depositCombine: Swift.String? = nil,
+                                cancellationFeeCombine: Swift.String? = nil,
+                                cancellationFee: Swift.Double? = nil,
+                                cancellationFees: Operations.CreateBooking.Output.Ok.Body.JsonPayload.PolicyPayload.CancellationFeesPayload? = nil,
                                 acceptance: Swift.String? = nil,
                                 agreements: Operations.CreateBooking.Output.Ok.Body.JsonPayload.PolicyPayload.AgreementsPayload? = nil,
                                 requiredDocuments: Operations.CreateBooking.Output.Ok.Body.JsonPayload.PolicyPayload.RequiredDocumentsPayload? = nil,
@@ -17230,6 +17406,10 @@ public enum Operations {
                                 self.cancellationWindowMinutes = cancellationWindowMinutes
                                 self.cancellationFixedAmount = cancellationFixedAmount
                                 self.cancellationPercentage = cancellationPercentage
+                                self.depositCombine = depositCombine
+                                self.cancellationFeeCombine = cancellationFeeCombine
+                                self.cancellationFee = cancellationFee
+                                self.cancellationFees = cancellationFees
                                 self.acceptance = acceptance
                                 self.agreements = agreements
                                 self.requiredDocuments = requiredDocuments
@@ -17250,6 +17430,10 @@ public enum Operations {
                                 case cancellationWindowMinutes = "CancellationWindowMinutes"
                                 case cancellationFixedAmount = "CancellationFixedAmount"
                                 case cancellationPercentage = "CancellationPercentage"
+                                case depositCombine = "DepositCombine"
+                                case cancellationFeeCombine = "CancellationFeeCombine"
+                                case cancellationFee = "CancellationFee"
+                                case cancellationFees = "CancellationFees"
                                 case acceptance = "Acceptance"
                                 case agreements = "Agreements"
                                 case requiredDocuments = "RequiredDocuments"
