@@ -264,7 +264,7 @@ public protocol APIProtocol: Sendable {
     func listWaitlist(_ input: Operations.ListWaitlist.Input) async throws -> Operations.ListWaitlist.Output
     /// List bookings
     ///
-    /// Returns a page of the company's bookings in one state (default pending), ordered by start; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
+    /// Returns a page of the company's bookings in one state (default pending), ordered by start, oldest first unless order=desc; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
     ///
     /// - Remark: HTTP `GET /bookings`.
     /// - Remark: Generated from `#/paths//bookings/get(ListBookings)`.
@@ -339,6 +339,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /bookings/{bookingId}/requirements/{requirementId}`.
     /// - Remark: Generated from `#/paths//bookings/{bookingId}/requirements/{requirementId}/post(SetBookingRequirement)`.
     func setBookingRequirement(_ input: Operations.SetBookingRequirement.Input) async throws -> Operations.SetBookingRequirement.Output
+    /// Read a booking's waitlist entry
+    ///
+    /// Returns the waitlist entry of the booking, or 404 when the booking is not on the waitlist (or does not exist). Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /bookings/{bookingId}/waitlist`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)`.
+    func getWaitlistEntry(_ input: Operations.GetWaitlistEntry.Input) async throws -> Operations.GetWaitlistEntry.Output
     /// Join or change the waitlist of a booking
     ///
     /// Puts a pending or confirmed booking on the waitlist because its customer wants an earlier time, or replaces its entry (the time it joined stays). The entry says whether the same person is wanted (the default) or anyone: with anyone, calendarIds names the calendars of the other people who can perform the visit (the catalog is stubbed, so the caller supplies them; at most 5, and only for a booking on exactly one calendar). days, fromTime and toTime limit the days and times of day the customer accepts, in the booking's time zone. Only times earlier than the booking count. The policy that applies to the booking's services must offer the waitlist (policy setting waitlistOffered, default no): 409 waitlist_not_offered otherwise; 409 waitlist_closed when the booking starts sooner than the shortest notice of the policy (waitlistNoticeMinutes). The reply time, the most people offered and the notice of the policy are copied to the entry. Safe to repeat. Needs canManageBookings.
@@ -3458,7 +3465,7 @@ extension APIProtocol {
     }
     /// List bookings
     ///
-    /// Returns a page of the company's bookings in one state (default pending), ordered by start; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
+    /// Returns a page of the company's bookings in one state (default pending), ordered by start, oldest first unless order=desc; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
     ///
     /// - Remark: HTTP `GET /bookings`.
     /// - Remark: Generated from `#/paths//bookings/get(ListBookings)`.
@@ -3647,6 +3654,23 @@ extension APIProtocol {
             query: query,
             headers: headers,
             body: body
+        ))
+    }
+    /// Read a booking's waitlist entry
+    ///
+    /// Returns the waitlist entry of the booking, or 404 when the booking is not on the waitlist (or does not exist). Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /bookings/{bookingId}/waitlist`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)`.
+    public func getWaitlistEntry(
+        path: Operations.GetWaitlistEntry.Input.Path,
+        query: Operations.GetWaitlistEntry.Input.Query,
+        headers: Operations.GetWaitlistEntry.Input.Headers = .init()
+    ) async throws -> Operations.GetWaitlistEntry.Output {
+        try await getWaitlistEntry(Operations.GetWaitlistEntry.Input(
+            path: path,
+            query: query,
+            headers: headers
         ))
     }
     /// Join or change the waitlist of a booking

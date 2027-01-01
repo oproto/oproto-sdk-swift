@@ -15781,25 +15781,7 @@ public enum Operations {
                             /// - Remark: Generated from `#/paths/booking/waitlist/GET/responses/200/content/json/ItemsPayload/Booking`.
                             public var booking: Operations.ListWaitlist.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.BookingPayload?
                             /// - Remark: Generated from `#/paths/booking/waitlist/GET/responses/200/content/json/ItemsPayload/Entry`.
-                            public struct EntryPayload: Codable, Hashable, Sendable {
-                                /// - Remark: Generated from `#/paths/booking/waitlist/GET/responses/200/content/json/ItemsPayload/Entry/value1`.
-                                public var value1: Components.Schemas.WaitlistEntryModel
-                                /// Creates a new `EntryPayload`.
-                                ///
-                                /// - Parameters:
-                                ///   - value1:
-                                public init(value1: Components.Schemas.WaitlistEntryModel) {
-                                    self.value1 = value1
-                                }
-                                public init(from decoder: any Swift.Decoder) throws {
-                                    self.value1 = try .init(from: decoder)
-                                }
-                                public func encode(to encoder: any Swift.Encoder) throws {
-                                    try self.value1.encode(to: encoder)
-                                }
-                            }
-                            /// - Remark: Generated from `#/paths/booking/waitlist/GET/responses/200/content/json/ItemsPayload/Entry`.
-                            public var entry: Operations.ListWaitlist.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.EntryPayload?
+                            public var entry: Components.Schemas.WaitlistEntryModel?
                             /// True when more than 20 openings fit
                             ///
                             /// - Remark: Generated from `#/paths/booking/waitlist/GET/responses/200/content/json/ItemsPayload/MoreOpenings`.
@@ -15862,7 +15844,7 @@ public enum Operations {
                             ///   - openings: The openings as of now, soonest first, at most 20
                             public init(
                                 booking: Operations.ListWaitlist.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.BookingPayload? = nil,
-                                entry: Operations.ListWaitlist.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.EntryPayload? = nil,
+                                entry: Components.Schemas.WaitlistEntryModel? = nil,
                                 moreOpenings: Swift.Bool? = nil,
                                 openings: Operations.ListWaitlist.Output.Ok.Body.JsonPayload.ItemsPayloadPayload.OpeningsPayload? = nil
                             ) {
@@ -16221,7 +16203,7 @@ public enum Operations {
     }
     /// List bookings
     ///
-    /// Returns a page of the company's bookings in one state (default pending), ordered by start; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
+    /// Returns a page of the company's bookings in one state (default pending), ordered by start, oldest first unless order=desc; or, with customerId, a customer's bookings in any state (or in the given state), ordered by start. A booking that is still being made (state checkout) is not listed. Needs canViewBookings.
     ///
     /// - Remark: HTTP `GET /bookings`.
     /// - Remark: Generated from `#/paths//bookings/get(ListBookings)`.
@@ -16238,6 +16220,10 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/bookings/GET/query/state`.
                 public var state: Swift.String?
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/bookings/GET/query/order`.
+                public var order: Swift.String?
                 ///
                 ///
                 /// - Remark: Generated from `#/paths/bookings/GET/query/customerId`.
@@ -16263,6 +16249,7 @@ public enum Operations {
                 /// - Parameters:
                 ///   - companyId:
                 ///   - state:
+                ///   - order:
                 ///   - customerId:
                 ///   - from:
                 ///   - to:
@@ -16271,6 +16258,7 @@ public enum Operations {
                 public init(
                     companyId: Swift.String,
                     state: Swift.String? = nil,
+                    order: Swift.String? = nil,
                     customerId: Swift.String? = nil,
                     from: Swift.String? = nil,
                     to: Swift.String? = nil,
@@ -16279,6 +16267,7 @@ public enum Operations {
                 ) {
                     self.companyId = companyId
                     self.state = state
+                    self.order = order
                     self.customerId = customerId
                     self.from = from
                     self.to = to
@@ -22558,6 +22547,411 @@ public enum Operations {
                     default:
                         try throwUnexpectedResponseStatus(
                             expectedStatus: "serviceUnavailable",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Read a booking's waitlist entry
+    ///
+    /// Returns the waitlist entry of the booking, or 404 when the booking is not on the waitlist (or does not exist). Needs canViewBookings.
+    ///
+    /// - Remark: HTTP `GET /bookings/{bookingId}/waitlist`.
+    /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)`.
+    public enum GetWaitlistEntry {
+        public static let id: Swift.String = "GetWaitlistEntry"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/path/bookingId`.
+                public var bookingId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - bookingId:
+                public init(bookingId: Swift.String) {
+                    self.bookingId = bookingId
+                }
+            }
+            public var path: Operations.GetWaitlistEntry.Input.Path
+            /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/query`.
+            public struct Query: Sendable, Hashable {
+                ///
+                ///
+                /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/query/companyId`.
+                public var companyId: Swift.String
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - companyId:
+                public init(companyId: Swift.String) {
+                    self.companyId = companyId
+                }
+            }
+            public var query: Operations.GetWaitlistEntry.Input.Query
+            /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetWaitlistEntry.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetWaitlistEntry.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetWaitlistEntry.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.GetWaitlistEntry.Input.Path,
+                query: Operations.GetWaitlistEntry.Input.Query,
+                headers: Operations.GetWaitlistEntry.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/200/content/json`.
+                    public struct JsonPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/200/content/json/value1`.
+                        public var value1: Components.Schemas.WaitlistEntryModel
+                        /// Creates a new `JsonPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.WaitlistEntryModel) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/200/content/application\/json`.
+                    case json(Operations.GetWaitlistEntry.Output.Ok.Body.JsonPayload?)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Operations.GetWaitlistEntry.Output.Ok.Body.JsonPayload? {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetWaitlistEntry.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetWaitlistEntry.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+            /// The entry
+            ///
+            /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.GetWaitlistEntry.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.GetWaitlistEntry.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct BadRequest: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/400/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/400/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetWaitlistEntry.Output.BadRequest.Body
+                /// Creates a new `BadRequest`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetWaitlistEntry.Output.BadRequest.Body) {
+                    self.body = body
+                }
+            }
+            /// Malformed companyId or booking id
+            ///
+            /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)/responses/400`.
+            ///
+            /// HTTP response code: `400 badRequest`.
+            case badRequest(Operations.GetWaitlistEntry.Output.BadRequest)
+            /// The associated value of the enum case if `self` is `.badRequest`.
+            ///
+            /// - Throws: An error if `self` is not `.badRequest`.
+            /// - SeeAlso: `.badRequest`.
+            public var badRequest: Operations.GetWaitlistEntry.Output.BadRequest {
+                get throws {
+                    switch self {
+                    case let .badRequest(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "badRequest",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Unauthorized: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/401/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/401/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetWaitlistEntry.Output.Unauthorized.Body
+                /// Creates a new `Unauthorized`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetWaitlistEntry.Output.Unauthorized.Body) {
+                    self.body = body
+                }
+            }
+            /// Unauthorized
+            ///
+            /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)/responses/401`.
+            ///
+            /// HTTP response code: `401 unauthorized`.
+            case unauthorized(Operations.GetWaitlistEntry.Output.Unauthorized)
+            /// The associated value of the enum case if `self` is `.unauthorized`.
+            ///
+            /// - Throws: An error if `self` is not `.unauthorized`.
+            /// - SeeAlso: `.unauthorized`.
+            public var unauthorized: Operations.GetWaitlistEntry.Output.Unauthorized {
+                get throws {
+                    switch self {
+                    case let .unauthorized(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "unauthorized",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct Forbidden: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/403/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/403/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetWaitlistEntry.Output.Forbidden.Body
+                /// Creates a new `Forbidden`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetWaitlistEntry.Output.Forbidden.Body) {
+                    self.body = body
+                }
+            }
+            /// Forbidden
+            ///
+            /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)/responses/403`.
+            ///
+            /// HTTP response code: `403 forbidden`.
+            case forbidden(Operations.GetWaitlistEntry.Output.Forbidden)
+            /// The associated value of the enum case if `self` is `.forbidden`.
+            ///
+            /// - Throws: An error if `self` is not `.forbidden`.
+            /// - SeeAlso: `.forbidden`.
+            public var forbidden: Operations.GetWaitlistEntry.Output.Forbidden {
+                get throws {
+                    switch self {
+                    case let .forbidden(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "forbidden",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct NotFound: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/404/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/GET/responses/404/content/application\/json`.
+                    case json(Components.Schemas.Void)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.Void {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetWaitlistEntry.Output.NotFound.Body
+                /// Creates a new `NotFound`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetWaitlistEntry.Output.NotFound.Body) {
+                    self.body = body
+                }
+            }
+            /// The booking does not exist or is not on the waitlist
+            ///
+            /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)/responses/404`.
+            ///
+            /// HTTP response code: `404 notFound`.
+            case notFound(Operations.GetWaitlistEntry.Output.NotFound)
+            /// The associated value of the enum case if `self` is `.notFound`.
+            ///
+            /// - Throws: An error if `self` is not `.notFound`.
+            /// - SeeAlso: `.notFound`.
+            public var notFound: Operations.GetWaitlistEntry.Output.NotFound {
+                get throws {
+                    switch self {
+                    case let .notFound(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "notFound",
+                            response: self
+                        )
+                    }
+                }
+            }
+            public struct InternalServerError: Sendable, Hashable {
+                /// Creates a new `InternalServerError`.
+                public init() {}
+            }
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            case internalServerError(Operations.GetWaitlistEntry.Output.InternalServerError)
+            /// Internal Server Error
+            ///
+            /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/get(GetWaitlistEntry)/responses/500`.
+            ///
+            /// HTTP response code: `500 internalServerError`.
+            public static var internalServerError: Self {
+                .internalServerError(.init())
+            }
+            /// The associated value of the enum case if `self` is `.internalServerError`.
+            ///
+            /// - Throws: An error if `self` is not `.internalServerError`.
+            /// - SeeAlso: `.internalServerError`.
+            public var internalServerError: Operations.GetWaitlistEntry.Output.InternalServerError {
+                get throws {
+                    switch self {
+                    case let .internalServerError(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "internalServerError",
                             response: self
                         )
                     }

@@ -24197,25 +24197,7 @@ extension Components {
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Booking`.
                 public var booking: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.BookingPayload?
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Entry`.
-                public struct EntryPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Entry/value1`.
-                    public var value1: Components.Schemas.WaitlistEntryModel
-                    /// Creates a new `EntryPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - value1:
-                    public init(value1: Components.Schemas.WaitlistEntryModel) {
-                        self.value1 = value1
-                    }
-                    public init(from decoder: any Swift.Decoder) throws {
-                        self.value1 = try .init(from: decoder)
-                    }
-                    public func encode(to encoder: any Swift.Encoder) throws {
-                        try self.value1.encode(to: encoder)
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/Entry`.
-                public var entry: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.EntryPayload?
+                public var entry: Components.Schemas.WaitlistEntryModel?
                 /// True when more than 20 openings fit
                 ///
                 /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfWaitlistItemModel/ItemsPayload/MoreOpenings`.
@@ -24278,7 +24260,7 @@ extension Components {
                 ///   - openings: The openings as of now, soonest first, at most 20
                 public init(
                     booking: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.BookingPayload? = nil,
-                    entry: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.EntryPayload? = nil,
+                    entry: Components.Schemas.WaitlistEntryModel? = nil,
                     moreOpenings: Swift.Bool? = nil,
                     openings: Components.Schemas.PaginatedResponseOfWaitlistItemModel.ItemsPayloadPayload.OpeningsPayload? = nil
                 ) {
@@ -37021,25 +37003,7 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Booking`.
             public var booking: Components.Schemas.WaitlistItemModel.BookingPayload?
             /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Entry`.
-            public struct EntryPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Entry/value1`.
-                public var value1: Components.Schemas.WaitlistEntryModel
-                /// Creates a new `EntryPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.WaitlistEntryModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/Entry`.
-            public var entry: Components.Schemas.WaitlistItemModel.EntryPayload?
+            public var entry: Components.Schemas.WaitlistEntryModel?
             /// True when more than 20 openings fit
             ///
             /// - Remark: Generated from `#/components/schemas/WaitlistItemModel/MoreOpenings`.
@@ -37102,7 +37066,7 @@ extension Components {
             ///   - openings: The openings as of now, soonest first, at most 20
             public init(
                 booking: Components.Schemas.WaitlistItemModel.BookingPayload? = nil,
-                entry: Components.Schemas.WaitlistItemModel.EntryPayload? = nil,
+                entry: Components.Schemas.WaitlistEntryModel? = nil,
                 moreOpenings: Swift.Bool? = nil,
                 openings: Components.Schemas.WaitlistItemModel.OpeningsPayload? = nil
             ) {
