@@ -14751,30 +14751,8 @@ public enum Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
-                    /// The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
-                    ///
                     /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/Distance`.
-                    public struct DistancePayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/Distance/value1`.
-                        public var value1: Components.Schemas.DistanceInput
-                        /// Creates a new `DistancePayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - value1:
-                        public init(value1: Components.Schemas.DistanceInput) {
-                            self.value1 = value1
-                        }
-                        public init(from decoder: any Swift.Decoder) throws {
-                            self.value1 = try .init(from: decoder)
-                        }
-                        public func encode(to encoder: any Swift.Encoder) throws {
-                            try self.value1.encode(to: encoder)
-                        }
-                    }
-                    /// The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
-                    ///
-                    /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/Distance`.
-                    public var distance: Operations.ResolveBookingPolicies.Input.Body.JsonPayload.DistancePayload?
+                    public var distance: Components.Schemas.DistanceInput?
                     /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/ItemsPayload`.
                     public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/booking/policies/resolve/POST/requestBody/json/ItemsPayload/CalendarId`.
@@ -14811,10 +14789,10 @@ public enum Operations {
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
-                    ///   - distance: The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
+                    ///   - distance:
                     ///   - items:
                     public init(
-                        distance: Operations.ResolveBookingPolicies.Input.Body.JsonPayload.DistancePayload? = nil,
+                        distance: Components.Schemas.DistanceInput? = nil,
                         items: Operations.ResolveBookingPolicies.Input.Body.JsonPayload.ItemsPayload? = nil
                     ) {
                         self.distance = distance
@@ -17379,6 +17357,26 @@ public enum Operations {
                             ///
                             /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Travel/DistanceUnknown`.
                             public var distanceUnknown: Swift.Bool?
+                            /// True when the booking was made (by staff) at a time that leaves too little room to drive from the previous stop or to the next one: show "Not enough time to drive here". This is what was checked when the booking was made; the calendar's item has the current value, which changes when a neighbour moves
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Travel/TravelShort`.
+                            public var travelShort: Swift.Bool?
+                            /// Minutes of driving from the previous stop (or the base) as checked when the booking was made. Absent when not known
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Travel/TravelBeforeMinutes`.
+                            public var travelBeforeMinutes: Swift.Int?
+                            /// Minutes of driving to the next stop (or the base) as checked when the booking was made. Absent when not known
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Travel/TravelAfterMinutes`.
+                            public var travelAfterMinutes: Swift.Int?
+                            /// The item the drive before was worked out from, or base
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Travel/TravelFromItemId`.
+                            public var travelFromItemId: Swift.String?
+                            /// The item the drive after was worked out to, or base
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Travel/TravelToItemId`.
+                            public var travelToItemId: Swift.String?
                             /// Creates a new `TravelPayload`.
                             ///
                             /// - Parameters:
@@ -17390,6 +17388,11 @@ public enum Operations {
                             ///   - charge: The charge for the distance, in the currency of the booking. 0 when none
                             ///   - tooFar: True when the distance is beyond the maximum distance of the policy. Staff should be warned; a customer is refused with 409 too_far
                             ///   - distanceUnknown: True when the policy has a maximum distance or a charge and no distance is known, so neither was checked or charged. Staff should enter it
+                            ///   - travelShort: True when the booking was made (by staff) at a time that leaves too little room to drive from the previous stop or to the next one: show "Not enough time to drive here". This is what was checked when the booking was made; the calendar's item has the current value, which changes when a neighbour moves
+                            ///   - travelBeforeMinutes: Minutes of driving from the previous stop (or the base) as checked when the booking was made. Absent when not known
+                            ///   - travelAfterMinutes: Minutes of driving to the next stop (or the base) as checked when the booking was made. Absent when not known
+                            ///   - travelFromItemId: The item the drive before was worked out from, or base
+                            ///   - travelToItemId: The item the drive after was worked out to, or base
                             public init(
                                 address: Operations.CreateBooking.Output.Ok.Body.JsonPayload.TravelPayload.AddressPayload? = nil,
                                 distanceMeters: Swift.Double? = nil,
@@ -17398,7 +17401,12 @@ public enum Operations {
                                 source: Swift.String? = nil,
                                 charge: Swift.Double? = nil,
                                 tooFar: Swift.Bool? = nil,
-                                distanceUnknown: Swift.Bool? = nil
+                                distanceUnknown: Swift.Bool? = nil,
+                                travelShort: Swift.Bool? = nil,
+                                travelBeforeMinutes: Swift.Int? = nil,
+                                travelAfterMinutes: Swift.Int? = nil,
+                                travelFromItemId: Swift.String? = nil,
+                                travelToItemId: Swift.String? = nil
                             ) {
                                 self.address = address
                                 self.distanceMeters = distanceMeters
@@ -17408,6 +17416,11 @@ public enum Operations {
                                 self.charge = charge
                                 self.tooFar = tooFar
                                 self.distanceUnknown = distanceUnknown
+                                self.travelShort = travelShort
+                                self.travelBeforeMinutes = travelBeforeMinutes
+                                self.travelAfterMinutes = travelAfterMinutes
+                                self.travelFromItemId = travelFromItemId
+                                self.travelToItemId = travelToItemId
                             }
                             public enum CodingKeys: String, CodingKey {
                                 case address = "Address"
@@ -17418,6 +17431,11 @@ public enum Operations {
                                 case charge = "Charge"
                                 case tooFar = "TooFar"
                                 case distanceUnknown = "DistanceUnknown"
+                                case travelShort = "TravelShort"
+                                case travelBeforeMinutes = "TravelBeforeMinutes"
+                                case travelAfterMinutes = "TravelAfterMinutes"
+                                case travelFromItemId = "TravelFromItemId"
+                                case travelToItemId = "TravelToItemId"
                             }
                         }
                         /// The address, distance, drive minutes and charge of a visit at the customer's. Absent for a visit at our location
@@ -18791,6 +18809,34 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/To`.
                     public var to: Foundation.Date?
+                    /// For a visit at the customer's: the address, and driveMinutes, the minutes of driving applied to every leg (until a geo service exists, nothing else can tell the drive). Only address and driveMinutes are read. Without driveMinutes a customer is refused with 409 distance_unknown and staff are offered the times with no drive taken out, marked driveUnknown
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/Travel`.
+                    public struct TravelPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/Travel/value1`.
+                        public var value1: Components.Schemas.TravelInput
+                        /// Creates a new `TravelPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.TravelInput) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// For a visit at the customer's: the address, and driveMinutes, the minutes of driving applied to every leg (until a geo service exists, nothing else can tell the drive). Only address and driveMinutes are read. Without driveMinutes a customer is refused with 409 distance_unknown and staff are offered the times with no drive taken out, marked driveUnknown
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/Travel`.
+                    public var travel: Operations.GetBookingStartTimes.Input.Body.JsonPayload.TravelPayload?
+                    /// Where the visit happens: atLocation or atCustomer, as on a booking. Absent: as before, the times at the calendar with no drive taken into account
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/Where`.
+                    public var _where: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -18801,6 +18847,8 @@ public enum Operations {
                     ///   - services: 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
                     ///   - timeZone: IANA time zone: the start interval is counted from the hour on its clocks and the days ahead in its calendar days
                     ///   - to: Last instant to look at
+                    ///   - travel: For a visit at the customer's: the address, and driveMinutes, the minutes of driving applied to every leg (until a geo service exists, nothing else can tell the drive). Only address and driveMinutes are read. Without driveMinutes a customer is refused with 409 distance_unknown and staff are offered the times with no drive taken out, marked driveUnknown
+                    ///   - _where: Where the visit happens: atLocation or atCustomer, as on a booking. Absent: as before, the times at the calendar with no drive taken into account
                     public init(
                         calendarIds: [Swift.String]? = nil,
                         excludeBookingId: Swift.String? = nil,
@@ -18808,7 +18856,9 @@ public enum Operations {
                         from: Foundation.Date? = nil,
                         services: Operations.GetBookingStartTimes.Input.Body.JsonPayload.ServicesPayload? = nil,
                         timeZone: Swift.String? = nil,
-                        to: Foundation.Date? = nil
+                        to: Foundation.Date? = nil,
+                        travel: Operations.GetBookingStartTimes.Input.Body.JsonPayload.TravelPayload? = nil,
+                        _where: Swift.String? = nil
                     ) {
                         self.calendarIds = calendarIds
                         self.excludeBookingId = excludeBookingId
@@ -18817,6 +18867,8 @@ public enum Operations {
                         self.services = services
                         self.timeZone = timeZone
                         self.to = to
+                        self.travel = travel
+                        self._where = _where
                     }
                     public enum CodingKeys: String, CodingKey {
                         case calendarIds = "CalendarIds"
@@ -18826,6 +18878,8 @@ public enum Operations {
                         case services = "Services"
                         case timeZone = "TimeZone"
                         case to = "To"
+                        case travel = "Travel"
+                        case _where = "Where"
                     }
                 }
                 /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/content/application\/json`.
@@ -18858,6 +18912,10 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/CleanupMinutes`.
                         public var cleanupMinutes: Swift.Int?
+                        /// True when a visit at the customer's was asked for staff and a drive was not known (no driveMinutes, and the geo service does not know): the times have no drive taken out, and the screen should ask for the drive minutes
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/DriveUnknown`.
+                        public var driveUnknown: Swift.Bool?
                         /// True when minimum notice and how far ahead were applied
                         ///
                         /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/ForCustomers`.
@@ -18901,37 +18959,49 @@ public enum Operations {
                         public var startTimes: Operations.GetBookingStartTimes.Output.Ok.Body.JsonPayload.StartTimesPayload?
                         /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/TimeZone`.
                         public var timeZone: Swift.String?
+                        /// Where the visit happens: atLocation or atCustomer
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/Where`.
+                        public var _where: Swift.String?
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
                         ///   - cleanupMinutes: The cleanup after the visit, by the grouping rule of the policy
+                        ///   - driveUnknown: True when a visit at the customer's was asked for staff and a drive was not known (no driveMinutes, and the geo service does not know): the times have no drive taken out, and the screen should ask for the drive minutes
                         ///   - forCustomers: True when minimum notice and how far ahead were applied
                         ///   - lengthMinutes: The length of the visit: the total of the services
                         ///   - setupMinutes: The setup before the visit, by the grouping rule of the policy
                         ///   - startTimes:
                         ///   - timeZone:
+                        ///   - _where: Where the visit happens: atLocation or atCustomer
                         public init(
                             cleanupMinutes: Swift.Int? = nil,
+                            driveUnknown: Swift.Bool? = nil,
                             forCustomers: Swift.Bool? = nil,
                             lengthMinutes: Swift.Int? = nil,
                             setupMinutes: Swift.Int? = nil,
                             startTimes: Operations.GetBookingStartTimes.Output.Ok.Body.JsonPayload.StartTimesPayload? = nil,
-                            timeZone: Swift.String? = nil
+                            timeZone: Swift.String? = nil,
+                            _where: Swift.String? = nil
                         ) {
                             self.cleanupMinutes = cleanupMinutes
+                            self.driveUnknown = driveUnknown
                             self.forCustomers = forCustomers
                             self.lengthMinutes = lengthMinutes
                             self.setupMinutes = setupMinutes
                             self.startTimes = startTimes
                             self.timeZone = timeZone
+                            self._where = _where
                         }
                         public enum CodingKeys: String, CodingKey {
                             case cleanupMinutes = "CleanupMinutes"
+                            case driveUnknown = "DriveUnknown"
                             case forCustomers = "ForCustomers"
                             case lengthMinutes = "LengthMinutes"
                             case setupMinutes = "SetupMinutes"
                             case startTimes = "StartTimes"
                             case timeZone = "TimeZone"
+                            case _where = "Where"
                         }
                     }
                     /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/application\/json`.

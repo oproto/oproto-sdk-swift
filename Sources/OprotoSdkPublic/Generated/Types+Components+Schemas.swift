@@ -3447,6 +3447,34 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/To`.
             public var to: Foundation.Date?
+            /// For a visit at the customer's: the address, and driveMinutes, the minutes of driving applied to every leg (until a geo service exists, nothing else can tell the drive). Only address and driveMinutes are read. Without driveMinutes a customer is refused with 409 distance_unknown and staff are offered the times with no drive taken out, marked driveUnknown
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Travel`.
+            public struct TravelPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Travel/value1`.
+                public var value1: Components.Schemas.TravelInput
+                /// Creates a new `TravelPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.TravelInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// For a visit at the customer's: the address, and driveMinutes, the minutes of driving applied to every leg (until a geo service exists, nothing else can tell the drive). Only address and driveMinutes are read. Without driveMinutes a customer is refused with 409 distance_unknown and staff are offered the times with no drive taken out, marked driveUnknown
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Travel`.
+            public var travel: Components.Schemas.BookingStartTimesQuery.TravelPayload?
+            /// Where the visit happens: atLocation or atCustomer, as on a booking. Absent: as before, the times at the calendar with no drive taken into account
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Where`.
+            public var _where: Swift.String?
             /// Creates a new `BookingStartTimesQuery`.
             ///
             /// - Parameters:
@@ -3457,6 +3485,8 @@ extension Components {
             ///   - services: 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
             ///   - timeZone: IANA time zone: the start interval is counted from the hour on its clocks and the days ahead in its calendar days
             ///   - to: Last instant to look at
+            ///   - travel: For a visit at the customer's: the address, and driveMinutes, the minutes of driving applied to every leg (until a geo service exists, nothing else can tell the drive). Only address and driveMinutes are read. Without driveMinutes a customer is refused with 409 distance_unknown and staff are offered the times with no drive taken out, marked driveUnknown
+            ///   - _where: Where the visit happens: atLocation or atCustomer, as on a booking. Absent: as before, the times at the calendar with no drive taken into account
             public init(
                 calendarIds: [Swift.String]? = nil,
                 excludeBookingId: Swift.String? = nil,
@@ -3464,7 +3494,9 @@ extension Components {
                 from: Foundation.Date? = nil,
                 services: Components.Schemas.BookingStartTimesQuery.ServicesPayload? = nil,
                 timeZone: Swift.String? = nil,
-                to: Foundation.Date? = nil
+                to: Foundation.Date? = nil,
+                travel: Components.Schemas.BookingStartTimesQuery.TravelPayload? = nil,
+                _where: Swift.String? = nil
             ) {
                 self.calendarIds = calendarIds
                 self.excludeBookingId = excludeBookingId
@@ -3473,6 +3505,8 @@ extension Components {
                 self.services = services
                 self.timeZone = timeZone
                 self.to = to
+                self.travel = travel
+                self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case calendarIds = "CalendarIds"
@@ -3482,6 +3516,8 @@ extension Components {
                 case services = "Services"
                 case timeZone = "TimeZone"
                 case to = "To"
+                case travel = "Travel"
+                case _where = "Where"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BookingTravelModel`.
@@ -3554,6 +3590,26 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/BookingTravelModel/TooFar`.
             public var tooFar: Swift.Bool?
+            /// Minutes of driving to the next stop (or the base) as checked when the booking was made. Absent when not known
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/TravelAfterMinutes`.
+            public var travelAfterMinutes: Swift.Int?
+            /// Minutes of driving from the previous stop (or the base) as checked when the booking was made. Absent when not known
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/TravelBeforeMinutes`.
+            public var travelBeforeMinutes: Swift.Int?
+            /// The item the drive before was worked out from, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/TravelFromItemId`.
+            public var travelFromItemId: Swift.String?
+            /// True when the booking was made (by staff) at a time that leaves too little room to drive from the previous stop or to the next one: show "Not enough time to drive here". This is what was checked when the booking was made; the calendar's item has the current value, which changes when a neighbour moves
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/TravelShort`.
+            public var travelShort: Swift.Bool?
+            /// The item the drive after was worked out to, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/TravelToItemId`.
+            public var travelToItemId: Swift.String?
             /// Creates a new `BookingTravelModel`.
             ///
             /// - Parameters:
@@ -3565,6 +3621,11 @@ extension Components {
             ///   - driveMinutes: Minutes of driving one way. Absent when not known
             ///   - source: manual (staff entered a number; never replaced) or geo. Absent when no number is known
             ///   - tooFar: True when the distance is beyond the maximum distance of the policy. Staff should be warned; a customer is refused with 409 too_far
+            ///   - travelAfterMinutes: Minutes of driving to the next stop (or the base) as checked when the booking was made. Absent when not known
+            ///   - travelBeforeMinutes: Minutes of driving from the previous stop (or the base) as checked when the booking was made. Absent when not known
+            ///   - travelFromItemId: The item the drive before was worked out from, or base
+            ///   - travelShort: True when the booking was made (by staff) at a time that leaves too little room to drive from the previous stop or to the next one: show "Not enough time to drive here". This is what was checked when the booking was made; the calendar's item has the current value, which changes when a neighbour moves
+            ///   - travelToItemId: The item the drive after was worked out to, or base
             public init(
                 address: Components.Schemas.BookingTravelModel.AddressPayload? = nil,
                 charge: Swift.Double? = nil,
@@ -3573,7 +3634,12 @@ extension Components {
                 distanceUnknown: Swift.Bool? = nil,
                 driveMinutes: Swift.Int? = nil,
                 source: Swift.String? = nil,
-                tooFar: Swift.Bool? = nil
+                tooFar: Swift.Bool? = nil,
+                travelAfterMinutes: Swift.Int? = nil,
+                travelBeforeMinutes: Swift.Int? = nil,
+                travelFromItemId: Swift.String? = nil,
+                travelShort: Swift.Bool? = nil,
+                travelToItemId: Swift.String? = nil
             ) {
                 self.address = address
                 self.charge = charge
@@ -3583,6 +3649,11 @@ extension Components {
                 self.driveMinutes = driveMinutes
                 self.source = source
                 self.tooFar = tooFar
+                self.travelAfterMinutes = travelAfterMinutes
+                self.travelBeforeMinutes = travelBeforeMinutes
+                self.travelFromItemId = travelFromItemId
+                self.travelShort = travelShort
+                self.travelToItemId = travelToItemId
             }
             public enum CodingKeys: String, CodingKey {
                 case address = "Address"
@@ -3593,6 +3664,11 @@ extension Components {
                 case driveMinutes = "DriveMinutes"
                 case source = "Source"
                 case tooFar = "TooFar"
+                case travelAfterMinutes = "TravelAfterMinutes"
+                case travelBeforeMinutes = "TravelBeforeMinutes"
+                case travelFromItemId = "TravelFromItemId"
+                case travelShort = "TravelShort"
+                case travelToItemId = "TravelToItemId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest`.
@@ -29499,30 +29575,8 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand`.
         public struct ResolveBookingPoliciesCommand: Codable, Hashable, Sendable {
-            /// The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
-            ///
             /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/Distance`.
-            public struct DistancePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/Distance/value1`.
-                public var value1: Components.Schemas.DistanceInput
-                /// Creates a new `DistancePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.DistanceInput) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
-            ///
-            /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/Distance`.
-            public var distance: Components.Schemas.ResolveBookingPoliciesCommand.DistancePayload?
+            public var distance: Components.Schemas.DistanceInput?
             /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/ItemsPayload`.
             public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/ItemsPayload/CalendarId`.
@@ -29559,10 +29613,10 @@ extension Components {
             /// Creates a new `ResolveBookingPoliciesCommand`.
             ///
             /// - Parameters:
-            ///   - distance: The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
+            ///   - distance:
             ///   - items:
             public init(
-                distance: Components.Schemas.ResolveBookingPoliciesCommand.DistancePayload? = nil,
+                distance: Components.Schemas.DistanceInput? = nil,
                 items: Components.Schemas.ResolveBookingPoliciesCommand.ItemsPayload? = nil
             ) {
                 self.distance = distance
@@ -33005,6 +33059,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/StartTimesModel/CleanupMinutes`.
             public var cleanupMinutes: Swift.Int?
+            /// True when a visit at the customer's was asked for staff and a drive was not known (no driveMinutes, and the geo service does not know): the times have no drive taken out, and the screen should ask for the drive minutes
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/DriveUnknown`.
+            public var driveUnknown: Swift.Bool?
             /// True when minimum notice and how far ahead were applied
             ///
             /// - Remark: Generated from `#/components/schemas/StartTimesModel/ForCustomers`.
@@ -33048,37 +33106,49 @@ extension Components {
             public var startTimes: Components.Schemas.StartTimesModel.StartTimesPayload?
             /// - Remark: Generated from `#/components/schemas/StartTimesModel/TimeZone`.
             public var timeZone: Swift.String?
+            /// Where the visit happens: atLocation or atCustomer
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimesModel/Where`.
+            public var _where: Swift.String?
             /// Creates a new `StartTimesModel`.
             ///
             /// - Parameters:
             ///   - cleanupMinutes: The cleanup after the visit, by the grouping rule of the policy
+            ///   - driveUnknown: True when a visit at the customer's was asked for staff and a drive was not known (no driveMinutes, and the geo service does not know): the times have no drive taken out, and the screen should ask for the drive minutes
             ///   - forCustomers: True when minimum notice and how far ahead were applied
             ///   - lengthMinutes: The length of the visit: the total of the services
             ///   - setupMinutes: The setup before the visit, by the grouping rule of the policy
             ///   - startTimes:
             ///   - timeZone:
+            ///   - _where: Where the visit happens: atLocation or atCustomer
             public init(
                 cleanupMinutes: Swift.Int? = nil,
+                driveUnknown: Swift.Bool? = nil,
                 forCustomers: Swift.Bool? = nil,
                 lengthMinutes: Swift.Int? = nil,
                 setupMinutes: Swift.Int? = nil,
                 startTimes: Components.Schemas.StartTimesModel.StartTimesPayload? = nil,
-                timeZone: Swift.String? = nil
+                timeZone: Swift.String? = nil,
+                _where: Swift.String? = nil
             ) {
                 self.cleanupMinutes = cleanupMinutes
+                self.driveUnknown = driveUnknown
                 self.forCustomers = forCustomers
                 self.lengthMinutes = lengthMinutes
                 self.setupMinutes = setupMinutes
                 self.startTimes = startTimes
                 self.timeZone = timeZone
+                self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case cleanupMinutes = "CleanupMinutes"
+                case driveUnknown = "DriveUnknown"
                 case forCustomers = "ForCustomers"
                 case lengthMinutes = "LengthMinutes"
                 case setupMinutes = "SetupMinutes"
                 case startTimes = "StartTimes"
                 case timeZone = "TimeZone"
+                case _where = "Where"
             }
         }
         /// - Remark: Generated from `#/components/schemas/StepResultResponse`.
@@ -34673,8 +34743,6 @@ extension Components {
                 case companyId = "CompanyId"
             }
         }
-        /// Where the visit is. Required for a visit at the customer's
-        ///
         /// - Remark: Generated from `#/components/schemas/TravelAddressInput`.
         public struct TravelAddressInput: Codable, Hashable, Sendable {
             /// The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
@@ -34820,77 +34888,26 @@ extension Components {
                 case _type = "Type"
             }
         }
-        /// The address, distance and drive minutes of a visit at the customer's. Only for where atCustomer
-        ///
         /// - Remark: Generated from `#/components/schemas/TravelInput`.
         public struct TravelInput: Codable, Hashable, Sendable {
             /// Where the visit is. Required for a visit at the customer's
             ///
             /// - Remark: Generated from `#/components/schemas/TravelInput/Address`.
             public struct AddressPayload: Codable, Hashable, Sendable {
-                /// The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/AddressId`.
-                public var addressId: Swift.String?
-                /// Up to 100 characters
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/City`.
-                public var city: Swift.String?
-                /// Up to 100 characters
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/Country`.
-                public var country: Swift.String?
-                /// Up to 100 characters
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/Line1`.
-                public var line1: Swift.String?
-                /// Up to 100 characters
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/Line2`.
-                public var line2: Swift.String?
-                /// Up to 20 characters
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/PostalCode`.
-                public var postalCode: Swift.String?
-                /// State or province, up to 100 characters
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/Region`.
-                public var region: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/value1`.
+                public var value1: Components.Schemas.TravelAddressInput
                 /// Creates a new `AddressPayload`.
                 ///
                 /// - Parameters:
-                ///   - addressId: The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
-                ///   - city: Up to 100 characters
-                ///   - country: Up to 100 characters
-                ///   - line1: Up to 100 characters
-                ///   - line2: Up to 100 characters
-                ///   - postalCode: Up to 20 characters
-                ///   - region: State or province, up to 100 characters
-                public init(
-                    addressId: Swift.String? = nil,
-                    city: Swift.String? = nil,
-                    country: Swift.String? = nil,
-                    line1: Swift.String? = nil,
-                    line2: Swift.String? = nil,
-                    postalCode: Swift.String? = nil,
-                    region: Swift.String? = nil
-                ) {
-                    self.addressId = addressId
-                    self.city = city
-                    self.country = country
-                    self.line1 = line1
-                    self.line2 = line2
-                    self.postalCode = postalCode
-                    self.region = region
+                ///   - value1:
+                public init(value1: Components.Schemas.TravelAddressInput) {
+                    self.value1 = value1
                 }
-                public enum CodingKeys: String, CodingKey {
-                    case addressId = "AddressId"
-                    case city = "City"
-                    case country = "Country"
-                    case line1 = "Line1"
-                    case line2 = "Line2"
-                    case postalCode = "PostalCode"
-                    case region = "Region"
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
                 }
             }
             /// Where the visit is. Required for a visit at the customer's
@@ -34901,29 +34918,20 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/TravelInput/Distance`.
             public struct DistancePayload: Codable, Hashable, Sendable {
-                /// mile or km
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Distance/Unit`.
-                public var unit: Swift.String?
-                /// 0 to 20000
-                ///
-                /// - Remark: Generated from `#/components/schemas/TravelInput/Distance/Value`.
-                public var value: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Distance/value1`.
+                public var value1: Components.Schemas.DistanceInput
                 /// Creates a new `DistancePayload`.
                 ///
                 /// - Parameters:
-                ///   - unit: mile or km
-                ///   - value: 0 to 20000
-                public init(
-                    unit: Swift.String? = nil,
-                    value: Swift.Double? = nil
-                ) {
-                    self.unit = unit
-                    self.value = value
+                ///   - value1:
+                public init(value1: Components.Schemas.DistanceInput) {
+                    self.value1 = value1
                 }
-                public enum CodingKeys: String, CodingKey {
-                    case unit = "Unit"
-                    case value = "Value"
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
                 }
             }
             /// The road distance one way from the origin of the policy to the address (not from the previous appointment). Needed when the policy has a maximum distance or a distance charge; without it a customer booking is a 409 distance_unknown and a staff booking is made with no charge
