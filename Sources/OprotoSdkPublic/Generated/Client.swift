@@ -33588,6 +33588,13 @@ public struct Client: APIProtocol {
                     in: &request,
                     style: .form,
                     explode: true,
+                    name: "includeEdges",
+                    value: input.query.includeEdges
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
                     name: "setupMinutes",
                     value: input.query.setupMinutes
                 )

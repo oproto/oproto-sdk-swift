@@ -2686,6 +2686,36 @@ extension Components {
             public var timeZone: Swift.String?
             /// - Remark: Generated from `#/components/schemas/BookingModel/Title`.
             public var title: Swift.String?
+            /// The address, distance, drive minutes and charge of a visit at the customer's. Absent for a visit at our location
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Travel`.
+            public struct TravelPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingModel/Travel/value1`.
+                public var value1: Components.Schemas.BookingTravelModel
+                /// Creates a new `TravelPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingTravelModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The address, distance, drive minutes and charge of a visit at the customer's. Absent for a visit at our location
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Travel`.
+            public var travel: Components.Schemas.BookingModel.TravelPayload?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/TravelCharge`.
+            public var travelCharge: Components.Schemas.BookingMoneyModel?
+            /// Where the visit happens: atLocation or atCustomer
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Where`.
+            public var _where: Swift.String?
             /// Creates a new `BookingModel`.
             ///
             /// - Parameters:
@@ -2722,6 +2752,9 @@ extension Components {
             ///   - stateChangedDate:
             ///   - timeZone:
             ///   - title:
+            ///   - travel: The address, distance, drive minutes and charge of a visit at the customer's. Absent for a visit at our location
+            ///   - travelCharge:
+            ///   - _where: Where the visit happens: atLocation or atCustomer
             public init(
                 acceptance: Components.Schemas.BookingModel.AcceptancePayload? = nil,
                 address: Swift.String? = nil,
@@ -2755,7 +2788,10 @@ extension Components {
                 state: Swift.String? = nil,
                 stateChangedDate: Foundation.Date? = nil,
                 timeZone: Swift.String? = nil,
-                title: Swift.String? = nil
+                title: Swift.String? = nil,
+                travel: Components.Schemas.BookingModel.TravelPayload? = nil,
+                travelCharge: Components.Schemas.BookingMoneyModel? = nil,
+                _where: Swift.String? = nil
             ) {
                 self.acceptance = acceptance
                 self.address = address
@@ -2790,6 +2826,9 @@ extension Components {
                 self.stateChangedDate = stateChangedDate
                 self.timeZone = timeZone
                 self.title = title
+                self.travel = travel
+                self.travelCharge = travelCharge
+                self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
@@ -2825,6 +2864,9 @@ extension Components {
                 case stateChangedDate = "StateChangedDate"
                 case timeZone = "TimeZone"
                 case title = "Title"
+                case travel = "Travel"
+                case travelCharge = "TravelCharge"
+                case _where = "Where"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BookingMoneyModel`.
@@ -2936,6 +2978,30 @@ extension Components {
             public var groupingLimit: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/IgnoreGapMinutes`.
             public var ignoreGapMinutes: Swift.Int?
+            /// The maximum distance the booking was made under; no value means no limit
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/MaxDistance`.
+            public struct MaxDistancePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/MaxDistance/value1`.
+                public var value1: Components.Schemas.DistanceSetting
+                /// Creates a new `MaxDistancePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DistanceSetting) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The maximum distance the booking was made under; no value means no limit
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/MaxDistance`.
+            public var maxDistance: Components.Schemas.BookingPolicyModel.MaxDistancePayload?
             /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/MinimumNoticeMinutes`.
             public var minimumNoticeMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/PolicyVersionsPayload`.
@@ -2988,6 +3054,34 @@ extension Components {
             public var smallestGapMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/StartIntervalMinutes`.
             public var startIntervalMinutes: Swift.Int?
+            /// What the distance was measured from
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/TravelOrigin`.
+            public struct TravelOriginPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/TravelOrigin/value1`.
+                public var value1: Components.Schemas.TravelOriginSetting
+                /// Creates a new `TravelOriginPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.TravelOriginSetting) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// What the distance was measured from
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/TravelOrigin`.
+            public var travelOrigin: Components.Schemas.BookingPolicyModel.TravelOriginPayload?
+            /// The places the policy allowed: atLocation, atCustomer or either
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingPolicyModel/Where`.
+            public var _where: Swift.String?
             /// Creates a new `BookingPolicyModel`.
             ///
             /// - Parameters:
@@ -3007,12 +3101,15 @@ extension Components {
             ///   - groupingAllowed:
             ///   - groupingLimit:
             ///   - ignoreGapMinutes:
+            ///   - maxDistance: The maximum distance the booking was made under; no value means no limit
             ///   - minimumNoticeMinutes:
             ///   - policyVersions:
             ///   - requiredDocuments:
             ///   - requirementsDueHours:
             ///   - smallestGapMinutes:
             ///   - startIntervalMinutes:
+            ///   - travelOrigin: What the distance was measured from
+            ///   - _where: The places the policy allowed: atLocation, atCustomer or either
             public init(
                 acceptance: Swift.String? = nil,
                 agreements: Components.Schemas.BookingPolicyModel.AgreementsPayload? = nil,
@@ -3030,12 +3127,15 @@ extension Components {
                 groupingAllowed: Swift.Bool? = nil,
                 groupingLimit: Swift.Int? = nil,
                 ignoreGapMinutes: Swift.Int? = nil,
+                maxDistance: Components.Schemas.BookingPolicyModel.MaxDistancePayload? = nil,
                 minimumNoticeMinutes: Swift.Int? = nil,
                 policyVersions: Components.Schemas.BookingPolicyModel.PolicyVersionsPayload? = nil,
                 requiredDocuments: Components.Schemas.BookingPolicyModel.RequiredDocumentsPayload? = nil,
                 requirementsDueHours: Swift.Int? = nil,
                 smallestGapMinutes: Swift.Int? = nil,
-                startIntervalMinutes: Swift.Int? = nil
+                startIntervalMinutes: Swift.Int? = nil,
+                travelOrigin: Components.Schemas.BookingPolicyModel.TravelOriginPayload? = nil,
+                _where: Swift.String? = nil
             ) {
                 self.acceptance = acceptance
                 self.agreements = agreements
@@ -3053,12 +3153,15 @@ extension Components {
                 self.groupingAllowed = groupingAllowed
                 self.groupingLimit = groupingLimit
                 self.ignoreGapMinutes = ignoreGapMinutes
+                self.maxDistance = maxDistance
                 self.minimumNoticeMinutes = minimumNoticeMinutes
                 self.policyVersions = policyVersions
                 self.requiredDocuments = requiredDocuments
                 self.requirementsDueHours = requirementsDueHours
                 self.smallestGapMinutes = smallestGapMinutes
                 self.startIntervalMinutes = startIntervalMinutes
+                self.travelOrigin = travelOrigin
+                self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
@@ -3077,12 +3180,15 @@ extension Components {
                 case groupingAllowed = "GroupingAllowed"
                 case groupingLimit = "GroupingLimit"
                 case ignoreGapMinutes = "IgnoreGapMinutes"
+                case maxDistance = "MaxDistance"
                 case minimumNoticeMinutes = "MinimumNoticeMinutes"
                 case policyVersions = "PolicyVersions"
                 case requiredDocuments = "RequiredDocuments"
                 case requirementsDueHours = "RequirementsDueHours"
                 case smallestGapMinutes = "SmallestGapMinutes"
                 case startIntervalMinutes = "StartIntervalMinutes"
+                case travelOrigin = "TravelOrigin"
+                case _where = "Where"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BookingPolicyVersionModel`.
@@ -3124,11 +3230,11 @@ extension Components {
         public struct BookingRequirementModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Amount`.
             public var amount: Swift.Double?
-            /// deposit, fee, agreement-{agreementId} or document-{key}. The id for the requirements route
+            /// deposit, fee, travel, agreement-{agreementId} or document-{key}. The id for the requirements route
             ///
             /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Id`.
             public var id: Swift.String?
-            /// deposit, agreement, document or fee
+            /// deposit, travel, agreement, document or fee
             ///
             /// - Remark: Generated from `#/components/schemas/BookingRequirementModel/Kind`.
             public var kind: Swift.String?
@@ -3148,8 +3254,8 @@ extension Components {
             ///
             /// - Parameters:
             ///   - amount:
-            ///   - id: deposit, fee, agreement-{agreementId} or document-{key}. The id for the requirements route
-            ///   - kind: deposit, agreement, document or fee
+            ///   - id: deposit, fee, travel, agreement-{agreementId} or document-{key}. The id for the requirements route
+            ///   - kind: deposit, travel, agreement, document or fee
             ///   - name:
             ///   - note:
             ///   - status: outstanding, met or waived. For the deposit and the fee, met means received elsewhere: nothing is collected here
@@ -3378,6 +3484,117 @@ extension Components {
                 case to = "To"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BookingTravelModel`.
+        public struct BookingTravelModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/Address`.
+            public struct AddressPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingTravelModel/Address/value1`.
+                public var value1: Components.Schemas.TravelAddressModel
+                /// Creates a new `AddressPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.TravelAddressModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/Address`.
+            public var address: Components.Schemas.BookingTravelModel.AddressPayload?
+            /// The charge for the distance, in the currency of the booking. 0 when none
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/Charge`.
+            public var charge: Swift.Double?
+            /// The same distance in the unit staff entered it in, or the policy's. Absent when not known
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/Distance`.
+            public struct DistancePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingTravelModel/Distance/value1`.
+                public var value1: Components.Schemas.DistanceModel
+                /// Creates a new `DistancePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DistanceModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The same distance in the unit staff entered it in, or the policy's. Absent when not known
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/Distance`.
+            public var distance: Components.Schemas.BookingTravelModel.DistancePayload?
+            /// Road distance one way from the origin of the policy (not from the previous appointment) in metres. Absent when not known
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/DistanceMeters`.
+            public var distanceMeters: Swift.Double?
+            /// True when the policy has a maximum distance or a charge and no distance is known, so neither was checked or charged. Staff should enter it
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/DistanceUnknown`.
+            public var distanceUnknown: Swift.Bool?
+            /// Minutes of driving one way. Absent when not known
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/DriveMinutes`.
+            public var driveMinutes: Swift.Int?
+            /// manual (staff entered a number; never replaced) or geo. Absent when no number is known
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/Source`.
+            public var source: Swift.String?
+            /// True when the distance is beyond the maximum distance of the policy. Staff should be warned; a customer is refused with 409 too_far
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingTravelModel/TooFar`.
+            public var tooFar: Swift.Bool?
+            /// Creates a new `BookingTravelModel`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - charge: The charge for the distance, in the currency of the booking. 0 when none
+            ///   - distance: The same distance in the unit staff entered it in, or the policy's. Absent when not known
+            ///   - distanceMeters: Road distance one way from the origin of the policy (not from the previous appointment) in metres. Absent when not known
+            ///   - distanceUnknown: True when the policy has a maximum distance or a charge and no distance is known, so neither was checked or charged. Staff should enter it
+            ///   - driveMinutes: Minutes of driving one way. Absent when not known
+            ///   - source: manual (staff entered a number; never replaced) or geo. Absent when no number is known
+            ///   - tooFar: True when the distance is beyond the maximum distance of the policy. Staff should be warned; a customer is refused with 409 too_far
+            public init(
+                address: Components.Schemas.BookingTravelModel.AddressPayload? = nil,
+                charge: Swift.Double? = nil,
+                distance: Components.Schemas.BookingTravelModel.DistancePayload? = nil,
+                distanceMeters: Swift.Double? = nil,
+                distanceUnknown: Swift.Bool? = nil,
+                driveMinutes: Swift.Int? = nil,
+                source: Swift.String? = nil,
+                tooFar: Swift.Bool? = nil
+            ) {
+                self.address = address
+                self.charge = charge
+                self.distance = distance
+                self.distanceMeters = distanceMeters
+                self.distanceUnknown = distanceUnknown
+                self.driveMinutes = driveMinutes
+                self.source = source
+                self.tooFar = tooFar
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case charge = "Charge"
+                case distance = "Distance"
+                case distanceMeters = "DistanceMeters"
+                case distanceUnknown = "DistanceUnknown"
+                case driveMinutes = "DriveMinutes"
+                case source = "Source"
+                case tooFar = "TooFar"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest`.
         public struct BulkAttachTagsRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest/CompanyId`.
@@ -3490,6 +3707,8 @@ extension Components {
         public struct CalendarDetailModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Archived`.
             public var archived: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Base`.
+            public var base: Components.Schemas.PlaceModel?
             /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/CalendarId`.
             public var calendarId: Swift.String?
             /// Colour as #RRGGBB
@@ -3593,6 +3812,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - archived:
+            ///   - base:
             ///   - calendarId:
             ///   - color: Colour as #RRGGBB
             ///   - companyId:
@@ -3609,6 +3829,7 @@ extension Components {
             ///   - weeklyHours:
             public init(
                 archived: Swift.Bool? = nil,
+                base: Components.Schemas.PlaceModel? = nil,
                 calendarId: Swift.String? = nil,
                 color: Swift.String? = nil,
                 companyId: Swift.String? = nil,
@@ -3625,6 +3846,7 @@ extension Components {
                 weeklyHours: Components.Schemas.WeeklyHoursModel? = nil
             ) {
                 self.archived = archived
+                self.base = base
                 self.calendarId = calendarId
                 self.color = color
                 self.companyId = companyId
@@ -3642,6 +3864,7 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case archived = "Archived"
+                case base = "Base"
                 case calendarId = "CalendarId"
                 case color = "Color"
                 case companyId = "CompanyId"
@@ -3760,6 +3983,8 @@ extension Components {
         public struct CalendarModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CalendarModel/Archived`.
             public var archived: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/Base`.
+            public var base: Components.Schemas.PlaceModel?
             /// - Remark: Generated from `#/components/schemas/CalendarModel/CalendarId`.
             public var calendarId: Swift.String?
             /// Colour as #RRGGBB
@@ -3816,6 +4041,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - archived:
+            ///   - base:
             ///   - calendarId:
             ///   - color: Colour as #RRGGBB
             ///   - companyId:
@@ -3831,6 +4057,7 @@ extension Components {
             ///   - weeklyHours:
             public init(
                 archived: Swift.Bool? = nil,
+                base: Components.Schemas.PlaceModel? = nil,
                 calendarId: Swift.String? = nil,
                 color: Swift.String? = nil,
                 companyId: Swift.String? = nil,
@@ -3846,6 +4073,7 @@ extension Components {
                 weeklyHours: Components.Schemas.CalendarModel.WeeklyHoursPayload? = nil
             ) {
                 self.archived = archived
+                self.base = base
                 self.calendarId = calendarId
                 self.color = color
                 self.companyId = companyId
@@ -3862,6 +4090,7 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case archived = "Archived"
+                case base = "Base"
                 case calendarId = "CalendarId"
                 case color = "Color"
                 case companyId = "CompanyId"
@@ -5463,6 +5692,12 @@ extension Components {
             public var grouping: Components.Schemas.CombinedSettingsModel.GroupingPayload?
             /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/IgnoreGapMinutes`.
             public var ignoreGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/MaxDistance`.
+            public var maxDistance: Components.Schemas.DistanceSetting?
+            /// The smallest maximum distance in metres, absent when there is no limit
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/MaxDistanceMeters`.
+            public var maxDistanceMeters: Swift.Double?
             /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/MinimumNoticeMinutes`.
             public var minimumNoticeMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/PolicyVersionsPayload`.
@@ -5499,6 +5734,59 @@ extension Components {
             public var smallestGapMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/StartIntervalMinutes`.
             public var startIntervalMinutes: Swift.Int?
+            /// True when the distance sent is beyond the maximum distance
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TooFar`.
+            public var tooFar: Swift.Bool?
+            /// The charge for the distance sent to resolve, in the currency of the booking: the largest charge of the services. 0 when no distance was sent
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelChargeAmount`.
+            public var travelChargeAmount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelChargesPayload`.
+            public struct TravelChargesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelChargesPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelChargesPayload/Charge`.
+                public var charge: Components.Schemas.TravelChargeSetting?
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelChargesPayload/FreeDistance`.
+                public var freeDistance: Components.Schemas.DistanceSetting?
+                /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelChargesPayload/ServiceId`.
+                public var serviceId: Swift.String?
+                /// Creates a new `TravelChargesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId:
+                ///   - charge:
+                ///   - freeDistance:
+                ///   - serviceId:
+                public init(
+                    calendarId: Swift.String? = nil,
+                    charge: Components.Schemas.TravelChargeSetting? = nil,
+                    freeDistance: Components.Schemas.DistanceSetting? = nil,
+                    serviceId: Swift.String? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.charge = charge
+                    self.freeDistance = freeDistance
+                    self.serviceId = serviceId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case charge = "Charge"
+                    case freeDistance = "FreeDistance"
+                    case serviceId = "ServiceId"
+                }
+            }
+            /// The charge rule of each service. The charge of the visit is the largest of them, charged once
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelCharges`.
+            public typealias TravelChargesPayload = [Components.Schemas.CombinedSettingsModel.TravelChargesPayloadPayload]
+            /// The charge rule of each service. The charge of the visit is the largest of them, charged once
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelCharges`.
+            public var travelCharges: Components.Schemas.CombinedSettingsModel.TravelChargesPayload?
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/TravelOrigin`.
+            public var travelOrigin: Components.Schemas.TravelOriginSetting?
             /// The most people one opening is offered to. Combined: the smallest
             ///
             /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/WaitlistMaxOffered`.
@@ -5515,6 +5803,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/WaitlistReplyMinutes`.
             public var waitlistReplyMinutes: Swift.Int?
+            /// Where a service happens: atLocation, atCustomer or either. Combined: the places every service allows; absent when they share none, and then the services cannot be one visit
+            ///
+            /// - Remark: Generated from `#/components/schemas/CombinedSettingsModel/Where`.
+            public var _where: Swift.String?
             /// Creates a new `CombinedSettingsModel`.
             ///
             /// - Parameters:
@@ -5532,16 +5824,23 @@ extension Components {
             ///   - groupedSetup:
             ///   - grouping:
             ///   - ignoreGapMinutes:
+            ///   - maxDistance:
+            ///   - maxDistanceMeters: The smallest maximum distance in metres, absent when there is no limit
             ///   - minimumNoticeMinutes:
             ///   - policyVersions: The policy versions the settings came from, each once. A booking stores them.
             ///   - requiredDocuments:
             ///   - requirementsDueHours:
             ///   - smallestGapMinutes:
             ///   - startIntervalMinutes:
+            ///   - tooFar: True when the distance sent is beyond the maximum distance
+            ///   - travelChargeAmount: The charge for the distance sent to resolve, in the currency of the booking: the largest charge of the services. 0 when no distance was sent
+            ///   - travelCharges: The charge rule of each service. The charge of the visit is the largest of them, charged once
+            ///   - travelOrigin:
             ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
             ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
             ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
             ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
+            ///   - _where: Where a service happens: atLocation, atCustomer or either. Combined: the places every service allows; absent when they share none, and then the services cannot be one visit
             public init(
                 acceptance: Swift.String? = nil,
                 agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -5557,16 +5856,23 @@ extension Components {
                 groupedSetup: Swift.String? = nil,
                 grouping: Components.Schemas.CombinedSettingsModel.GroupingPayload? = nil,
                 ignoreGapMinutes: Swift.Int? = nil,
+                maxDistance: Components.Schemas.DistanceSetting? = nil,
+                maxDistanceMeters: Swift.Double? = nil,
                 minimumNoticeMinutes: Swift.Int? = nil,
                 policyVersions: Components.Schemas.CombinedSettingsModel.PolicyVersionsPayload? = nil,
                 requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                 requirementsDueHours: Swift.Int? = nil,
                 smallestGapMinutes: Swift.Int? = nil,
                 startIntervalMinutes: Swift.Int? = nil,
+                tooFar: Swift.Bool? = nil,
+                travelChargeAmount: Swift.Double? = nil,
+                travelCharges: Components.Schemas.CombinedSettingsModel.TravelChargesPayload? = nil,
+                travelOrigin: Components.Schemas.TravelOriginSetting? = nil,
                 waitlistMaxOffered: Swift.Int? = nil,
                 waitlistNoticeMinutes: Swift.Int? = nil,
                 waitlistOffered: Swift.Bool? = nil,
-                waitlistReplyMinutes: Swift.Int? = nil
+                waitlistReplyMinutes: Swift.Int? = nil,
+                _where: Swift.String? = nil
             ) {
                 self.acceptance = acceptance
                 self.agreements = agreements
@@ -5582,16 +5888,23 @@ extension Components {
                 self.groupedSetup = groupedSetup
                 self.grouping = grouping
                 self.ignoreGapMinutes = ignoreGapMinutes
+                self.maxDistance = maxDistance
+                self.maxDistanceMeters = maxDistanceMeters
                 self.minimumNoticeMinutes = minimumNoticeMinutes
                 self.policyVersions = policyVersions
                 self.requiredDocuments = requiredDocuments
                 self.requirementsDueHours = requirementsDueHours
                 self.smallestGapMinutes = smallestGapMinutes
                 self.startIntervalMinutes = startIntervalMinutes
+                self.tooFar = tooFar
+                self.travelChargeAmount = travelChargeAmount
+                self.travelCharges = travelCharges
+                self.travelOrigin = travelOrigin
                 self.waitlistMaxOffered = waitlistMaxOffered
                 self.waitlistNoticeMinutes = waitlistNoticeMinutes
                 self.waitlistOffered = waitlistOffered
                 self.waitlistReplyMinutes = waitlistReplyMinutes
+                self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
@@ -5608,16 +5921,23 @@ extension Components {
                 case groupedSetup = "GroupedSetup"
                 case grouping = "Grouping"
                 case ignoreGapMinutes = "IgnoreGapMinutes"
+                case maxDistance = "MaxDistance"
+                case maxDistanceMeters = "MaxDistanceMeters"
                 case minimumNoticeMinutes = "MinimumNoticeMinutes"
                 case policyVersions = "PolicyVersions"
                 case requiredDocuments = "RequiredDocuments"
                 case requirementsDueHours = "RequirementsDueHours"
                 case smallestGapMinutes = "SmallestGapMinutes"
                 case startIntervalMinutes = "StartIntervalMinutes"
+                case tooFar = "TooFar"
+                case travelChargeAmount = "TravelChargeAmount"
+                case travelCharges = "TravelCharges"
+                case travelOrigin = "TravelOrigin"
                 case waitlistMaxOffered = "WaitlistMaxOffered"
                 case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
                 case waitlistOffered = "WaitlistOffered"
                 case waitlistReplyMinutes = "WaitlistReplyMinutes"
+                case _where = "Where"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CommitDraftTransactionCommand`.
@@ -7075,8 +7395,20 @@ extension Components {
             public typealias PeoplePayload = [Components.Schemas.ConfirmHoldCommand.PeoplePayloadPayload]
             /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/People`.
             public var people: Components.Schemas.ConfirmHoldCommand.PeoplePayload?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Place`.
+            public var place: Components.Schemas.PlaceInput?
             /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/Title`.
             public var title: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/TravelAfterMinutes`.
+            public var travelAfterMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/TravelBeforeMinutes`.
+            public var travelBeforeMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/TravelFromItemId`.
+            public var travelFromItemId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/TravelShort`.
+            public var travelShort: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/ConfirmHoldCommand/TravelToItemId`.
+            public var travelToItemId: Swift.String?
             /// Creates a new `ConfirmHoldCommand`.
             ///
             /// - Parameters:
@@ -7085,21 +7417,39 @@ extension Components {
             ///   - kind: appointment, meeting, busy, blocked or class. Default appointment
             ///   - notes:
             ///   - people:
+            ///   - place:
             ///   - title:
+            ///   - travelAfterMinutes:
+            ///   - travelBeforeMinutes:
+            ///   - travelFromItemId:
+            ///   - travelShort:
+            ///   - travelToItemId:
             public init(
                 address: Swift.String? = nil,
                 customer: Components.Schemas.ConfirmHoldCommand.CustomerPayload? = nil,
                 kind: Swift.String? = nil,
                 notes: Swift.String? = nil,
                 people: Components.Schemas.ConfirmHoldCommand.PeoplePayload? = nil,
-                title: Swift.String? = nil
+                place: Components.Schemas.PlaceInput? = nil,
+                title: Swift.String? = nil,
+                travelAfterMinutes: Swift.Int? = nil,
+                travelBeforeMinutes: Swift.Int? = nil,
+                travelFromItemId: Swift.String? = nil,
+                travelShort: Swift.Bool? = nil,
+                travelToItemId: Swift.String? = nil
             ) {
                 self.address = address
                 self.customer = customer
                 self.kind = kind
                 self.notes = notes
                 self.people = people
+                self.place = place
                 self.title = title
+                self.travelAfterMinutes = travelAfterMinutes
+                self.travelBeforeMinutes = travelBeforeMinutes
+                self.travelFromItemId = travelFromItemId
+                self.travelShort = travelShort
+                self.travelToItemId = travelToItemId
             }
             public enum CodingKeys: String, CodingKey {
                 case address = "Address"
@@ -7107,7 +7457,13 @@ extension Components {
                 case kind = "Kind"
                 case notes = "Notes"
                 case people = "People"
+                case place = "Place"
                 case title = "Title"
+                case travelAfterMinutes = "TravelAfterMinutes"
+                case travelBeforeMinutes = "TravelBeforeMinutes"
+                case travelFromItemId = "TravelFromItemId"
+                case travelShort = "TravelShort"
+                case travelToItemId = "TravelToItemId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ConflictModel`.
@@ -8160,6 +8516,149 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Title`.
             public var title: Swift.String?
+            /// The address, distance and drive minutes of a visit at the customer's. Only for where atCustomer
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel`.
+            public struct TravelPayload: Codable, Hashable, Sendable {
+                /// Where the visit is. Required for a visit at the customer's
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address`.
+                public struct AddressPayload: Codable, Hashable, Sendable {
+                    /// The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address/AddressId`.
+                    public var addressId: Swift.String?
+                    /// Up to 100 characters
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address/City`.
+                    public var city: Swift.String?
+                    /// Up to 100 characters
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address/Country`.
+                    public var country: Swift.String?
+                    /// Up to 100 characters
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address/Line1`.
+                    public var line1: Swift.String?
+                    /// Up to 100 characters
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address/Line2`.
+                    public var line2: Swift.String?
+                    /// Up to 20 characters
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address/PostalCode`.
+                    public var postalCode: Swift.String?
+                    /// State or province, up to 100 characters
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address/Region`.
+                    public var region: Swift.String?
+                    /// Creates a new `AddressPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - addressId: The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
+                    ///   - city: Up to 100 characters
+                    ///   - country: Up to 100 characters
+                    ///   - line1: Up to 100 characters
+                    ///   - line2: Up to 100 characters
+                    ///   - postalCode: Up to 20 characters
+                    ///   - region: State or province, up to 100 characters
+                    public init(
+                        addressId: Swift.String? = nil,
+                        city: Swift.String? = nil,
+                        country: Swift.String? = nil,
+                        line1: Swift.String? = nil,
+                        line2: Swift.String? = nil,
+                        postalCode: Swift.String? = nil,
+                        region: Swift.String? = nil
+                    ) {
+                        self.addressId = addressId
+                        self.city = city
+                        self.country = country
+                        self.line1 = line1
+                        self.line2 = line2
+                        self.postalCode = postalCode
+                        self.region = region
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case addressId = "AddressId"
+                        case city = "City"
+                        case country = "Country"
+                        case line1 = "Line1"
+                        case line2 = "Line2"
+                        case postalCode = "PostalCode"
+                        case region = "Region"
+                    }
+                }
+                /// Where the visit is. Required for a visit at the customer's
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Address`.
+                public var address: Components.Schemas.CreateBookingCommand.TravelPayload.AddressPayload?
+                /// The road distance one way from the origin of the policy to the address (not from the previous appointment). Needed when the policy has a maximum distance or a distance charge; without it a customer booking is a 409 distance_unknown and a staff booking is made with no charge
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Distance`.
+                public struct DistancePayload: Codable, Hashable, Sendable {
+                    /// mile or km
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Distance/Unit`.
+                    public var unit: Swift.String?
+                    /// 0 to 20000
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Distance/Value`.
+                    public var value: Swift.Double?
+                    /// Creates a new `DistancePayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - unit: mile or km
+                    ///   - value: 0 to 20000
+                    public init(
+                        unit: Swift.String? = nil,
+                        value: Swift.Double? = nil
+                    ) {
+                        self.unit = unit
+                        self.value = value
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case unit = "Unit"
+                        case value = "Value"
+                    }
+                }
+                /// The road distance one way from the origin of the policy to the address (not from the previous appointment). Needed when the policy has a maximum distance or a distance charge; without it a customer booking is a 409 distance_unknown and a staff booking is made with no charge
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/Distance`.
+                public var distance: Components.Schemas.CreateBookingCommand.TravelPayload.DistancePayload?
+                /// Minutes of driving one way, 0 to 1440
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel/DriveMinutes`.
+                public var driveMinutes: Swift.Int?
+                /// Creates a new `TravelPayload`.
+                ///
+                /// - Parameters:
+                ///   - address: Where the visit is. Required for a visit at the customer's
+                ///   - distance: The road distance one way from the origin of the policy to the address (not from the previous appointment). Needed when the policy has a maximum distance or a distance charge; without it a customer booking is a 409 distance_unknown and a staff booking is made with no charge
+                ///   - driveMinutes: Minutes of driving one way, 0 to 1440
+                public init(
+                    address: Components.Schemas.CreateBookingCommand.TravelPayload.AddressPayload? = nil,
+                    distance: Components.Schemas.CreateBookingCommand.TravelPayload.DistancePayload? = nil,
+                    driveMinutes: Swift.Int? = nil
+                ) {
+                    self.address = address
+                    self.distance = distance
+                    self.driveMinutes = driveMinutes
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case address = "Address"
+                    case distance = "Distance"
+                    case driveMinutes = "DriveMinutes"
+                }
+            }
+            /// The address, distance and drive minutes of a visit at the customer's. Only for where atCustomer
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Travel`.
+            public var travel: Components.Schemas.CreateBookingCommand.TravelPayload?
+            /// Where the visit happens: atLocation or atCustomer. Required when the policy allows either; refused with 409 where_not_allowed when the policy does not allow it. Default: the one place the policy allows
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Where`.
+            public var _where: Swift.String?
             /// Creates a new `CreateBookingCommand`.
             ///
             /// - Parameters:
@@ -8174,6 +8673,8 @@ extension Components {
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone. Must be in the future
             ///   - timeZone: IANA time zone of the start
             ///   - title: A title for the item, up to 100 characters. Default: the names of the services
+            ///   - travel: The address, distance and drive minutes of a visit at the customer's. Only for where atCustomer
+            ///   - _where: Where the visit happens: atLocation or atCustomer. Required when the policy allows either; refused with 409 where_not_allowed when the policy does not allow it. Default: the one place the policy allows
             public init(
                 address: Swift.String? = nil,
                 bookingId: Swift.String? = nil,
@@ -8185,7 +8686,9 @@ extension Components {
                 services: Components.Schemas.CreateBookingCommand.ServicesPayload? = nil,
                 start: Swift.String? = nil,
                 timeZone: Swift.String? = nil,
-                title: Swift.String? = nil
+                title: Swift.String? = nil,
+                travel: Components.Schemas.CreateBookingCommand.TravelPayload? = nil,
+                _where: Swift.String? = nil
             ) {
                 self.address = address
                 self.bookingId = bookingId
@@ -8198,6 +8701,8 @@ extension Components {
                 self.start = start
                 self.timeZone = timeZone
                 self.title = title
+                self.travel = travel
+                self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case address = "Address"
@@ -8211,10 +8716,57 @@ extension Components {
                 case start = "Start"
                 case timeZone = "TimeZone"
                 case title = "Title"
+                case travel = "Travel"
+                case _where = "Where"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand`.
         public struct CreateCalendarCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Base`.
+            public struct BasePayload: Codable, Hashable, Sendable {
+                /// The address the point came from, up to 500 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Base/Address`.
+                public var address: Swift.String?
+                /// A key that names the place for caching, up to 200 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Base/Key`.
+                public var key: Swift.String?
+                /// Latitude in degrees, -90 to 90. With longitude
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Base/Latitude`.
+                public var latitude: Swift.Double?
+                /// Longitude in degrees, -180 to 180. With latitude
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Base/Longitude`.
+                public var longitude: Swift.Double?
+                /// Creates a new `BasePayload`.
+                ///
+                /// - Parameters:
+                ///   - address: The address the point came from, up to 500 characters
+                ///   - key: A key that names the place for caching, up to 200 characters
+                ///   - latitude: Latitude in degrees, -90 to 90. With longitude
+                ///   - longitude: Longitude in degrees, -180 to 180. With latitude
+                public init(
+                    address: Swift.String? = nil,
+                    key: Swift.String? = nil,
+                    latitude: Swift.Double? = nil,
+                    longitude: Swift.Double? = nil
+                ) {
+                    self.address = address
+                    self.key = key
+                    self.latitude = latitude
+                    self.longitude = longitude
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case address = "Address"
+                    case key = "Key"
+                    case latitude = "Latitude"
+                    case longitude = "Longitude"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Base`.
+            public var base: Components.Schemas.CreateCalendarCommand.BasePayload?
             /// Colour as #RRGGBB
             ///
             /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Color`.
@@ -8336,6 +8888,7 @@ extension Components {
             /// Creates a new `CreateCalendarCommand`.
             ///
             /// - Parameters:
+            ///   - base:
             ///   - color: Colour as #RRGGBB
             ///   - linkedUserId:
             ///   - locationId:
@@ -8343,6 +8896,7 @@ extension Components {
             ///   - _type: person, room, resource or general
             ///   - weeklyHours:
             public init(
+                base: Components.Schemas.CreateCalendarCommand.BasePayload? = nil,
                 color: Swift.String? = nil,
                 linkedUserId: Swift.String? = nil,
                 locationId: Swift.String? = nil,
@@ -8350,6 +8904,7 @@ extension Components {
                 _type: Swift.String? = nil,
                 weeklyHours: Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload? = nil
             ) {
+                self.base = base
                 self.color = color
                 self.linkedUserId = linkedUserId
                 self.locationId = locationId
@@ -8358,6 +8913,7 @@ extension Components {
                 self.weeklyHours = weeklyHours
             }
             public enum CodingKeys: String, CodingKey {
+                case base = "Base"
                 case color = "Color"
                 case linkedUserId = "LinkedUserId"
                 case locationId = "LocationId"
@@ -10468,6 +11024,8 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/LifetimeMinutes`.
             public var lifetimeMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/Place`.
+            public var place: Components.Schemas.PlaceInput?
             /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/Reference`.
             public var reference: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateHoldCommand/SetupMinutes`.
@@ -10494,6 +11052,7 @@ extension Components {
             ///   - holdId:
             ///   - lengthMinutes:
             ///   - lifetimeMinutes: How long the hold lasts from now, 1 to 30 minutes. Default 10
+            ///   - place:
             ///   - reference:
             ///   - setupMinutes:
             ///   - setupOverlap:
@@ -10508,6 +11067,7 @@ extension Components {
                 holdId: Swift.String? = nil,
                 lengthMinutes: Swift.Int? = nil,
                 lifetimeMinutes: Swift.Int? = nil,
+                place: Components.Schemas.PlaceInput? = nil,
                 reference: Swift.String? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
@@ -10522,6 +11082,7 @@ extension Components {
                 self.holdId = holdId
                 self.lengthMinutes = lengthMinutes
                 self.lifetimeMinutes = lifetimeMinutes
+                self.place = place
                 self.reference = reference
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
@@ -10537,6 +11098,7 @@ extension Components {
                 case holdId = "HoldId"
                 case lengthMinutes = "LengthMinutes"
                 case lifetimeMinutes = "LifetimeMinutes"
+                case place = "Place"
                 case reference = "Reference"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
@@ -10670,6 +11232,8 @@ extension Components {
             public var notes: Swift.String?
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/People`.
             public var people: [Components.Schemas.PartyInput]?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Place`.
+            public var place: Components.Schemas.PlaceInput?
             /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat`.
             public struct RepeatPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends`.
@@ -10774,6 +11338,7 @@ extension Components {
             ///   - lengthMinutes:
             ///   - notes:
             ///   - people:
+            ///   - place:
             ///   - _repeat:
             ///   - setupMinutes:
             ///   - setupOverlap:
@@ -10792,6 +11357,7 @@ extension Components {
                 lengthMinutes: Swift.Int? = nil,
                 notes: Swift.String? = nil,
                 people: [Components.Schemas.PartyInput]? = nil,
+                place: Components.Schemas.PlaceInput? = nil,
                 _repeat: Components.Schemas.CreateItemCommand.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
@@ -10810,6 +11376,7 @@ extension Components {
                 self.lengthMinutes = lengthMinutes
                 self.notes = notes
                 self.people = people
+                self.place = place
                 self._repeat = _repeat
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
@@ -10829,6 +11396,7 @@ extension Components {
                 case lengthMinutes = "LengthMinutes"
                 case notes = "Notes"
                 case people = "People"
+                case place = "Place"
                 case _repeat = "Repeat"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
@@ -15820,6 +16388,81 @@ extension Components {
                 case tenantId = "TenantId"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/DistanceInput`.
+        public struct DistanceInput: Codable, Hashable, Sendable {
+            /// mile or km
+            ///
+            /// - Remark: Generated from `#/components/schemas/DistanceInput/Unit`.
+            public var unit: Swift.String?
+            /// 0 to 20000
+            ///
+            /// - Remark: Generated from `#/components/schemas/DistanceInput/Value`.
+            public var value: Swift.Double?
+            /// Creates a new `DistanceInput`.
+            ///
+            /// - Parameters:
+            ///   - unit: mile or km
+            ///   - value: 0 to 20000
+            public init(
+                unit: Swift.String? = nil,
+                value: Swift.Double? = nil
+            ) {
+                self.unit = unit
+                self.value = value
+            }
+            public enum CodingKeys: String, CodingKey {
+                case unit = "Unit"
+                case value = "Value"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/DistanceModel`.
+        public struct DistanceModel: Codable, Hashable, Sendable {
+            /// mile or km
+            ///
+            /// - Remark: Generated from `#/components/schemas/DistanceModel/Unit`.
+            public var unit: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DistanceModel/Value`.
+            public var value: Swift.Double?
+            /// Creates a new `DistanceModel`.
+            ///
+            /// - Parameters:
+            ///   - unit: mile or km
+            ///   - value:
+            public init(
+                unit: Swift.String? = nil,
+                value: Swift.Double? = nil
+            ) {
+                self.unit = unit
+                self.value = value
+            }
+            public enum CodingKeys: String, CodingKey {
+                case unit = "Unit"
+                case value = "Value"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/DistanceSetting`.
+        public struct DistanceSetting: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DistanceSetting/Unit`.
+            public var unit: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/DistanceSetting/Value`.
+            public var value: Swift.Double?
+            /// Creates a new `DistanceSetting`.
+            ///
+            /// - Parameters:
+            ///   - unit:
+            ///   - value:
+            public init(
+                unit: Swift.String? = nil,
+                value: Swift.Double? = nil
+            ) {
+                self.unit = unit
+                self.value = value
+            }
+            public enum CodingKeys: String, CodingKey {
+                case unit = "Unit"
+                case value = "Value"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/DocumentApiModel`.
         public struct DocumentApiModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/DocumentApiModel/BillingAddress`.
@@ -17788,6 +18431,165 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/FreeSlotModel/CalendarIds`.
             public var calendarIds: [Swift.String]?
+            /// Only with includeEdges=true: what bounds the start and the end of this window (S25), so a caller can trim it by drive time
+            ///
+            /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges`.
+            public struct EdgesPayload: Codable, Hashable, Sendable {
+                /// What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+                ///
+                /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/End`.
+                public struct EndPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/End/value1`.
+                    public var value1: Components.Schemas.SlotEdgeModel
+                    /// Creates a new `EndPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.SlotEdgeModel) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+                ///
+                /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/End`.
+                public var end: Components.Schemas.FreeSlotModel.EdgesPayload.EndPayload?
+                /// What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+                ///
+                /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start`.
+                public struct StartPayload: Codable, Hashable, Sendable {
+                    /// The calendar the edge is on. With several calendars, the one that binds the window
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/CalendarId`.
+                    public var calendarId: Swift.String?
+                    /// Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/EndUtc`.
+                    public var endUtc: Foundation.Date?
+                    /// For kind item: the item, or the hold (its id)
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/ItemId`.
+                    public var itemId: Swift.String?
+                    /// item or hours
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Kind`.
+                    public var kind: Swift.String?
+                    /// Where the item is, or for hours the base of the calendar. Absent when not known
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place`.
+                    public struct PlacePayload: Codable, Hashable, Sendable {
+                        /// The address the point came from
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place/Address`.
+                        public var address: Swift.String?
+                        /// A key that names the place for caching
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place/Key`.
+                        public var key: Swift.String?
+                        /// Latitude in degrees, -90 to 90
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place/Latitude`.
+                        public var latitude: Swift.Double?
+                        /// Longitude in degrees, -180 to 180
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place/Longitude`.
+                        public var longitude: Swift.Double?
+                        /// Creates a new `PlacePayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - address: The address the point came from
+                        ///   - key: A key that names the place for caching
+                        ///   - latitude: Latitude in degrees, -90 to 90
+                        ///   - longitude: Longitude in degrees, -180 to 180
+                        public init(
+                            address: Swift.String? = nil,
+                            key: Swift.String? = nil,
+                            latitude: Swift.Double? = nil,
+                            longitude: Swift.Double? = nil
+                        ) {
+                            self.address = address
+                            self.key = key
+                            self.latitude = latitude
+                            self.longitude = longitude
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case address = "Address"
+                            case key = "Key"
+                            case latitude = "Latitude"
+                            case longitude = "Longitude"
+                        }
+                    }
+                    /// Where the item is, or for hours the base of the calendar. Absent when not known
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place`.
+                    public var place: Components.Schemas.FreeSlotModel.EdgesPayload.StartPayload.PlacePayload?
+                    /// End edge only: when the next item starts, or when working time ends. UTC, always with a Z
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/StartUtc`.
+                    public var startUtc: Foundation.Date?
+                    /// Creates a new `StartPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - calendarId: The calendar the edge is on. With several calendars, the one that binds the window
+                    ///   - endUtc: Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
+                    ///   - itemId: For kind item: the item, or the hold (its id)
+                    ///   - kind: item or hours
+                    ///   - place: Where the item is, or for hours the base of the calendar. Absent when not known
+                    ///   - startUtc: End edge only: when the next item starts, or when working time ends. UTC, always with a Z
+                    public init(
+                        calendarId: Swift.String? = nil,
+                        endUtc: Foundation.Date? = nil,
+                        itemId: Swift.String? = nil,
+                        kind: Swift.String? = nil,
+                        place: Components.Schemas.FreeSlotModel.EdgesPayload.StartPayload.PlacePayload? = nil,
+                        startUtc: Foundation.Date? = nil
+                    ) {
+                        self.calendarId = calendarId
+                        self.endUtc = endUtc
+                        self.itemId = itemId
+                        self.kind = kind
+                        self.place = place
+                        self.startUtc = startUtc
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case calendarId = "CalendarId"
+                        case endUtc = "EndUtc"
+                        case itemId = "ItemId"
+                        case kind = "Kind"
+                        case place = "Place"
+                        case startUtc = "StartUtc"
+                    }
+                }
+                /// What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+                ///
+                /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start`.
+                public var start: Components.Schemas.FreeSlotModel.EdgesPayload.StartPayload?
+                /// Creates a new `EdgesPayload`.
+                ///
+                /// - Parameters:
+                ///   - end: What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+                ///   - start: What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+                public init(
+                    end: Components.Schemas.FreeSlotModel.EdgesPayload.EndPayload? = nil,
+                    start: Components.Schemas.FreeSlotModel.EdgesPayload.StartPayload? = nil
+                ) {
+                    self.end = end
+                    self.start = start
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case end = "End"
+                    case start = "Start"
+                }
+            }
+            /// Only with includeEdges=true: what bounds the start and the end of this window (S25), so a caller can trim it by drive time
+            ///
+            /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges`.
+            public var edges: Components.Schemas.FreeSlotModel.EdgesPayload?
             /// The appointment must end by this instant. UTC, always with a Z
             ///
             /// - Remark: Generated from `#/components/schemas/FreeSlotModel/EndUtc`.
@@ -17800,19 +18602,23 @@ extension Components {
             ///
             /// - Parameters:
             ///   - calendarIds: mode all: every requested calendar that is not archived. mode any: the one calendar this time is free on
+            ///   - edges: Only with includeEdges=true: what bounds the start and the end of this window (S25), so a caller can trim it by drive time
             ///   - endUtc: The appointment must end by this instant. UTC, always with a Z
             ///   - startUtc: The appointment may start at this instant or later. UTC, always with a Z
             public init(
                 calendarIds: [Swift.String]? = nil,
+                edges: Components.Schemas.FreeSlotModel.EdgesPayload? = nil,
                 endUtc: Foundation.Date? = nil,
                 startUtc: Foundation.Date? = nil
             ) {
                 self.calendarIds = calendarIds
+                self.edges = edges
                 self.endUtc = endUtc
                 self.startUtc = startUtc
             }
             public enum CodingKeys: String, CodingKey {
                 case calendarIds = "CalendarIds"
+                case edges = "Edges"
                 case endUtc = "EndUtc"
                 case startUtc = "StartUtc"
             }
@@ -19035,6 +19841,8 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/HoldModel/OriginalDate`.
             public var originalDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/HoldModel/Place`.
+            public var place: Components.Schemas.PlaceModel?
             /// The caller's own reference, as it was given
             ///
             /// - Remark: Generated from `#/components/schemas/HoldModel/Reference`.
@@ -19108,6 +19916,7 @@ extension Components {
             ///   - lengthMinutes:
             ///   - maxExpiresAt: The latest the hold can last to however often it is extended: 30 minutes after it was created (UTC)
             ///   - originalDate: The local date of the start. With the hold id it is the identifier {holdId}@{originalDate} of the occurrence of the item the hold becomes
+            ///   - place:
             ///   - reference: The caller's own reference, as it was given
             ///   - setupMinutes:
             ///   - setupOverlap:
@@ -19134,6 +19943,7 @@ extension Components {
                 lengthMinutes: Swift.Int? = nil,
                 maxExpiresAt: Foundation.Date? = nil,
                 originalDate: Swift.String? = nil,
+                place: Components.Schemas.PlaceModel? = nil,
                 reference: Swift.String? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
@@ -19160,6 +19970,7 @@ extension Components {
                 self.lengthMinutes = lengthMinutes
                 self.maxExpiresAt = maxExpiresAt
                 self.originalDate = originalDate
+                self.place = place
                 self.reference = reference
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
@@ -19187,6 +19998,7 @@ extension Components {
                 case lengthMinutes = "LengthMinutes"
                 case maxExpiresAt = "MaxExpiresAt"
                 case originalDate = "OriginalDate"
+                case place = "Place"
                 case reference = "Reference"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
@@ -19761,6 +20573,8 @@ extension Components {
             public var pending: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/ItemModel/People`.
             public var people: [Components.Schemas.PartyModel]?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Place`.
+            public var place: Components.Schemas.PlaceModel?
             /// - Remark: Generated from `#/components/schemas/ItemModel/Repeat`.
             public var _repeat: Components.Schemas.RepeatModel?
             /// Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
@@ -19789,6 +20603,26 @@ extension Components {
             public var timeZone: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/Title`.
             public var title: Swift.String?
+            /// Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelAfterMinutes`.
+            public var travelAfterMinutes: Swift.Int?
+            /// Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelBeforeMinutes`.
+            public var travelBeforeMinutes: Swift.Int?
+            /// The item the before leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelFromItemId`.
+            public var travelFromItemId: Swift.String?
+            /// True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelShort`.
+            public var travelShort: Swift.Bool?
+            /// The item the after leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelToItemId`.
+            public var travelToItemId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/Version`.
             public var version: Swift.Int64?
             /// What the save that returned the item has to say. Empty on a read.
@@ -19821,6 +20655,7 @@ extension Components {
             ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
             ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
             ///   - people:
+            ///   - place:
             ///   - _repeat:
             ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
             ///   - setupMinutes:
@@ -19830,6 +20665,11 @@ extension Components {
             ///   - status: scheduled or cancelled
             ///   - timeZone: IANA time zone of the start
             ///   - title:
+            ///   - travelAfterMinutes: Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///   - travelBeforeMinutes: Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///   - travelFromItemId: The item the before leg was worked out against: an item id, or base
+            ///   - travelShort: True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///   - travelToItemId: The item the after leg was worked out against: an item id, or base
             ///   - version:
             ///   - warnings: What the save that returned the item has to say. Empty on a read.
             public init(
@@ -19856,6 +20696,7 @@ extension Components {
                 originalDate: Swift.String? = nil,
                 pending: Swift.Bool? = nil,
                 people: [Components.Schemas.PartyModel]? = nil,
+                place: Components.Schemas.PlaceModel? = nil,
                 _repeat: Components.Schemas.RepeatModel? = nil,
                 repeatState: Swift.String? = nil,
                 setupMinutes: Swift.Int? = nil,
@@ -19865,6 +20706,11 @@ extension Components {
                 status: Swift.String? = nil,
                 timeZone: Swift.String? = nil,
                 title: Swift.String? = nil,
+                travelAfterMinutes: Swift.Int? = nil,
+                travelBeforeMinutes: Swift.Int? = nil,
+                travelFromItemId: Swift.String? = nil,
+                travelShort: Swift.Bool? = nil,
+                travelToItemId: Swift.String? = nil,
                 version: Swift.Int64? = nil,
                 warnings: [Components.Schemas.ItemWarningModel]? = nil
             ) {
@@ -19891,6 +20737,7 @@ extension Components {
                 self.originalDate = originalDate
                 self.pending = pending
                 self.people = people
+                self.place = place
                 self._repeat = _repeat
                 self.repeatState = repeatState
                 self.setupMinutes = setupMinutes
@@ -19900,6 +20747,11 @@ extension Components {
                 self.status = status
                 self.timeZone = timeZone
                 self.title = title
+                self.travelAfterMinutes = travelAfterMinutes
+                self.travelBeforeMinutes = travelBeforeMinutes
+                self.travelFromItemId = travelFromItemId
+                self.travelShort = travelShort
+                self.travelToItemId = travelToItemId
                 self.version = version
                 self.warnings = warnings
             }
@@ -19927,6 +20779,7 @@ extension Components {
                 case originalDate = "OriginalDate"
                 case pending = "Pending"
                 case people = "People"
+                case place = "Place"
                 case _repeat = "Repeat"
                 case repeatState = "RepeatState"
                 case setupMinutes = "SetupMinutes"
@@ -19936,8 +20789,48 @@ extension Components {
                 case status = "Status"
                 case timeZone = "TimeZone"
                 case title = "Title"
+                case travelAfterMinutes = "TravelAfterMinutes"
+                case travelBeforeMinutes = "TravelBeforeMinutes"
+                case travelFromItemId = "TravelFromItemId"
+                case travelShort = "TravelShort"
+                case travelToItemId = "TravelToItemId"
                 case version = "Version"
                 case warnings = "Warnings"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ItemTravelChargeModel`.
+        public struct ItemTravelChargeModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ItemTravelChargeModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemTravelChargeModel/Charge`.
+            public var charge: Components.Schemas.TravelChargeSetting?
+            /// - Remark: Generated from `#/components/schemas/ItemTravelChargeModel/FreeDistance`.
+            public var freeDistance: Components.Schemas.DistanceSetting?
+            /// - Remark: Generated from `#/components/schemas/ItemTravelChargeModel/ServiceId`.
+            public var serviceId: Swift.String?
+            /// Creates a new `ItemTravelChargeModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId:
+            ///   - charge:
+            ///   - freeDistance:
+            ///   - serviceId:
+            public init(
+                calendarId: Swift.String? = nil,
+                charge: Components.Schemas.TravelChargeSetting? = nil,
+                freeDistance: Components.Schemas.DistanceSetting? = nil,
+                serviceId: Swift.String? = nil
+            ) {
+                self.calendarId = calendarId
+                self.charge = charge
+                self.freeDistance = freeDistance
+                self.serviceId = serviceId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case charge = "Charge"
+                case freeDistance = "FreeDistance"
+                case serviceId = "ServiceId"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ItemWarningModel`.
@@ -24397,6 +25290,8 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/Pending`.
             public var pending: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/Place`.
+            public var place: Components.Schemas.PlaceModel?
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/SetupMinutes`.
             public var setupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/SetupOverlap`.
@@ -24415,6 +25310,26 @@ extension Components {
             public var timeZone: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/Title`.
             public var title: Swift.String?
+            /// Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/TravelAfterMinutes`.
+            public var travelAfterMinutes: Swift.Int?
+            /// Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/TravelBeforeMinutes`.
+            public var travelBeforeMinutes: Swift.Int?
+            /// The item the before leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/TravelFromItemId`.
+            public var travelFromItemId: Swift.String?
+            /// True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/TravelShort`.
+            public var travelShort: Swift.Bool?
+            /// The item the after leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/PartyItemModel/TravelToItemId`.
+            public var travelToItemId: Swift.String?
             /// Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
             ///
             /// - Remark: Generated from `#/components/schemas/PartyItemModel/Version`.
@@ -24433,6 +25348,7 @@ extension Components {
             ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
             ///   - originalDate:
             ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///   - place:
             ///   - setupMinutes:
             ///   - setupOverlap:
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
@@ -24440,6 +25356,11 @@ extension Components {
             ///   - status: scheduled or cancelled
             ///   - timeZone:
             ///   - title:
+            ///   - travelAfterMinutes: Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///   - travelBeforeMinutes: Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///   - travelFromItemId: The item the before leg was worked out against: an item id, or base
+            ///   - travelShort: True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///   - travelToItemId: The item the after leg was worked out against: an item id, or base
             ///   - version: Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
             public init(
                 bookingId: Swift.String? = nil,
@@ -24453,6 +25374,7 @@ extension Components {
                 occurrenceId: Swift.String? = nil,
                 originalDate: Swift.String? = nil,
                 pending: Swift.Bool? = nil,
+                place: Components.Schemas.PlaceModel? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
                 start: Swift.String? = nil,
@@ -24460,6 +25382,11 @@ extension Components {
                 status: Swift.String? = nil,
                 timeZone: Swift.String? = nil,
                 title: Swift.String? = nil,
+                travelAfterMinutes: Swift.Int? = nil,
+                travelBeforeMinutes: Swift.Int? = nil,
+                travelFromItemId: Swift.String? = nil,
+                travelShort: Swift.Bool? = nil,
+                travelToItemId: Swift.String? = nil,
                 version: Swift.Int64? = nil
             ) {
                 self.bookingId = bookingId
@@ -24473,6 +25400,7 @@ extension Components {
                 self.occurrenceId = occurrenceId
                 self.originalDate = originalDate
                 self.pending = pending
+                self.place = place
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
                 self.start = start
@@ -24480,6 +25408,11 @@ extension Components {
                 self.status = status
                 self.timeZone = timeZone
                 self.title = title
+                self.travelAfterMinutes = travelAfterMinutes
+                self.travelBeforeMinutes = travelBeforeMinutes
+                self.travelFromItemId = travelFromItemId
+                self.travelShort = travelShort
+                self.travelToItemId = travelToItemId
                 self.version = version
             }
             public enum CodingKeys: String, CodingKey {
@@ -24494,6 +25427,7 @@ extension Components {
                 case occurrenceId = "OccurrenceId"
                 case originalDate = "OriginalDate"
                 case pending = "Pending"
+                case place = "Place"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
                 case start = "Start"
@@ -24501,6 +25435,11 @@ extension Components {
                 case status = "Status"
                 case timeZone = "TimeZone"
                 case title = "Title"
+                case travelAfterMinutes = "TravelAfterMinutes"
+                case travelBeforeMinutes = "TravelBeforeMinutes"
+                case travelFromItemId = "TravelFromItemId"
+                case travelShort = "TravelShort"
+                case travelToItemId = "TravelToItemId"
                 case version = "Version"
             }
         }
@@ -24540,6 +25479,8 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Pending`.
                 public var pending: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Place`.
+                public var place: Components.Schemas.PlaceModel?
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/SetupMinutes`.
                 public var setupMinutes: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/SetupOverlap`.
@@ -24558,6 +25499,26 @@ extension Components {
                 public var timeZone: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Title`.
                 public var title: Swift.String?
+                /// Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/TravelAfterMinutes`.
+                public var travelAfterMinutes: Swift.Int?
+                /// Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/TravelBeforeMinutes`.
+                public var travelBeforeMinutes: Swift.Int?
+                /// The item the before leg was worked out against: an item id, or base
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/TravelFromItemId`.
+                public var travelFromItemId: Swift.String?
+                /// True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/TravelShort`.
+                public var travelShort: Swift.Bool?
+                /// The item the after leg was worked out against: an item id, or base
+                ///
+                /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/TravelToItemId`.
+                public var travelToItemId: Swift.String?
                 /// Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
                 ///
                 /// - Remark: Generated from `#/components/schemas/PartyItemsModel/ItemsPayload/Version`.
@@ -24576,6 +25537,7 @@ extension Components {
                 ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
                 ///   - originalDate:
                 ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+                ///   - place:
                 ///   - setupMinutes:
                 ///   - setupOverlap:
                 ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
@@ -24583,6 +25545,11 @@ extension Components {
                 ///   - status: scheduled or cancelled
                 ///   - timeZone:
                 ///   - title:
+                ///   - travelAfterMinutes: Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+                ///   - travelBeforeMinutes: Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+                ///   - travelFromItemId: The item the before leg was worked out against: an item id, or base
+                ///   - travelShort: True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+                ///   - travelToItemId: The item the after leg was worked out against: an item id, or base
                 ///   - version: Version of the item as of this read, the same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
                 public init(
                     bookingId: Swift.String? = nil,
@@ -24596,6 +25563,7 @@ extension Components {
                     occurrenceId: Swift.String? = nil,
                     originalDate: Swift.String? = nil,
                     pending: Swift.Bool? = nil,
+                    place: Components.Schemas.PlaceModel? = nil,
                     setupMinutes: Swift.Int? = nil,
                     setupOverlap: Swift.Bool? = nil,
                     start: Swift.String? = nil,
@@ -24603,6 +25571,11 @@ extension Components {
                     status: Swift.String? = nil,
                     timeZone: Swift.String? = nil,
                     title: Swift.String? = nil,
+                    travelAfterMinutes: Swift.Int? = nil,
+                    travelBeforeMinutes: Swift.Int? = nil,
+                    travelFromItemId: Swift.String? = nil,
+                    travelShort: Swift.Bool? = nil,
+                    travelToItemId: Swift.String? = nil,
                     version: Swift.Int64? = nil
                 ) {
                     self.bookingId = bookingId
@@ -24616,6 +25589,7 @@ extension Components {
                     self.occurrenceId = occurrenceId
                     self.originalDate = originalDate
                     self.pending = pending
+                    self.place = place
                     self.setupMinutes = setupMinutes
                     self.setupOverlap = setupOverlap
                     self.start = start
@@ -24623,6 +25597,11 @@ extension Components {
                     self.status = status
                     self.timeZone = timeZone
                     self.title = title
+                    self.travelAfterMinutes = travelAfterMinutes
+                    self.travelBeforeMinutes = travelBeforeMinutes
+                    self.travelFromItemId = travelFromItemId
+                    self.travelShort = travelShort
+                    self.travelToItemId = travelToItemId
                     self.version = version
                 }
                 public enum CodingKeys: String, CodingKey {
@@ -24637,6 +25616,7 @@ extension Components {
                     case occurrenceId = "OccurrenceId"
                     case originalDate = "OriginalDate"
                     case pending = "Pending"
+                    case place = "Place"
                     case setupMinutes = "SetupMinutes"
                     case setupOverlap = "SetupOverlap"
                     case start = "Start"
@@ -24644,6 +25624,11 @@ extension Components {
                     case status = "Status"
                     case timeZone = "TimeZone"
                     case title = "Title"
+                    case travelAfterMinutes = "TravelAfterMinutes"
+                    case travelBeforeMinutes = "TravelBeforeMinutes"
+                    case travelFromItemId = "TravelFromItemId"
+                    case travelShort = "TravelShort"
+                    case travelToItemId = "TravelToItemId"
                     case version = "Version"
                 }
             }
@@ -25749,6 +26734,92 @@ extension Components {
                 case version = "Version"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PlaceInput`.
+        public struct PlaceInput: Codable, Hashable, Sendable {
+            /// The address the point came from, up to 500 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/PlaceInput/Address`.
+            public var address: Swift.String?
+            /// A key that names the place for caching, up to 200 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/PlaceInput/Key`.
+            public var key: Swift.String?
+            /// Latitude in degrees, -90 to 90. With longitude
+            ///
+            /// - Remark: Generated from `#/components/schemas/PlaceInput/Latitude`.
+            public var latitude: Swift.Double?
+            /// Longitude in degrees, -180 to 180. With latitude
+            ///
+            /// - Remark: Generated from `#/components/schemas/PlaceInput/Longitude`.
+            public var longitude: Swift.Double?
+            /// Creates a new `PlaceInput`.
+            ///
+            /// - Parameters:
+            ///   - address: The address the point came from, up to 500 characters
+            ///   - key: A key that names the place for caching, up to 200 characters
+            ///   - latitude: Latitude in degrees, -90 to 90. With longitude
+            ///   - longitude: Longitude in degrees, -180 to 180. With latitude
+            public init(
+                address: Swift.String? = nil,
+                key: Swift.String? = nil,
+                latitude: Swift.Double? = nil,
+                longitude: Swift.Double? = nil
+            ) {
+                self.address = address
+                self.key = key
+                self.latitude = latitude
+                self.longitude = longitude
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case key = "Key"
+                case latitude = "Latitude"
+                case longitude = "Longitude"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PlaceModel`.
+        public struct PlaceModel: Codable, Hashable, Sendable {
+            /// The address the point came from
+            ///
+            /// - Remark: Generated from `#/components/schemas/PlaceModel/Address`.
+            public var address: Swift.String?
+            /// A key that names the place for caching
+            ///
+            /// - Remark: Generated from `#/components/schemas/PlaceModel/Key`.
+            public var key: Swift.String?
+            /// Latitude in degrees, -90 to 90
+            ///
+            /// - Remark: Generated from `#/components/schemas/PlaceModel/Latitude`.
+            public var latitude: Swift.Double?
+            /// Longitude in degrees, -180 to 180
+            ///
+            /// - Remark: Generated from `#/components/schemas/PlaceModel/Longitude`.
+            public var longitude: Swift.Double?
+            /// Creates a new `PlaceModel`.
+            ///
+            /// - Parameters:
+            ///   - address: The address the point came from
+            ///   - key: A key that names the place for caching
+            ///   - latitude: Latitude in degrees, -90 to 90
+            ///   - longitude: Longitude in degrees, -180 to 180
+            public init(
+                address: Swift.String? = nil,
+                key: Swift.String? = nil,
+                latitude: Swift.Double? = nil,
+                longitude: Swift.Double? = nil
+            ) {
+                self.address = address
+                self.key = key
+                self.latitude = latitude
+                self.longitude = longitude
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case key = "Key"
+                case latitude = "Latitude"
+                case longitude = "Longitude"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PlaceVendorOnHoldApiRequest`.
         public struct PlaceVendorOnHoldApiRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PlaceVendorOnHoldApiRequest/HoldReason`.
@@ -25874,6 +26945,8 @@ extension Components {
                     public var deposit: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.DepositPayload?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/DepositCombine`.
                     public var depositCombine: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/FreeDistance`.
+                    public var freeDistance: Components.Schemas.DistanceSetting?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/GroupedCleanup`.
                     public var groupedCleanup: Swift.String?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/GroupedSetup`.
@@ -25905,6 +26978,8 @@ extension Components {
                     public var grouping: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.GroupingPayload?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/IgnoreGapMinutes`.
                     public var ignoreGapMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/MaxDistance`.
+                    public var maxDistance: Components.Schemas.DistanceSetting?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/MinimumNoticeMinutes`.
                     public var minimumNoticeMinutes: Swift.Int?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/RequiredDocuments`.
@@ -25915,6 +26990,33 @@ extension Components {
                     public var smallestGapMinutes: Swift.Int?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/StartIntervalMinutes`.
                     public var startIntervalMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/TravelCharge`.
+                    public struct TravelChargePayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/TravelCharge/Amount`.
+                        public var amount: Swift.Double?
+                        /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/TravelCharge/Type`.
+                        public var _type: Swift.String?
+                        /// Creates a new `TravelChargePayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - amount:
+                        ///   - _type:
+                        public init(
+                            amount: Swift.Double? = nil,
+                            _type: Swift.String? = nil
+                        ) {
+                            self.amount = amount
+                            self._type = _type
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case amount = "Amount"
+                            case _type = "Type"
+                        }
+                    }
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/TravelCharge`.
+                    public var travelCharge: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.TravelChargePayload?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/TravelOrigin`.
+                    public var travelOrigin: Components.Schemas.TravelOriginSetting?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/WaitlistMaxOffered`.
                     public var waitlistMaxOffered: Swift.Int?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/WaitlistNoticeMinutes`.
@@ -25923,6 +27025,8 @@ extension Components {
                     public var waitlistOffered: Swift.Bool?
                     /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/WaitlistReplyMinutes`.
                     public var waitlistReplyMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/PolicyListModel/ItemsPayload/Settings/Where`.
+                    public var _where: Swift.String?
                     /// Creates a new `SettingsPayload`.
                     ///
                     /// - Parameters:
@@ -25933,19 +27037,24 @@ extension Components {
                     ///   - cancellationFeeCombine:
                     ///   - deposit:
                     ///   - depositCombine:
+                    ///   - freeDistance:
                     ///   - groupedCleanup:
                     ///   - groupedSetup:
                     ///   - grouping:
                     ///   - ignoreGapMinutes:
+                    ///   - maxDistance:
                     ///   - minimumNoticeMinutes:
                     ///   - requiredDocuments:
                     ///   - requirementsDueHours:
                     ///   - smallestGapMinutes:
                     ///   - startIntervalMinutes:
+                    ///   - travelCharge:
+                    ///   - travelOrigin:
                     ///   - waitlistMaxOffered:
                     ///   - waitlistNoticeMinutes:
                     ///   - waitlistOffered:
                     ///   - waitlistReplyMinutes:
+                    ///   - _where:
                     public init(
                         acceptance: Swift.String? = nil,
                         agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -25954,19 +27063,24 @@ extension Components {
                         cancellationFeeCombine: Swift.String? = nil,
                         deposit: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.DepositPayload? = nil,
                         depositCombine: Swift.String? = nil,
+                        freeDistance: Components.Schemas.DistanceSetting? = nil,
                         groupedCleanup: Swift.String? = nil,
                         groupedSetup: Swift.String? = nil,
                         grouping: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.GroupingPayload? = nil,
                         ignoreGapMinutes: Swift.Int? = nil,
+                        maxDistance: Components.Schemas.DistanceSetting? = nil,
                         minimumNoticeMinutes: Swift.Int? = nil,
                         requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                         requirementsDueHours: Swift.Int? = nil,
                         smallestGapMinutes: Swift.Int? = nil,
                         startIntervalMinutes: Swift.Int? = nil,
+                        travelCharge: Components.Schemas.PolicyListModel.ItemsPayloadPayload.SettingsPayload.TravelChargePayload? = nil,
+                        travelOrigin: Components.Schemas.TravelOriginSetting? = nil,
                         waitlistMaxOffered: Swift.Int? = nil,
                         waitlistNoticeMinutes: Swift.Int? = nil,
                         waitlistOffered: Swift.Bool? = nil,
-                        waitlistReplyMinutes: Swift.Int? = nil
+                        waitlistReplyMinutes: Swift.Int? = nil,
+                        _where: Swift.String? = nil
                     ) {
                         self.acceptance = acceptance
                         self.agreements = agreements
@@ -25975,19 +27089,24 @@ extension Components {
                         self.cancellationFeeCombine = cancellationFeeCombine
                         self.deposit = deposit
                         self.depositCombine = depositCombine
+                        self.freeDistance = freeDistance
                         self.groupedCleanup = groupedCleanup
                         self.groupedSetup = groupedSetup
                         self.grouping = grouping
                         self.ignoreGapMinutes = ignoreGapMinutes
+                        self.maxDistance = maxDistance
                         self.minimumNoticeMinutes = minimumNoticeMinutes
                         self.requiredDocuments = requiredDocuments
                         self.requirementsDueHours = requirementsDueHours
                         self.smallestGapMinutes = smallestGapMinutes
                         self.startIntervalMinutes = startIntervalMinutes
+                        self.travelCharge = travelCharge
+                        self.travelOrigin = travelOrigin
                         self.waitlistMaxOffered = waitlistMaxOffered
                         self.waitlistNoticeMinutes = waitlistNoticeMinutes
                         self.waitlistOffered = waitlistOffered
                         self.waitlistReplyMinutes = waitlistReplyMinutes
+                        self._where = _where
                     }
                     public enum CodingKeys: String, CodingKey {
                         case acceptance = "Acceptance"
@@ -25997,19 +27116,24 @@ extension Components {
                         case cancellationFeeCombine = "CancellationFeeCombine"
                         case deposit = "Deposit"
                         case depositCombine = "DepositCombine"
+                        case freeDistance = "FreeDistance"
                         case groupedCleanup = "GroupedCleanup"
                         case groupedSetup = "GroupedSetup"
                         case grouping = "Grouping"
                         case ignoreGapMinutes = "IgnoreGapMinutes"
+                        case maxDistance = "MaxDistance"
                         case minimumNoticeMinutes = "MinimumNoticeMinutes"
                         case requiredDocuments = "RequiredDocuments"
                         case requirementsDueHours = "RequirementsDueHours"
                         case smallestGapMinutes = "SmallestGapMinutes"
                         case startIntervalMinutes = "StartIntervalMinutes"
+                        case travelCharge = "TravelCharge"
+                        case travelOrigin = "TravelOrigin"
                         case waitlistMaxOffered = "WaitlistMaxOffered"
                         case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
                         case waitlistOffered = "WaitlistOffered"
                         case waitlistReplyMinutes = "WaitlistReplyMinutes"
+                        case _where = "Where"
                     }
                 }
                 /// What this policy sets. A setting that is absent is inherited from a less specific policy, then from the built-in default.
@@ -26388,7 +27512,7 @@ extension Components {
             public var resolved: Components.Schemas.PolicyPreviewModel.ResolvedPayload?
             /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/SetupMinutes`.
             public var setupMinutes: Swift.Int?
-            /// Where each of the 14 settings came from, keyed by setting name
+            /// Where each of the 25 settings came from, keyed by setting name
             ///
             /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources`.
             public struct SourcesPayload: Codable, Hashable, Sendable {
@@ -26463,7 +27587,7 @@ extension Components {
                     try encoder.encodeAdditionalProperties(additionalProperties)
                 }
             }
-            /// Where each of the 14 settings came from, keyed by setting name
+            /// Where each of the 25 settings came from, keyed by setting name
             ///
             /// - Remark: Generated from `#/components/schemas/PolicyPreviewModel/Sources`.
             public var sources: Components.Schemas.PolicyPreviewModel.SourcesPayload?
@@ -26505,7 +27629,7 @@ extension Components {
             ///   - removed: The grid times that were taken out and why, in time order
             ///   - resolved: The settings that would apply to the calendar and service resolved for, with the draft in place of the saved policy of the target
             ///   - setupMinutes:
-            ///   - sources: Where each of the 14 settings came from, keyed by setting name
+            ///   - sources: Where each of the 25 settings came from, keyed by setting name
             ///   - startTimes: The start times offered, in time order, by the same rules a booking uses
             public init(
                 cleanupMinutes: Swift.Int? = nil,
@@ -26598,6 +27722,8 @@ extension Components {
             public var deposit: Components.Schemas.PolicySettings.DepositPayload?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/DepositCombine`.
             public var depositCombine: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/FreeDistance`.
+            public var freeDistance: Components.Schemas.DistanceSetting?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/GroupedCleanup`.
             public var groupedCleanup: Swift.String?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/GroupedSetup`.
@@ -26624,6 +27750,8 @@ extension Components {
             public var grouping: Components.Schemas.PolicySettings.GroupingPayload?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/IgnoreGapMinutes`.
             public var ignoreGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/MaxDistance`.
+            public var maxDistance: Components.Schemas.DistanceSetting?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/MinimumNoticeMinutes`.
             public var minimumNoticeMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/RequiredDocuments`.
@@ -26634,6 +27762,28 @@ extension Components {
             public var smallestGapMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/StartIntervalMinutes`.
             public var startIntervalMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/TravelCharge`.
+            public struct TravelChargePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PolicySettings/TravelCharge/value1`.
+                public var value1: Components.Schemas.TravelChargeSetting
+                /// Creates a new `TravelChargePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.TravelChargeSetting) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/TravelCharge`.
+            public var travelCharge: Components.Schemas.PolicySettings.TravelChargePayload?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/TravelOrigin`.
+            public var travelOrigin: Components.Schemas.TravelOriginSetting?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/WaitlistMaxOffered`.
             public var waitlistMaxOffered: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/WaitlistNoticeMinutes`.
@@ -26642,6 +27792,8 @@ extension Components {
             public var waitlistOffered: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/PolicySettings/WaitlistReplyMinutes`.
             public var waitlistReplyMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/PolicySettings/Where`.
+            public var _where: Swift.String?
             /// Creates a new `PolicySettings`.
             ///
             /// - Parameters:
@@ -26652,19 +27804,24 @@ extension Components {
             ///   - cancellationFeeCombine:
             ///   - deposit:
             ///   - depositCombine:
+            ///   - freeDistance:
             ///   - groupedCleanup:
             ///   - groupedSetup:
             ///   - grouping:
             ///   - ignoreGapMinutes:
+            ///   - maxDistance:
             ///   - minimumNoticeMinutes:
             ///   - requiredDocuments:
             ///   - requirementsDueHours:
             ///   - smallestGapMinutes:
             ///   - startIntervalMinutes:
+            ///   - travelCharge:
+            ///   - travelOrigin:
             ///   - waitlistMaxOffered:
             ///   - waitlistNoticeMinutes:
             ///   - waitlistOffered:
             ///   - waitlistReplyMinutes:
+            ///   - _where:
             public init(
                 acceptance: Swift.String? = nil,
                 agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -26673,19 +27830,24 @@ extension Components {
                 cancellationFeeCombine: Swift.String? = nil,
                 deposit: Components.Schemas.PolicySettings.DepositPayload? = nil,
                 depositCombine: Swift.String? = nil,
+                freeDistance: Components.Schemas.DistanceSetting? = nil,
                 groupedCleanup: Swift.String? = nil,
                 groupedSetup: Swift.String? = nil,
                 grouping: Components.Schemas.PolicySettings.GroupingPayload? = nil,
                 ignoreGapMinutes: Swift.Int? = nil,
+                maxDistance: Components.Schemas.DistanceSetting? = nil,
                 minimumNoticeMinutes: Swift.Int? = nil,
                 requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                 requirementsDueHours: Swift.Int? = nil,
                 smallestGapMinutes: Swift.Int? = nil,
                 startIntervalMinutes: Swift.Int? = nil,
+                travelCharge: Components.Schemas.PolicySettings.TravelChargePayload? = nil,
+                travelOrigin: Components.Schemas.TravelOriginSetting? = nil,
                 waitlistMaxOffered: Swift.Int? = nil,
                 waitlistNoticeMinutes: Swift.Int? = nil,
                 waitlistOffered: Swift.Bool? = nil,
-                waitlistReplyMinutes: Swift.Int? = nil
+                waitlistReplyMinutes: Swift.Int? = nil,
+                _where: Swift.String? = nil
             ) {
                 self.acceptance = acceptance
                 self.agreements = agreements
@@ -26694,19 +27856,24 @@ extension Components {
                 self.cancellationFeeCombine = cancellationFeeCombine
                 self.deposit = deposit
                 self.depositCombine = depositCombine
+                self.freeDistance = freeDistance
                 self.groupedCleanup = groupedCleanup
                 self.groupedSetup = groupedSetup
                 self.grouping = grouping
                 self.ignoreGapMinutes = ignoreGapMinutes
+                self.maxDistance = maxDistance
                 self.minimumNoticeMinutes = minimumNoticeMinutes
                 self.requiredDocuments = requiredDocuments
                 self.requirementsDueHours = requirementsDueHours
                 self.smallestGapMinutes = smallestGapMinutes
                 self.startIntervalMinutes = startIntervalMinutes
+                self.travelCharge = travelCharge
+                self.travelOrigin = travelOrigin
                 self.waitlistMaxOffered = waitlistMaxOffered
                 self.waitlistNoticeMinutes = waitlistNoticeMinutes
                 self.waitlistOffered = waitlistOffered
                 self.waitlistReplyMinutes = waitlistReplyMinutes
+                self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
@@ -26716,19 +27883,24 @@ extension Components {
                 case cancellationFeeCombine = "CancellationFeeCombine"
                 case deposit = "Deposit"
                 case depositCombine = "DepositCombine"
+                case freeDistance = "FreeDistance"
                 case groupedCleanup = "GroupedCleanup"
                 case groupedSetup = "GroupedSetup"
                 case grouping = "Grouping"
                 case ignoreGapMinutes = "IgnoreGapMinutes"
+                case maxDistance = "MaxDistance"
                 case minimumNoticeMinutes = "MinimumNoticeMinutes"
                 case requiredDocuments = "RequiredDocuments"
                 case requirementsDueHours = "RequirementsDueHours"
                 case smallestGapMinutes = "SmallestGapMinutes"
                 case startIntervalMinutes = "StartIntervalMinutes"
+                case travelCharge = "TravelCharge"
+                case travelOrigin = "TravelOrigin"
                 case waitlistMaxOffered = "WaitlistMaxOffered"
                 case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
                 case waitlistOffered = "WaitlistOffered"
                 case waitlistReplyMinutes = "WaitlistReplyMinutes"
+                case _where = "Where"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PolicySourceModel`.
@@ -28327,6 +29499,30 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand`.
         public struct ResolveBookingPoliciesCommand: Codable, Hashable, Sendable {
+            /// The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/Distance`.
+            public struct DistancePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/Distance/value1`.
+                public var value1: Components.Schemas.DistanceInput
+                /// Creates a new `DistancePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DistanceInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/Distance`.
+            public var distance: Components.Schemas.ResolveBookingPoliciesCommand.DistancePayload?
             /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/ItemsPayload`.
             public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/ResolveBookingPoliciesCommand/ItemsPayload/CalendarId`.
@@ -28363,11 +29559,17 @@ extension Components {
             /// Creates a new `ResolveBookingPoliciesCommand`.
             ///
             /// - Parameters:
+            ///   - distance: The road distance one way of a visit at the customer's. With it, resolve returns the travel charge, whether the customer is too far, and a percentage deposit and fee that include the charge
             ///   - items:
-            public init(items: Components.Schemas.ResolveBookingPoliciesCommand.ItemsPayload? = nil) {
+            public init(
+                distance: Components.Schemas.ResolveBookingPoliciesCommand.DistancePayload? = nil,
+                items: Components.Schemas.ResolveBookingPoliciesCommand.ItemsPayload? = nil
+            ) {
+                self.distance = distance
                 self.items = items
             }
             public enum CodingKeys: String, CodingKey {
+                case distance = "Distance"
                 case items = "Items"
             }
         }
@@ -28549,6 +29751,12 @@ extension Components {
                 public var grouping: Components.Schemas.ResolveModel.CombinedPayload.GroupingPayload?
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/IgnoreGapMinutes`.
                 public var ignoreGapMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/MaxDistance`.
+                public var maxDistance: Components.Schemas.DistanceSetting?
+                /// The smallest maximum distance in metres, absent when there is no limit
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/MaxDistanceMeters`.
+                public var maxDistanceMeters: Swift.Double?
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/MinimumNoticeMinutes`.
                 public var minimumNoticeMinutes: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/PolicyVersionsPayload`.
@@ -28585,6 +29793,59 @@ extension Components {
                 public var smallestGapMinutes: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/StartIntervalMinutes`.
                 public var startIntervalMinutes: Swift.Int?
+                /// True when the distance sent is beyond the maximum distance
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TooFar`.
+                public var tooFar: Swift.Bool?
+                /// The charge for the distance sent to resolve, in the currency of the booking: the largest charge of the services. 0 when no distance was sent
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelChargeAmount`.
+                public var travelChargeAmount: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelChargesPayload`.
+                public struct TravelChargesPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelChargesPayload/CalendarId`.
+                    public var calendarId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelChargesPayload/Charge`.
+                    public var charge: Components.Schemas.TravelChargeSetting?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelChargesPayload/FreeDistance`.
+                    public var freeDistance: Components.Schemas.DistanceSetting?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelChargesPayload/ServiceId`.
+                    public var serviceId: Swift.String?
+                    /// Creates a new `TravelChargesPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - calendarId:
+                    ///   - charge:
+                    ///   - freeDistance:
+                    ///   - serviceId:
+                    public init(
+                        calendarId: Swift.String? = nil,
+                        charge: Components.Schemas.TravelChargeSetting? = nil,
+                        freeDistance: Components.Schemas.DistanceSetting? = nil,
+                        serviceId: Swift.String? = nil
+                    ) {
+                        self.calendarId = calendarId
+                        self.charge = charge
+                        self.freeDistance = freeDistance
+                        self.serviceId = serviceId
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case calendarId = "CalendarId"
+                        case charge = "Charge"
+                        case freeDistance = "FreeDistance"
+                        case serviceId = "ServiceId"
+                    }
+                }
+                /// The charge rule of each service. The charge of the visit is the largest of them, charged once
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelCharges`.
+                public typealias TravelChargesPayload = [Components.Schemas.ResolveModel.CombinedPayload.TravelChargesPayloadPayload]
+                /// The charge rule of each service. The charge of the visit is the largest of them, charged once
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelCharges`.
+                public var travelCharges: Components.Schemas.ResolveModel.CombinedPayload.TravelChargesPayload?
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/TravelOrigin`.
+                public var travelOrigin: Components.Schemas.TravelOriginSetting?
                 /// The most people one opening is offered to. Combined: the smallest
                 ///
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/WaitlistMaxOffered`.
@@ -28601,6 +29862,10 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/WaitlistReplyMinutes`.
                 public var waitlistReplyMinutes: Swift.Int?
+                /// Where a service happens: atLocation, atCustomer or either. Combined: the places every service allows; absent when they share none, and then the services cannot be one visit
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined/Where`.
+                public var _where: Swift.String?
                 /// Creates a new `CombinedPayload`.
                 ///
                 /// - Parameters:
@@ -28618,16 +29883,23 @@ extension Components {
                 ///   - groupedSetup:
                 ///   - grouping:
                 ///   - ignoreGapMinutes:
+                ///   - maxDistance:
+                ///   - maxDistanceMeters: The smallest maximum distance in metres, absent when there is no limit
                 ///   - minimumNoticeMinutes:
                 ///   - policyVersions: The policy versions the settings came from, each once. A booking stores them.
                 ///   - requiredDocuments:
                 ///   - requirementsDueHours:
                 ///   - smallestGapMinutes:
                 ///   - startIntervalMinutes:
+                ///   - tooFar: True when the distance sent is beyond the maximum distance
+                ///   - travelChargeAmount: The charge for the distance sent to resolve, in the currency of the booking: the largest charge of the services. 0 when no distance was sent
+                ///   - travelCharges: The charge rule of each service. The charge of the visit is the largest of them, charged once
+                ///   - travelOrigin:
                 ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
                 ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
                 ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
                 ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
+                ///   - _where: Where a service happens: atLocation, atCustomer or either. Combined: the places every service allows; absent when they share none, and then the services cannot be one visit
                 public init(
                     acceptance: Swift.String? = nil,
                     agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -28643,16 +29915,23 @@ extension Components {
                     groupedSetup: Swift.String? = nil,
                     grouping: Components.Schemas.ResolveModel.CombinedPayload.GroupingPayload? = nil,
                     ignoreGapMinutes: Swift.Int? = nil,
+                    maxDistance: Components.Schemas.DistanceSetting? = nil,
+                    maxDistanceMeters: Swift.Double? = nil,
                     minimumNoticeMinutes: Swift.Int? = nil,
                     policyVersions: Components.Schemas.ResolveModel.CombinedPayload.PolicyVersionsPayload? = nil,
                     requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                     requirementsDueHours: Swift.Int? = nil,
                     smallestGapMinutes: Swift.Int? = nil,
                     startIntervalMinutes: Swift.Int? = nil,
+                    tooFar: Swift.Bool? = nil,
+                    travelChargeAmount: Swift.Double? = nil,
+                    travelCharges: Components.Schemas.ResolveModel.CombinedPayload.TravelChargesPayload? = nil,
+                    travelOrigin: Components.Schemas.TravelOriginSetting? = nil,
                     waitlistMaxOffered: Swift.Int? = nil,
                     waitlistNoticeMinutes: Swift.Int? = nil,
                     waitlistOffered: Swift.Bool? = nil,
-                    waitlistReplyMinutes: Swift.Int? = nil
+                    waitlistReplyMinutes: Swift.Int? = nil,
+                    _where: Swift.String? = nil
                 ) {
                     self.acceptance = acceptance
                     self.agreements = agreements
@@ -28668,16 +29947,23 @@ extension Components {
                     self.groupedSetup = groupedSetup
                     self.grouping = grouping
                     self.ignoreGapMinutes = ignoreGapMinutes
+                    self.maxDistance = maxDistance
+                    self.maxDistanceMeters = maxDistanceMeters
                     self.minimumNoticeMinutes = minimumNoticeMinutes
                     self.policyVersions = policyVersions
                     self.requiredDocuments = requiredDocuments
                     self.requirementsDueHours = requirementsDueHours
                     self.smallestGapMinutes = smallestGapMinutes
                     self.startIntervalMinutes = startIntervalMinutes
+                    self.tooFar = tooFar
+                    self.travelChargeAmount = travelChargeAmount
+                    self.travelCharges = travelCharges
+                    self.travelOrigin = travelOrigin
                     self.waitlistMaxOffered = waitlistMaxOffered
                     self.waitlistNoticeMinutes = waitlistNoticeMinutes
                     self.waitlistOffered = waitlistOffered
                     self.waitlistReplyMinutes = waitlistReplyMinutes
+                    self._where = _where
                 }
                 public enum CodingKeys: String, CodingKey {
                     case acceptance = "Acceptance"
@@ -28694,16 +29980,23 @@ extension Components {
                     case groupedSetup = "GroupedSetup"
                     case grouping = "Grouping"
                     case ignoreGapMinutes = "IgnoreGapMinutes"
+                    case maxDistance = "MaxDistance"
+                    case maxDistanceMeters = "MaxDistanceMeters"
                     case minimumNoticeMinutes = "MinimumNoticeMinutes"
                     case policyVersions = "PolicyVersions"
                     case requiredDocuments = "RequiredDocuments"
                     case requirementsDueHours = "RequirementsDueHours"
                     case smallestGapMinutes = "SmallestGapMinutes"
                     case startIntervalMinutes = "StartIntervalMinutes"
+                    case tooFar = "TooFar"
+                    case travelChargeAmount = "TravelChargeAmount"
+                    case travelCharges = "TravelCharges"
+                    case travelOrigin = "TravelOrigin"
                     case waitlistMaxOffered = "WaitlistMaxOffered"
                     case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
                     case waitlistOffered = "WaitlistOffered"
                     case waitlistReplyMinutes = "WaitlistReplyMinutes"
+                    case _where = "Where"
                 }
             }
             /// - Remark: Generated from `#/components/schemas/ResolveModel/Combined`.
@@ -28734,6 +30027,8 @@ extension Components {
                     ///
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/DepositCombine`.
                     public var depositCombine: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/FreeDistance`.
+                    public var freeDistance: Components.Schemas.DistanceSetting?
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/GroupedCleanup`.
                     public var groupedCleanup: Swift.String?
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/GroupedSetup`.
@@ -28742,6 +30037,8 @@ extension Components {
                     public var grouping: Components.Schemas.GroupingSetting?
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/IgnoreGapMinutes`.
                     public var ignoreGapMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/MaxDistance`.
+                    public var maxDistance: Components.Schemas.DistanceSetting?
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/MinimumNoticeMinutes`.
                     public var minimumNoticeMinutes: Swift.Int?
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/RequiredDocuments`.
@@ -28811,6 +30108,10 @@ extension Components {
                     public var sources: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload.SourcesPayload?
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/StartIntervalMinutes`.
                     public var startIntervalMinutes: Swift.Int?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/TravelCharge`.
+                    public var travelCharge: Components.Schemas.TravelChargeSetting?
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/TravelOrigin`.
+                    public var travelOrigin: Components.Schemas.TravelOriginSetting?
                     /// The most people one opening is offered to. Combined: the smallest
                     ///
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/WaitlistMaxOffered`.
@@ -28827,6 +30128,10 @@ extension Components {
                     ///
                     /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/WaitlistReplyMinutes`.
                     public var waitlistReplyMinutes: Swift.Int?
+                    /// Where a service happens: atLocation, atCustomer or either
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings/Where`.
+                    public var _where: Swift.String?
                     /// Creates a new `SettingsPayload`.
                     ///
                     /// - Parameters:
@@ -28837,20 +30142,25 @@ extension Components {
                     ///   - cancellationFeeCombine: How the cancellation fees of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
                     ///   - deposit:
                     ///   - depositCombine: How the deposits of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+                    ///   - freeDistance:
                     ///   - groupedCleanup:
                     ///   - groupedSetup:
                     ///   - grouping:
                     ///   - ignoreGapMinutes:
+                    ///   - maxDistance:
                     ///   - minimumNoticeMinutes:
                     ///   - requiredDocuments:
                     ///   - requirementsDueHours:
                     ///   - smallestGapMinutes:
                     ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
                     ///   - startIntervalMinutes:
+                    ///   - travelCharge:
+                    ///   - travelOrigin:
                     ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
                     ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
                     ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
                     ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
+                    ///   - _where: Where a service happens: atLocation, atCustomer or either
                     public init(
                         acceptance: Swift.String? = nil,
                         agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -28859,20 +30169,25 @@ extension Components {
                         cancellationFeeCombine: Swift.String? = nil,
                         deposit: Components.Schemas.DepositSetting? = nil,
                         depositCombine: Swift.String? = nil,
+                        freeDistance: Components.Schemas.DistanceSetting? = nil,
                         groupedCleanup: Swift.String? = nil,
                         groupedSetup: Swift.String? = nil,
                         grouping: Components.Schemas.GroupingSetting? = nil,
                         ignoreGapMinutes: Swift.Int? = nil,
+                        maxDistance: Components.Schemas.DistanceSetting? = nil,
                         minimumNoticeMinutes: Swift.Int? = nil,
                         requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                         requirementsDueHours: Swift.Int? = nil,
                         smallestGapMinutes: Swift.Int? = nil,
                         sources: Components.Schemas.ResolveModel.ItemsPayloadPayload.SettingsPayload.SourcesPayload? = nil,
                         startIntervalMinutes: Swift.Int? = nil,
+                        travelCharge: Components.Schemas.TravelChargeSetting? = nil,
+                        travelOrigin: Components.Schemas.TravelOriginSetting? = nil,
                         waitlistMaxOffered: Swift.Int? = nil,
                         waitlistNoticeMinutes: Swift.Int? = nil,
                         waitlistOffered: Swift.Bool? = nil,
-                        waitlistReplyMinutes: Swift.Int? = nil
+                        waitlistReplyMinutes: Swift.Int? = nil,
+                        _where: Swift.String? = nil
                     ) {
                         self.acceptance = acceptance
                         self.agreements = agreements
@@ -28881,20 +30196,25 @@ extension Components {
                         self.cancellationFeeCombine = cancellationFeeCombine
                         self.deposit = deposit
                         self.depositCombine = depositCombine
+                        self.freeDistance = freeDistance
                         self.groupedCleanup = groupedCleanup
                         self.groupedSetup = groupedSetup
                         self.grouping = grouping
                         self.ignoreGapMinutes = ignoreGapMinutes
+                        self.maxDistance = maxDistance
                         self.minimumNoticeMinutes = minimumNoticeMinutes
                         self.requiredDocuments = requiredDocuments
                         self.requirementsDueHours = requirementsDueHours
                         self.smallestGapMinutes = smallestGapMinutes
                         self.sources = sources
                         self.startIntervalMinutes = startIntervalMinutes
+                        self.travelCharge = travelCharge
+                        self.travelOrigin = travelOrigin
                         self.waitlistMaxOffered = waitlistMaxOffered
                         self.waitlistNoticeMinutes = waitlistNoticeMinutes
                         self.waitlistOffered = waitlistOffered
                         self.waitlistReplyMinutes = waitlistReplyMinutes
+                        self._where = _where
                     }
                     public enum CodingKeys: String, CodingKey {
                         case acceptance = "Acceptance"
@@ -28904,20 +30224,25 @@ extension Components {
                         case cancellationFeeCombine = "CancellationFeeCombine"
                         case deposit = "Deposit"
                         case depositCombine = "DepositCombine"
+                        case freeDistance = "FreeDistance"
                         case groupedCleanup = "GroupedCleanup"
                         case groupedSetup = "GroupedSetup"
                         case grouping = "Grouping"
                         case ignoreGapMinutes = "IgnoreGapMinutes"
+                        case maxDistance = "MaxDistance"
                         case minimumNoticeMinutes = "MinimumNoticeMinutes"
                         case requiredDocuments = "RequiredDocuments"
                         case requirementsDueHours = "RequirementsDueHours"
                         case smallestGapMinutes = "SmallestGapMinutes"
                         case sources = "Sources"
                         case startIntervalMinutes = "StartIntervalMinutes"
+                        case travelCharge = "TravelCharge"
+                        case travelOrigin = "TravelOrigin"
                         case waitlistMaxOffered = "WaitlistMaxOffered"
                         case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
                         case waitlistOffered = "WaitlistOffered"
                         case waitlistReplyMinutes = "WaitlistReplyMinutes"
+                        case _where = "Where"
                     }
                 }
                 /// - Remark: Generated from `#/components/schemas/ResolveModel/ItemsPayload/Settings`.
@@ -29019,6 +30344,8 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/DepositCombine`.
                 public var depositCombine: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/FreeDistance`.
+                public var freeDistance: Components.Schemas.DistanceSetting?
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/GroupedCleanup`.
                 public var groupedCleanup: Swift.String?
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/GroupedSetup`.
@@ -29027,6 +30354,8 @@ extension Components {
                 public var grouping: Components.Schemas.GroupingSetting?
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/IgnoreGapMinutes`.
                 public var ignoreGapMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/MaxDistance`.
+                public var maxDistance: Components.Schemas.DistanceSetting?
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/MinimumNoticeMinutes`.
                 public var minimumNoticeMinutes: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/RequiredDocuments`.
@@ -29096,6 +30425,10 @@ extension Components {
                 public var sources: Components.Schemas.ResolvedItemModel.SettingsPayload.SourcesPayload?
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/StartIntervalMinutes`.
                 public var startIntervalMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/TravelCharge`.
+                public var travelCharge: Components.Schemas.TravelChargeSetting?
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/TravelOrigin`.
+                public var travelOrigin: Components.Schemas.TravelOriginSetting?
                 /// The most people one opening is offered to. Combined: the smallest
                 ///
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/WaitlistMaxOffered`.
@@ -29112,6 +30445,10 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/WaitlistReplyMinutes`.
                 public var waitlistReplyMinutes: Swift.Int?
+                /// Where a service happens: atLocation, atCustomer or either
+                ///
+                /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings/Where`.
+                public var _where: Swift.String?
                 /// Creates a new `SettingsPayload`.
                 ///
                 /// - Parameters:
@@ -29122,20 +30459,25 @@ extension Components {
                 ///   - cancellationFeeCombine: How the cancellation fees of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
                 ///   - deposit:
                 ///   - depositCombine: How the deposits of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+                ///   - freeDistance:
                 ///   - groupedCleanup:
                 ///   - groupedSetup:
                 ///   - grouping:
                 ///   - ignoreGapMinutes:
+                ///   - maxDistance:
                 ///   - minimumNoticeMinutes:
                 ///   - requiredDocuments:
                 ///   - requirementsDueHours:
                 ///   - smallestGapMinutes:
                 ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
                 ///   - startIntervalMinutes:
+                ///   - travelCharge:
+                ///   - travelOrigin:
                 ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
                 ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
                 ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
                 ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
+                ///   - _where: Where a service happens: atLocation, atCustomer or either
                 public init(
                     acceptance: Swift.String? = nil,
                     agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -29144,20 +30486,25 @@ extension Components {
                     cancellationFeeCombine: Swift.String? = nil,
                     deposit: Components.Schemas.DepositSetting? = nil,
                     depositCombine: Swift.String? = nil,
+                    freeDistance: Components.Schemas.DistanceSetting? = nil,
                     groupedCleanup: Swift.String? = nil,
                     groupedSetup: Swift.String? = nil,
                     grouping: Components.Schemas.GroupingSetting? = nil,
                     ignoreGapMinutes: Swift.Int? = nil,
+                    maxDistance: Components.Schemas.DistanceSetting? = nil,
                     minimumNoticeMinutes: Swift.Int? = nil,
                     requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                     requirementsDueHours: Swift.Int? = nil,
                     smallestGapMinutes: Swift.Int? = nil,
                     sources: Components.Schemas.ResolvedItemModel.SettingsPayload.SourcesPayload? = nil,
                     startIntervalMinutes: Swift.Int? = nil,
+                    travelCharge: Components.Schemas.TravelChargeSetting? = nil,
+                    travelOrigin: Components.Schemas.TravelOriginSetting? = nil,
                     waitlistMaxOffered: Swift.Int? = nil,
                     waitlistNoticeMinutes: Swift.Int? = nil,
                     waitlistOffered: Swift.Bool? = nil,
-                    waitlistReplyMinutes: Swift.Int? = nil
+                    waitlistReplyMinutes: Swift.Int? = nil,
+                    _where: Swift.String? = nil
                 ) {
                     self.acceptance = acceptance
                     self.agreements = agreements
@@ -29166,20 +30513,25 @@ extension Components {
                     self.cancellationFeeCombine = cancellationFeeCombine
                     self.deposit = deposit
                     self.depositCombine = depositCombine
+                    self.freeDistance = freeDistance
                     self.groupedCleanup = groupedCleanup
                     self.groupedSetup = groupedSetup
                     self.grouping = grouping
                     self.ignoreGapMinutes = ignoreGapMinutes
+                    self.maxDistance = maxDistance
                     self.minimumNoticeMinutes = minimumNoticeMinutes
                     self.requiredDocuments = requiredDocuments
                     self.requirementsDueHours = requirementsDueHours
                     self.smallestGapMinutes = smallestGapMinutes
                     self.sources = sources
                     self.startIntervalMinutes = startIntervalMinutes
+                    self.travelCharge = travelCharge
+                    self.travelOrigin = travelOrigin
                     self.waitlistMaxOffered = waitlistMaxOffered
                     self.waitlistNoticeMinutes = waitlistNoticeMinutes
                     self.waitlistOffered = waitlistOffered
                     self.waitlistReplyMinutes = waitlistReplyMinutes
+                    self._where = _where
                 }
                 public enum CodingKeys: String, CodingKey {
                     case acceptance = "Acceptance"
@@ -29189,20 +30541,25 @@ extension Components {
                     case cancellationFeeCombine = "CancellationFeeCombine"
                     case deposit = "Deposit"
                     case depositCombine = "DepositCombine"
+                    case freeDistance = "FreeDistance"
                     case groupedCleanup = "GroupedCleanup"
                     case groupedSetup = "GroupedSetup"
                     case grouping = "Grouping"
                     case ignoreGapMinutes = "IgnoreGapMinutes"
+                    case maxDistance = "MaxDistance"
                     case minimumNoticeMinutes = "MinimumNoticeMinutes"
                     case requiredDocuments = "RequiredDocuments"
                     case requirementsDueHours = "RequirementsDueHours"
                     case smallestGapMinutes = "SmallestGapMinutes"
                     case sources = "Sources"
                     case startIntervalMinutes = "StartIntervalMinutes"
+                    case travelCharge = "TravelCharge"
+                    case travelOrigin = "TravelOrigin"
                     case waitlistMaxOffered = "WaitlistMaxOffered"
                     case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
                     case waitlistOffered = "WaitlistOffered"
                     case waitlistReplyMinutes = "WaitlistReplyMinutes"
+                    case _where = "Where"
                 }
             }
             /// - Remark: Generated from `#/components/schemas/ResolvedItemModel/Settings`.
@@ -29248,6 +30605,8 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/DepositCombine`.
             public var depositCombine: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/FreeDistance`.
+            public var freeDistance: Components.Schemas.DistanceSetting?
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/GroupedCleanup`.
             public var groupedCleanup: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/GroupedSetup`.
@@ -29256,6 +30615,8 @@ extension Components {
             public var grouping: Components.Schemas.GroupingSetting?
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/IgnoreGapMinutes`.
             public var ignoreGapMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/MaxDistance`.
+            public var maxDistance: Components.Schemas.DistanceSetting?
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/MinimumNoticeMinutes`.
             public var minimumNoticeMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/RequiredDocuments`.
@@ -29290,6 +30651,10 @@ extension Components {
             public var sources: Components.Schemas.ResolvedSettingsModel.SourcesPayload?
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/StartIntervalMinutes`.
             public var startIntervalMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/TravelCharge`.
+            public var travelCharge: Components.Schemas.TravelChargeSetting?
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/TravelOrigin`.
+            public var travelOrigin: Components.Schemas.TravelOriginSetting?
             /// The most people one opening is offered to. Combined: the smallest
             ///
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/WaitlistMaxOffered`.
@@ -29306,6 +30671,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/WaitlistReplyMinutes`.
             public var waitlistReplyMinutes: Swift.Int?
+            /// Where a service happens: atLocation, atCustomer or either
+            ///
+            /// - Remark: Generated from `#/components/schemas/ResolvedSettingsModel/Where`.
+            public var _where: Swift.String?
             /// Creates a new `ResolvedSettingsModel`.
             ///
             /// - Parameters:
@@ -29316,20 +30685,25 @@ extension Components {
             ///   - cancellationFeeCombine: How the cancellation fees of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
             ///   - deposit:
             ///   - depositCombine: How the deposits of the services of a visit combine: sum, largest or smallest. Only a company or calendar policy sets it. Combined: the strictest, sum over largest over smallest.
+            ///   - freeDistance:
             ///   - groupedCleanup:
             ///   - groupedSetup:
             ///   - grouping:
             ///   - ignoreGapMinutes:
+            ///   - maxDistance:
             ///   - minimumNoticeMinutes:
             ///   - requiredDocuments:
             ///   - requirementsDueHours:
             ///   - smallestGapMinutes:
             ///   - sources: The policy version each setting came from, keyed by setting name. A setting that is missing came from the built-in default.
             ///   - startIntervalMinutes:
+            ///   - travelCharge:
+            ///   - travelOrigin:
             ///   - waitlistMaxOffered: The most people one opening is offered to. Combined: the smallest
             ///   - waitlistNoticeMinutes: The shortest notice for an offer, in minutes before the start. Combined: the longest
             ///   - waitlistOffered: Whether customers can join the waitlist of a booking. Combined: no if any service says no
             ///   - waitlistReplyMinutes: Minutes a person has to reply to an offered opening. Combined: the shortest
+            ///   - _where: Where a service happens: atLocation, atCustomer or either
             public init(
                 acceptance: Swift.String? = nil,
                 agreements: [Components.Schemas.AgreementRequirement]? = nil,
@@ -29338,20 +30712,25 @@ extension Components {
                 cancellationFeeCombine: Swift.String? = nil,
                 deposit: Components.Schemas.DepositSetting? = nil,
                 depositCombine: Swift.String? = nil,
+                freeDistance: Components.Schemas.DistanceSetting? = nil,
                 groupedCleanup: Swift.String? = nil,
                 groupedSetup: Swift.String? = nil,
                 grouping: Components.Schemas.GroupingSetting? = nil,
                 ignoreGapMinutes: Swift.Int? = nil,
+                maxDistance: Components.Schemas.DistanceSetting? = nil,
                 minimumNoticeMinutes: Swift.Int? = nil,
                 requiredDocuments: [Components.Schemas.DocumentRequirement]? = nil,
                 requirementsDueHours: Swift.Int? = nil,
                 smallestGapMinutes: Swift.Int? = nil,
                 sources: Components.Schemas.ResolvedSettingsModel.SourcesPayload? = nil,
                 startIntervalMinutes: Swift.Int? = nil,
+                travelCharge: Components.Schemas.TravelChargeSetting? = nil,
+                travelOrigin: Components.Schemas.TravelOriginSetting? = nil,
                 waitlistMaxOffered: Swift.Int? = nil,
                 waitlistNoticeMinutes: Swift.Int? = nil,
                 waitlistOffered: Swift.Bool? = nil,
-                waitlistReplyMinutes: Swift.Int? = nil
+                waitlistReplyMinutes: Swift.Int? = nil,
+                _where: Swift.String? = nil
             ) {
                 self.acceptance = acceptance
                 self.agreements = agreements
@@ -29360,20 +30739,25 @@ extension Components {
                 self.cancellationFeeCombine = cancellationFeeCombine
                 self.deposit = deposit
                 self.depositCombine = depositCombine
+                self.freeDistance = freeDistance
                 self.groupedCleanup = groupedCleanup
                 self.groupedSetup = groupedSetup
                 self.grouping = grouping
                 self.ignoreGapMinutes = ignoreGapMinutes
+                self.maxDistance = maxDistance
                 self.minimumNoticeMinutes = minimumNoticeMinutes
                 self.requiredDocuments = requiredDocuments
                 self.requirementsDueHours = requirementsDueHours
                 self.smallestGapMinutes = smallestGapMinutes
                 self.sources = sources
                 self.startIntervalMinutes = startIntervalMinutes
+                self.travelCharge = travelCharge
+                self.travelOrigin = travelOrigin
                 self.waitlistMaxOffered = waitlistMaxOffered
                 self.waitlistNoticeMinutes = waitlistNoticeMinutes
                 self.waitlistOffered = waitlistOffered
                 self.waitlistReplyMinutes = waitlistReplyMinutes
+                self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
@@ -29383,20 +30767,25 @@ extension Components {
                 case cancellationFeeCombine = "CancellationFeeCombine"
                 case deposit = "Deposit"
                 case depositCombine = "DepositCombine"
+                case freeDistance = "FreeDistance"
                 case groupedCleanup = "GroupedCleanup"
                 case groupedSetup = "GroupedSetup"
                 case grouping = "Grouping"
                 case ignoreGapMinutes = "IgnoreGapMinutes"
+                case maxDistance = "MaxDistance"
                 case minimumNoticeMinutes = "MinimumNoticeMinutes"
                 case requiredDocuments = "RequiredDocuments"
                 case requirementsDueHours = "RequirementsDueHours"
                 case smallestGapMinutes = "SmallestGapMinutes"
                 case sources = "Sources"
                 case startIntervalMinutes = "StartIntervalMinutes"
+                case travelCharge = "TravelCharge"
+                case travelOrigin = "TravelOrigin"
                 case waitlistMaxOffered = "WaitlistMaxOffered"
                 case waitlistNoticeMinutes = "WaitlistNoticeMinutes"
                 case waitlistOffered = "WaitlistOffered"
                 case waitlistReplyMinutes = "WaitlistReplyMinutes"
+                case _where = "Where"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ResourceListResponse`.
@@ -30046,6 +31435,8 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Pending`.
             public var pending: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Place`.
+            public var place: Components.Schemas.PlaceModel?
             /// The repeat rule as of this read when the item repeats; absent when it does not
             ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Repeat`.
@@ -30088,6 +31479,26 @@ extension Components {
             public var timeZone: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Title`.
             public var title: Swift.String?
+            /// Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/TravelAfterMinutes`.
+            public var travelAfterMinutes: Swift.Int?
+            /// Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/TravelBeforeMinutes`.
+            public var travelBeforeMinutes: Swift.Int?
+            /// The item the before leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/TravelFromItemId`.
+            public var travelFromItemId: Swift.String?
+            /// True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/TravelShort`.
+            public var travelShort: Swift.Bool?
+            /// The item the after leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/TravelToItemId`.
+            public var travelToItemId: Swift.String?
             /// Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
             ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Version`.
@@ -30110,6 +31521,7 @@ extension Components {
             ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
             ///   - originalDate:
             ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///   - place:
             ///   - _repeat: The repeat rule as of this read when the item repeats; absent when it does not
             ///   - setupMinutes:
             ///   - setupOverlap:
@@ -30118,6 +31530,11 @@ extension Components {
             ///   - status: scheduled or cancelled for an item; held for a hold that is reserving the time (kind is then hold)
             ///   - timeZone:
             ///   - title:
+            ///   - travelAfterMinutes: Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///   - travelBeforeMinutes: Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///   - travelFromItemId: The item the before leg was worked out against: an item id, or base
+            ///   - travelShort: True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///   - travelToItemId: The item the after leg was worked out against: an item id, or base
             ///   - version: Version of the item as of this read. The same number as the item's version; 0 for an entry written before versions were kept, which no If-Match accepts
             public init(
                 bookingId: Swift.String? = nil,
@@ -30135,6 +31552,7 @@ extension Components {
                 occurrenceVersion: Swift.Int64? = nil,
                 originalDate: Swift.String? = nil,
                 pending: Swift.Bool? = nil,
+                place: Components.Schemas.PlaceModel? = nil,
                 _repeat: Components.Schemas.ScheduleItemModel.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
@@ -30143,6 +31561,11 @@ extension Components {
                 status: Swift.String? = nil,
                 timeZone: Swift.String? = nil,
                 title: Swift.String? = nil,
+                travelAfterMinutes: Swift.Int? = nil,
+                travelBeforeMinutes: Swift.Int? = nil,
+                travelFromItemId: Swift.String? = nil,
+                travelShort: Swift.Bool? = nil,
+                travelToItemId: Swift.String? = nil,
                 version: Swift.Int64? = nil
             ) {
                 self.bookingId = bookingId
@@ -30160,6 +31583,7 @@ extension Components {
                 self.occurrenceVersion = occurrenceVersion
                 self.originalDate = originalDate
                 self.pending = pending
+                self.place = place
                 self._repeat = _repeat
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
@@ -30168,6 +31592,11 @@ extension Components {
                 self.status = status
                 self.timeZone = timeZone
                 self.title = title
+                self.travelAfterMinutes = travelAfterMinutes
+                self.travelBeforeMinutes = travelBeforeMinutes
+                self.travelFromItemId = travelFromItemId
+                self.travelShort = travelShort
+                self.travelToItemId = travelToItemId
                 self.version = version
             }
             public enum CodingKeys: String, CodingKey {
@@ -30186,6 +31615,7 @@ extension Components {
                 case occurrenceVersion = "OccurrenceVersion"
                 case originalDate = "OriginalDate"
                 case pending = "Pending"
+                case place = "Place"
                 case _repeat = "Repeat"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
@@ -30194,6 +31624,11 @@ extension Components {
                 case status = "Status"
                 case timeZone = "TimeZone"
                 case title = "Title"
+                case travelAfterMinutes = "TravelAfterMinutes"
+                case travelBeforeMinutes = "TravelBeforeMinutes"
+                case travelFromItemId = "TravelFromItemId"
+                case travelShort = "TravelShort"
+                case travelToItemId = "TravelToItemId"
                 case version = "Version"
             }
         }
@@ -31015,6 +32450,240 @@ extension Components {
                 case showDocuments = "ShowDocuments"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SlotEdgeModel`.
+        public struct SlotEdgeModel: Codable, Hashable, Sendable {
+            /// The calendar the edge is on. With several calendars, the one that binds the window
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// For kind item: the item, or the hold (its id)
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/ItemId`.
+            public var itemId: Swift.String?
+            /// item or hours
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/Kind`.
+            public var kind: Swift.String?
+            /// Where the item is, or for hours the base of the calendar. Absent when not known
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/Place`.
+            public struct PlacePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/Place/value1`.
+                public var value1: Components.Schemas.PlaceModel
+                /// Creates a new `PlacePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PlaceModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Where the item is, or for hours the base of the calendar. Absent when not known
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/Place`.
+            public var place: Components.Schemas.SlotEdgeModel.PlacePayload?
+            /// End edge only: when the next item starts, or when working time ends. UTC, always with a Z
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// Creates a new `SlotEdgeModel`.
+            ///
+            /// - Parameters:
+            ///   - calendarId: The calendar the edge is on. With several calendars, the one that binds the window
+            ///   - endUtc: Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
+            ///   - itemId: For kind item: the item, or the hold (its id)
+            ///   - kind: item or hours
+            ///   - place: Where the item is, or for hours the base of the calendar. Absent when not known
+            ///   - startUtc: End edge only: when the next item starts, or when working time ends. UTC, always with a Z
+            public init(
+                calendarId: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                place: Components.Schemas.SlotEdgeModel.PlacePayload? = nil,
+                startUtc: Foundation.Date? = nil
+            ) {
+                self.calendarId = calendarId
+                self.endUtc = endUtc
+                self.itemId = itemId
+                self.kind = kind
+                self.place = place
+                self.startUtc = startUtc
+            }
+            public enum CodingKeys: String, CodingKey {
+                case calendarId = "CalendarId"
+                case endUtc = "EndUtc"
+                case itemId = "ItemId"
+                case kind = "Kind"
+                case place = "Place"
+                case startUtc = "StartUtc"
+            }
+        }
+        /// Only with includeEdges=true: what bounds the start and the end of this window (S25), so a caller can trim it by drive time
+        ///
+        /// - Remark: Generated from `#/components/schemas/SlotEdgesModel`.
+        public struct SlotEdgesModel: Codable, Hashable, Sendable {
+            /// What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/End`.
+            public struct EndPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/End/value1`.
+                public var value1: Components.Schemas.SlotEdgeModel
+                /// Creates a new `EndPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.SlotEdgeModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/End`.
+            public var end: Components.Schemas.SlotEdgesModel.EndPayload?
+            /// What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start`.
+            public struct StartPayload: Codable, Hashable, Sendable {
+                /// The calendar the edge is on. With several calendars, the one that binds the window
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/CalendarId`.
+                public var calendarId: Swift.String?
+                /// Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/EndUtc`.
+                public var endUtc: Foundation.Date?
+                /// For kind item: the item, or the hold (its id)
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/ItemId`.
+                public var itemId: Swift.String?
+                /// item or hours
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Kind`.
+                public var kind: Swift.String?
+                /// Where the item is, or for hours the base of the calendar. Absent when not known
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place`.
+                public struct PlacePayload: Codable, Hashable, Sendable {
+                    /// The address the point came from
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place/Address`.
+                    public var address: Swift.String?
+                    /// A key that names the place for caching
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place/Key`.
+                    public var key: Swift.String?
+                    /// Latitude in degrees, -90 to 90
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place/Latitude`.
+                    public var latitude: Swift.Double?
+                    /// Longitude in degrees, -180 to 180
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place/Longitude`.
+                    public var longitude: Swift.Double?
+                    /// Creates a new `PlacePayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - address: The address the point came from
+                    ///   - key: A key that names the place for caching
+                    ///   - latitude: Latitude in degrees, -90 to 90
+                    ///   - longitude: Longitude in degrees, -180 to 180
+                    public init(
+                        address: Swift.String? = nil,
+                        key: Swift.String? = nil,
+                        latitude: Swift.Double? = nil,
+                        longitude: Swift.Double? = nil
+                    ) {
+                        self.address = address
+                        self.key = key
+                        self.latitude = latitude
+                        self.longitude = longitude
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case address = "Address"
+                        case key = "Key"
+                        case latitude = "Latitude"
+                        case longitude = "Longitude"
+                    }
+                }
+                /// Where the item is, or for hours the base of the calendar. Absent when not known
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place`.
+                public var place: Components.Schemas.SlotEdgesModel.StartPayload.PlacePayload?
+                /// End edge only: when the next item starts, or when working time ends. UTC, always with a Z
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/StartUtc`.
+                public var startUtc: Foundation.Date?
+                /// Creates a new `StartPayload`.
+                ///
+                /// - Parameters:
+                ///   - calendarId: The calendar the edge is on. With several calendars, the one that binds the window
+                ///   - endUtc: Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
+                ///   - itemId: For kind item: the item, or the hold (its id)
+                ///   - kind: item or hours
+                ///   - place: Where the item is, or for hours the base of the calendar. Absent when not known
+                ///   - startUtc: End edge only: when the next item starts, or when working time ends. UTC, always with a Z
+                public init(
+                    calendarId: Swift.String? = nil,
+                    endUtc: Foundation.Date? = nil,
+                    itemId: Swift.String? = nil,
+                    kind: Swift.String? = nil,
+                    place: Components.Schemas.SlotEdgesModel.StartPayload.PlacePayload? = nil,
+                    startUtc: Foundation.Date? = nil
+                ) {
+                    self.calendarId = calendarId
+                    self.endUtc = endUtc
+                    self.itemId = itemId
+                    self.kind = kind
+                    self.place = place
+                    self.startUtc = startUtc
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case calendarId = "CalendarId"
+                    case endUtc = "EndUtc"
+                    case itemId = "ItemId"
+                    case kind = "Kind"
+                    case place = "Place"
+                    case startUtc = "StartUtc"
+                }
+            }
+            /// What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+            ///
+            /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start`.
+            public var start: Components.Schemas.SlotEdgesModel.StartPayload?
+            /// Creates a new `SlotEdgesModel`.
+            ///
+            /// - Parameters:
+            ///   - end: What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+            ///   - start: What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+            public init(
+                end: Components.Schemas.SlotEdgesModel.EndPayload? = nil,
+                start: Components.Schemas.SlotEdgesModel.StartPayload? = nil
+            ) {
+                self.end = end
+                self.start = start
+            }
+            public enum CodingKeys: String, CodingKey {
+                case end = "End"
+                case start = "Start"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SlotsModel`.
         public struct SlotsModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SlotsModel/CalendarsPayload`.
@@ -31062,6 +32731,165 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/CalendarIds`.
                 public var calendarIds: [Swift.String]?
+                /// Only with includeEdges=true: what bounds the start and the end of this window (S25), so a caller can trim it by drive time
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges`.
+                public struct EdgesPayload: Codable, Hashable, Sendable {
+                    /// What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/End`.
+                    public struct EndPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/End/value1`.
+                        public var value1: Components.Schemas.SlotEdgeModel
+                        /// Creates a new `EndPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.SlotEdgeModel) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/End`.
+                    public var end: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload.EndPayload?
+                    /// What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start`.
+                    public struct StartPayload: Codable, Hashable, Sendable {
+                        /// The calendar the edge is on. With several calendars, the one that binds the window
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/CalendarId`.
+                        public var calendarId: Swift.String?
+                        /// Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/EndUtc`.
+                        public var endUtc: Foundation.Date?
+                        /// For kind item: the item, or the hold (its id)
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/ItemId`.
+                        public var itemId: Swift.String?
+                        /// item or hours
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Kind`.
+                        public var kind: Swift.String?
+                        /// Where the item is, or for hours the base of the calendar. Absent when not known
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place`.
+                        public struct PlacePayload: Codable, Hashable, Sendable {
+                            /// The address the point came from
+                            ///
+                            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place/Address`.
+                            public var address: Swift.String?
+                            /// A key that names the place for caching
+                            ///
+                            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place/Key`.
+                            public var key: Swift.String?
+                            /// Latitude in degrees, -90 to 90
+                            ///
+                            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place/Latitude`.
+                            public var latitude: Swift.Double?
+                            /// Longitude in degrees, -180 to 180
+                            ///
+                            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place/Longitude`.
+                            public var longitude: Swift.Double?
+                            /// Creates a new `PlacePayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - address: The address the point came from
+                            ///   - key: A key that names the place for caching
+                            ///   - latitude: Latitude in degrees, -90 to 90
+                            ///   - longitude: Longitude in degrees, -180 to 180
+                            public init(
+                                address: Swift.String? = nil,
+                                key: Swift.String? = nil,
+                                latitude: Swift.Double? = nil,
+                                longitude: Swift.Double? = nil
+                            ) {
+                                self.address = address
+                                self.key = key
+                                self.latitude = latitude
+                                self.longitude = longitude
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case address = "Address"
+                                case key = "Key"
+                                case latitude = "Latitude"
+                                case longitude = "Longitude"
+                            }
+                        }
+                        /// Where the item is, or for hours the base of the calendar. Absent when not known
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place`.
+                        public var place: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload.StartPayload.PlacePayload?
+                        /// End edge only: when the next item starts, or when working time ends. UTC, always with a Z
+                        ///
+                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/StartUtc`.
+                        public var startUtc: Foundation.Date?
+                        /// Creates a new `StartPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - calendarId: The calendar the edge is on. With several calendars, the one that binds the window
+                        ///   - endUtc: Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
+                        ///   - itemId: For kind item: the item, or the hold (its id)
+                        ///   - kind: item or hours
+                        ///   - place: Where the item is, or for hours the base of the calendar. Absent when not known
+                        ///   - startUtc: End edge only: when the next item starts, or when working time ends. UTC, always with a Z
+                        public init(
+                            calendarId: Swift.String? = nil,
+                            endUtc: Foundation.Date? = nil,
+                            itemId: Swift.String? = nil,
+                            kind: Swift.String? = nil,
+                            place: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload.StartPayload.PlacePayload? = nil,
+                            startUtc: Foundation.Date? = nil
+                        ) {
+                            self.calendarId = calendarId
+                            self.endUtc = endUtc
+                            self.itemId = itemId
+                            self.kind = kind
+                            self.place = place
+                            self.startUtc = startUtc
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case calendarId = "CalendarId"
+                            case endUtc = "EndUtc"
+                            case itemId = "ItemId"
+                            case kind = "Kind"
+                            case place = "Place"
+                            case startUtc = "StartUtc"
+                        }
+                    }
+                    /// What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start`.
+                    public var start: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload.StartPayload?
+                    /// Creates a new `EdgesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - end: What the end of the window is before: the next item (startUtc is when it starts) or the end of working time (startUtc is when it ends)
+                    ///   - start: What the start of the window is after: the previous item (endUtc is when it ends) or the start of working time (endUtc is when it starts)
+                    public init(
+                        end: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload.EndPayload? = nil,
+                        start: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload.StartPayload? = nil
+                    ) {
+                        self.end = end
+                        self.start = start
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case end = "End"
+                        case start = "Start"
+                    }
+                }
+                /// Only with includeEdges=true: what bounds the start and the end of this window (S25), so a caller can trim it by drive time
+                ///
+                /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges`.
+                public var edges: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload?
                 /// The appointment must end by this instant. UTC, always with a Z
                 ///
                 /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/EndUtc`.
@@ -31074,19 +32902,23 @@ extension Components {
                 ///
                 /// - Parameters:
                 ///   - calendarIds: mode all: every requested calendar that is not archived. mode any: the one calendar this time is free on
+                ///   - edges: Only with includeEdges=true: what bounds the start and the end of this window (S25), so a caller can trim it by drive time
                 ///   - endUtc: The appointment must end by this instant. UTC, always with a Z
                 ///   - startUtc: The appointment may start at this instant or later. UTC, always with a Z
                 public init(
                     calendarIds: [Swift.String]? = nil,
+                    edges: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload? = nil,
                     endUtc: Foundation.Date? = nil,
                     startUtc: Foundation.Date? = nil
                 ) {
                     self.calendarIds = calendarIds
+                    self.edges = edges
                     self.endUtc = endUtc
                     self.startUtc = startUtc
                 }
                 public enum CodingKeys: String, CodingKey {
                     case calendarIds = "CalendarIds"
+                    case edges = "Edges"
                     case endUtc = "EndUtc"
                     case startUtc = "StartUtc"
                 }
@@ -32841,6 +34673,311 @@ extension Components {
                 case companyId = "CompanyId"
             }
         }
+        /// Where the visit is. Required for a visit at the customer's
+        ///
+        /// - Remark: Generated from `#/components/schemas/TravelAddressInput`.
+        public struct TravelAddressInput: Codable, Hashable, Sendable {
+            /// The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelAddressInput/AddressId`.
+            public var addressId: Swift.String?
+            /// Up to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelAddressInput/City`.
+            public var city: Swift.String?
+            /// Up to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelAddressInput/Country`.
+            public var country: Swift.String?
+            /// Up to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelAddressInput/Line1`.
+            public var line1: Swift.String?
+            /// Up to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelAddressInput/Line2`.
+            public var line2: Swift.String?
+            /// Up to 20 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelAddressInput/PostalCode`.
+            public var postalCode: Swift.String?
+            /// State or province, up to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelAddressInput/Region`.
+            public var region: Swift.String?
+            /// Creates a new `TravelAddressInput`.
+            ///
+            /// - Parameters:
+            ///   - addressId: The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
+            ///   - city: Up to 100 characters
+            ///   - country: Up to 100 characters
+            ///   - line1: Up to 100 characters
+            ///   - line2: Up to 100 characters
+            ///   - postalCode: Up to 20 characters
+            ///   - region: State or province, up to 100 characters
+            public init(
+                addressId: Swift.String? = nil,
+                city: Swift.String? = nil,
+                country: Swift.String? = nil,
+                line1: Swift.String? = nil,
+                line2: Swift.String? = nil,
+                postalCode: Swift.String? = nil,
+                region: Swift.String? = nil
+            ) {
+                self.addressId = addressId
+                self.city = city
+                self.country = country
+                self.line1 = line1
+                self.line2 = line2
+                self.postalCode = postalCode
+                self.region = region
+            }
+            public enum CodingKeys: String, CodingKey {
+                case addressId = "AddressId"
+                case city = "City"
+                case country = "Country"
+                case line1 = "Line1"
+                case line2 = "Line2"
+                case postalCode = "PostalCode"
+                case region = "Region"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TravelAddressModel`.
+        public struct TravelAddressModel: Codable, Hashable, Sendable {
+            /// The saved address of the customer it was chosen from, if it was
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelAddressModel/AddressId`.
+            public var addressId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TravelAddressModel/City`.
+            public var city: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TravelAddressModel/Country`.
+            public var country: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TravelAddressModel/Line1`.
+            public var line1: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TravelAddressModel/Line2`.
+            public var line2: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TravelAddressModel/PostalCode`.
+            public var postalCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TravelAddressModel/Region`.
+            public var region: Swift.String?
+            /// Creates a new `TravelAddressModel`.
+            ///
+            /// - Parameters:
+            ///   - addressId: The saved address of the customer it was chosen from, if it was
+            ///   - city:
+            ///   - country:
+            ///   - line1:
+            ///   - line2:
+            ///   - postalCode:
+            ///   - region:
+            public init(
+                addressId: Swift.String? = nil,
+                city: Swift.String? = nil,
+                country: Swift.String? = nil,
+                line1: Swift.String? = nil,
+                line2: Swift.String? = nil,
+                postalCode: Swift.String? = nil,
+                region: Swift.String? = nil
+            ) {
+                self.addressId = addressId
+                self.city = city
+                self.country = country
+                self.line1 = line1
+                self.line2 = line2
+                self.postalCode = postalCode
+                self.region = region
+            }
+            public enum CodingKeys: String, CodingKey {
+                case addressId = "AddressId"
+                case city = "City"
+                case country = "Country"
+                case line1 = "Line1"
+                case line2 = "Line2"
+                case postalCode = "PostalCode"
+                case region = "Region"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TravelChargeSetting`.
+        public struct TravelChargeSetting: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TravelChargeSetting/Amount`.
+            public var amount: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/TravelChargeSetting/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `TravelChargeSetting`.
+            ///
+            /// - Parameters:
+            ///   - amount:
+            ///   - _type:
+            public init(
+                amount: Swift.Double? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.amount = amount
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case amount = "Amount"
+                case _type = "Type"
+            }
+        }
+        /// The address, distance and drive minutes of a visit at the customer's. Only for where atCustomer
+        ///
+        /// - Remark: Generated from `#/components/schemas/TravelInput`.
+        public struct TravelInput: Codable, Hashable, Sendable {
+            /// Where the visit is. Required for a visit at the customer's
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelInput/Address`.
+            public struct AddressPayload: Codable, Hashable, Sendable {
+                /// The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/AddressId`.
+                public var addressId: Swift.String?
+                /// Up to 100 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/City`.
+                public var city: Swift.String?
+                /// Up to 100 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/Country`.
+                public var country: Swift.String?
+                /// Up to 100 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/Line1`.
+                public var line1: Swift.String?
+                /// Up to 100 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/Line2`.
+                public var line2: Swift.String?
+                /// Up to 20 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/PostalCode`.
+                public var postalCode: Swift.String?
+                /// State or province, up to 100 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Address/Region`.
+                public var region: Swift.String?
+                /// Creates a new `AddressPayload`.
+                ///
+                /// - Parameters:
+                ///   - addressId: The saved address of the customer (Customers service) this was chosen from, if it was. The booking keeps a copy of the fields
+                ///   - city: Up to 100 characters
+                ///   - country: Up to 100 characters
+                ///   - line1: Up to 100 characters
+                ///   - line2: Up to 100 characters
+                ///   - postalCode: Up to 20 characters
+                ///   - region: State or province, up to 100 characters
+                public init(
+                    addressId: Swift.String? = nil,
+                    city: Swift.String? = nil,
+                    country: Swift.String? = nil,
+                    line1: Swift.String? = nil,
+                    line2: Swift.String? = nil,
+                    postalCode: Swift.String? = nil,
+                    region: Swift.String? = nil
+                ) {
+                    self.addressId = addressId
+                    self.city = city
+                    self.country = country
+                    self.line1 = line1
+                    self.line2 = line2
+                    self.postalCode = postalCode
+                    self.region = region
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case addressId = "AddressId"
+                    case city = "City"
+                    case country = "Country"
+                    case line1 = "Line1"
+                    case line2 = "Line2"
+                    case postalCode = "PostalCode"
+                    case region = "Region"
+                }
+            }
+            /// Where the visit is. Required for a visit at the customer's
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelInput/Address`.
+            public var address: Components.Schemas.TravelInput.AddressPayload?
+            /// The road distance one way from the origin of the policy to the address (not from the previous appointment). Needed when the policy has a maximum distance or a distance charge; without it a customer booking is a 409 distance_unknown and a staff booking is made with no charge
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelInput/Distance`.
+            public struct DistancePayload: Codable, Hashable, Sendable {
+                /// mile or km
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Distance/Unit`.
+                public var unit: Swift.String?
+                /// 0 to 20000
+                ///
+                /// - Remark: Generated from `#/components/schemas/TravelInput/Distance/Value`.
+                public var value: Swift.Double?
+                /// Creates a new `DistancePayload`.
+                ///
+                /// - Parameters:
+                ///   - unit: mile or km
+                ///   - value: 0 to 20000
+                public init(
+                    unit: Swift.String? = nil,
+                    value: Swift.Double? = nil
+                ) {
+                    self.unit = unit
+                    self.value = value
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case unit = "Unit"
+                    case value = "Value"
+                }
+            }
+            /// The road distance one way from the origin of the policy to the address (not from the previous appointment). Needed when the policy has a maximum distance or a distance charge; without it a customer booking is a 409 distance_unknown and a staff booking is made with no charge
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelInput/Distance`.
+            public var distance: Components.Schemas.TravelInput.DistancePayload?
+            /// Minutes of driving one way, 0 to 1440
+            ///
+            /// - Remark: Generated from `#/components/schemas/TravelInput/DriveMinutes`.
+            public var driveMinutes: Swift.Int?
+            /// Creates a new `TravelInput`.
+            ///
+            /// - Parameters:
+            ///   - address: Where the visit is. Required for a visit at the customer's
+            ///   - distance: The road distance one way from the origin of the policy to the address (not from the previous appointment). Needed when the policy has a maximum distance or a distance charge; without it a customer booking is a 409 distance_unknown and a staff booking is made with no charge
+            ///   - driveMinutes: Minutes of driving one way, 0 to 1440
+            public init(
+                address: Components.Schemas.TravelInput.AddressPayload? = nil,
+                distance: Components.Schemas.TravelInput.DistancePayload? = nil,
+                driveMinutes: Swift.Int? = nil
+            ) {
+                self.address = address
+                self.distance = distance
+                self.driveMinutes = driveMinutes
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case distance = "Distance"
+                case driveMinutes = "DriveMinutes"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TravelOriginSetting`.
+        public struct TravelOriginSetting: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TravelOriginSetting/PostalCode`.
+            public var postalCode: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/TravelOriginSetting/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `TravelOriginSetting`.
+            ///
+            /// - Parameters:
+            ///   - postalCode:
+            ///   - _type:
+            public init(
+                postalCode: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.postalCode = postalCode
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case postalCode = "PostalCode"
+                case _type = "Type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UInt64`.
         public struct UInt64: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/UInt64/System.Numerics.IAdditiveIdentity<System.UInt64,System.UInt64>.AdditiveIdentity`.
@@ -33507,6 +35644,26 @@ extension Components {
         public struct UpdateCalendarCommand: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Archived`.
             public var archived: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Base`.
+            public struct BasePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Base/value1`.
+                public var value1: Components.Schemas.PlaceInput
+                /// Creates a new `BasePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PlaceInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Base`.
+            public var base: Components.Schemas.UpdateCalendarCommand.BasePayload?
             /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Color`.
             public var color: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/LinkedUserId`.
@@ -33541,6 +35698,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - archived:
+            ///   - base:
             ///   - color:
             ///   - linkedUserId:
             ///   - locationId:
@@ -33549,6 +35707,7 @@ extension Components {
             ///   - weeklyHours:
             public init(
                 archived: Swift.Bool? = nil,
+                base: Components.Schemas.UpdateCalendarCommand.BasePayload? = nil,
                 color: Swift.String? = nil,
                 linkedUserId: Swift.String? = nil,
                 locationId: Swift.String? = nil,
@@ -33557,6 +35716,7 @@ extension Components {
                 weeklyHours: Components.Schemas.UpdateCalendarCommand.WeeklyHoursPayload? = nil
             ) {
                 self.archived = archived
+                self.base = base
                 self.color = color
                 self.linkedUserId = linkedUserId
                 self.locationId = locationId
@@ -33566,6 +35726,7 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case archived = "Archived"
+                case base = "Base"
                 case color = "Color"
                 case linkedUserId = "LinkedUserId"
                 case locationId = "LocationId"
@@ -34628,6 +36789,26 @@ extension Components {
             public var notes: Swift.String?
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/People`.
             public var people: [Components.Schemas.PartyInput]?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place`.
+            public struct PlacePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place/value1`.
+                public var value1: Components.Schemas.PlaceInput
+                /// Creates a new `PlacePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PlaceInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place`.
+            public var place: Components.Schemas.UpdateItemCommand.PlacePayload?
             /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
             ///
             /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
@@ -34675,6 +36856,7 @@ extension Components {
             ///   - lengthMinutes:
             ///   - notes:
             ///   - people:
+            ///   - place:
             ///   - _repeat: Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
             ///   - setupMinutes:
             ///   - setupOverlap:
@@ -34692,6 +36874,7 @@ extension Components {
                 lengthMinutes: Swift.Int? = nil,
                 notes: Swift.String? = nil,
                 people: [Components.Schemas.PartyInput]? = nil,
+                place: Components.Schemas.UpdateItemCommand.PlacePayload? = nil,
                 _repeat: Components.Schemas.UpdateItemCommand.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
@@ -34709,6 +36892,7 @@ extension Components {
                 self.lengthMinutes = lengthMinutes
                 self.notes = notes
                 self.people = people
+                self.place = place
                 self._repeat = _repeat
                 self.setupMinutes = setupMinutes
                 self.setupOverlap = setupOverlap
@@ -34727,6 +36911,7 @@ extension Components {
                 case lengthMinutes = "LengthMinutes"
                 case notes = "Notes"
                 case people = "People"
+                case place = "Place"
                 case _repeat = "Repeat"
                 case setupMinutes = "SetupMinutes"
                 case setupOverlap = "SetupOverlap"
