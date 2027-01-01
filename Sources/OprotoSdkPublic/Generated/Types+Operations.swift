@@ -14144,11 +14144,11 @@ public enum Operations {
                         public var nowUtc: Foundation.Date?
                         /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload`.
                         public struct RemovedPayloadPayload: Codable, Hashable, Sendable {
-                            /// smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
+                            /// start_in_past: it is not after now (for staff as well; no setting). smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
                             ///
                             /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload/Rule`.
                             public var rule: Swift.String?
-                            /// The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays
+                            /// The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays. Null for start_in_past
                             ///
                             /// - Remark: Generated from `#/paths/booking/policies/preview/POST/responses/200/content/json/RemovedPayload/Setting`.
                             public var setting: Swift.String?
@@ -14169,8 +14169,8 @@ public enum Operations {
                             /// Creates a new `RemovedPayloadPayload`.
                             ///
                             /// - Parameters:
-                            ///   - rule: smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
-                            ///   - setting: The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays
+                            ///   - rule: start_in_past: it is not after now (for staff as well; no setting). smallest_gap: the time leaves a space before or after it that is below the smallest gap and above the gap too small to matter. minimum_notice: it is sooner than the minimum notice allows. too_far_ahead: it is beyond how many days ahead customers can book. The first rule that applied
+                            ///   - setting: The setting that took it out, by name: smallestGapMinutes, minimumNoticeMinutes or bookAheadDays. Null for start_in_past
                             ///   - spaceAfterMinutes: For smallest_gap: the minutes between the end of this visit and the end of the window
                             ///   - spaceBeforeMinutes: For smallest_gap: the minutes between the start of the window and this time
                             ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in the sample day's time zone
@@ -17829,7 +17829,7 @@ public enum Operations {
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/bookings/POST/responses/409/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
-                        /// policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
+                        /// policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, start_in_past, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
                         ///
                         /// - Remark: Generated from `#/paths/bookings/POST/responses/409/content/json/Code`.
                         public var code: Swift.String?
@@ -17897,7 +17897,7 @@ public enum Operations {
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
-                        ///   - code: policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
+                        ///   - code: policy_changed for a policy. For a booking: booking_exists, wrong_state, not_started, not_awaiting_acceptance, booking_changed, hold_expired, start_in_past, minimum_notice, too_far_ahead, start_not_offered, or a code of Scheduling kept as it is (schedule_conflict, item_changed, hold_released, ...). scheduling_unavailable in a 503
                         ///   - message:
                         ///   - conflicts: For schedule_conflict: the items and holds the time collides with
                         ///   - totalConflicts: For schedule_conflict: how many items the time collides with, which can be more than are listed
