@@ -28973,10 +28973,10 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/catalog/items/POST/requestBody/json/Service/Rate`.
                         public var rate: Swift.Double?
-                        /// Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
+                        /// Up to 10 unique ids of abilities (owned by the scheduling service) that a calendar needs to perform the service. Not checked against scheduling
                         ///
-                        /// - Remark: Generated from `#/paths/catalog/items/POST/requestBody/json/Service/RequiredResourceTypes`.
-                        public var requiredResourceTypes: [Swift.String]?
+                        /// - Remark: Generated from `#/paths/catalog/items/POST/requestBody/json/Service/RequiredAbilityIds`.
+                        public var requiredAbilityIds: [Swift.String]?
                         /// 0 to 1440. Default 0
                         ///
                         /// - Remark: Generated from `#/paths/catalog/items/POST/requestBody/json/Service/SetupMinutes`.
@@ -28994,7 +28994,7 @@ public enum Operations {
                         ///   - consumedItems:
                         ///   - durationMinutes: How long the service takes, 1 to 10080 minutes. Omitted or null: no set duration
                         ///   - rate: Price of one time unit. Required when the billing mode is time, and only then
-                        ///   - requiredResourceTypes: Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
+                        ///   - requiredAbilityIds: Up to 10 unique ids of abilities (owned by the scheduling service) that a calendar needs to perform the service. Not checked against scheduling
                         ///   - setupMinutes: 0 to 1440. Default 0
                         ///   - timeUnit: minute, hour or day. Required when the billing mode is time, and only then
                         public init(
@@ -29004,7 +29004,7 @@ public enum Operations {
                             consumedItems: Operations.CreateCatalogItem.Input.Body.JsonPayload.ServicePayload.ConsumedItemsPayload? = nil,
                             durationMinutes: Swift.Int? = nil,
                             rate: Swift.Double? = nil,
-                            requiredResourceTypes: [Swift.String]? = nil,
+                            requiredAbilityIds: [Swift.String]? = nil,
                             setupMinutes: Swift.Int? = nil,
                             timeUnit: Swift.String? = nil
                         ) {
@@ -29014,7 +29014,7 @@ public enum Operations {
                             self.consumedItems = consumedItems
                             self.durationMinutes = durationMinutes
                             self.rate = rate
-                            self.requiredResourceTypes = requiredResourceTypes
+                            self.requiredAbilityIds = requiredAbilityIds
                             self.setupMinutes = setupMinutes
                             self.timeUnit = timeUnit
                         }
@@ -29025,7 +29025,7 @@ public enum Operations {
                             case consumedItems = "ConsumedItems"
                             case durationMinutes = "DurationMinutes"
                             case rate = "Rate"
-                            case requiredResourceTypes = "RequiredResourceTypes"
+                            case requiredAbilityIds = "RequiredAbilityIds"
                             case setupMinutes = "SetupMinutes"
                             case timeUnit = "TimeUnit"
                         }
@@ -29448,8 +29448,8 @@ public enum Operations {
                             public var cleanupMinutes: Swift.Int?
                             /// - Remark: Generated from `#/paths/catalog/items/POST/responses/200/content/json/Service/CanGroup`.
                             public var canGroup: Swift.Bool?
-                            /// - Remark: Generated from `#/paths/catalog/items/POST/responses/200/content/json/Service/RequiredResourceTypes`.
-                            public var requiredResourceTypes: [Swift.String]?
+                            /// - Remark: Generated from `#/paths/catalog/items/POST/responses/200/content/json/Service/RequiredAbilityIds`.
+                            public var requiredAbilityIds: [Swift.String]?
                             /// - Remark: Generated from `#/paths/catalog/items/POST/responses/200/content/json/Service/ConsumedItemsPayload`.
                             public struct ConsumedItemsPayloadPayload: Codable, Hashable, Sendable {
                                 /// - Remark: Generated from `#/paths/catalog/items/POST/responses/200/content/json/Service/ConsumedItemsPayload/ItemId`.
@@ -29487,7 +29487,7 @@ public enum Operations {
                             ///   - setupMinutes:
                             ///   - cleanupMinutes:
                             ///   - canGroup:
-                            ///   - requiredResourceTypes:
+                            ///   - requiredAbilityIds:
                             ///   - consumedItems:
                             public init(
                                 billingMode: Swift.String? = nil,
@@ -29497,7 +29497,7 @@ public enum Operations {
                                 setupMinutes: Swift.Int? = nil,
                                 cleanupMinutes: Swift.Int? = nil,
                                 canGroup: Swift.Bool? = nil,
-                                requiredResourceTypes: [Swift.String]? = nil,
+                                requiredAbilityIds: [Swift.String]? = nil,
                                 consumedItems: Operations.CreateCatalogItem.Output.Ok.Body.JsonPayload.ServicePayload.ConsumedItemsPayload? = nil
                             ) {
                                 self.billingMode = billingMode
@@ -29507,7 +29507,7 @@ public enum Operations {
                                 self.setupMinutes = setupMinutes
                                 self.cleanupMinutes = cleanupMinutes
                                 self.canGroup = canGroup
-                                self.requiredResourceTypes = requiredResourceTypes
+                                self.requiredAbilityIds = requiredAbilityIds
                                 self.consumedItems = consumedItems
                             }
                             public enum CodingKeys: String, CodingKey {
@@ -29518,7 +29518,7 @@ public enum Operations {
                                 case setupMinutes = "SetupMinutes"
                                 case cleanupMinutes = "CleanupMinutes"
                                 case canGroup = "CanGroup"
-                                case requiredResourceTypes = "RequiredResourceTypes"
+                                case requiredAbilityIds = "RequiredAbilityIds"
                                 case consumedItems = "ConsumedItems"
                             }
                         }

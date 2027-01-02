@@ -10836,10 +10836,10 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/Rate`.
                 public var rate: Swift.Double?
-                /// Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
+                /// Up to 10 unique ids of abilities (owned by the scheduling service) that a calendar needs to perform the service. Not checked against scheduling
                 ///
-                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/RequiredResourceTypes`.
-                public var requiredResourceTypes: [Swift.String]?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/RequiredAbilityIds`.
+                public var requiredAbilityIds: [Swift.String]?
                 /// 0 to 1440. Default 0
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/SetupMinutes`.
@@ -10857,7 +10857,7 @@ extension Components {
                 ///   - consumedItems:
                 ///   - durationMinutes: How long the service takes, 1 to 10080 minutes. Omitted or null: no set duration
                 ///   - rate: Price of one time unit. Required when the billing mode is time, and only then
-                ///   - requiredResourceTypes: Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
+                ///   - requiredAbilityIds: Up to 10 unique ids of abilities (owned by the scheduling service) that a calendar needs to perform the service. Not checked against scheduling
                 ///   - setupMinutes: 0 to 1440. Default 0
                 ///   - timeUnit: minute, hour or day. Required when the billing mode is time, and only then
                 public init(
@@ -10867,7 +10867,7 @@ extension Components {
                     consumedItems: Components.Schemas.CreateCatalogItemCommand.ServicePayload.ConsumedItemsPayload? = nil,
                     durationMinutes: Swift.Int? = nil,
                     rate: Swift.Double? = nil,
-                    requiredResourceTypes: [Swift.String]? = nil,
+                    requiredAbilityIds: [Swift.String]? = nil,
                     setupMinutes: Swift.Int? = nil,
                     timeUnit: Swift.String? = nil
                 ) {
@@ -10877,7 +10877,7 @@ extension Components {
                     self.consumedItems = consumedItems
                     self.durationMinutes = durationMinutes
                     self.rate = rate
-                    self.requiredResourceTypes = requiredResourceTypes
+                    self.requiredAbilityIds = requiredAbilityIds
                     self.setupMinutes = setupMinutes
                     self.timeUnit = timeUnit
                 }
@@ -10888,7 +10888,7 @@ extension Components {
                     case consumedItems = "ConsumedItems"
                     case durationMinutes = "DurationMinutes"
                     case rate = "Rate"
-                    case requiredResourceTypes = "RequiredResourceTypes"
+                    case requiredAbilityIds = "RequiredAbilityIds"
                     case setupMinutes = "SetupMinutes"
                     case timeUnit = "TimeUnit"
                 }
@@ -34443,10 +34443,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ServiceInput/Rate`.
             public var rate: Swift.Double?
-            /// Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
+            /// Up to 10 unique ids of abilities (owned by the scheduling service) that a calendar needs to perform the service. Not checked against scheduling
             ///
-            /// - Remark: Generated from `#/components/schemas/ServiceInput/RequiredResourceTypes`.
-            public var requiredResourceTypes: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/ServiceInput/RequiredAbilityIds`.
+            public var requiredAbilityIds: [Swift.String]?
             /// 0 to 1440. Default 0
             ///
             /// - Remark: Generated from `#/components/schemas/ServiceInput/SetupMinutes`.
@@ -34464,7 +34464,7 @@ extension Components {
             ///   - consumedItems:
             ///   - durationMinutes: How long the service takes, 1 to 10080 minutes. Omitted or null: no set duration
             ///   - rate: Price of one time unit. Required when the billing mode is time, and only then
-            ///   - requiredResourceTypes: Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
+            ///   - requiredAbilityIds: Up to 10 unique ids of abilities (owned by the scheduling service) that a calendar needs to perform the service. Not checked against scheduling
             ///   - setupMinutes: 0 to 1440. Default 0
             ///   - timeUnit: minute, hour or day. Required when the billing mode is time, and only then
             public init(
@@ -34474,7 +34474,7 @@ extension Components {
                 consumedItems: Components.Schemas.ServiceInput.ConsumedItemsPayload? = nil,
                 durationMinutes: Swift.Int? = nil,
                 rate: Swift.Double? = nil,
-                requiredResourceTypes: [Swift.String]? = nil,
+                requiredAbilityIds: [Swift.String]? = nil,
                 setupMinutes: Swift.Int? = nil,
                 timeUnit: Swift.String? = nil
             ) {
@@ -34484,7 +34484,7 @@ extension Components {
                 self.consumedItems = consumedItems
                 self.durationMinutes = durationMinutes
                 self.rate = rate
-                self.requiredResourceTypes = requiredResourceTypes
+                self.requiredAbilityIds = requiredAbilityIds
                 self.setupMinutes = setupMinutes
                 self.timeUnit = timeUnit
             }
@@ -34495,7 +34495,7 @@ extension Components {
                 case consumedItems = "ConsumedItems"
                 case durationMinutes = "DurationMinutes"
                 case rate = "Rate"
-                case requiredResourceTypes = "RequiredResourceTypes"
+                case requiredAbilityIds = "RequiredAbilityIds"
                 case setupMinutes = "SetupMinutes"
                 case timeUnit = "TimeUnit"
             }
@@ -34538,8 +34538,8 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ServiceSectionModel/Rate`.
             public var rate: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/ServiceSectionModel/RequiredResourceTypes`.
-            public var requiredResourceTypes: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/ServiceSectionModel/RequiredAbilityIds`.
+            public var requiredAbilityIds: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/ServiceSectionModel/SetupMinutes`.
             public var setupMinutes: Swift.Int?
             /// minute, hour or day. Null on a flat service
@@ -34555,7 +34555,7 @@ extension Components {
             ///   - consumedItems:
             ///   - durationMinutes:
             ///   - rate: Price of one time unit. Null on a flat service
-            ///   - requiredResourceTypes:
+            ///   - requiredAbilityIds:
             ///   - setupMinutes:
             ///   - timeUnit: minute, hour or day. Null on a flat service
             public init(
@@ -34565,7 +34565,7 @@ extension Components {
                 consumedItems: Components.Schemas.ServiceSectionModel.ConsumedItemsPayload? = nil,
                 durationMinutes: Swift.Int? = nil,
                 rate: Swift.Double? = nil,
-                requiredResourceTypes: [Swift.String]? = nil,
+                requiredAbilityIds: [Swift.String]? = nil,
                 setupMinutes: Swift.Int? = nil,
                 timeUnit: Swift.String? = nil
             ) {
@@ -34575,7 +34575,7 @@ extension Components {
                 self.consumedItems = consumedItems
                 self.durationMinutes = durationMinutes
                 self.rate = rate
-                self.requiredResourceTypes = requiredResourceTypes
+                self.requiredAbilityIds = requiredAbilityIds
                 self.setupMinutes = setupMinutes
                 self.timeUnit = timeUnit
             }
@@ -34586,7 +34586,7 @@ extension Components {
                 case consumedItems = "ConsumedItems"
                 case durationMinutes = "DurationMinutes"
                 case rate = "Rate"
-                case requiredResourceTypes = "RequiredResourceTypes"
+                case requiredAbilityIds = "RequiredAbilityIds"
                 case setupMinutes = "SetupMinutes"
                 case timeUnit = "TimeUnit"
             }
