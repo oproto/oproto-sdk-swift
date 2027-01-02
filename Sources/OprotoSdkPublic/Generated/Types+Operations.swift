@@ -121637,12 +121637,12 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/json/value1`.
-                        public var value1: Components.Schemas.ConflictModel
+                        public var value1: Components.Schemas.SchedulingConflictModel
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
                         ///   - value1:
-                        public init(value1: Components.Schemas.ConflictModel) {
+                        public init(value1: Components.Schemas.SchedulingConflictModel) {
                             self.value1 = value1
                         }
                         public init(from decoder: any Swift.Decoder) throws {
@@ -125863,12 +125863,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -126706,12 +126706,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/DELETE/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/DELETE/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -127649,12 +127649,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -128113,12 +128113,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/extend/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/extend/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -128231,9 +128231,9 @@ public enum Operations {
     /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly, every interval 1 to 99 days, weeks, months or years, a weekly repeat counting weeks from the week, Monday to Sunday, of the start; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
     ///
     /// - Remark: HTTP `POST /scheduling/items`.
-    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
-    public enum CreateItem {
-        public static let id: Swift.String = "CreateItem"
+    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)`.
+    public enum CreateCalendarItem {
+        public static let id: Swift.String = "CreateCalendarItem"
         public struct Input: Sendable, Hashable {
             /// - Remark: Generated from `#/paths/scheduling/items/POST/query`.
             public struct Query: Sendable, Hashable {
@@ -128249,19 +128249,19 @@ public enum Operations {
                     self.companyId = companyId
                 }
             }
-            public var query: Operations.CreateItem.Input.Query
+            public var query: Operations.CreateCalendarItem.Input.Query
             /// - Remark: Generated from `#/paths/scheduling/items/POST/header`.
             public struct Headers: Sendable, Hashable {
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateItem.AcceptableContentType>]
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateCalendarItem.AcceptableContentType>]
                 /// Creates a new `Headers`.
                 ///
                 /// - Parameters:
                 ///   - accept:
-                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateItem.AcceptableContentType>] = .defaultValues()) {
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateCalendarItem.AcceptableContentType>] = .defaultValues()) {
                     self.accept = accept
                 }
             }
-            public var headers: Operations.CreateItem.Input.Headers
+            public var headers: Operations.CreateCalendarItem.Input.Headers
             /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json`.
@@ -128328,7 +128328,7 @@ public enum Operations {
                             }
                         }
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Ends`.
-                        public var ends: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload.EndsPayload?
+                        public var ends: Operations.CreateCalendarItem.Input.Body.JsonPayload.RepeatPayload.EndsPayload?
                         /// daily, weekly, monthly or yearly
                         ///
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat/Every`.
@@ -128349,7 +128349,7 @@ public enum Operations {
                         ///   - interval: Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
                         ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
                         public init(
-                            ends: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload.EndsPayload? = nil,
+                            ends: Operations.CreateCalendarItem.Input.Body.JsonPayload.RepeatPayload.EndsPayload? = nil,
                             every: Swift.String? = nil,
                             interval: Swift.Int? = nil,
                             weekdays: [Swift.Int]? = nil
@@ -128367,7 +128367,7 @@ public enum Operations {
                         }
                     }
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/Repeat`.
-                    public var _repeat: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload?
+                    public var _repeat: Operations.CreateCalendarItem.Input.Body.JsonPayload.RepeatPayload?
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/SetupMinutes`.
                     public var setupMinutes: Swift.Int?
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/json/SetupOverlap`.
@@ -128416,7 +128416,7 @@ public enum Operations {
                         notes: Swift.String? = nil,
                         people: [Components.Schemas.PartyInput]? = nil,
                         place: Components.Schemas.PlaceInput? = nil,
-                        _repeat: Operations.CreateItem.Input.Body.JsonPayload.RepeatPayload? = nil,
+                        _repeat: Operations.CreateCalendarItem.Input.Body.JsonPayload.RepeatPayload? = nil,
                         setupMinutes: Swift.Int? = nil,
                         setupOverlap: Swift.Bool? = nil,
                         start: Swift.String? = nil,
@@ -128464,9 +128464,9 @@ public enum Operations {
                     }
                 }
                 /// - Remark: Generated from `#/paths/scheduling/items/POST/requestBody/content/application\/json`.
-                case json(Operations.CreateItem.Input.Body.JsonPayload)
+                case json(Operations.CreateCalendarItem.Input.Body.JsonPayload)
             }
-            public var body: Operations.CreateItem.Input.Body
+            public var body: Operations.CreateCalendarItem.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
@@ -128474,9 +128474,9 @@ public enum Operations {
             ///   - headers:
             ///   - body:
             public init(
-                query: Operations.CreateItem.Input.Query,
-                headers: Operations.CreateItem.Input.Headers = .init(),
-                body: Operations.CreateItem.Input.Body
+                query: Operations.CreateCalendarItem.Input.Query,
+                headers: Operations.CreateCalendarItem.Input.Headers = .init(),
+                body: Operations.CreateCalendarItem.Input.Body
             ) {
                 self.query = query
                 self.headers = headers
@@ -128490,12 +128490,12 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/value1`.
-                        public var value1: Components.Schemas.ItemModel
+                        public var value1: Components.Schemas.CalendarItemModel
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
                         ///   - value1:
-                        public init(value1: Components.Schemas.ItemModel) {
+                        public init(value1: Components.Schemas.CalendarItemModel) {
                             self.value1 = value1
                         }
                         public init(from decoder: any Swift.Decoder) throws {
@@ -128506,12 +128506,12 @@ public enum Operations {
                         }
                     }
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/application\/json`.
-                    case json(Operations.CreateItem.Output.Ok.Body.JsonPayload?)
+                    case json(Operations.CreateCalendarItem.Output.Ok.Body.JsonPayload?)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.CreateItem.Output.Ok.Body.JsonPayload? {
+                    public var json: Operations.CreateCalendarItem.Output.Ok.Body.JsonPayload? {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -128521,26 +128521,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CreateItem.Output.Ok.Body
+                public var body: Operations.CreateCalendarItem.Output.Ok.Body
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CreateItem.Output.Ok.Body) {
+                public init(body: Operations.CreateCalendarItem.Output.Ok.Body) {
                     self.body = body
                 }
             }
             /// Item created, or the item of an earlier identical create. The ETag header holds the version.
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)/responses/200`.
+            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
-            case ok(Operations.CreateItem.Output.Ok)
+            case ok(Operations.CreateCalendarItem.Output.Ok)
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
-            public var ok: Operations.CreateItem.Output.Ok {
+            public var ok: Operations.CreateCalendarItem.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):
@@ -128572,26 +128572,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CreateItem.Output.BadRequest.Body
+                public var body: Operations.CreateCalendarItem.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CreateItem.Output.BadRequest.Body) {
+                public init(body: Operations.CreateCalendarItem.Output.BadRequest.Body) {
                     self.body = body
                 }
             }
             /// Validation error, an unknown or archived calendar, or a missing companyId
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)/responses/400`.
+            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
-            case badRequest(Operations.CreateItem.Output.BadRequest)
+            case badRequest(Operations.CreateCalendarItem.Output.BadRequest)
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
             /// - SeeAlso: `.badRequest`.
-            public var badRequest: Operations.CreateItem.Output.BadRequest {
+            public var badRequest: Operations.CreateCalendarItem.Output.BadRequest {
                 get throws {
                     switch self {
                     case let .badRequest(response):
@@ -128623,26 +128623,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CreateItem.Output.Unauthorized.Body
+                public var body: Operations.CreateCalendarItem.Output.Unauthorized.Body
                 /// Creates a new `Unauthorized`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CreateItem.Output.Unauthorized.Body) {
+                public init(body: Operations.CreateCalendarItem.Output.Unauthorized.Body) {
                     self.body = body
                 }
             }
             /// Unauthorized
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)/responses/401`.
+            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)/responses/401`.
             ///
             /// HTTP response code: `401 unauthorized`.
-            case unauthorized(Operations.CreateItem.Output.Unauthorized)
+            case unauthorized(Operations.CreateCalendarItem.Output.Unauthorized)
             /// The associated value of the enum case if `self` is `.unauthorized`.
             ///
             /// - Throws: An error if `self` is not `.unauthorized`.
             /// - SeeAlso: `.unauthorized`.
-            public var unauthorized: Operations.CreateItem.Output.Unauthorized {
+            public var unauthorized: Operations.CreateCalendarItem.Output.Unauthorized {
                 get throws {
                     switch self {
                     case let .unauthorized(response):
@@ -128674,26 +128674,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CreateItem.Output.Forbidden.Body
+                public var body: Operations.CreateCalendarItem.Output.Forbidden.Body
                 /// Creates a new `Forbidden`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CreateItem.Output.Forbidden.Body) {
+                public init(body: Operations.CreateCalendarItem.Output.Forbidden.Body) {
                     self.body = body
                 }
             }
             /// Forbidden
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)/responses/403`.
+            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)/responses/403`.
             ///
             /// HTTP response code: `403 forbidden`.
-            case forbidden(Operations.CreateItem.Output.Forbidden)
+            case forbidden(Operations.CreateCalendarItem.Output.Forbidden)
             /// The associated value of the enum case if `self` is `.forbidden`.
             ///
             /// - Throws: An error if `self` is not `.forbidden`.
             /// - SeeAlso: `.forbidden`.
-            public var forbidden: Operations.CreateItem.Output.Forbidden {
+            public var forbidden: Operations.CreateCalendarItem.Output.Forbidden {
                 get throws {
                     switch self {
                     case let .forbidden(response):
@@ -128710,12 +128710,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -128725,26 +128725,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CreateItem.Output.Conflict.Body
+                public var body: Operations.CreateCalendarItem.Output.Conflict.Body
                 /// Creates a new `Conflict`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CreateItem.Output.Conflict.Body) {
+                public init(body: Operations.CreateCalendarItem.Output.Conflict.Body) {
                     self.body = body
                 }
             }
             /// The time collides with other items (schedule_conflict), the id belongs to another or a deleted item (item_changed, item_deleted), or a calendar changed under the write (calendar_busy)
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)/responses/409`.
+            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)/responses/409`.
             ///
             /// HTTP response code: `409 conflict`.
-            case conflict(Operations.CreateItem.Output.Conflict)
+            case conflict(Operations.CreateCalendarItem.Output.Conflict)
             /// The associated value of the enum case if `self` is `.conflict`.
             ///
             /// - Throws: An error if `self` is not `.conflict`.
             /// - SeeAlso: `.conflict`.
-            public var conflict: Operations.CreateItem.Output.Conflict {
+            public var conflict: Operations.CreateCalendarItem.Output.Conflict {
                 get throws {
                     switch self {
                     case let .conflict(response):
@@ -128763,13 +128763,13 @@ public enum Operations {
             }
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
-            case internalServerError(Operations.CreateItem.Output.InternalServerError)
+            case internalServerError(Operations.CreateCalendarItem.Output.InternalServerError)
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
             public static var internalServerError: Self {
@@ -128779,7 +128779,7 @@ public enum Operations {
             ///
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
-            public var internalServerError: Operations.CreateItem.Output.InternalServerError {
+            public var internalServerError: Operations.CreateCalendarItem.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -128828,9 +128828,9 @@ public enum Operations {
     /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match. For a repeating item the occurrence is the one named by occurrence (the next one that has not started when omitted), repeat is the rule, and occurrenceETag is the If-Match for scope this.
     ///
     /// - Remark: HTTP `GET /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)`.
-    public enum GetItem {
-        public static let id: Swift.String = "GetItem"
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)`.
+    public enum GetCalendarItem {
+        public static let id: Swift.String = "GetCalendarItem"
         public struct Input: Sendable, Hashable {
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/path`.
             public struct Path: Sendable, Hashable {
@@ -128844,7 +128844,7 @@ public enum Operations {
                     self.itemId = itemId
                 }
             }
-            public var path: Operations.GetItem.Input.Path
+            public var path: Operations.GetCalendarItem.Input.Path
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/query`.
             public struct Query: Sendable, Hashable {
                 ///
@@ -128868,19 +128868,19 @@ public enum Operations {
                     self.occurrence = occurrence
                 }
             }
-            public var query: Operations.GetItem.Input.Query
+            public var query: Operations.GetCalendarItem.Input.Query
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/header`.
             public struct Headers: Sendable, Hashable {
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetItem.AcceptableContentType>]
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCalendarItem.AcceptableContentType>]
                 /// Creates a new `Headers`.
                 ///
                 /// - Parameters:
                 ///   - accept:
-                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetItem.AcceptableContentType>] = .defaultValues()) {
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetCalendarItem.AcceptableContentType>] = .defaultValues()) {
                     self.accept = accept
                 }
             }
-            public var headers: Operations.GetItem.Input.Headers
+            public var headers: Operations.GetCalendarItem.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
@@ -128888,9 +128888,9 @@ public enum Operations {
             ///   - query:
             ///   - headers:
             public init(
-                path: Operations.GetItem.Input.Path,
-                query: Operations.GetItem.Input.Query,
-                headers: Operations.GetItem.Input.Headers = .init()
+                path: Operations.GetCalendarItem.Input.Path,
+                query: Operations.GetCalendarItem.Input.Query,
+                headers: Operations.GetCalendarItem.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
@@ -128902,12 +128902,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/responses/200/content/application\/json`.
-                    case json(Components.Schemas.ItemModel)
+                    case json(Components.Schemas.CalendarItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ItemModel {
+                    public var json: Components.Schemas.CalendarItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -128917,26 +128917,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetItem.Output.Ok.Body
+                public var body: Operations.GetCalendarItem.Output.Ok.Body
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetItem.Output.Ok.Body) {
+                public init(body: Operations.GetCalendarItem.Output.Ok.Body) {
                     self.body = body
                 }
             }
             /// Item found
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)/responses/200`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
-            case ok(Operations.GetItem.Output.Ok)
+            case ok(Operations.GetCalendarItem.Output.Ok)
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
-            public var ok: Operations.GetItem.Output.Ok {
+            public var ok: Operations.GetCalendarItem.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):
@@ -128968,26 +128968,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetItem.Output.BadRequest.Body
+                public var body: Operations.GetCalendarItem.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetItem.Output.BadRequest.Body) {
+                public init(body: Operations.GetCalendarItem.Output.BadRequest.Body) {
                     self.body = body
                 }
             }
             /// Missing or malformed companyId or item id
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)/responses/400`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
-            case badRequest(Operations.GetItem.Output.BadRequest)
+            case badRequest(Operations.GetCalendarItem.Output.BadRequest)
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
             /// - SeeAlso: `.badRequest`.
-            public var badRequest: Operations.GetItem.Output.BadRequest {
+            public var badRequest: Operations.GetCalendarItem.Output.BadRequest {
                 get throws {
                     switch self {
                     case let .badRequest(response):
@@ -129019,26 +129019,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetItem.Output.Unauthorized.Body
+                public var body: Operations.GetCalendarItem.Output.Unauthorized.Body
                 /// Creates a new `Unauthorized`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetItem.Output.Unauthorized.Body) {
+                public init(body: Operations.GetCalendarItem.Output.Unauthorized.Body) {
                     self.body = body
                 }
             }
             /// Unauthorized
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)/responses/401`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)/responses/401`.
             ///
             /// HTTP response code: `401 unauthorized`.
-            case unauthorized(Operations.GetItem.Output.Unauthorized)
+            case unauthorized(Operations.GetCalendarItem.Output.Unauthorized)
             /// The associated value of the enum case if `self` is `.unauthorized`.
             ///
             /// - Throws: An error if `self` is not `.unauthorized`.
             /// - SeeAlso: `.unauthorized`.
-            public var unauthorized: Operations.GetItem.Output.Unauthorized {
+            public var unauthorized: Operations.GetCalendarItem.Output.Unauthorized {
                 get throws {
                     switch self {
                     case let .unauthorized(response):
@@ -129070,26 +129070,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetItem.Output.Forbidden.Body
+                public var body: Operations.GetCalendarItem.Output.Forbidden.Body
                 /// Creates a new `Forbidden`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetItem.Output.Forbidden.Body) {
+                public init(body: Operations.GetCalendarItem.Output.Forbidden.Body) {
                     self.body = body
                 }
             }
             /// Forbidden
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)/responses/403`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)/responses/403`.
             ///
             /// HTTP response code: `403 forbidden`.
-            case forbidden(Operations.GetItem.Output.Forbidden)
+            case forbidden(Operations.GetCalendarItem.Output.Forbidden)
             /// The associated value of the enum case if `self` is `.forbidden`.
             ///
             /// - Throws: An error if `self` is not `.forbidden`.
             /// - SeeAlso: `.forbidden`.
-            public var forbidden: Operations.GetItem.Output.Forbidden {
+            public var forbidden: Operations.GetCalendarItem.Output.Forbidden {
                 get throws {
                     switch self {
                     case let .forbidden(response):
@@ -129121,26 +129121,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetItem.Output.NotFound.Body
+                public var body: Operations.GetCalendarItem.Output.NotFound.Body
                 /// Creates a new `NotFound`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetItem.Output.NotFound.Body) {
+                public init(body: Operations.GetCalendarItem.Output.NotFound.Body) {
                     self.body = body
                 }
             }
             /// Item not found in the company, or deleted
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)/responses/404`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)/responses/404`.
             ///
             /// HTTP response code: `404 notFound`.
-            case notFound(Operations.GetItem.Output.NotFound)
+            case notFound(Operations.GetCalendarItem.Output.NotFound)
             /// The associated value of the enum case if `self` is `.notFound`.
             ///
             /// - Throws: An error if `self` is not `.notFound`.
             /// - SeeAlso: `.notFound`.
-            public var notFound: Operations.GetItem.Output.NotFound {
+            public var notFound: Operations.GetCalendarItem.Output.NotFound {
                 get throws {
                     switch self {
                     case let .notFound(response):
@@ -129159,13 +129159,13 @@ public enum Operations {
             }
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
-            case internalServerError(Operations.GetItem.Output.InternalServerError)
+            case internalServerError(Operations.GetCalendarItem.Output.InternalServerError)
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
             public static var internalServerError: Self {
@@ -129175,7 +129175,7 @@ public enum Operations {
             ///
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
-            public var internalServerError: Operations.GetItem.Output.InternalServerError {
+            public var internalServerError: Operations.GetCalendarItem.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -129224,9 +129224,9 @@ public enum Operations {
     /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing. An item owned by a booking (bookingId is set) is changed through the booking: here only its title, notes, address and other people can change, and a request that changes the kind, the time, the length, the setup or cleanup, the calendars, the customer or the repeat answers 409 managed_by_booking. A value equal to the stored one is not a change.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
-    public enum UpdateItem {
-        public static let id: Swift.String = "UpdateItem"
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)`.
+    public enum UpdateCalendarItem {
+        public static let id: Swift.String = "UpdateCalendarItem"
         public struct Input: Sendable, Hashable {
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/path`.
             public struct Path: Sendable, Hashable {
@@ -129240,7 +129240,7 @@ public enum Operations {
                     self.itemId = itemId
                 }
             }
-            public var path: Operations.UpdateItem.Input.Path
+            public var path: Operations.UpdateCalendarItem.Input.Path
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/query`.
             public struct Query: Sendable, Hashable {
                 ///
@@ -129271,14 +129271,14 @@ public enum Operations {
                     self.occurrence = occurrence
                 }
             }
-            public var query: Operations.UpdateItem.Input.Query
+            public var query: Operations.UpdateCalendarItem.Input.Query
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/header`.
             public struct Headers: Sendable, Hashable {
                 ///
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/header/If-Match`.
                 public var ifMatch: Swift.String?
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateItem.AcceptableContentType>]
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateCalendarItem.AcceptableContentType>]
                 /// Creates a new `Headers`.
                 ///
                 /// - Parameters:
@@ -129286,13 +129286,13 @@ public enum Operations {
                 ///   - accept:
                 public init(
                     ifMatch: Swift.String? = nil,
-                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateItem.AcceptableContentType>] = .defaultValues()
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateCalendarItem.AcceptableContentType>] = .defaultValues()
                 ) {
                     self.ifMatch = ifMatch
                     self.accept = accept
                 }
             }
-            public var headers: Operations.UpdateItem.Input.Headers
+            public var headers: Operations.UpdateCalendarItem.Input.Headers
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json`.
@@ -129326,7 +129326,7 @@ public enum Operations {
                         }
                     }
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Customer`.
-                    public var customer: Operations.UpdateItem.Input.Body.JsonPayload.CustomerPayload?
+                    public var customer: Operations.UpdateCalendarItem.Input.Body.JsonPayload.CustomerPayload?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Kind`.
                     public var kind: Swift.String?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/LengthMinutes`.
@@ -129354,7 +129354,7 @@ public enum Operations {
                         }
                     }
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Place`.
-                    public var place: Operations.UpdateItem.Input.Body.JsonPayload.PlacePayload?
+                    public var place: Operations.UpdateCalendarItem.Input.Body.JsonPayload.PlacePayload?
                     /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
                     ///
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Repeat`.
@@ -129378,7 +129378,7 @@ public enum Operations {
                     /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
                     ///
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/Repeat`.
-                    public var _repeat: Operations.UpdateItem.Input.Body.JsonPayload.RepeatPayload?
+                    public var _repeat: Operations.UpdateCalendarItem.Input.Body.JsonPayload.RepeatPayload?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/SetupMinutes`.
                     public var setupMinutes: Swift.Int?
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/json/SetupOverlap`.
@@ -129415,13 +129415,13 @@ public enum Operations {
                         calendarIds: [Swift.String]? = nil,
                         cleanupMinutes: Swift.Int? = nil,
                         cleanupOverlap: Swift.Bool? = nil,
-                        customer: Operations.UpdateItem.Input.Body.JsonPayload.CustomerPayload? = nil,
+                        customer: Operations.UpdateCalendarItem.Input.Body.JsonPayload.CustomerPayload? = nil,
                         kind: Swift.String? = nil,
                         lengthMinutes: Swift.Int? = nil,
                         notes: Swift.String? = nil,
                         people: [Components.Schemas.PartyInput]? = nil,
-                        place: Operations.UpdateItem.Input.Body.JsonPayload.PlacePayload? = nil,
-                        _repeat: Operations.UpdateItem.Input.Body.JsonPayload.RepeatPayload? = nil,
+                        place: Operations.UpdateCalendarItem.Input.Body.JsonPayload.PlacePayload? = nil,
+                        _repeat: Operations.UpdateCalendarItem.Input.Body.JsonPayload.RepeatPayload? = nil,
                         setupMinutes: Swift.Int? = nil,
                         setupOverlap: Swift.Bool? = nil,
                         start: Swift.String? = nil,
@@ -129467,9 +129467,9 @@ public enum Operations {
                     }
                 }
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/requestBody/content/application\/json`.
-                case json(Operations.UpdateItem.Input.Body.JsonPayload)
+                case json(Operations.UpdateCalendarItem.Input.Body.JsonPayload)
             }
-            public var body: Operations.UpdateItem.Input.Body
+            public var body: Operations.UpdateCalendarItem.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
@@ -129478,10 +129478,10 @@ public enum Operations {
             ///   - headers:
             ///   - body:
             public init(
-                path: Operations.UpdateItem.Input.Path,
-                query: Operations.UpdateItem.Input.Query,
-                headers: Operations.UpdateItem.Input.Headers = .init(),
-                body: Operations.UpdateItem.Input.Body
+                path: Operations.UpdateCalendarItem.Input.Path,
+                query: Operations.UpdateCalendarItem.Input.Query,
+                headers: Operations.UpdateCalendarItem.Input.Headers = .init(),
+                body: Operations.UpdateCalendarItem.Input.Body
             ) {
                 self.path = path
                 self.query = query
@@ -129494,12 +129494,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/200/content/application\/json`.
-                    case json(Components.Schemas.ItemModel)
+                    case json(Components.Schemas.CalendarItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ItemModel {
+                    public var json: Components.Schemas.CalendarItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -129509,26 +129509,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.UpdateItem.Output.Ok.Body
+                public var body: Operations.UpdateCalendarItem.Output.Ok.Body
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.UpdateItem.Output.Ok.Body) {
+                public init(body: Operations.UpdateCalendarItem.Output.Ok.Body) {
                     self.body = body
                 }
             }
             /// Item changed
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/200`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
-            case ok(Operations.UpdateItem.Output.Ok)
+            case ok(Operations.UpdateCalendarItem.Output.Ok)
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
-            public var ok: Operations.UpdateItem.Output.Ok {
+            public var ok: Operations.UpdateCalendarItem.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):
@@ -129560,26 +129560,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.UpdateItem.Output.BadRequest.Body
+                public var body: Operations.UpdateCalendarItem.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.UpdateItem.Output.BadRequest.Body) {
+                public init(body: Operations.UpdateCalendarItem.Output.BadRequest.Body) {
                     self.body = body
                 }
             }
             /// Validation error, missing If-Match, or too many changes for one save
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/400`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
-            case badRequest(Operations.UpdateItem.Output.BadRequest)
+            case badRequest(Operations.UpdateCalendarItem.Output.BadRequest)
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
             /// - SeeAlso: `.badRequest`.
-            public var badRequest: Operations.UpdateItem.Output.BadRequest {
+            public var badRequest: Operations.UpdateCalendarItem.Output.BadRequest {
                 get throws {
                     switch self {
                     case let .badRequest(response):
@@ -129611,26 +129611,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.UpdateItem.Output.Unauthorized.Body
+                public var body: Operations.UpdateCalendarItem.Output.Unauthorized.Body
                 /// Creates a new `Unauthorized`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.UpdateItem.Output.Unauthorized.Body) {
+                public init(body: Operations.UpdateCalendarItem.Output.Unauthorized.Body) {
                     self.body = body
                 }
             }
             /// Unauthorized
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/401`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)/responses/401`.
             ///
             /// HTTP response code: `401 unauthorized`.
-            case unauthorized(Operations.UpdateItem.Output.Unauthorized)
+            case unauthorized(Operations.UpdateCalendarItem.Output.Unauthorized)
             /// The associated value of the enum case if `self` is `.unauthorized`.
             ///
             /// - Throws: An error if `self` is not `.unauthorized`.
             /// - SeeAlso: `.unauthorized`.
-            public var unauthorized: Operations.UpdateItem.Output.Unauthorized {
+            public var unauthorized: Operations.UpdateCalendarItem.Output.Unauthorized {
                 get throws {
                     switch self {
                     case let .unauthorized(response):
@@ -129662,26 +129662,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.UpdateItem.Output.Forbidden.Body
+                public var body: Operations.UpdateCalendarItem.Output.Forbidden.Body
                 /// Creates a new `Forbidden`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.UpdateItem.Output.Forbidden.Body) {
+                public init(body: Operations.UpdateCalendarItem.Output.Forbidden.Body) {
                     self.body = body
                 }
             }
             /// Forbidden
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/403`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)/responses/403`.
             ///
             /// HTTP response code: `403 forbidden`.
-            case forbidden(Operations.UpdateItem.Output.Forbidden)
+            case forbidden(Operations.UpdateCalendarItem.Output.Forbidden)
             /// The associated value of the enum case if `self` is `.forbidden`.
             ///
             /// - Throws: An error if `self` is not `.forbidden`.
             /// - SeeAlso: `.forbidden`.
-            public var forbidden: Operations.UpdateItem.Output.Forbidden {
+            public var forbidden: Operations.UpdateCalendarItem.Output.Forbidden {
                 get throws {
                     switch self {
                     case let .forbidden(response):
@@ -129713,26 +129713,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.UpdateItem.Output.NotFound.Body
+                public var body: Operations.UpdateCalendarItem.Output.NotFound.Body
                 /// Creates a new `NotFound`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.UpdateItem.Output.NotFound.Body) {
+                public init(body: Operations.UpdateCalendarItem.Output.NotFound.Body) {
                     self.body = body
                 }
             }
             /// Item not found
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/404`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)/responses/404`.
             ///
             /// HTTP response code: `404 notFound`.
-            case notFound(Operations.UpdateItem.Output.NotFound)
+            case notFound(Operations.UpdateCalendarItem.Output.NotFound)
             /// The associated value of the enum case if `self` is `.notFound`.
             ///
             /// - Throws: An error if `self` is not `.notFound`.
             /// - SeeAlso: `.notFound`.
-            public var notFound: Operations.UpdateItem.Output.NotFound {
+            public var notFound: Operations.UpdateCalendarItem.Output.NotFound {
                 get throws {
                     switch self {
                     case let .notFound(response):
@@ -129749,12 +129749,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -129764,26 +129764,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.UpdateItem.Output.Conflict.Body
+                public var body: Operations.UpdateCalendarItem.Output.Conflict.Body
                 /// Creates a new `Conflict`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.UpdateItem.Output.Conflict.Body) {
+                public init(body: Operations.UpdateCalendarItem.Output.Conflict.Body) {
                     self.body = body
                 }
             }
             /// The item is owned by a booking and the change would move it or change its calendars or customer (managed_by_booking), the version moved on (item_changed), a collision (schedule_conflict) or calendar_busy
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/409`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)/responses/409`.
             ///
             /// HTTP response code: `409 conflict`.
-            case conflict(Operations.UpdateItem.Output.Conflict)
+            case conflict(Operations.UpdateCalendarItem.Output.Conflict)
             /// The associated value of the enum case if `self` is `.conflict`.
             ///
             /// - Throws: An error if `self` is not `.conflict`.
             /// - SeeAlso: `.conflict`.
-            public var conflict: Operations.UpdateItem.Output.Conflict {
+            public var conflict: Operations.UpdateCalendarItem.Output.Conflict {
                 get throws {
                     switch self {
                     case let .conflict(response):
@@ -129802,13 +129802,13 @@ public enum Operations {
             }
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
-            case internalServerError(Operations.UpdateItem.Output.InternalServerError)
+            case internalServerError(Operations.UpdateCalendarItem.Output.InternalServerError)
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
             public static var internalServerError: Self {
@@ -129818,7 +129818,7 @@ public enum Operations {
             ///
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
-            public var internalServerError: Operations.UpdateItem.Output.InternalServerError {
+            public var internalServerError: Operations.UpdateCalendarItem.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -129867,9 +129867,9 @@ public enum Operations {
     /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
-    public enum DeleteItem {
-        public static let id: Swift.String = "DeleteItem"
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)`.
+    public enum DeleteCalendarItem {
+        public static let id: Swift.String = "DeleteCalendarItem"
         public struct Input: Sendable, Hashable {
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/path`.
             public struct Path: Sendable, Hashable {
@@ -129883,7 +129883,7 @@ public enum Operations {
                     self.itemId = itemId
                 }
             }
-            public var path: Operations.DeleteItem.Input.Path
+            public var path: Operations.DeleteCalendarItem.Input.Path
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/query`.
             public struct Query: Sendable, Hashable {
                 ///
@@ -129914,14 +129914,14 @@ public enum Operations {
                     self.occurrence = occurrence
                 }
             }
-            public var query: Operations.DeleteItem.Input.Query
+            public var query: Operations.DeleteCalendarItem.Input.Query
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/header`.
             public struct Headers: Sendable, Hashable {
                 ///
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/header/If-Match`.
                 public var ifMatch: Swift.String?
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteItem.AcceptableContentType>]
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteCalendarItem.AcceptableContentType>]
                 /// Creates a new `Headers`.
                 ///
                 /// - Parameters:
@@ -129929,13 +129929,13 @@ public enum Operations {
                 ///   - accept:
                 public init(
                     ifMatch: Swift.String? = nil,
-                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteItem.AcceptableContentType>] = .defaultValues()
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteCalendarItem.AcceptableContentType>] = .defaultValues()
                 ) {
                     self.ifMatch = ifMatch
                     self.accept = accept
                 }
             }
-            public var headers: Operations.DeleteItem.Input.Headers
+            public var headers: Operations.DeleteCalendarItem.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
@@ -129943,9 +129943,9 @@ public enum Operations {
             ///   - query:
             ///   - headers:
             public init(
-                path: Operations.DeleteItem.Input.Path,
-                query: Operations.DeleteItem.Input.Query,
-                headers: Operations.DeleteItem.Input.Headers = .init()
+                path: Operations.DeleteCalendarItem.Input.Path,
+                query: Operations.DeleteCalendarItem.Input.Query,
+                headers: Operations.DeleteCalendarItem.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
@@ -129972,26 +129972,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.DeleteItem.Output.Ok.Body
+                public var body: Operations.DeleteCalendarItem.Output.Ok.Body
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.DeleteItem.Output.Ok.Body) {
+                public init(body: Operations.DeleteCalendarItem.Output.Ok.Body) {
                     self.body = body
                 }
             }
             /// Item deleted
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/200`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
-            case ok(Operations.DeleteItem.Output.Ok)
+            case ok(Operations.DeleteCalendarItem.Output.Ok)
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
-            public var ok: Operations.DeleteItem.Output.Ok {
+            public var ok: Operations.DeleteCalendarItem.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):
@@ -130023,26 +130023,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.DeleteItem.Output.BadRequest.Body
+                public var body: Operations.DeleteCalendarItem.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.DeleteItem.Output.BadRequest.Body) {
+                public init(body: Operations.DeleteCalendarItem.Output.BadRequest.Body) {
                     self.body = body
                 }
             }
             /// Missing If-Match or malformed ids
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/400`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
-            case badRequest(Operations.DeleteItem.Output.BadRequest)
+            case badRequest(Operations.DeleteCalendarItem.Output.BadRequest)
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
             /// - SeeAlso: `.badRequest`.
-            public var badRequest: Operations.DeleteItem.Output.BadRequest {
+            public var badRequest: Operations.DeleteCalendarItem.Output.BadRequest {
                 get throws {
                     switch self {
                     case let .badRequest(response):
@@ -130074,26 +130074,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.DeleteItem.Output.Unauthorized.Body
+                public var body: Operations.DeleteCalendarItem.Output.Unauthorized.Body
                 /// Creates a new `Unauthorized`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.DeleteItem.Output.Unauthorized.Body) {
+                public init(body: Operations.DeleteCalendarItem.Output.Unauthorized.Body) {
                     self.body = body
                 }
             }
             /// Unauthorized
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/401`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)/responses/401`.
             ///
             /// HTTP response code: `401 unauthorized`.
-            case unauthorized(Operations.DeleteItem.Output.Unauthorized)
+            case unauthorized(Operations.DeleteCalendarItem.Output.Unauthorized)
             /// The associated value of the enum case if `self` is `.unauthorized`.
             ///
             /// - Throws: An error if `self` is not `.unauthorized`.
             /// - SeeAlso: `.unauthorized`.
-            public var unauthorized: Operations.DeleteItem.Output.Unauthorized {
+            public var unauthorized: Operations.DeleteCalendarItem.Output.Unauthorized {
                 get throws {
                     switch self {
                     case let .unauthorized(response):
@@ -130125,26 +130125,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.DeleteItem.Output.Forbidden.Body
+                public var body: Operations.DeleteCalendarItem.Output.Forbidden.Body
                 /// Creates a new `Forbidden`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.DeleteItem.Output.Forbidden.Body) {
+                public init(body: Operations.DeleteCalendarItem.Output.Forbidden.Body) {
                     self.body = body
                 }
             }
             /// Forbidden
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/403`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)/responses/403`.
             ///
             /// HTTP response code: `403 forbidden`.
-            case forbidden(Operations.DeleteItem.Output.Forbidden)
+            case forbidden(Operations.DeleteCalendarItem.Output.Forbidden)
             /// The associated value of the enum case if `self` is `.forbidden`.
             ///
             /// - Throws: An error if `self` is not `.forbidden`.
             /// - SeeAlso: `.forbidden`.
-            public var forbidden: Operations.DeleteItem.Output.Forbidden {
+            public var forbidden: Operations.DeleteCalendarItem.Output.Forbidden {
                 get throws {
                     switch self {
                     case let .forbidden(response):
@@ -130176,26 +130176,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.DeleteItem.Output.NotFound.Body
+                public var body: Operations.DeleteCalendarItem.Output.NotFound.Body
                 /// Creates a new `NotFound`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.DeleteItem.Output.NotFound.Body) {
+                public init(body: Operations.DeleteCalendarItem.Output.NotFound.Body) {
                     self.body = body
                 }
             }
             /// Item not found, or already deleted
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/404`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)/responses/404`.
             ///
             /// HTTP response code: `404 notFound`.
-            case notFound(Operations.DeleteItem.Output.NotFound)
+            case notFound(Operations.DeleteCalendarItem.Output.NotFound)
             /// The associated value of the enum case if `self` is `.notFound`.
             ///
             /// - Throws: An error if `self` is not `.notFound`.
             /// - SeeAlso: `.notFound`.
-            public var notFound: Operations.DeleteItem.Output.NotFound {
+            public var notFound: Operations.DeleteCalendarItem.Output.NotFound {
                 get throws {
                     switch self {
                     case let .notFound(response):
@@ -130212,12 +130212,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -130227,26 +130227,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.DeleteItem.Output.Conflict.Body
+                public var body: Operations.DeleteCalendarItem.Output.Conflict.Body
                 /// Creates a new `Conflict`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.DeleteItem.Output.Conflict.Body) {
+                public init(body: Operations.DeleteCalendarItem.Output.Conflict.Body) {
                     self.body = body
                 }
             }
             /// The item is owned by a booking (managed_by_booking), the version moved on (item_changed) or calendar_busy
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/409`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)/responses/409`.
             ///
             /// HTTP response code: `409 conflict`.
-            case conflict(Operations.DeleteItem.Output.Conflict)
+            case conflict(Operations.DeleteCalendarItem.Output.Conflict)
             /// The associated value of the enum case if `self` is `.conflict`.
             ///
             /// - Throws: An error if `self` is not `.conflict`.
             /// - SeeAlso: `.conflict`.
-            public var conflict: Operations.DeleteItem.Output.Conflict {
+            public var conflict: Operations.DeleteCalendarItem.Output.Conflict {
                 get throws {
                     switch self {
                     case let .conflict(response):
@@ -130265,13 +130265,13 @@ public enum Operations {
             }
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
-            case internalServerError(Operations.DeleteItem.Output.InternalServerError)
+            case internalServerError(Operations.DeleteCalendarItem.Output.InternalServerError)
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
             public static var internalServerError: Self {
@@ -130281,7 +130281,7 @@ public enum Operations {
             ///
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
-            public var internalServerError: Operations.DeleteItem.Output.InternalServerError {
+            public var internalServerError: Operations.DeleteCalendarItem.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -130330,9 +130330,9 @@ public enum Operations {
     /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing. An item owned by a booking is refused with 409 managed_by_booking: cancel the booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
-    public enum CancelItem {
-        public static let id: Swift.String = "CancelItem"
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)`.
+    public enum CancelCalendarItem {
+        public static let id: Swift.String = "CancelCalendarItem"
         public struct Input: Sendable, Hashable {
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/path`.
             public struct Path: Sendable, Hashable {
@@ -130346,7 +130346,7 @@ public enum Operations {
                     self.itemId = itemId
                 }
             }
-            public var path: Operations.CancelItem.Input.Path
+            public var path: Operations.CancelCalendarItem.Input.Path
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/query`.
             public struct Query: Sendable, Hashable {
                 ///
@@ -130377,14 +130377,14 @@ public enum Operations {
                     self.occurrence = occurrence
                 }
             }
-            public var query: Operations.CancelItem.Input.Query
+            public var query: Operations.CancelCalendarItem.Input.Query
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/header`.
             public struct Headers: Sendable, Hashable {
                 ///
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/header/If-Match`.
                 public var ifMatch: Swift.String?
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CancelItem.AcceptableContentType>]
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CancelCalendarItem.AcceptableContentType>]
                 /// Creates a new `Headers`.
                 ///
                 /// - Parameters:
@@ -130392,13 +130392,13 @@ public enum Operations {
                 ///   - accept:
                 public init(
                     ifMatch: Swift.String? = nil,
-                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CancelItem.AcceptableContentType>] = .defaultValues()
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CancelCalendarItem.AcceptableContentType>] = .defaultValues()
                 ) {
                     self.ifMatch = ifMatch
                     self.accept = accept
                 }
             }
-            public var headers: Operations.CancelItem.Input.Headers
+            public var headers: Operations.CancelCalendarItem.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
@@ -130406,9 +130406,9 @@ public enum Operations {
             ///   - query:
             ///   - headers:
             public init(
-                path: Operations.CancelItem.Input.Path,
-                query: Operations.CancelItem.Input.Query,
-                headers: Operations.CancelItem.Input.Headers = .init()
+                path: Operations.CancelCalendarItem.Input.Path,
+                query: Operations.CancelCalendarItem.Input.Query,
+                headers: Operations.CancelCalendarItem.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
@@ -130420,12 +130420,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/200/content/application\/json`.
-                    case json(Components.Schemas.ItemModel)
+                    case json(Components.Schemas.CalendarItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ItemModel {
+                    public var json: Components.Schemas.CalendarItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -130435,26 +130435,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CancelItem.Output.Ok.Body
+                public var body: Operations.CancelCalendarItem.Output.Ok.Body
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CancelItem.Output.Ok.Body) {
+                public init(body: Operations.CancelCalendarItem.Output.Ok.Body) {
                     self.body = body
                 }
             }
             /// Item cancelled
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/200`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
-            case ok(Operations.CancelItem.Output.Ok)
+            case ok(Operations.CancelCalendarItem.Output.Ok)
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
-            public var ok: Operations.CancelItem.Output.Ok {
+            public var ok: Operations.CancelCalendarItem.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):
@@ -130486,26 +130486,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CancelItem.Output.BadRequest.Body
+                public var body: Operations.CancelCalendarItem.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CancelItem.Output.BadRequest.Body) {
+                public init(body: Operations.CancelCalendarItem.Output.BadRequest.Body) {
                     self.body = body
                 }
             }
             /// Missing If-Match or malformed ids
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/400`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
-            case badRequest(Operations.CancelItem.Output.BadRequest)
+            case badRequest(Operations.CancelCalendarItem.Output.BadRequest)
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
             /// - SeeAlso: `.badRequest`.
-            public var badRequest: Operations.CancelItem.Output.BadRequest {
+            public var badRequest: Operations.CancelCalendarItem.Output.BadRequest {
                 get throws {
                     switch self {
                     case let .badRequest(response):
@@ -130537,26 +130537,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CancelItem.Output.Unauthorized.Body
+                public var body: Operations.CancelCalendarItem.Output.Unauthorized.Body
                 /// Creates a new `Unauthorized`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CancelItem.Output.Unauthorized.Body) {
+                public init(body: Operations.CancelCalendarItem.Output.Unauthorized.Body) {
                     self.body = body
                 }
             }
             /// Unauthorized
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/401`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)/responses/401`.
             ///
             /// HTTP response code: `401 unauthorized`.
-            case unauthorized(Operations.CancelItem.Output.Unauthorized)
+            case unauthorized(Operations.CancelCalendarItem.Output.Unauthorized)
             /// The associated value of the enum case if `self` is `.unauthorized`.
             ///
             /// - Throws: An error if `self` is not `.unauthorized`.
             /// - SeeAlso: `.unauthorized`.
-            public var unauthorized: Operations.CancelItem.Output.Unauthorized {
+            public var unauthorized: Operations.CancelCalendarItem.Output.Unauthorized {
                 get throws {
                     switch self {
                     case let .unauthorized(response):
@@ -130588,26 +130588,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CancelItem.Output.Forbidden.Body
+                public var body: Operations.CancelCalendarItem.Output.Forbidden.Body
                 /// Creates a new `Forbidden`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CancelItem.Output.Forbidden.Body) {
+                public init(body: Operations.CancelCalendarItem.Output.Forbidden.Body) {
                     self.body = body
                 }
             }
             /// Forbidden
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/403`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)/responses/403`.
             ///
             /// HTTP response code: `403 forbidden`.
-            case forbidden(Operations.CancelItem.Output.Forbidden)
+            case forbidden(Operations.CancelCalendarItem.Output.Forbidden)
             /// The associated value of the enum case if `self` is `.forbidden`.
             ///
             /// - Throws: An error if `self` is not `.forbidden`.
             /// - SeeAlso: `.forbidden`.
-            public var forbidden: Operations.CancelItem.Output.Forbidden {
+            public var forbidden: Operations.CancelCalendarItem.Output.Forbidden {
                 get throws {
                     switch self {
                     case let .forbidden(response):
@@ -130639,26 +130639,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CancelItem.Output.NotFound.Body
+                public var body: Operations.CancelCalendarItem.Output.NotFound.Body
                 /// Creates a new `NotFound`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CancelItem.Output.NotFound.Body) {
+                public init(body: Operations.CancelCalendarItem.Output.NotFound.Body) {
                     self.body = body
                 }
             }
             /// Item not found
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/404`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)/responses/404`.
             ///
             /// HTTP response code: `404 notFound`.
-            case notFound(Operations.CancelItem.Output.NotFound)
+            case notFound(Operations.CancelCalendarItem.Output.NotFound)
             /// The associated value of the enum case if `self` is `.notFound`.
             ///
             /// - Throws: An error if `self` is not `.notFound`.
             /// - SeeAlso: `.notFound`.
-            public var notFound: Operations.CancelItem.Output.NotFound {
+            public var notFound: Operations.CancelCalendarItem.Output.NotFound {
                 get throws {
                     switch self {
                     case let .notFound(response):
@@ -130675,12 +130675,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -130690,26 +130690,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.CancelItem.Output.Conflict.Body
+                public var body: Operations.CancelCalendarItem.Output.Conflict.Body
                 /// Creates a new `Conflict`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.CancelItem.Output.Conflict.Body) {
+                public init(body: Operations.CancelCalendarItem.Output.Conflict.Body) {
                     self.body = body
                 }
             }
             /// The item is owned by a booking (managed_by_booking), the version moved on (item_changed) or calendar_busy
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/409`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)/responses/409`.
             ///
             /// HTTP response code: `409 conflict`.
-            case conflict(Operations.CancelItem.Output.Conflict)
+            case conflict(Operations.CancelCalendarItem.Output.Conflict)
             /// The associated value of the enum case if `self` is `.conflict`.
             ///
             /// - Throws: An error if `self` is not `.conflict`.
             /// - SeeAlso: `.conflict`.
-            public var conflict: Operations.CancelItem.Output.Conflict {
+            public var conflict: Operations.CancelCalendarItem.Output.Conflict {
                 get throws {
                     switch self {
                     case let .conflict(response):
@@ -130728,13 +130728,13 @@ public enum Operations {
             }
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
-            case internalServerError(Operations.CancelItem.Output.InternalServerError)
+            case internalServerError(Operations.CancelCalendarItem.Output.InternalServerError)
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
             public static var internalServerError: Self {
@@ -130744,7 +130744,7 @@ public enum Operations {
             ///
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
-            public var internalServerError: Operations.CancelItem.Output.InternalServerError {
+            public var internalServerError: Operations.CancelCalendarItem.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -130793,9 +130793,9 @@ public enum Operations {
     /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
-    public enum RestoreItem {
-        public static let id: Swift.String = "RestoreItem"
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)`.
+    public enum RestoreCalendarItem {
+        public static let id: Swift.String = "RestoreCalendarItem"
         public struct Input: Sendable, Hashable {
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/path`.
             public struct Path: Sendable, Hashable {
@@ -130809,7 +130809,7 @@ public enum Operations {
                     self.itemId = itemId
                 }
             }
-            public var path: Operations.RestoreItem.Input.Path
+            public var path: Operations.RestoreCalendarItem.Input.Path
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/query`.
             public struct Query: Sendable, Hashable {
                 ///
@@ -130840,14 +130840,14 @@ public enum Operations {
                     self.occurrence = occurrence
                 }
             }
-            public var query: Operations.RestoreItem.Input.Query
+            public var query: Operations.RestoreCalendarItem.Input.Query
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/header`.
             public struct Headers: Sendable, Hashable {
                 ///
                 ///
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/header/If-Match`.
                 public var ifMatch: Swift.String?
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.RestoreItem.AcceptableContentType>]
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.RestoreCalendarItem.AcceptableContentType>]
                 /// Creates a new `Headers`.
                 ///
                 /// - Parameters:
@@ -130855,13 +130855,13 @@ public enum Operations {
                 ///   - accept:
                 public init(
                     ifMatch: Swift.String? = nil,
-                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.RestoreItem.AcceptableContentType>] = .defaultValues()
+                    accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.RestoreCalendarItem.AcceptableContentType>] = .defaultValues()
                 ) {
                     self.ifMatch = ifMatch
                     self.accept = accept
                 }
             }
-            public var headers: Operations.RestoreItem.Input.Headers
+            public var headers: Operations.RestoreCalendarItem.Input.Headers
             /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/requestBody`.
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/requestBody/json`.
@@ -130880,9 +130880,9 @@ public enum Operations {
                     }
                 }
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/requestBody/content/application\/json`.
-                case json(Operations.RestoreItem.Input.Body.JsonPayload)
+                case json(Operations.RestoreCalendarItem.Input.Body.JsonPayload)
             }
-            public var body: Operations.RestoreItem.Input.Body
+            public var body: Operations.RestoreCalendarItem.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
@@ -130891,10 +130891,10 @@ public enum Operations {
             ///   - headers:
             ///   - body:
             public init(
-                path: Operations.RestoreItem.Input.Path,
-                query: Operations.RestoreItem.Input.Query,
-                headers: Operations.RestoreItem.Input.Headers = .init(),
-                body: Operations.RestoreItem.Input.Body
+                path: Operations.RestoreCalendarItem.Input.Path,
+                query: Operations.RestoreCalendarItem.Input.Query,
+                headers: Operations.RestoreCalendarItem.Input.Headers = .init(),
+                body: Operations.RestoreCalendarItem.Input.Body
             ) {
                 self.path = path
                 self.query = query
@@ -130907,12 +130907,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/200/content/application\/json`.
-                    case json(Components.Schemas.ItemModel)
+                    case json(Components.Schemas.CalendarItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ItemModel {
+                    public var json: Components.Schemas.CalendarItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -130922,26 +130922,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.RestoreItem.Output.Ok.Body
+                public var body: Operations.RestoreCalendarItem.Output.Ok.Body
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.RestoreItem.Output.Ok.Body) {
+                public init(body: Operations.RestoreCalendarItem.Output.Ok.Body) {
                     self.body = body
                 }
             }
             /// Item restored
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/200`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
-            case ok(Operations.RestoreItem.Output.Ok)
+            case ok(Operations.RestoreCalendarItem.Output.Ok)
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
-            public var ok: Operations.RestoreItem.Output.Ok {
+            public var ok: Operations.RestoreCalendarItem.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):
@@ -130973,26 +130973,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.RestoreItem.Output.BadRequest.Body
+                public var body: Operations.RestoreCalendarItem.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.RestoreItem.Output.BadRequest.Body) {
+                public init(body: Operations.RestoreCalendarItem.Output.BadRequest.Body) {
                     self.body = body
                 }
             }
             /// Missing If-Match or malformed ids
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/400`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
-            case badRequest(Operations.RestoreItem.Output.BadRequest)
+            case badRequest(Operations.RestoreCalendarItem.Output.BadRequest)
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
             /// - SeeAlso: `.badRequest`.
-            public var badRequest: Operations.RestoreItem.Output.BadRequest {
+            public var badRequest: Operations.RestoreCalendarItem.Output.BadRequest {
                 get throws {
                     switch self {
                     case let .badRequest(response):
@@ -131024,26 +131024,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.RestoreItem.Output.Unauthorized.Body
+                public var body: Operations.RestoreCalendarItem.Output.Unauthorized.Body
                 /// Creates a new `Unauthorized`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.RestoreItem.Output.Unauthorized.Body) {
+                public init(body: Operations.RestoreCalendarItem.Output.Unauthorized.Body) {
                     self.body = body
                 }
             }
             /// Unauthorized
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/401`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)/responses/401`.
             ///
             /// HTTP response code: `401 unauthorized`.
-            case unauthorized(Operations.RestoreItem.Output.Unauthorized)
+            case unauthorized(Operations.RestoreCalendarItem.Output.Unauthorized)
             /// The associated value of the enum case if `self` is `.unauthorized`.
             ///
             /// - Throws: An error if `self` is not `.unauthorized`.
             /// - SeeAlso: `.unauthorized`.
-            public var unauthorized: Operations.RestoreItem.Output.Unauthorized {
+            public var unauthorized: Operations.RestoreCalendarItem.Output.Unauthorized {
                 get throws {
                     switch self {
                     case let .unauthorized(response):
@@ -131075,26 +131075,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.RestoreItem.Output.Forbidden.Body
+                public var body: Operations.RestoreCalendarItem.Output.Forbidden.Body
                 /// Creates a new `Forbidden`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.RestoreItem.Output.Forbidden.Body) {
+                public init(body: Operations.RestoreCalendarItem.Output.Forbidden.Body) {
                     self.body = body
                 }
             }
             /// Forbidden
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/403`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)/responses/403`.
             ///
             /// HTTP response code: `403 forbidden`.
-            case forbidden(Operations.RestoreItem.Output.Forbidden)
+            case forbidden(Operations.RestoreCalendarItem.Output.Forbidden)
             /// The associated value of the enum case if `self` is `.forbidden`.
             ///
             /// - Throws: An error if `self` is not `.forbidden`.
             /// - SeeAlso: `.forbidden`.
-            public var forbidden: Operations.RestoreItem.Output.Forbidden {
+            public var forbidden: Operations.RestoreCalendarItem.Output.Forbidden {
                 get throws {
                     switch self {
                     case let .forbidden(response):
@@ -131126,26 +131126,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.RestoreItem.Output.NotFound.Body
+                public var body: Operations.RestoreCalendarItem.Output.NotFound.Body
                 /// Creates a new `NotFound`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.RestoreItem.Output.NotFound.Body) {
+                public init(body: Operations.RestoreCalendarItem.Output.NotFound.Body) {
                     self.body = body
                 }
             }
             /// Item not found
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/404`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)/responses/404`.
             ///
             /// HTTP response code: `404 notFound`.
-            case notFound(Operations.RestoreItem.Output.NotFound)
+            case notFound(Operations.RestoreCalendarItem.Output.NotFound)
             /// The associated value of the enum case if `self` is `.notFound`.
             ///
             /// - Throws: An error if `self` is not `.notFound`.
             /// - SeeAlso: `.notFound`.
-            public var notFound: Operations.RestoreItem.Output.NotFound {
+            public var notFound: Operations.RestoreCalendarItem.Output.NotFound {
                 get throws {
                     switch self {
                     case let .notFound(response):
@@ -131162,12 +131162,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.SchedulingConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.SchedulingConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -131177,26 +131177,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.RestoreItem.Output.Conflict.Body
+                public var body: Operations.RestoreCalendarItem.Output.Conflict.Body
                 /// Creates a new `Conflict`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.RestoreItem.Output.Conflict.Body) {
+                public init(body: Operations.RestoreCalendarItem.Output.Conflict.Body) {
                     self.body = body
                 }
             }
             /// The item is owned by a booking (managed_by_booking), the version moved on (item_changed), a collision (schedule_conflict) or calendar_busy
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/409`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)/responses/409`.
             ///
             /// HTTP response code: `409 conflict`.
-            case conflict(Operations.RestoreItem.Output.Conflict)
+            case conflict(Operations.RestoreCalendarItem.Output.Conflict)
             /// The associated value of the enum case if `self` is `.conflict`.
             ///
             /// - Throws: An error if `self` is not `.conflict`.
             /// - SeeAlso: `.conflict`.
-            public var conflict: Operations.RestoreItem.Output.Conflict {
+            public var conflict: Operations.RestoreCalendarItem.Output.Conflict {
                 get throws {
                     switch self {
                     case let .conflict(response):
@@ -131215,13 +131215,13 @@ public enum Operations {
             }
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
-            case internalServerError(Operations.RestoreItem.Output.InternalServerError)
+            case internalServerError(Operations.RestoreCalendarItem.Output.InternalServerError)
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
             public static var internalServerError: Self {
@@ -131231,7 +131231,7 @@ public enum Operations {
             ///
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
-            public var internalServerError: Operations.RestoreItem.Output.InternalServerError {
+            public var internalServerError: Operations.RestoreCalendarItem.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):
@@ -131665,9 +131665,9 @@ public enum Operations {
     /// The items of a customer, vendor, employee or contractor of the company whose time, with setup and cleanup, overlaps the range from to to (at most 93 days), in time order: upcoming items and history are the same read with another range. from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). Only the items of the company in companyId are returned, also when the person has items in another company of the tenant. An item with several people is listed under each; cancelled items are included with their status. An external person has no id and cannot be read this way.
     ///
     /// - Remark: HTTP `GET /scheduling/parties/{type}/{partyId}/items`.
-    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)`.
-    public enum GetPartyItems {
-        public static let id: Swift.String = "GetPartyItems"
+    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)`.
+    public enum GetPartyCalendarItems {
+        public static let id: Swift.String = "GetPartyCalendarItems"
         public struct Input: Sendable, Hashable {
             /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/path`.
             public struct Path: Sendable, Hashable {
@@ -131688,7 +131688,7 @@ public enum Operations {
                     self.partyId = partyId
                 }
             }
-            public var path: Operations.GetPartyItems.Input.Path
+            public var path: Operations.GetPartyCalendarItems.Input.Path
             /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/query`.
             public struct Query: Sendable, Hashable {
                 ///
@@ -131719,19 +131719,19 @@ public enum Operations {
                     self.to = to
                 }
             }
-            public var query: Operations.GetPartyItems.Input.Query
+            public var query: Operations.GetPartyCalendarItems.Input.Query
             /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/header`.
             public struct Headers: Sendable, Hashable {
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetPartyItems.AcceptableContentType>]
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetPartyCalendarItems.AcceptableContentType>]
                 /// Creates a new `Headers`.
                 ///
                 /// - Parameters:
                 ///   - accept:
-                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetPartyItems.AcceptableContentType>] = .defaultValues()) {
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetPartyCalendarItems.AcceptableContentType>] = .defaultValues()) {
                     self.accept = accept
                 }
             }
-            public var headers: Operations.GetPartyItems.Input.Headers
+            public var headers: Operations.GetPartyCalendarItems.Input.Headers
             /// Creates a new `Input`.
             ///
             /// - Parameters:
@@ -131739,9 +131739,9 @@ public enum Operations {
             ///   - query:
             ///   - headers:
             public init(
-                path: Operations.GetPartyItems.Input.Path,
-                query: Operations.GetPartyItems.Input.Query,
-                headers: Operations.GetPartyItems.Input.Headers = .init()
+                path: Operations.GetPartyCalendarItems.Input.Path,
+                query: Operations.GetPartyCalendarItems.Input.Query,
+                headers: Operations.GetPartyCalendarItems.Input.Headers = .init()
             ) {
                 self.path = path
                 self.query = query
@@ -131942,9 +131942,9 @@ public enum Operations {
                             }
                         }
                         /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/Items`.
-                        public typealias ItemsPayload = [Operations.GetPartyItems.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
+                        public typealias ItemsPayload = [Operations.GetPartyCalendarItems.Output.Ok.Body.JsonPayload.ItemsPayloadPayload]
                         /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/Items`.
-                        public var items: Operations.GetPartyItems.Output.Ok.Body.JsonPayload.ItemsPayload?
+                        public var items: Operations.GetPartyCalendarItems.Output.Ok.Body.JsonPayload.ItemsPayload?
                         /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/json/PartyId`.
                         public var partyId: Swift.String?
                         /// customer, vendor, employee or contractor
@@ -131963,7 +131963,7 @@ public enum Operations {
                         ///   - to:
                         public init(
                             from: Foundation.Date? = nil,
-                            items: Operations.GetPartyItems.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
+                            items: Operations.GetPartyCalendarItems.Output.Ok.Body.JsonPayload.ItemsPayload? = nil,
                             partyId: Swift.String? = nil,
                             partyType: Swift.String? = nil,
                             to: Foundation.Date? = nil
@@ -131983,12 +131983,12 @@ public enum Operations {
                         }
                     }
                     /// - Remark: Generated from `#/paths/scheduling/parties/{type}/{partyId}/items/GET/responses/200/content/application\/json`.
-                    case json(Operations.GetPartyItems.Output.Ok.Body.JsonPayload)
+                    case json(Operations.GetPartyCalendarItems.Output.Ok.Body.JsonPayload)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.GetPartyItems.Output.Ok.Body.JsonPayload {
+                    public var json: Operations.GetPartyCalendarItems.Output.Ok.Body.JsonPayload {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -131998,26 +131998,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetPartyItems.Output.Ok.Body
+                public var body: Operations.GetPartyCalendarItems.Output.Ok.Body
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetPartyItems.Output.Ok.Body) {
+                public init(body: Operations.GetPartyCalendarItems.Output.Ok.Body) {
                     self.body = body
                 }
             }
             /// The items of the person
             ///
-            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/200`.
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)/responses/200`.
             ///
             /// HTTP response code: `200 ok`.
-            case ok(Operations.GetPartyItems.Output.Ok)
+            case ok(Operations.GetPartyCalendarItems.Output.Ok)
             /// The associated value of the enum case if `self` is `.ok`.
             ///
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
-            public var ok: Operations.GetPartyItems.Output.Ok {
+            public var ok: Operations.GetPartyCalendarItems.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):
@@ -132049,26 +132049,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetPartyItems.Output.BadRequest.Body
+                public var body: Operations.GetPartyCalendarItems.Output.BadRequest.Body
                 /// Creates a new `BadRequest`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetPartyItems.Output.BadRequest.Body) {
+                public init(body: Operations.GetPartyCalendarItems.Output.BadRequest.Body) {
                     self.body = body
                 }
             }
             /// Missing or malformed parameters, a party type other than customer, vendor, employee or contractor, or a range over 93 days
             ///
-            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/400`.
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)/responses/400`.
             ///
             /// HTTP response code: `400 badRequest`.
-            case badRequest(Operations.GetPartyItems.Output.BadRequest)
+            case badRequest(Operations.GetPartyCalendarItems.Output.BadRequest)
             /// The associated value of the enum case if `self` is `.badRequest`.
             ///
             /// - Throws: An error if `self` is not `.badRequest`.
             /// - SeeAlso: `.badRequest`.
-            public var badRequest: Operations.GetPartyItems.Output.BadRequest {
+            public var badRequest: Operations.GetPartyCalendarItems.Output.BadRequest {
                 get throws {
                     switch self {
                     case let .badRequest(response):
@@ -132100,26 +132100,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetPartyItems.Output.Unauthorized.Body
+                public var body: Operations.GetPartyCalendarItems.Output.Unauthorized.Body
                 /// Creates a new `Unauthorized`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetPartyItems.Output.Unauthorized.Body) {
+                public init(body: Operations.GetPartyCalendarItems.Output.Unauthorized.Body) {
                     self.body = body
                 }
             }
             /// Unauthorized
             ///
-            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/401`.
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)/responses/401`.
             ///
             /// HTTP response code: `401 unauthorized`.
-            case unauthorized(Operations.GetPartyItems.Output.Unauthorized)
+            case unauthorized(Operations.GetPartyCalendarItems.Output.Unauthorized)
             /// The associated value of the enum case if `self` is `.unauthorized`.
             ///
             /// - Throws: An error if `self` is not `.unauthorized`.
             /// - SeeAlso: `.unauthorized`.
-            public var unauthorized: Operations.GetPartyItems.Output.Unauthorized {
+            public var unauthorized: Operations.GetPartyCalendarItems.Output.Unauthorized {
                 get throws {
                     switch self {
                     case let .unauthorized(response):
@@ -132151,26 +132151,26 @@ public enum Operations {
                     }
                 }
                 /// Received HTTP response body
-                public var body: Operations.GetPartyItems.Output.Forbidden.Body
+                public var body: Operations.GetPartyCalendarItems.Output.Forbidden.Body
                 /// Creates a new `Forbidden`.
                 ///
                 /// - Parameters:
                 ///   - body: Received HTTP response body
-                public init(body: Operations.GetPartyItems.Output.Forbidden.Body) {
+                public init(body: Operations.GetPartyCalendarItems.Output.Forbidden.Body) {
                     self.body = body
                 }
             }
             /// Forbidden
             ///
-            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/403`.
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)/responses/403`.
             ///
             /// HTTP response code: `403 forbidden`.
-            case forbidden(Operations.GetPartyItems.Output.Forbidden)
+            case forbidden(Operations.GetPartyCalendarItems.Output.Forbidden)
             /// The associated value of the enum case if `self` is `.forbidden`.
             ///
             /// - Throws: An error if `self` is not `.forbidden`.
             /// - SeeAlso: `.forbidden`.
-            public var forbidden: Operations.GetPartyItems.Output.Forbidden {
+            public var forbidden: Operations.GetPartyCalendarItems.Output.Forbidden {
                 get throws {
                     switch self {
                     case let .forbidden(response):
@@ -132189,13 +132189,13 @@ public enum Operations {
             }
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
-            case internalServerError(Operations.GetPartyItems.Output.InternalServerError)
+            case internalServerError(Operations.GetPartyCalendarItems.Output.InternalServerError)
             /// Internal Server Error
             ///
-            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)/responses/500`.
+            /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)/responses/500`.
             ///
             /// HTTP response code: `500 internalServerError`.
             public static var internalServerError: Self {
@@ -132205,7 +132205,7 @@ public enum Operations {
             ///
             /// - Throws: An error if `self` is not `.internalServerError`.
             /// - SeeAlso: `.internalServerError`.
-            public var internalServerError: Operations.GetPartyItems.Output.InternalServerError {
+            public var internalServerError: Operations.GetPartyCalendarItems.Output.InternalServerError {
                 get throws {
                     switch self {
                     case let .internalServerError(response):

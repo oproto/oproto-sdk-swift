@@ -4055,6 +4055,299 @@ extension Components {
                 case hoursKnown = "HoursKnown"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CalendarItemModel`.
+        public struct CalendarItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Address`.
+            public var address: Swift.String?
+            /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/BookingId`.
+            public var bookingId: Swift.String?
+            /// The calendars the item is on
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Customer`.
+            public var customer: Components.Schemas.PartyModel?
+            /// The value for If-Match: the version in quotes
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/ETag`.
+            public var eTag: Swift.String?
+            /// The end of the appointment as an instant (UTC), without setup and cleanup
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/EndUtc`.
+            public var endUtc: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/ItemId`.
+            public var itemId: Swift.String?
+            /// appointment, meeting, busy, blocked or class
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Notes`.
+            public var notes: Swift.String?
+            /// Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/OccurrenceETag`.
+            public var occurrenceETag: Swift.String?
+            /// Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/OccurrenceId`.
+            public var occurrenceId: Swift.String?
+            /// Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/OccurrenceVersion`.
+            public var occurrenceVersion: Swift.Int64?
+            /// The local date of the start when the occurrence was created. It does not change when the occurrence moves.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/OriginalDate`.
+            public var originalDate: Swift.String?
+            /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Pending`.
+            public var pending: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/People`.
+            public var people: [Components.Schemas.PartyModel]?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Place`.
+            public var place: Components.Schemas.PlaceModel?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Repeat`.
+            public var _repeat: Components.Schemas.RepeatModel?
+            /// Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/RepeatState`.
+            public var repeatState: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Start`.
+            public var start: Swift.String?
+            /// The start as an instant (UTC)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// scheduled or cancelled
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Status`.
+            public var status: Swift.String?
+            /// IANA time zone of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Title`.
+            public var title: Swift.String?
+            /// Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/TravelAfterMinutes`.
+            public var travelAfterMinutes: Swift.Int?
+            /// Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/TravelBeforeMinutes`.
+            public var travelBeforeMinutes: Swift.Int?
+            /// The item the before leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/TravelFromItemId`.
+            public var travelFromItemId: Swift.String?
+            /// True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/TravelShort`.
+            public var travelShort: Swift.Bool?
+            /// The item the after leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/TravelToItemId`.
+            public var travelToItemId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Version`.
+            public var version: Swift.Int64?
+            /// What the save that returned the item has to say. Empty on a read.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarItemModel/Warnings`.
+            public var warnings: [Components.Schemas.ItemWarningModel]?
+            /// Creates a new `CalendarItemModel`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+            ///   - calendarIds: The calendars the item is on
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - customer:
+            ///   - eTag: The value for If-Match: the version in quotes
+            ///   - endUtc: The end of the appointment as an instant (UTC), without setup and cleanup
+            ///   - itemId:
+            ///   - kind: appointment, meeting, busy, blocked or class
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - occurrenceETag: Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
+            ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///   - occurrenceVersion: Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
+            ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
+            ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///   - people:
+            ///   - place:
+            ///   - _repeat:
+            ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///   - startUtc: The start as an instant (UTC)
+            ///   - status: scheduled or cancelled
+            ///   - timeZone: IANA time zone of the start
+            ///   - title:
+            ///   - travelAfterMinutes: Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///   - travelBeforeMinutes: Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///   - travelFromItemId: The item the before leg was worked out against: an item id, or base
+            ///   - travelShort: True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///   - travelToItemId: The item the after leg was worked out against: an item id, or base
+            ///   - version:
+            ///   - warnings: What the save that returned the item has to say. Empty on a read.
+            public init(
+                address: Swift.String? = nil,
+                bookingId: Swift.String? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                customer: Components.Schemas.PartyModel? = nil,
+                eTag: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
+                itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                occurrenceETag: Swift.String? = nil,
+                occurrenceId: Swift.String? = nil,
+                occurrenceVersion: Swift.Int64? = nil,
+                originalDate: Swift.String? = nil,
+                pending: Swift.Bool? = nil,
+                people: [Components.Schemas.PartyModel]? = nil,
+                place: Components.Schemas.PlaceModel? = nil,
+                _repeat: Components.Schemas.RepeatModel? = nil,
+                repeatState: Swift.String? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
+                status: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil,
+                travelAfterMinutes: Swift.Int? = nil,
+                travelBeforeMinutes: Swift.Int? = nil,
+                travelFromItemId: Swift.String? = nil,
+                travelShort: Swift.Bool? = nil,
+                travelToItemId: Swift.String? = nil,
+                version: Swift.Int64? = nil,
+                warnings: [Components.Schemas.ItemWarningModel]? = nil
+            ) {
+                self.address = address
+                self.bookingId = bookingId
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.customer = customer
+                self.eTag = eTag
+                self.endUtc = endUtc
+                self.itemId = itemId
+                self.kind = kind
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.occurrenceETag = occurrenceETag
+                self.occurrenceId = occurrenceId
+                self.occurrenceVersion = occurrenceVersion
+                self.originalDate = originalDate
+                self.pending = pending
+                self.people = people
+                self.place = place
+                self._repeat = _repeat
+                self.repeatState = repeatState
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.startUtc = startUtc
+                self.status = status
+                self.timeZone = timeZone
+                self.title = title
+                self.travelAfterMinutes = travelAfterMinutes
+                self.travelBeforeMinutes = travelBeforeMinutes
+                self.travelFromItemId = travelFromItemId
+                self.travelShort = travelShort
+                self.travelToItemId = travelToItemId
+                self.version = version
+                self.warnings = warnings
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case bookingId = "BookingId"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case customer = "Customer"
+                case eTag = "ETag"
+                case endUtc = "EndUtc"
+                case itemId = "ItemId"
+                case kind = "Kind"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case occurrenceETag = "OccurrenceETag"
+                case occurrenceId = "OccurrenceId"
+                case occurrenceVersion = "OccurrenceVersion"
+                case originalDate = "OriginalDate"
+                case pending = "Pending"
+                case people = "People"
+                case place = "Place"
+                case _repeat = "Repeat"
+                case repeatState = "RepeatState"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case startUtc = "StartUtc"
+                case status = "Status"
+                case timeZone = "TimeZone"
+                case title = "Title"
+                case travelAfterMinutes = "TravelAfterMinutes"
+                case travelBeforeMinutes = "TravelBeforeMinutes"
+                case travelFromItemId = "TravelFromItemId"
+                case travelShort = "TravelShort"
+                case travelToItemId = "TravelToItemId"
+                case version = "Version"
+                case warnings = "Warnings"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CalendarModel`.
         public struct CalendarModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CalendarModel/Archived`.
@@ -7965,69 +8258,6 @@ extension Components {
                 case travelToItemId = "TravelToItemId"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/ConflictModel`.
-        public struct ConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
-            ///
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
-            public var code: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload`.
-            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload/value1`.
-                public var value1: Components.Schemas.ItemConflictModel
-                /// Creates a new `ConflictsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ItemConflictModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
-            public typealias ConflictsPayload = [Components.Schemas.ConflictModel.ConflictsPayloadPayload]
-            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
-            public var conflicts: Components.Schemas.ConflictModel.ConflictsPayload?
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/Message`.
-            public var message: Swift.String?
-            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-            ///
-            /// - Remark: Generated from `#/components/schemas/ConflictModel/TotalConflicts`.
-            public var totalConflicts: Swift.Int?
-            /// Creates a new `ConflictModel`.
-            ///
-            /// - Parameters:
-            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
-            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///   - message:
-            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-            public init(
-                code: Swift.String? = nil,
-                conflicts: Components.Schemas.ConflictModel.ConflictsPayload? = nil,
-                message: Swift.String? = nil,
-                totalConflicts: Swift.Int? = nil
-            ) {
-                self.code = code
-                self.conflicts = conflicts
-                self.message = message
-                self.totalConflicts = totalConflicts
-            }
-            public enum CodingKeys: String, CodingKey {
-                case code = "Code"
-                case conflicts = "Conflicts"
-                case message = "Message"
-                case totalConflicts = "TotalConflicts"
-            }
-        }
         /// - Remark: Generated from `#/components/schemas/ConflictResponse`.
         public struct ConflictResponse: Codable, Hashable, Sendable {
             /// Why the request was refused: gallery_full or move_conflict.
@@ -9576,6 +9806,205 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case calendarIds = "CalendarIds"
                 case name = "Name"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand`.
+        public struct CreateCalendarItemCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Address`.
+            public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/AllowConflicts`.
+            public var allowConflicts: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Customer`.
+            public var customer: Components.Schemas.PartyInput?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/ItemId`.
+            public var itemId: Swift.String?
+            /// appointment, meeting, busy, blocked or class
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/People`.
+            public var people: [Components.Schemas.PartyInput]?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Place`.
+            public var place: Components.Schemas.PlaceInput?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat`.
+            public struct RepeatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat/Ends`.
+                public struct EndsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat/Ends/Count`.
+                    public var count: Swift.Int?
+                    /// For on: the last date an occurrence starts on, yyyy-MM-dd
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat/Ends/Date`.
+                    public var date: Swift.String?
+                    /// never, on or after
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat/Ends/Type`.
+                    public var _type: Swift.String?
+                    /// Creates a new `EndsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - count:
+                    ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd
+                    ///   - _type: never, on or after
+                    public init(
+                        count: Swift.Int? = nil,
+                        date: Swift.String? = nil,
+                        _type: Swift.String? = nil
+                    ) {
+                        self.count = count
+                        self.date = date
+                        self._type = _type
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case count = "Count"
+                        case date = "Date"
+                        case _type = "Type"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat/Ends`.
+                public var ends: Components.Schemas.CreateCalendarItemCommand.RepeatPayload.EndsPayload?
+                /// daily, weekly, monthly or yearly
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat/Every`.
+                public var every: Swift.String?
+                /// Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat/Interval`.
+                public var interval: Swift.Int?
+                /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat/Weekdays`.
+                public var weekdays: [Swift.Int]?
+                /// Creates a new `RepeatPayload`.
+                ///
+                /// - Parameters:
+                ///   - ends:
+                ///   - every: daily, weekly, monthly or yearly
+                ///   - interval: Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
+                ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+                public init(
+                    ends: Components.Schemas.CreateCalendarItemCommand.RepeatPayload.EndsPayload? = nil,
+                    every: Swift.String? = nil,
+                    interval: Swift.Int? = nil,
+                    weekdays: [Swift.Int]? = nil
+                ) {
+                    self.ends = ends
+                    self.every = every
+                    self.interval = interval
+                    self.weekdays = weekdays
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case ends = "Ends"
+                    case every = "Every"
+                    case interval = "Interval"
+                    case weekdays = "Weekdays"
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Repeat`.
+            public var _repeat: Components.Schemas.CreateCalendarItemCommand.RepeatPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Start`.
+            public var start: Swift.String?
+            /// IANA time zone of the start
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarItemCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `CreateCalendarItemCommand`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - allowConflicts:
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - customer:
+            ///   - itemId:
+            ///   - kind: appointment, meeting, busy, blocked or class
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - people:
+            ///   - place:
+            ///   - _repeat:
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
+            ///   - timeZone: IANA time zone of the start
+            ///   - title:
+            public init(
+                address: Swift.String? = nil,
+                allowConflicts: Swift.Bool? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                customer: Components.Schemas.PartyInput? = nil,
+                itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                people: [Components.Schemas.PartyInput]? = nil,
+                place: Components.Schemas.PlaceInput? = nil,
+                _repeat: Components.Schemas.CreateCalendarItemCommand.RepeatPayload? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.address = address
+                self.allowConflicts = allowConflicts
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.customer = customer
+                self.itemId = itemId
+                self.kind = kind
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.people = people
+                self.place = place
+                self._repeat = _repeat
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case allowConflicts = "AllowConflicts"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case customer = "Customer"
+                case itemId = "ItemId"
+                case kind = "Kind"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case people = "People"
+                case place = "Place"
+                case _repeat = "Repeat"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case timeZone = "TimeZone"
+                case title = "Title"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand`.
@@ -12362,205 +12791,6 @@ extension Components {
                 case messageToRecipient = "MessageToRecipient"
                 case termsId = "TermsId"
                 case termsName = "TermsName"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/CreateItemCommand`.
-        public struct CreateItemCommand: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Address`.
-            public var address: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/AllowConflicts`.
-            public var allowConflicts: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CalendarIds`.
-            public var calendarIds: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CleanupMinutes`.
-            public var cleanupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CleanupOverlap`.
-            public var cleanupOverlap: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer`.
-            public var customer: Components.Schemas.PartyInput?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/ItemId`.
-            public var itemId: Swift.String?
-            /// appointment, meeting, busy, blocked or class
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Kind`.
-            public var kind: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/LengthMinutes`.
-            public var lengthMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/People`.
-            public var people: [Components.Schemas.PartyInput]?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Place`.
-            public var place: Components.Schemas.PlaceInput?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat`.
-            public struct RepeatPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends`.
-                public struct EndsPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Count`.
-                    public var count: Swift.Int?
-                    /// For on: the last date an occurrence starts on, yyyy-MM-dd
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Date`.
-                    public var date: Swift.String?
-                    /// never, on or after
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Type`.
-                    public var _type: Swift.String?
-                    /// Creates a new `EndsPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - count:
-                    ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd
-                    ///   - _type: never, on or after
-                    public init(
-                        count: Swift.Int? = nil,
-                        date: Swift.String? = nil,
-                        _type: Swift.String? = nil
-                    ) {
-                        self.count = count
-                        self.date = date
-                        self._type = _type
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case count = "Count"
-                        case date = "Date"
-                        case _type = "Type"
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends`.
-                public var ends: Components.Schemas.CreateItemCommand.RepeatPayload.EndsPayload?
-                /// daily, weekly, monthly or yearly
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Every`.
-                public var every: Swift.String?
-                /// Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Interval`.
-                public var interval: Swift.Int?
-                /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Weekdays`.
-                public var weekdays: [Swift.Int]?
-                /// Creates a new `RepeatPayload`.
-                ///
-                /// - Parameters:
-                ///   - ends:
-                ///   - every: daily, weekly, monthly or yearly
-                ///   - interval: Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
-                ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
-                public init(
-                    ends: Components.Schemas.CreateItemCommand.RepeatPayload.EndsPayload? = nil,
-                    every: Swift.String? = nil,
-                    interval: Swift.Int? = nil,
-                    weekdays: [Swift.Int]? = nil
-                ) {
-                    self.ends = ends
-                    self.every = every
-                    self.interval = interval
-                    self.weekdays = weekdays
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case ends = "Ends"
-                    case every = "Every"
-                    case interval = "Interval"
-                    case weekdays = "Weekdays"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat`.
-            public var _repeat: Components.Schemas.CreateItemCommand.RepeatPayload?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/SetupMinutes`.
-            public var setupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/SetupOverlap`.
-            public var setupOverlap: Swift.Bool?
-            /// Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Start`.
-            public var start: Swift.String?
-            /// IANA time zone of the start
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/TimeZone`.
-            public var timeZone: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Title`.
-            public var title: Swift.String?
-            /// Creates a new `CreateItemCommand`.
-            ///
-            /// - Parameters:
-            ///   - address:
-            ///   - allowConflicts:
-            ///   - calendarIds:
-            ///   - cleanupMinutes:
-            ///   - cleanupOverlap:
-            ///   - customer:
-            ///   - itemId:
-            ///   - kind: appointment, meeting, busy, blocked or class
-            ///   - lengthMinutes:
-            ///   - notes:
-            ///   - people:
-            ///   - place:
-            ///   - _repeat:
-            ///   - setupMinutes:
-            ///   - setupOverlap:
-            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
-            ///   - timeZone: IANA time zone of the start
-            ///   - title:
-            public init(
-                address: Swift.String? = nil,
-                allowConflicts: Swift.Bool? = nil,
-                calendarIds: [Swift.String]? = nil,
-                cleanupMinutes: Swift.Int? = nil,
-                cleanupOverlap: Swift.Bool? = nil,
-                customer: Components.Schemas.PartyInput? = nil,
-                itemId: Swift.String? = nil,
-                kind: Swift.String? = nil,
-                lengthMinutes: Swift.Int? = nil,
-                notes: Swift.String? = nil,
-                people: [Components.Schemas.PartyInput]? = nil,
-                place: Components.Schemas.PlaceInput? = nil,
-                _repeat: Components.Schemas.CreateItemCommand.RepeatPayload? = nil,
-                setupMinutes: Swift.Int? = nil,
-                setupOverlap: Swift.Bool? = nil,
-                start: Swift.String? = nil,
-                timeZone: Swift.String? = nil,
-                title: Swift.String? = nil
-            ) {
-                self.address = address
-                self.allowConflicts = allowConflicts
-                self.calendarIds = calendarIds
-                self.cleanupMinutes = cleanupMinutes
-                self.cleanupOverlap = cleanupOverlap
-                self.customer = customer
-                self.itemId = itemId
-                self.kind = kind
-                self.lengthMinutes = lengthMinutes
-                self.notes = notes
-                self.people = people
-                self.place = place
-                self._repeat = _repeat
-                self.setupMinutes = setupMinutes
-                self.setupOverlap = setupOverlap
-                self.start = start
-                self.timeZone = timeZone
-                self.title = title
-            }
-            public enum CodingKeys: String, CodingKey {
-                case address = "Address"
-                case allowConflicts = "AllowConflicts"
-                case calendarIds = "CalendarIds"
-                case cleanupMinutes = "CleanupMinutes"
-                case cleanupOverlap = "CleanupOverlap"
-                case customer = "Customer"
-                case itemId = "ItemId"
-                case kind = "Kind"
-                case lengthMinutes = "LengthMinutes"
-                case notes = "Notes"
-                case people = "People"
-                case place = "Place"
-                case _repeat = "Repeat"
-                case setupMinutes = "SetupMinutes"
-                case setupOverlap = "SetupOverlap"
-                case start = "Start"
-                case timeZone = "TimeZone"
-                case title = "Title"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateJournalEntryCommand`.
@@ -21879,299 +22109,6 @@ extension Components {
                 case calendarId = "CalendarId"
                 case fee = "Fee"
                 case serviceId = "ServiceId"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/ItemModel`.
-        public struct ItemModel: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Address`.
-            public var address: Swift.String?
-            /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/BookingId`.
-            public var bookingId: Swift.String?
-            /// The calendars the item is on
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CalendarIds`.
-            public var calendarIds: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CleanupMinutes`.
-            public var cleanupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CleanupOverlap`.
-            public var cleanupOverlap: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CompanyId`.
-            public var companyId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CreatedBy`.
-            public var createdBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CreatedDate`.
-            public var createdDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Customer`.
-            public var customer: Components.Schemas.PartyModel?
-            /// The value for If-Match: the version in quotes
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/ETag`.
-            public var eTag: Swift.String?
-            /// The end of the appointment as an instant (UTC), without setup and cleanup
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/EndUtc`.
-            public var endUtc: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/ItemId`.
-            public var itemId: Swift.String?
-            /// appointment, meeting, busy, blocked or class
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Kind`.
-            public var kind: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/LastUpdatedBy`.
-            public var lastUpdatedBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/LastUpdatedDate`.
-            public var lastUpdatedDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/LengthMinutes`.
-            public var lengthMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Notes`.
-            public var notes: Swift.String?
-            /// Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceETag`.
-            public var occurrenceETag: Swift.String?
-            /// Stable identifier of the occurrence, {itemId}@{originalDate}
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceId`.
-            public var occurrenceId: Swift.String?
-            /// Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceVersion`.
-            public var occurrenceVersion: Swift.Int64?
-            /// The local date of the start when the occurrence was created. It does not change when the occurrence moves.
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/OriginalDate`.
-            public var originalDate: Swift.String?
-            /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Pending`.
-            public var pending: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/People`.
-            public var people: [Components.Schemas.PartyModel]?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Place`.
-            public var place: Components.Schemas.PlaceModel?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Repeat`.
-            public var _repeat: Components.Schemas.RepeatModel?
-            /// Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/RepeatState`.
-            public var repeatState: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/SetupMinutes`.
-            public var setupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/SetupOverlap`.
-            public var setupOverlap: Swift.Bool?
-            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Start`.
-            public var start: Swift.String?
-            /// The start as an instant (UTC)
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/StartUtc`.
-            public var startUtc: Foundation.Date?
-            /// scheduled or cancelled
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Status`.
-            public var status: Swift.String?
-            /// IANA time zone of the start
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/TimeZone`.
-            public var timeZone: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Title`.
-            public var title: Swift.String?
-            /// Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelAfterMinutes`.
-            public var travelAfterMinutes: Swift.Int?
-            /// Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelBeforeMinutes`.
-            public var travelBeforeMinutes: Swift.Int?
-            /// The item the before leg was worked out against: an item id, or base
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelFromItemId`.
-            public var travelFromItemId: Swift.String?
-            /// True when the last check found a leg longer than the gap. A warning for display: nothing is refused
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelShort`.
-            public var travelShort: Swift.Bool?
-            /// The item the after leg was worked out against: an item id, or base
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelToItemId`.
-            public var travelToItemId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Version`.
-            public var version: Swift.Int64?
-            /// What the save that returned the item has to say. Empty on a read.
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Warnings`.
-            public var warnings: [Components.Schemas.ItemWarningModel]?
-            /// Creates a new `ItemModel`.
-            ///
-            /// - Parameters:
-            ///   - address:
-            ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
-            ///   - calendarIds: The calendars the item is on
-            ///   - cleanupMinutes:
-            ///   - cleanupOverlap:
-            ///   - companyId:
-            ///   - createdBy:
-            ///   - createdDate:
-            ///   - customer:
-            ///   - eTag: The value for If-Match: the version in quotes
-            ///   - endUtc: The end of the appointment as an instant (UTC), without setup and cleanup
-            ///   - itemId:
-            ///   - kind: appointment, meeting, busy, blocked or class
-            ///   - lastUpdatedBy:
-            ///   - lastUpdatedDate:
-            ///   - lengthMinutes:
-            ///   - notes:
-            ///   - occurrenceETag: Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
-            ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
-            ///   - occurrenceVersion: Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
-            ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
-            ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
-            ///   - people:
-            ///   - place:
-            ///   - _repeat:
-            ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
-            ///   - setupMinutes:
-            ///   - setupOverlap:
-            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
-            ///   - startUtc: The start as an instant (UTC)
-            ///   - status: scheduled or cancelled
-            ///   - timeZone: IANA time zone of the start
-            ///   - title:
-            ///   - travelAfterMinutes: Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
-            ///   - travelBeforeMinutes: Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
-            ///   - travelFromItemId: The item the before leg was worked out against: an item id, or base
-            ///   - travelShort: True when the last check found a leg longer than the gap. A warning for display: nothing is refused
-            ///   - travelToItemId: The item the after leg was worked out against: an item id, or base
-            ///   - version:
-            ///   - warnings: What the save that returned the item has to say. Empty on a read.
-            public init(
-                address: Swift.String? = nil,
-                bookingId: Swift.String? = nil,
-                calendarIds: [Swift.String]? = nil,
-                cleanupMinutes: Swift.Int? = nil,
-                cleanupOverlap: Swift.Bool? = nil,
-                companyId: Swift.String? = nil,
-                createdBy: Swift.String? = nil,
-                createdDate: Foundation.Date? = nil,
-                customer: Components.Schemas.PartyModel? = nil,
-                eTag: Swift.String? = nil,
-                endUtc: Foundation.Date? = nil,
-                itemId: Swift.String? = nil,
-                kind: Swift.String? = nil,
-                lastUpdatedBy: Swift.String? = nil,
-                lastUpdatedDate: Foundation.Date? = nil,
-                lengthMinutes: Swift.Int? = nil,
-                notes: Swift.String? = nil,
-                occurrenceETag: Swift.String? = nil,
-                occurrenceId: Swift.String? = nil,
-                occurrenceVersion: Swift.Int64? = nil,
-                originalDate: Swift.String? = nil,
-                pending: Swift.Bool? = nil,
-                people: [Components.Schemas.PartyModel]? = nil,
-                place: Components.Schemas.PlaceModel? = nil,
-                _repeat: Components.Schemas.RepeatModel? = nil,
-                repeatState: Swift.String? = nil,
-                setupMinutes: Swift.Int? = nil,
-                setupOverlap: Swift.Bool? = nil,
-                start: Swift.String? = nil,
-                startUtc: Foundation.Date? = nil,
-                status: Swift.String? = nil,
-                timeZone: Swift.String? = nil,
-                title: Swift.String? = nil,
-                travelAfterMinutes: Swift.Int? = nil,
-                travelBeforeMinutes: Swift.Int? = nil,
-                travelFromItemId: Swift.String? = nil,
-                travelShort: Swift.Bool? = nil,
-                travelToItemId: Swift.String? = nil,
-                version: Swift.Int64? = nil,
-                warnings: [Components.Schemas.ItemWarningModel]? = nil
-            ) {
-                self.address = address
-                self.bookingId = bookingId
-                self.calendarIds = calendarIds
-                self.cleanupMinutes = cleanupMinutes
-                self.cleanupOverlap = cleanupOverlap
-                self.companyId = companyId
-                self.createdBy = createdBy
-                self.createdDate = createdDate
-                self.customer = customer
-                self.eTag = eTag
-                self.endUtc = endUtc
-                self.itemId = itemId
-                self.kind = kind
-                self.lastUpdatedBy = lastUpdatedBy
-                self.lastUpdatedDate = lastUpdatedDate
-                self.lengthMinutes = lengthMinutes
-                self.notes = notes
-                self.occurrenceETag = occurrenceETag
-                self.occurrenceId = occurrenceId
-                self.occurrenceVersion = occurrenceVersion
-                self.originalDate = originalDate
-                self.pending = pending
-                self.people = people
-                self.place = place
-                self._repeat = _repeat
-                self.repeatState = repeatState
-                self.setupMinutes = setupMinutes
-                self.setupOverlap = setupOverlap
-                self.start = start
-                self.startUtc = startUtc
-                self.status = status
-                self.timeZone = timeZone
-                self.title = title
-                self.travelAfterMinutes = travelAfterMinutes
-                self.travelBeforeMinutes = travelBeforeMinutes
-                self.travelFromItemId = travelFromItemId
-                self.travelShort = travelShort
-                self.travelToItemId = travelToItemId
-                self.version = version
-                self.warnings = warnings
-            }
-            public enum CodingKeys: String, CodingKey {
-                case address = "Address"
-                case bookingId = "BookingId"
-                case calendarIds = "CalendarIds"
-                case cleanupMinutes = "CleanupMinutes"
-                case cleanupOverlap = "CleanupOverlap"
-                case companyId = "CompanyId"
-                case createdBy = "CreatedBy"
-                case createdDate = "CreatedDate"
-                case customer = "Customer"
-                case eTag = "ETag"
-                case endUtc = "EndUtc"
-                case itemId = "ItemId"
-                case kind = "Kind"
-                case lastUpdatedBy = "LastUpdatedBy"
-                case lastUpdatedDate = "LastUpdatedDate"
-                case lengthMinutes = "LengthMinutes"
-                case notes = "Notes"
-                case occurrenceETag = "OccurrenceETag"
-                case occurrenceId = "OccurrenceId"
-                case occurrenceVersion = "OccurrenceVersion"
-                case originalDate = "OriginalDate"
-                case pending = "Pending"
-                case people = "People"
-                case place = "Place"
-                case _repeat = "Repeat"
-                case repeatState = "RepeatState"
-                case setupMinutes = "SetupMinutes"
-                case setupOverlap = "SetupOverlap"
-                case start = "Start"
-                case startUtc = "StartUtc"
-                case status = "Status"
-                case timeZone = "TimeZone"
-                case title = "Title"
-                case travelAfterMinutes = "TravelAfterMinutes"
-                case travelBeforeMinutes = "TravelBeforeMinutes"
-                case travelFromItemId = "TravelFromItemId"
-                case travelShort = "TravelShort"
-                case travelToItemId = "TravelToItemId"
-                case version = "Version"
-                case warnings = "Warnings"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ItemTravelChargeModel`.
@@ -32829,11 +32766,11 @@ extension Components {
                 case tags = "Tags"
             }
         }
-        /// - Remark: Generated from `#/components/schemas/RestoreItemCommand`.
-        public struct RestoreItemCommand: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/RestoreItemCommand/AllowConflicts`.
+        /// - Remark: Generated from `#/components/schemas/RestoreCalendarItemCommand`.
+        public struct RestoreCalendarItemCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/RestoreCalendarItemCommand/AllowConflicts`.
             public var allowConflicts: Swift.Bool?
-            /// Creates a new `RestoreItemCommand`.
+            /// Creates a new `RestoreCalendarItemCommand`.
             ///
             /// - Parameters:
             ///   - allowConflicts:
@@ -33468,6 +33405,69 @@ extension Components {
                 case deletionDate = "DeletionDate"
                 case reason = "Reason"
                 case requestedBy = "RequestedBy"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel`.
+        public struct SchedulingConflictModel: Codable, Hashable, Sendable {
+            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
+            ///
+            /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel/Code`.
+            public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel/ConflictsPayload`.
+            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel/ConflictsPayload/value1`.
+                public var value1: Components.Schemas.ItemConflictModel
+                /// Creates a new `ConflictsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ItemConflictModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel/Conflicts`.
+            public typealias ConflictsPayload = [Components.Schemas.SchedulingConflictModel.ConflictsPayloadPayload]
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel/Conflicts`.
+            public var conflicts: Components.Schemas.SchedulingConflictModel.ConflictsPayload?
+            /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel/Message`.
+            public var message: Swift.String?
+            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+            ///
+            /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel/TotalConflicts`.
+            public var totalConflicts: Swift.Int?
+            /// Creates a new `SchedulingConflictModel`.
+            ///
+            /// - Parameters:
+            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
+            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///   - message:
+            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+            public init(
+                code: Swift.String? = nil,
+                conflicts: Components.Schemas.SchedulingConflictModel.ConflictsPayload? = nil,
+                message: Swift.String? = nil,
+                totalConflicts: Swift.Int? = nil
+            ) {
+                self.code = code
+                self.conflicts = conflicts
+                self.message = message
+                self.totalConflicts = totalConflicts
+            }
+            public enum CodingKeys: String, CodingKey {
+                case code = "Code"
+                case conflicts = "Conflicts"
+                case message = "Message"
+                case totalConflicts = "TotalConflicts"
             }
         }
         /// - Remark: Generated from `#/components/schemas/SearchCompaniesApiResponse`.
@@ -37742,6 +37742,177 @@ extension Components {
                 case name = "Name"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand`.
+        public struct UpdateCalendarItemCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Address`.
+            public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/AllowConflicts`.
+            public var allowConflicts: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Customer`.
+            public struct CustomerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Customer/value1`.
+                public var value1: Components.Schemas.PartyInput
+                /// Creates a new `CustomerPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PartyInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Customer`.
+            public var customer: Components.Schemas.UpdateCalendarItemCommand.CustomerPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/People`.
+            public var people: [Components.Schemas.PartyInput]?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Place`.
+            public struct PlacePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Place/value1`.
+                public var value1: Components.Schemas.PlaceInput
+                /// Creates a new `PlacePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PlaceInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Place`.
+            public var place: Components.Schemas.UpdateCalendarItemCommand.PlacePayload?
+            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Repeat`.
+            public struct RepeatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Repeat/value1`.
+                public var value1: Components.Schemas.RepeatInput
+                /// Creates a new `RepeatPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RepeatInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Repeat`.
+            public var _repeat: Components.Schemas.UpdateCalendarItemCommand.RepeatPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarItemCommand/Title`.
+            public var title: Swift.String?
+            /// Creates a new `UpdateCalendarItemCommand`.
+            ///
+            /// - Parameters:
+            ///   - address:
+            ///   - allowConflicts:
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - customer:
+            ///   - kind:
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - people:
+            ///   - place:
+            ///   - _repeat: Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start:
+            ///   - timeZone:
+            ///   - title:
+            public init(
+                address: Swift.String? = nil,
+                allowConflicts: Swift.Bool? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                customer: Components.Schemas.UpdateCalendarItemCommand.CustomerPayload? = nil,
+                kind: Swift.String? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                people: [Components.Schemas.PartyInput]? = nil,
+                place: Components.Schemas.UpdateCalendarItemCommand.PlacePayload? = nil,
+                _repeat: Components.Schemas.UpdateCalendarItemCommand.RepeatPayload? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
+            ) {
+                self.address = address
+                self.allowConflicts = allowConflicts
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.customer = customer
+                self.kind = kind
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.people = people
+                self.place = place
+                self._repeat = _repeat
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.timeZone = timeZone
+                self.title = title
+            }
+            public enum CodingKeys: String, CodingKey {
+                case address = "Address"
+                case allowConflicts = "AllowConflicts"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case customer = "Customer"
+                case kind = "Kind"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case people = "People"
+                case place = "Place"
+                case _repeat = "Repeat"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case timeZone = "TimeZone"
+                case title = "Title"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand`.
         public struct UpdateCatalogItemCommand: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/BasePrice`.
@@ -38947,177 +39118,6 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case lineUpdates = "LineUpdates"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/UpdateItemCommand`.
-        public struct UpdateItemCommand: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Address`.
-            public var address: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/AllowConflicts`.
-            public var allowConflicts: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CalendarIds`.
-            public var calendarIds: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CleanupMinutes`.
-            public var cleanupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CleanupOverlap`.
-            public var cleanupOverlap: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer`.
-            public struct CustomerPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer/value1`.
-                public var value1: Components.Schemas.PartyInput
-                /// Creates a new `CustomerPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.PartyInput) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer`.
-            public var customer: Components.Schemas.UpdateItemCommand.CustomerPayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Kind`.
-            public var kind: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/LengthMinutes`.
-            public var lengthMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/People`.
-            public var people: [Components.Schemas.PartyInput]?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place`.
-            public struct PlacePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place/value1`.
-                public var value1: Components.Schemas.PlaceInput
-                /// Creates a new `PlacePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.PlaceInput) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place`.
-            public var place: Components.Schemas.UpdateItemCommand.PlacePayload?
-            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
-            ///
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
-            public struct RepeatPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat/value1`.
-                public var value1: Components.Schemas.RepeatInput
-                /// Creates a new `RepeatPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.RepeatInput) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
-            ///
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
-            public var _repeat: Components.Schemas.UpdateItemCommand.RepeatPayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupMinutes`.
-            public var setupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupOverlap`.
-            public var setupOverlap: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Start`.
-            public var start: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/TimeZone`.
-            public var timeZone: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Title`.
-            public var title: Swift.String?
-            /// Creates a new `UpdateItemCommand`.
-            ///
-            /// - Parameters:
-            ///   - address:
-            ///   - allowConflicts:
-            ///   - calendarIds:
-            ///   - cleanupMinutes:
-            ///   - cleanupOverlap:
-            ///   - customer:
-            ///   - kind:
-            ///   - lengthMinutes:
-            ///   - notes:
-            ///   - people:
-            ///   - place:
-            ///   - _repeat: Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
-            ///   - setupMinutes:
-            ///   - setupOverlap:
-            ///   - start:
-            ///   - timeZone:
-            ///   - title:
-            public init(
-                address: Swift.String? = nil,
-                allowConflicts: Swift.Bool? = nil,
-                calendarIds: [Swift.String]? = nil,
-                cleanupMinutes: Swift.Int? = nil,
-                cleanupOverlap: Swift.Bool? = nil,
-                customer: Components.Schemas.UpdateItemCommand.CustomerPayload? = nil,
-                kind: Swift.String? = nil,
-                lengthMinutes: Swift.Int? = nil,
-                notes: Swift.String? = nil,
-                people: [Components.Schemas.PartyInput]? = nil,
-                place: Components.Schemas.UpdateItemCommand.PlacePayload? = nil,
-                _repeat: Components.Schemas.UpdateItemCommand.RepeatPayload? = nil,
-                setupMinutes: Swift.Int? = nil,
-                setupOverlap: Swift.Bool? = nil,
-                start: Swift.String? = nil,
-                timeZone: Swift.String? = nil,
-                title: Swift.String? = nil
-            ) {
-                self.address = address
-                self.allowConflicts = allowConflicts
-                self.calendarIds = calendarIds
-                self.cleanupMinutes = cleanupMinutes
-                self.cleanupOverlap = cleanupOverlap
-                self.customer = customer
-                self.kind = kind
-                self.lengthMinutes = lengthMinutes
-                self.notes = notes
-                self.people = people
-                self.place = place
-                self._repeat = _repeat
-                self.setupMinutes = setupMinutes
-                self.setupOverlap = setupOverlap
-                self.start = start
-                self.timeZone = timeZone
-                self.title = title
-            }
-            public enum CodingKeys: String, CodingKey {
-                case address = "Address"
-                case allowConflicts = "AllowConflicts"
-                case calendarIds = "CalendarIds"
-                case cleanupMinutes = "CleanupMinutes"
-                case cleanupOverlap = "CleanupOverlap"
-                case customer = "Customer"
-                case kind = "Kind"
-                case lengthMinutes = "LengthMinutes"
-                case notes = "Notes"
-                case people = "People"
-                case place = "Place"
-                case _repeat = "Repeat"
-                case setupMinutes = "SetupMinutes"
-                case setupOverlap = "SetupOverlap"
-                case start = "Start"
-                case timeZone = "TimeZone"
-                case title = "Title"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateJournalEntryCommand`.

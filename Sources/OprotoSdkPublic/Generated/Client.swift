@@ -38698,7 +38698,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39042,7 +39042,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39234,7 +39234,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39426,7 +39426,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39455,11 +39455,11 @@ public struct Client: APIProtocol {
     /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly, every interval 1 to 99 days, weeks, months or years, a weekly repeat counting weeks from the week, Monday to Sunday, of the start; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
     ///
     /// - Remark: HTTP `POST /scheduling/items`.
-    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
-    public func createItem(_ input: Operations.CreateItem.Input) async throws -> Operations.CreateItem.Output {
+    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)`.
+    public func createCalendarItem(_ input: Operations.CreateCalendarItem.Input) async throws -> Operations.CreateCalendarItem.Output {
         try await client.send(
             input: input,
-            forOperation: Operations.CreateItem.id,
+            forOperation: Operations.CreateCalendarItem.id,
             serializer: { input in
                 let path = try converter.renderedPath(
                     template: "/scheduling/items",
@@ -39496,7 +39496,7 @@ public struct Client: APIProtocol {
                 switch response.status.code {
                 case 200:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CreateItem.Output.Ok.Body
+                    let body: Operations.CreateCalendarItem.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39506,7 +39506,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Operations.CreateItem.Output.Ok.Body.JsonPayload?.self,
+                            Operations.CreateCalendarItem.Output.Ok.Body.JsonPayload?.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39518,7 +39518,7 @@ public struct Client: APIProtocol {
                     return .ok(.init(body: body))
                 case 400:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CreateItem.Output.BadRequest.Body
+                    let body: Operations.CreateCalendarItem.Output.BadRequest.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39540,7 +39540,7 @@ public struct Client: APIProtocol {
                     return .badRequest(.init(body: body))
                 case 401:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CreateItem.Output.Unauthorized.Body
+                    let body: Operations.CreateCalendarItem.Output.Unauthorized.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39562,7 +39562,7 @@ public struct Client: APIProtocol {
                     return .unauthorized(.init(body: body))
                 case 403:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CreateItem.Output.Forbidden.Body
+                    let body: Operations.CreateCalendarItem.Output.Forbidden.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39584,7 +39584,7 @@ public struct Client: APIProtocol {
                     return .forbidden(.init(body: body))
                 case 409:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CreateItem.Output.Conflict.Body
+                    let body: Operations.CreateCalendarItem.Output.Conflict.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39594,7 +39594,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39623,11 +39623,11 @@ public struct Client: APIProtocol {
     /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match. For a repeating item the occurrence is the one named by occurrence (the next one that has not started when omitted), repeat is the rule, and occurrenceETag is the If-Match for scope this.
     ///
     /// - Remark: HTTP `GET /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)`.
-    public func getItem(_ input: Operations.GetItem.Input) async throws -> Operations.GetItem.Output {
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)`.
+    public func getCalendarItem(_ input: Operations.GetCalendarItem.Input) async throws -> Operations.GetCalendarItem.Output {
         try await client.send(
             input: input,
-            forOperation: Operations.GetItem.id,
+            forOperation: Operations.GetCalendarItem.id,
             serializer: { input in
                 let path = try converter.renderedPath(
                     template: "/scheduling/items/{}",
@@ -39664,7 +39664,7 @@ public struct Client: APIProtocol {
                 switch response.status.code {
                 case 200:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetItem.Output.Ok.Body
+                    let body: Operations.GetCalendarItem.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39674,7 +39674,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ItemModel.self,
+                            Components.Schemas.CalendarItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39686,7 +39686,7 @@ public struct Client: APIProtocol {
                     return .ok(.init(body: body))
                 case 400:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetItem.Output.BadRequest.Body
+                    let body: Operations.GetCalendarItem.Output.BadRequest.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39708,7 +39708,7 @@ public struct Client: APIProtocol {
                     return .badRequest(.init(body: body))
                 case 401:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetItem.Output.Unauthorized.Body
+                    let body: Operations.GetCalendarItem.Output.Unauthorized.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39730,7 +39730,7 @@ public struct Client: APIProtocol {
                     return .unauthorized(.init(body: body))
                 case 403:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetItem.Output.Forbidden.Body
+                    let body: Operations.GetCalendarItem.Output.Forbidden.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39752,7 +39752,7 @@ public struct Client: APIProtocol {
                     return .forbidden(.init(body: body))
                 case 404:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetItem.Output.NotFound.Body
+                    let body: Operations.GetCalendarItem.Output.NotFound.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39791,11 +39791,11 @@ public struct Client: APIProtocol {
     /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing. An item owned by a booking (bookingId is set) is changed through the booking: here only its title, notes, address and other people can change, and a request that changes the kind, the time, the length, the setup or cleanup, the calendars, the customer or the repeat answers 409 managed_by_booking. A value equal to the stored one is not a change.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
-    public func updateItem(_ input: Operations.UpdateItem.Input) async throws -> Operations.UpdateItem.Output {
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)`.
+    public func updateCalendarItem(_ input: Operations.UpdateCalendarItem.Input) async throws -> Operations.UpdateCalendarItem.Output {
         try await client.send(
             input: input,
-            forOperation: Operations.UpdateItem.id,
+            forOperation: Operations.UpdateCalendarItem.id,
             serializer: { input in
                 let path = try converter.renderedPath(
                     template: "/scheduling/items/{}",
@@ -39853,7 +39853,7 @@ public struct Client: APIProtocol {
                 switch response.status.code {
                 case 200:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.UpdateItem.Output.Ok.Body
+                    let body: Operations.UpdateCalendarItem.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39863,7 +39863,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ItemModel.self,
+                            Components.Schemas.CalendarItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39875,7 +39875,7 @@ public struct Client: APIProtocol {
                     return .ok(.init(body: body))
                 case 400:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.UpdateItem.Output.BadRequest.Body
+                    let body: Operations.UpdateCalendarItem.Output.BadRequest.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39897,7 +39897,7 @@ public struct Client: APIProtocol {
                     return .badRequest(.init(body: body))
                 case 401:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.UpdateItem.Output.Unauthorized.Body
+                    let body: Operations.UpdateCalendarItem.Output.Unauthorized.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39919,7 +39919,7 @@ public struct Client: APIProtocol {
                     return .unauthorized(.init(body: body))
                 case 403:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.UpdateItem.Output.Forbidden.Body
+                    let body: Operations.UpdateCalendarItem.Output.Forbidden.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39941,7 +39941,7 @@ public struct Client: APIProtocol {
                     return .forbidden(.init(body: body))
                 case 404:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.UpdateItem.Output.NotFound.Body
+                    let body: Operations.UpdateCalendarItem.Output.NotFound.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39963,7 +39963,7 @@ public struct Client: APIProtocol {
                     return .notFound(.init(body: body))
                 case 409:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.UpdateItem.Output.Conflict.Body
+                    let body: Operations.UpdateCalendarItem.Output.Conflict.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -39973,7 +39973,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40002,11 +40002,11 @@ public struct Client: APIProtocol {
     /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
-    public func deleteItem(_ input: Operations.DeleteItem.Input) async throws -> Operations.DeleteItem.Output {
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)`.
+    public func deleteCalendarItem(_ input: Operations.DeleteCalendarItem.Input) async throws -> Operations.DeleteCalendarItem.Output {
         try await client.send(
             input: input,
-            forOperation: Operations.DeleteItem.id,
+            forOperation: Operations.DeleteCalendarItem.id,
             serializer: { input in
                 let path = try converter.renderedPath(
                     template: "/scheduling/items/{}",
@@ -40055,7 +40055,7 @@ public struct Client: APIProtocol {
                 switch response.status.code {
                 case 200:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.DeleteItem.Output.Ok.Body
+                    let body: Operations.DeleteCalendarItem.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40077,7 +40077,7 @@ public struct Client: APIProtocol {
                     return .ok(.init(body: body))
                 case 400:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.DeleteItem.Output.BadRequest.Body
+                    let body: Operations.DeleteCalendarItem.Output.BadRequest.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40099,7 +40099,7 @@ public struct Client: APIProtocol {
                     return .badRequest(.init(body: body))
                 case 401:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.DeleteItem.Output.Unauthorized.Body
+                    let body: Operations.DeleteCalendarItem.Output.Unauthorized.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40121,7 +40121,7 @@ public struct Client: APIProtocol {
                     return .unauthorized(.init(body: body))
                 case 403:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.DeleteItem.Output.Forbidden.Body
+                    let body: Operations.DeleteCalendarItem.Output.Forbidden.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40143,7 +40143,7 @@ public struct Client: APIProtocol {
                     return .forbidden(.init(body: body))
                 case 404:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.DeleteItem.Output.NotFound.Body
+                    let body: Operations.DeleteCalendarItem.Output.NotFound.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40165,7 +40165,7 @@ public struct Client: APIProtocol {
                     return .notFound(.init(body: body))
                 case 409:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.DeleteItem.Output.Conflict.Body
+                    let body: Operations.DeleteCalendarItem.Output.Conflict.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40175,7 +40175,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40204,11 +40204,11 @@ public struct Client: APIProtocol {
     /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing. An item owned by a booking is refused with 409 managed_by_booking: cancel the booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
-    public func cancelItem(_ input: Operations.CancelItem.Input) async throws -> Operations.CancelItem.Output {
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)`.
+    public func cancelCalendarItem(_ input: Operations.CancelCalendarItem.Input) async throws -> Operations.CancelCalendarItem.Output {
         try await client.send(
             input: input,
-            forOperation: Operations.CancelItem.id,
+            forOperation: Operations.CancelCalendarItem.id,
             serializer: { input in
                 let path = try converter.renderedPath(
                     template: "/scheduling/items/{}/cancel",
@@ -40257,7 +40257,7 @@ public struct Client: APIProtocol {
                 switch response.status.code {
                 case 200:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CancelItem.Output.Ok.Body
+                    let body: Operations.CancelCalendarItem.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40267,7 +40267,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ItemModel.self,
+                            Components.Schemas.CalendarItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40279,7 +40279,7 @@ public struct Client: APIProtocol {
                     return .ok(.init(body: body))
                 case 400:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CancelItem.Output.BadRequest.Body
+                    let body: Operations.CancelCalendarItem.Output.BadRequest.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40301,7 +40301,7 @@ public struct Client: APIProtocol {
                     return .badRequest(.init(body: body))
                 case 401:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CancelItem.Output.Unauthorized.Body
+                    let body: Operations.CancelCalendarItem.Output.Unauthorized.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40323,7 +40323,7 @@ public struct Client: APIProtocol {
                     return .unauthorized(.init(body: body))
                 case 403:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CancelItem.Output.Forbidden.Body
+                    let body: Operations.CancelCalendarItem.Output.Forbidden.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40345,7 +40345,7 @@ public struct Client: APIProtocol {
                     return .forbidden(.init(body: body))
                 case 404:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CancelItem.Output.NotFound.Body
+                    let body: Operations.CancelCalendarItem.Output.NotFound.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40367,7 +40367,7 @@ public struct Client: APIProtocol {
                     return .notFound(.init(body: body))
                 case 409:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CancelItem.Output.Conflict.Body
+                    let body: Operations.CancelCalendarItem.Output.Conflict.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40377,7 +40377,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40406,11 +40406,11 @@ public struct Client: APIProtocol {
     /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
-    public func restoreItem(_ input: Operations.RestoreItem.Input) async throws -> Operations.RestoreItem.Output {
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)`.
+    public func restoreCalendarItem(_ input: Operations.RestoreCalendarItem.Input) async throws -> Operations.RestoreCalendarItem.Output {
         try await client.send(
             input: input,
-            forOperation: Operations.RestoreItem.id,
+            forOperation: Operations.RestoreCalendarItem.id,
             serializer: { input in
                 let path = try converter.renderedPath(
                     template: "/scheduling/items/{}/restore",
@@ -40468,7 +40468,7 @@ public struct Client: APIProtocol {
                 switch response.status.code {
                 case 200:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.RestoreItem.Output.Ok.Body
+                    let body: Operations.RestoreCalendarItem.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40478,7 +40478,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ItemModel.self,
+                            Components.Schemas.CalendarItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40490,7 +40490,7 @@ public struct Client: APIProtocol {
                     return .ok(.init(body: body))
                 case 400:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.RestoreItem.Output.BadRequest.Body
+                    let body: Operations.RestoreCalendarItem.Output.BadRequest.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40512,7 +40512,7 @@ public struct Client: APIProtocol {
                     return .badRequest(.init(body: body))
                 case 401:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.RestoreItem.Output.Unauthorized.Body
+                    let body: Operations.RestoreCalendarItem.Output.Unauthorized.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40534,7 +40534,7 @@ public struct Client: APIProtocol {
                     return .unauthorized(.init(body: body))
                 case 403:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.RestoreItem.Output.Forbidden.Body
+                    let body: Operations.RestoreCalendarItem.Output.Forbidden.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40556,7 +40556,7 @@ public struct Client: APIProtocol {
                     return .forbidden(.init(body: body))
                 case 404:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.RestoreItem.Output.NotFound.Body
+                    let body: Operations.RestoreCalendarItem.Output.NotFound.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40578,7 +40578,7 @@ public struct Client: APIProtocol {
                     return .notFound(.init(body: body))
                 case 409:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.RestoreItem.Output.Conflict.Body
+                    let body: Operations.RestoreCalendarItem.Output.Conflict.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40588,7 +40588,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.SchedulingConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40741,11 +40741,11 @@ public struct Client: APIProtocol {
     /// The items of a customer, vendor, employee or contractor of the company whose time, with setup and cleanup, overlaps the range from to to (at most 93 days), in time order: upcoming items and history are the same read with another range. from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). Only the items of the company in companyId are returned, also when the person has items in another company of the tenant. An item with several people is listed under each; cancelled items are included with their status. An external person has no id and cannot be read this way.
     ///
     /// - Remark: HTTP `GET /scheduling/parties/{type}/{partyId}/items`.
-    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)`.
-    public func getPartyItems(_ input: Operations.GetPartyItems.Input) async throws -> Operations.GetPartyItems.Output {
+    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)`.
+    public func getPartyCalendarItems(_ input: Operations.GetPartyCalendarItems.Input) async throws -> Operations.GetPartyCalendarItems.Output {
         try await client.send(
             input: input,
-            forOperation: Operations.GetPartyItems.id,
+            forOperation: Operations.GetPartyCalendarItems.id,
             serializer: { input in
                 let path = try converter.renderedPath(
                     template: "/scheduling/parties/{}/{}/items",
@@ -40790,7 +40790,7 @@ public struct Client: APIProtocol {
                 switch response.status.code {
                 case 200:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetPartyItems.Output.Ok.Body
+                    let body: Operations.GetPartyCalendarItems.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40800,7 +40800,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Operations.GetPartyItems.Output.Ok.Body.JsonPayload.self,
+                            Operations.GetPartyCalendarItems.Output.Ok.Body.JsonPayload.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40812,7 +40812,7 @@ public struct Client: APIProtocol {
                     return .ok(.init(body: body))
                 case 400:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetPartyItems.Output.BadRequest.Body
+                    let body: Operations.GetPartyCalendarItems.Output.BadRequest.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40834,7 +40834,7 @@ public struct Client: APIProtocol {
                     return .badRequest(.init(body: body))
                 case 401:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetPartyItems.Output.Unauthorized.Body
+                    let body: Operations.GetPartyCalendarItems.Output.Unauthorized.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -40856,7 +40856,7 @@ public struct Client: APIProtocol {
                     return .unauthorized(.init(body: body))
                 case 403:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GetPartyItems.Output.Forbidden.Body
+                    let body: Operations.GetPartyCalendarItems.Output.Forbidden.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [

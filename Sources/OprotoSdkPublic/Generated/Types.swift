@@ -2033,43 +2033,43 @@ public protocol APIProtocol: Sendable {
     /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly, every interval 1 to 99 days, weeks, months or years, a weekly repeat counting weeks from the week, Monday to Sunday, of the start; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
     ///
     /// - Remark: HTTP `POST /scheduling/items`.
-    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
-    func createItem(_ input: Operations.CreateItem.Input) async throws -> Operations.CreateItem.Output
+    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)`.
+    func createCalendarItem(_ input: Operations.CreateCalendarItem.Input) async throws -> Operations.CreateCalendarItem.Output
     /// Get an item
     ///
     /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match. For a repeating item the occurrence is the one named by occurrence (the next one that has not started when omitted), repeat is the rule, and occurrenceETag is the If-Match for scope this.
     ///
     /// - Remark: HTTP `GET /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)`.
-    func getItem(_ input: Operations.GetItem.Input) async throws -> Operations.GetItem.Output
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)`.
+    func getCalendarItem(_ input: Operations.GetCalendarItem.Input) async throws -> Operations.GetCalendarItem.Output
     /// Change an item
     ///
     /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing. An item owned by a booking (bookingId is set) is changed through the booking: here only its title, notes, address and other people can change, and a request that changes the kind, the time, the length, the setup or cleanup, the calendars, the customer or the repeat answers 409 managed_by_booking. A value equal to the stored one is not a change.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
-    func updateItem(_ input: Operations.UpdateItem.Input) async throws -> Operations.UpdateItem.Output
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)`.
+    func updateCalendarItem(_ input: Operations.UpdateCalendarItem.Input) async throws -> Operations.UpdateCalendarItem.Output
     /// Delete an item
     ///
     /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
-    func deleteItem(_ input: Operations.DeleteItem.Input) async throws -> Operations.DeleteItem.Output
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)`.
+    func deleteCalendarItem(_ input: Operations.DeleteCalendarItem.Input) async throws -> Operations.DeleteCalendarItem.Output
     /// Cancel an item
     ///
     /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing. An item owned by a booking is refused with 409 managed_by_booking: cancel the booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
-    func cancelItem(_ input: Operations.CancelItem.Input) async throws -> Operations.CancelItem.Output
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)`.
+    func cancelCalendarItem(_ input: Operations.CancelCalendarItem.Input) async throws -> Operations.CancelCalendarItem.Output
     /// Restore a cancelled item
     ///
     /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
-    func restoreItem(_ input: Operations.RestoreItem.Input) async throws -> Operations.RestoreItem.Output
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)`.
+    func restoreCalendarItem(_ input: Operations.RestoreCalendarItem.Input) async throws -> Operations.RestoreCalendarItem.Output
     /// My schedule across companies
     ///
     /// The items on the calendars linked to the signed-in user, in every company of the tenant where the user may view the schedule (canViewSchedule), whose time, with setup and cleanup, overlaps the range from to to (at most 93 days). There is no companyId. One list per calendar, in company and calendar id order, each in time order, with the company, name and colour of the calendar. Read only: other companies' items are shown here and nowhere else, they never block the booking of another company's calendar, and they are not shown to anyone else. A company where the user may not view the schedule is left out without a mention, the same as a company where the user has no calendar. Archived calendars are left out. At most 30 calendars. A person in more than one tenant is not covered: the tenant is the one of the token.
@@ -2082,8 +2082,8 @@ public protocol APIProtocol: Sendable {
     /// The items of a customer, vendor, employee or contractor of the company whose time, with setup and cleanup, overlaps the range from to to (at most 93 days), in time order: upcoming items and history are the same read with another range. from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). Only the items of the company in companyId are returned, also when the person has items in another company of the tenant. An item with several people is listed under each; cancelled items are included with their status. An external person has no id and cannot be read this way.
     ///
     /// - Remark: HTTP `GET /scheduling/parties/{type}/{partyId}/items`.
-    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)`.
-    func getPartyItems(_ input: Operations.GetPartyItems.Input) async throws -> Operations.GetPartyItems.Output
+    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)`.
+    func getPartyCalendarItems(_ input: Operations.GetPartyCalendarItems.Input) async throws -> Operations.GetPartyCalendarItems.Output
     /// List service accounts
     ///
     /// Retrieves all service accounts for the authenticated tenant with total count. Secrets are never returned in list operations.
@@ -7748,13 +7748,13 @@ extension APIProtocol {
     /// Creates an item on 1 to 10 calendars of the company. With repeat the item repeats (daily, weekly on chosen days, monthly or yearly, every interval 1 to 99 days, weeks, months or years, a weekly repeat counting weeks from the week, Monday to Sunday, of the start; ends never, on a date or after a count; a day past the end of a month uses its last day): every occurrence is written as its own record 12 months ahead and a daily job writes the later ones, and the whole series is checked for conflicts before anything is saved (a series is limited to 6000 records per request; see the service documentation). The wall-clock time of every occurrence is kept across daylight saving changes. The start is a wall-clock time in the IANA zone given with it. The client may give the item id (a ULID it made): the same id with the same content again returns the item. A time that collides with other items answers 409 with the colliding items; allowConflicts true saves anyway and needs canOverrideSchedule. Outside working hours is a warning in the response, not an error.
     ///
     /// - Remark: HTTP `POST /scheduling/items`.
-    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateItem)`.
-    public func createItem(
-        query: Operations.CreateItem.Input.Query,
-        headers: Operations.CreateItem.Input.Headers = .init(),
-        body: Operations.CreateItem.Input.Body
-    ) async throws -> Operations.CreateItem.Output {
-        try await createItem(Operations.CreateItem.Input(
+    /// - Remark: Generated from `#/paths//scheduling/items/post(CreateCalendarItem)`.
+    public func createCalendarItem(
+        query: Operations.CreateCalendarItem.Input.Query,
+        headers: Operations.CreateCalendarItem.Input.Headers = .init(),
+        body: Operations.CreateCalendarItem.Input.Body
+    ) async throws -> Operations.CreateCalendarItem.Output {
+        try await createCalendarItem(Operations.CreateCalendarItem.Input(
             query: query,
             headers: headers,
             body: body
@@ -7765,13 +7765,13 @@ extension APIProtocol {
     /// Returns the item with its occurrence, calendars and people. The ETag header and the eTag property are the value for If-Match. For a repeating item the occurrence is the one named by occurrence (the next one that has not started when omitted), repeat is the rule, and occurrenceETag is the If-Match for scope this.
     ///
     /// - Remark: HTTP `GET /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetItem)`.
-    public func getItem(
-        path: Operations.GetItem.Input.Path,
-        query: Operations.GetItem.Input.Query,
-        headers: Operations.GetItem.Input.Headers = .init()
-    ) async throws -> Operations.GetItem.Output {
-        try await getItem(Operations.GetItem.Input(
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/get(GetCalendarItem)`.
+    public func getCalendarItem(
+        path: Operations.GetCalendarItem.Input.Path,
+        query: Operations.GetCalendarItem.Input.Query,
+        headers: Operations.GetCalendarItem.Input.Headers = .init()
+    ) async throws -> Operations.GetCalendarItem.Output {
+        try await getCalendarItem(Operations.GetCalendarItem.Input(
             path: path,
             query: query,
             headers: headers
@@ -7782,14 +7782,14 @@ extension APIProtocol {
     /// For a repeating item scope (this, following or all) and occurrence are required. This changes one occurrence (what differs from the series is kept when the series changes later; calendars, people, zone and repeat cannot change for one occurrence; an occurrence can move at most 31 days). Following splits the series at the occurrence: the earlier ones stay on the item, which ends the day before, and the later ones move to a new item (the response is that item). All changes the occurrences that have not started; those that have stay as they happened. If-Match is occurrenceETag for this and the series eTag for following and all. JSON Merge Patch: an absent property is unchanged, null clears a nullable one (notes, address, customer). calendarIds and people are replaced as a whole. Needs the ETag of the last read in If-Match; a version that moved on answers 409 item_changed. A new time is checked like a create. repeat: an object on an item that does not repeat turns the repeat on (same item id, the item time or the new start is the first occurrence, checked for conflicts like a create; a cancelled item must be restored first); on a series it replaces the rule; null on a series with scope following or all turns it off (send it without other fields): with following the occurrence named stays and the later ones are removed, with all the next occurrence that has not started and is not cancelled stays and the later ones are removed, the earlier ones stay as they happened, and when one live occurrence is left the item becomes an item that does not repeat; an absent repeat changes nothing. An item owned by a booking (bookingId is set) is changed through the booking: here only its title, notes, address and other people can change, and a request that changes the kind, the time, the length, the setup or cleanup, the calendars, the customer or the repeat answers 409 managed_by_booking. A value equal to the stored one is not a change.
     ///
     /// - Remark: HTTP `PATCH /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateItem)`.
-    public func updateItem(
-        path: Operations.UpdateItem.Input.Path,
-        query: Operations.UpdateItem.Input.Query,
-        headers: Operations.UpdateItem.Input.Headers = .init(),
-        body: Operations.UpdateItem.Input.Body
-    ) async throws -> Operations.UpdateItem.Output {
-        try await updateItem(Operations.UpdateItem.Input(
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/patch(UpdateCalendarItem)`.
+    public func updateCalendarItem(
+        path: Operations.UpdateCalendarItem.Input.Path,
+        query: Operations.UpdateCalendarItem.Input.Query,
+        headers: Operations.UpdateCalendarItem.Input.Headers = .init(),
+        body: Operations.UpdateCalendarItem.Input.Body
+    ) async throws -> Operations.UpdateCalendarItem.Output {
+        try await updateCalendarItem(Operations.UpdateCalendarItem.Input(
             path: path,
             query: query,
             headers: headers,
@@ -7801,13 +7801,13 @@ extension APIProtocol {
     /// Removes the item and frees its time. A tombstone stays for 90 days. For a repeating item scope and occurrence are required: this removes one occurrence, following the occurrence and every later one, all the occurrences that have not started (the rest stay; when nothing is left the item is deleted). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `DELETE /scheduling/items/{itemId}`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteItem)`.
-    public func deleteItem(
-        path: Operations.DeleteItem.Input.Path,
-        query: Operations.DeleteItem.Input.Query,
-        headers: Operations.DeleteItem.Input.Headers = .init()
-    ) async throws -> Operations.DeleteItem.Output {
-        try await deleteItem(Operations.DeleteItem.Input(
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/delete(DeleteCalendarItem)`.
+    public func deleteCalendarItem(
+        path: Operations.DeleteCalendarItem.Input.Path,
+        query: Operations.DeleteCalendarItem.Input.Query,
+        headers: Operations.DeleteCalendarItem.Input.Headers = .init()
+    ) async throws -> Operations.DeleteCalendarItem.Output {
+        try await deleteCalendarItem(Operations.DeleteCalendarItem.Input(
             path: path,
             query: query,
             headers: headers
@@ -7818,13 +7818,13 @@ extension APIProtocol {
     /// The item stays and its time is free. For a repeating item scope and occurrence are required (this, following or all). Needs the ETag of the last read in If-Match. Cancelling a cancelled item changes nothing. An item owned by a booking is refused with 409 managed_by_booking: cancel the booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/cancel`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelItem)`.
-    public func cancelItem(
-        path: Operations.CancelItem.Input.Path,
-        query: Operations.CancelItem.Input.Query,
-        headers: Operations.CancelItem.Input.Headers = .init()
-    ) async throws -> Operations.CancelItem.Output {
-        try await cancelItem(Operations.CancelItem.Input(
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/cancel/post(CancelCalendarItem)`.
+    public func cancelCalendarItem(
+        path: Operations.CancelCalendarItem.Input.Path,
+        query: Operations.CancelCalendarItem.Input.Query,
+        headers: Operations.CancelCalendarItem.Input.Headers = .init()
+    ) async throws -> Operations.CancelCalendarItem.Output {
+        try await cancelCalendarItem(Operations.CancelCalendarItem.Input(
             path: path,
             query: query,
             headers: headers
@@ -7835,14 +7835,14 @@ extension APIProtocol {
     /// The item takes its time again, so it is checked like a new item (for a repeating item scope and occurrence are required, and every occurrence restored is checked). Send {} or {"allowConflicts": true} (needs canOverrideSchedule). Needs the ETag of the last read in If-Match. An item owned by a booking is refused with 409 managed_by_booking.
     ///
     /// - Remark: HTTP `POST /scheduling/items/{itemId}/restore`.
-    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreItem)`.
-    public func restoreItem(
-        path: Operations.RestoreItem.Input.Path,
-        query: Operations.RestoreItem.Input.Query,
-        headers: Operations.RestoreItem.Input.Headers = .init(),
-        body: Operations.RestoreItem.Input.Body
-    ) async throws -> Operations.RestoreItem.Output {
-        try await restoreItem(Operations.RestoreItem.Input(
+    /// - Remark: Generated from `#/paths//scheduling/items/{itemId}/restore/post(RestoreCalendarItem)`.
+    public func restoreCalendarItem(
+        path: Operations.RestoreCalendarItem.Input.Path,
+        query: Operations.RestoreCalendarItem.Input.Query,
+        headers: Operations.RestoreCalendarItem.Input.Headers = .init(),
+        body: Operations.RestoreCalendarItem.Input.Body
+    ) async throws -> Operations.RestoreCalendarItem.Output {
+        try await restoreCalendarItem(Operations.RestoreCalendarItem.Input(
             path: path,
             query: query,
             headers: headers,
@@ -7869,13 +7869,13 @@ extension APIProtocol {
     /// The items of a customer, vendor, employee or contractor of the company whose time, with setup and cleanup, overlaps the range from to to (at most 93 days), in time order: upcoming items and history are the same read with another range. from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). Only the items of the company in companyId are returned, also when the person has items in another company of the tenant. An item with several people is listed under each; cancelled items are included with their status. An external person has no id and cannot be read this way.
     ///
     /// - Remark: HTTP `GET /scheduling/parties/{type}/{partyId}/items`.
-    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyItems)`.
-    public func getPartyItems(
-        path: Operations.GetPartyItems.Input.Path,
-        query: Operations.GetPartyItems.Input.Query,
-        headers: Operations.GetPartyItems.Input.Headers = .init()
-    ) async throws -> Operations.GetPartyItems.Output {
-        try await getPartyItems(Operations.GetPartyItems.Input(
+    /// - Remark: Generated from `#/paths//scheduling/parties/{type}/{partyId}/items/get(GetPartyCalendarItems)`.
+    public func getPartyCalendarItems(
+        path: Operations.GetPartyCalendarItems.Input.Path,
+        query: Operations.GetPartyCalendarItems.Input.Query,
+        headers: Operations.GetPartyCalendarItems.Input.Headers = .init()
+    ) async throws -> Operations.GetPartyCalendarItems.Output {
+        try await getPartyCalendarItems(Operations.GetPartyCalendarItems.Input(
             path: path,
             query: query,
             headers: headers
