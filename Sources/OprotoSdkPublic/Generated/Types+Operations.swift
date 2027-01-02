@@ -16801,7 +16801,7 @@ public enum Operations {
     }
     /// Make a booking
     ///
-    /// Holds the time in Scheduling with the booking's id, saves the booking and confirms the hold into the item, which is pending while anything is outstanding (a person must accept the booking, a deposit is due, an agreement or a document is missing; all set by the policy that applies to the services) and confirmed when nothing is. The services are sent by the caller (the catalog is stubbed) and the booking keeps a copy, with the resolved policy and its versions (they are not changed by later edits of a policy). The length is the total of the services; setup and cleanup follow the policy (default: the longest). Scheduling's conflict check applies to staff as well: a collision is a 409 schedule_conflict with the colliding items, and this service never asks Scheduling to allow one. Send the same request with the same bookingId again to repeat it safely: a finished booking is returned and one that stopped half way is finished. A different request with the same bookingId is a 409 booking_exists. A hold that ran out before the booking was finished is a 409 hold_expired; use a new bookingId. Needs canManageBookings.
+    /// Holds the time in Scheduling with the booking's id, saves the booking and confirms the hold into the item, which is pending while anything is outstanding (a person must accept the booking, a deposit is due, an agreement or a document is missing; all set by the policy that applies to the services) and confirmed when nothing is. The services are sent by the caller (the catalog is stubbed) and the booking keeps a copy, with the resolved policy and its versions (they are not changed by later edits of a policy). The length is the total of the services; setup and cleanup follow the policy (default: the longest). Scheduling's conflict check applies to staff as well: a collision is a 409 schedule_conflict with the colliding items, and this service never asks Scheduling to allow one. Send the same request with the same bookingId again to repeat it safely: a finished booking is returned and one that stopped half way is finished. A different request with the same bookingId is a 409 booking_exists. Abilities: when a service lists requiredAbilityIds, calendarIds is optional. Booking finds the non-archived calendars that have the abilities (at locationId when it is given), asks Scheduling which are free together and holds one for each requirement: one calendar for all the person abilities of all the services (one person performs the whole visit) and a different calendar for every other ability. assignments fix a calendar for an ability; the booking returns which calendar fills which ability (assignments). Staff may fix a calendar without the ability and get a warning; a customer is refused with 409 calendar_lacks_ability. 409 ability_unavailable: no calendar has an ability; no_free_calendars: not every requirement can be filled at the start; too_many_candidates: more calendars than Scheduling reads at once (6 requirements, 30 candidates for each, 30 in all). The policy is resolved for the first calendar as without abilities. A booking with no required ability behaves exactly as before. A hold that ran out before the booking was finished is a 409 hold_expired; use a new bookingId. Needs canManageBookings.
     ///
     /// - Remark: HTTP `POST /bookings`.
     /// - Remark: Generated from `#/paths//bookings/post(CreateBooking)`.
@@ -16843,11 +16843,46 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/Address`.
                     public var address: Swift.String?
+                    /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/AssignmentsPayload`.
+                    public struct AssignmentsPayloadPayload: Codable, Hashable, Sendable {
+                        /// An ability one of the services requires. For a person ability, the calendar performs the whole visit: name it for one person ability and it applies to all of them
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/AssignmentsPayload/AbilityId`.
+                        public var abilityId: Swift.String?
+                        /// The calendar that fills it. A calendar that does not have the ability is refused for a customer (409 calendar_lacks_ability) and allowed for staff, with a warning on the booking
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/AssignmentsPayload/CalendarId`.
+                        public var calendarId: Swift.String?
+                        /// Creates a new `AssignmentsPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - abilityId: An ability one of the services requires. For a person ability, the calendar performs the whole visit: name it for one person ability and it applies to all of them
+                        ///   - calendarId: The calendar that fills it. A calendar that does not have the ability is refused for a customer (409 calendar_lacks_ability) and allowed for staff, with a warning on the booking
+                        public init(
+                            abilityId: Swift.String? = nil,
+                            calendarId: Swift.String? = nil
+                        ) {
+                            self.abilityId = abilityId
+                            self.calendarId = calendarId
+                        }
+                        public enum CodingKeys: String, CodingKey {
+                            case abilityId = "AbilityId"
+                            case calendarId = "CalendarId"
+                        }
+                    }
+                    /// Only with required abilities: calendars the caller fixes for abilities. Booking chooses a free calendar for every other ability and returns the assignments
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/Assignments`.
+                    public typealias AssignmentsPayload = [Operations.CreateBooking.Input.Body.JsonPayload.AssignmentsPayloadPayload]
+                    /// Only with required abilities: calendars the caller fixes for abilities. Booking chooses a free calendar for every other ability and returns the assignments
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/Assignments`.
+                    public var assignments: Operations.CreateBooking.Input.Body.JsonPayload.AssignmentsPayload?
                     /// The id of the booking, which is also the id of its hold and item in Scheduling. Choose it to be able to repeat the request safely. Default: a new id
                     ///
                     /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/BookingId`.
                     public var bookingId: Swift.String?
-                    /// 1 to 10 calendars the booking is on
+                    /// 1 to 10 calendars the booking is on. Optional when the services require abilities: the calendars named here are held as well, and the calendars that fill the abilities are added to them (at most 10 in all)
                     ///
                     /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/CalendarIds`.
                     public var calendarIds: [Swift.String]?
@@ -16863,6 +16898,10 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/CustomerName`.
                     public var customerName: Swift.String?
+                    /// Only with required abilities: the company location the visit is at. Only calendars at this location fill an ability (a calendar with no location does not). Absent: calendars of every location. Kept on the booking
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/LocationId`.
+                    public var locationId: Swift.String?
                     /// Notes, up to 2000 characters
                     ///
                     /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/Notes`.
@@ -16893,6 +16932,10 @@ public enum Operations {
                         ///
                         /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/ServicesPayload/Price`.
                         public var price: Swift.Double?
+                        /// Abilities (Scheduling's ability ids, from the service in the catalog) the calendars that perform the service need, up to 50. Booking finds the calendars that have them. Person abilities of all the services are filled by one calendar; every other ability by its own calendar. Absent or empty: the service needs none and the booking works as before
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/ServicesPayload/RequiredAbilityIds`.
+                        public var requiredAbilityIds: [Swift.String]?
                         /// - Remark: Generated from `#/paths/bookings/POST/requestBody/json/ServicesPayload/ServiceId`.
                         public var serviceId: Swift.String?
                         /// Minutes of setup before the service, 0 to 1440. Default 0
@@ -16908,6 +16951,7 @@ public enum Operations {
                         ///   - lengthMinutes: Minutes the service takes, 1 to 1440. The length of the booking is the total of its services
                         ///   - name: The name of the service, 1 to 100 characters
                         ///   - price: The price, 0 to 1000000, in the currency of the booking. Deposits and fees are worked out from it. Default 0
+                        ///   - requiredAbilityIds: Abilities (Scheduling's ability ids, from the service in the catalog) the calendars that perform the service need, up to 50. Booking finds the calendars that have them. Person abilities of all the services are filled by one calendar; every other ability by its own calendar. Absent or empty: the service needs none and the booking works as before
                         ///   - serviceId:
                         ///   - setupMinutes: Minutes of setup before the service, 0 to 1440. Default 0
                         public init(
@@ -16917,6 +16961,7 @@ public enum Operations {
                             lengthMinutes: Swift.Int? = nil,
                             name: Swift.String? = nil,
                             price: Swift.Double? = nil,
+                            requiredAbilityIds: [Swift.String]? = nil,
                             serviceId: Swift.String? = nil,
                             setupMinutes: Swift.Int? = nil
                         ) {
@@ -16926,6 +16971,7 @@ public enum Operations {
                             self.lengthMinutes = lengthMinutes
                             self.name = name
                             self.price = price
+                            self.requiredAbilityIds = requiredAbilityIds
                             self.serviceId = serviceId
                             self.setupMinutes = setupMinutes
                         }
@@ -16936,6 +16982,7 @@ public enum Operations {
                             case lengthMinutes = "LengthMinutes"
                             case name = "Name"
                             case price = "Price"
+                            case requiredAbilityIds = "RequiredAbilityIds"
                             case serviceId = "ServiceId"
                             case setupMinutes = "SetupMinutes"
                         }
@@ -17107,11 +17154,13 @@ public enum Operations {
                     ///
                     /// - Parameters:
                     ///   - address: Where the appointment takes place, up to 300 characters
+                    ///   - assignments: Only with required abilities: calendars the caller fixes for abilities. Booking chooses a free calendar for every other ability and returns the assignments
                     ///   - bookingId: The id of the booking, which is also the id of its hold and item in Scheduling. Choose it to be able to repeat the request safely. Default: a new id
-                    ///   - calendarIds: 1 to 10 calendars the booking is on
+                    ///   - calendarIds: 1 to 10 calendars the booking is on. Optional when the services require abilities: the calendars named here are held as well, and the calendars that fill the abilities are added to them (at most 10 in all)
                     ///   - currency: The currency of the amounts, three capital letters. Optional
                     ///   - customerId: The paying customer (a record of the Customers service)
                     ///   - customerName: The name of the customer, 1 to 100 characters
+                    ///   - locationId: Only with required abilities: the company location the visit is at. Only calendars at this location fill an ability (a calendar with no location does not). Absent: calendars of every location. Kept on the booking
                     ///   - notes: Notes, up to 2000 characters
                     ///   - services: 1 to 50 services performed as one appointment, in order
                     ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone. Must be in the future
@@ -17121,11 +17170,13 @@ public enum Operations {
                     ///   - _where: Where the visit happens: atLocation or atCustomer. Required when the policy allows either; refused with 409 where_not_allowed when the policy does not allow it. Default: the one place the policy allows
                     public init(
                         address: Swift.String? = nil,
+                        assignments: Operations.CreateBooking.Input.Body.JsonPayload.AssignmentsPayload? = nil,
                         bookingId: Swift.String? = nil,
                         calendarIds: [Swift.String]? = nil,
                         currency: Swift.String? = nil,
                         customerId: Swift.String? = nil,
                         customerName: Swift.String? = nil,
+                        locationId: Swift.String? = nil,
                         notes: Swift.String? = nil,
                         services: Operations.CreateBooking.Input.Body.JsonPayload.ServicesPayload? = nil,
                         start: Swift.String? = nil,
@@ -17135,11 +17186,13 @@ public enum Operations {
                         _where: Swift.String? = nil
                     ) {
                         self.address = address
+                        self.assignments = assignments
                         self.bookingId = bookingId
                         self.calendarIds = calendarIds
                         self.currency = currency
                         self.customerId = customerId
                         self.customerName = customerName
+                        self.locationId = locationId
                         self.notes = notes
                         self.services = services
                         self.start = start
@@ -17150,11 +17203,13 @@ public enum Operations {
                     }
                     public enum CodingKeys: String, CodingKey {
                         case address = "Address"
+                        case assignments = "Assignments"
                         case bookingId = "BookingId"
                         case calendarIds = "CalendarIds"
                         case currency = "Currency"
                         case customerId = "CustomerId"
                         case customerName = "CustomerName"
+                        case locationId = "LocationId"
                         case notes = "Notes"
                         case services = "Services"
                         case start = "Start"
@@ -17491,8 +17546,106 @@ public enum Operations {
                         public var setupMinutes: Swift.Int?
                         /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/CleanupMinutes`.
                         public var cleanupMinutes: Swift.Int?
+                        /// Every calendar the booking holds: the calendars named when it was made, and the calendars that fill its abilities
+                        ///
                         /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/CalendarIds`.
                         public var calendarIds: [Swift.String]?
+                        /// The company location the booking was made for. Absent: none was given
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/LocationId`.
+                        public var locationId: Swift.String?
+                        /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/AssignmentsPayload`.
+                        public struct AssignmentsPayloadPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/AssignmentsPayload/AbilityId`.
+                            public var abilityId: Swift.String?
+                            /// The calendar type of the ability: person, room, resource or general
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/AssignmentsPayload/Type`.
+                            public var _type: Swift.String?
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/AssignmentsPayload/CalendarId`.
+                            public var calendarId: Swift.String?
+                            /// True when staff chose a calendar that does not have the ability (see the warnings of the booking)
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/AssignmentsPayload/MissingAbility`.
+                            public var missingAbility: Swift.Bool?
+                            /// Creates a new `AssignmentsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - abilityId:
+                            ///   - _type: The calendar type of the ability: person, room, resource or general
+                            ///   - calendarId:
+                            ///   - missingAbility: True when staff chose a calendar that does not have the ability (see the warnings of the booking)
+                            public init(
+                                abilityId: Swift.String? = nil,
+                                _type: Swift.String? = nil,
+                                calendarId: Swift.String? = nil,
+                                missingAbility: Swift.Bool? = nil
+                            ) {
+                                self.abilityId = abilityId
+                                self._type = _type
+                                self.calendarId = calendarId
+                                self.missingAbility = missingAbility
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case abilityId = "AbilityId"
+                                case _type = "Type"
+                                case calendarId = "CalendarId"
+                                case missingAbility = "MissingAbility"
+                            }
+                        }
+                        /// Which calendar fills which required ability. Empty when no service requires an ability
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Assignments`.
+                        public typealias AssignmentsPayload = [Operations.CreateBooking.Output.Ok.Body.JsonPayload.AssignmentsPayloadPayload]
+                        /// Which calendar fills which required ability. Empty when no service requires an ability
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Assignments`.
+                        public var assignments: Operations.CreateBooking.Output.Ok.Body.JsonPayload.AssignmentsPayload?
+                        /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/WarningsPayload`.
+                        public struct WarningsPayloadPayload: Codable, Hashable, Sendable {
+                            /// calendar_lacks_ability: the calendar was chosen by staff and does not have the ability
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/WarningsPayload/Code`.
+                            public var code: Swift.String?
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/WarningsPayload/AbilityId`.
+                            public var abilityId: Swift.String?
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/WarningsPayload/CalendarId`.
+                            public var calendarId: Swift.String?
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/WarningsPayload/Message`.
+                            public var message: Swift.String?
+                            /// Creates a new `WarningsPayloadPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - code: calendar_lacks_ability: the calendar was chosen by staff and does not have the ability
+                            ///   - abilityId:
+                            ///   - calendarId:
+                            ///   - message:
+                            public init(
+                                code: Swift.String? = nil,
+                                abilityId: Swift.String? = nil,
+                                calendarId: Swift.String? = nil,
+                                message: Swift.String? = nil
+                            ) {
+                                self.code = code
+                                self.abilityId = abilityId
+                                self.calendarId = calendarId
+                                self.message = message
+                            }
+                            public enum CodingKeys: String, CodingKey {
+                                case code = "Code"
+                                case abilityId = "AbilityId"
+                                case calendarId = "CalendarId"
+                                case message = "Message"
+                            }
+                        }
+                        /// Warnings for staff: a calendar without the ability was chosen. Empty otherwise
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Warnings`.
+                        public typealias WarningsPayload = [Operations.CreateBooking.Output.Ok.Body.JsonPayload.WarningsPayloadPayload]
+                        /// Warnings for staff: a calendar without the ability was chosen. Empty otherwise
+                        ///
+                        /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Warnings`.
+                        public var warnings: Operations.CreateBooking.Output.Ok.Body.JsonPayload.WarningsPayload?
                         /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/ServicesPayload`.
                         public struct ServicesPayloadPayload: Codable, Hashable, Sendable {
                             /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/ServicesPayload/ServiceId`.
@@ -17517,6 +17670,10 @@ public enum Operations {
                             ///
                             /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/ServicesPayload/Deposit`.
                             public var deposit: Swift.Double?
+                            /// The abilities the calendars that perform the service need, as the caller sent them. Empty: none
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/ServicesPayload/RequiredAbilityIds`.
+                            public var requiredAbilityIds: [Swift.String]?
                             /// Creates a new `ServicesPayloadPayload`.
                             ///
                             /// - Parameters:
@@ -17529,6 +17686,7 @@ public enum Operations {
                             ///   - canGroup:
                             ///   - calendarId: The calendar whose policy was applied to this service. Absent: the first calendar of the booking
                             ///   - deposit: The deposit of this service under the policy
+                            ///   - requiredAbilityIds: The abilities the calendars that perform the service need, as the caller sent them. Empty: none
                             public init(
                                 serviceId: Swift.String? = nil,
                                 name: Swift.String? = nil,
@@ -17538,7 +17696,8 @@ public enum Operations {
                                 price: Swift.Double? = nil,
                                 canGroup: Swift.Bool? = nil,
                                 calendarId: Swift.String? = nil,
-                                deposit: Swift.Double? = nil
+                                deposit: Swift.Double? = nil,
+                                requiredAbilityIds: [Swift.String]? = nil
                             ) {
                                 self.serviceId = serviceId
                                 self.name = name
@@ -17549,6 +17708,7 @@ public enum Operations {
                                 self.canGroup = canGroup
                                 self.calendarId = calendarId
                                 self.deposit = deposit
+                                self.requiredAbilityIds = requiredAbilityIds
                             }
                             public enum CodingKeys: String, CodingKey {
                                 case serviceId = "ServiceId"
@@ -17560,6 +17720,7 @@ public enum Operations {
                                 case canGroup = "CanGroup"
                                 case calendarId = "CalendarId"
                                 case deposit = "Deposit"
+                                case requiredAbilityIds = "RequiredAbilityIds"
                             }
                         }
                         /// - Remark: Generated from `#/paths/bookings/POST/responses/200/content/json/Services`.
@@ -18091,7 +18252,10 @@ public enum Operations {
                         ///   - lengthMinutes: The total of the lengths of the services
                         ///   - setupMinutes:
                         ///   - cleanupMinutes:
-                        ///   - calendarIds:
+                        ///   - calendarIds: Every calendar the booking holds: the calendars named when it was made, and the calendars that fill its abilities
+                        ///   - locationId: The company location the booking was made for. Absent: none was given
+                        ///   - assignments: Which calendar fills which required ability. Empty when no service requires an ability
+                        ///   - warnings: Warnings for staff: a calendar without the ability was chosen. Empty otherwise
                         ///   - services:
                         ///   - price:
                         ///   - acceptance:
@@ -18129,6 +18293,9 @@ public enum Operations {
                             setupMinutes: Swift.Int? = nil,
                             cleanupMinutes: Swift.Int? = nil,
                             calendarIds: [Swift.String]? = nil,
+                            locationId: Swift.String? = nil,
+                            assignments: Operations.CreateBooking.Output.Ok.Body.JsonPayload.AssignmentsPayload? = nil,
+                            warnings: Operations.CreateBooking.Output.Ok.Body.JsonPayload.WarningsPayload? = nil,
                             services: Operations.CreateBooking.Output.Ok.Body.JsonPayload.ServicesPayload? = nil,
                             price: Swift.Double? = nil,
                             acceptance: Operations.CreateBooking.Output.Ok.Body.JsonPayload.AcceptancePayload? = nil,
@@ -18166,6 +18333,9 @@ public enum Operations {
                             self.setupMinutes = setupMinutes
                             self.cleanupMinutes = cleanupMinutes
                             self.calendarIds = calendarIds
+                            self.locationId = locationId
+                            self.assignments = assignments
+                            self.warnings = warnings
                             self.services = services
                             self.price = price
                             self.acceptance = acceptance
@@ -18204,6 +18374,9 @@ public enum Operations {
                             case setupMinutes = "SetupMinutes"
                             case cleanupMinutes = "CleanupMinutes"
                             case calendarIds = "CalendarIds"
+                            case locationId = "LocationId"
+                            case assignments = "Assignments"
+                            case warnings = "Warnings"
                             case services = "Services"
                             case price = "Price"
                             case acceptance = "Acceptance"
@@ -18721,7 +18894,7 @@ public enum Operations {
     }
     /// Start times offered for a visit
     ///
-    /// Works out the start times offered for a visit of the given services on the given calendars between from and to (at most 93 days): Scheduling's free times for the visit (its length, and the setup and cleanup that the policy's grouping rule gives), turned into start times by the policy that applies: starts fall on the start interval counted from the hour of the zone (or back to back), the smallest gap packs the schedule (measured to the edges of each free window), and a window with no passing time offers its first and last start. forCustomers true also applies minimum notice and how far ahead, which limit customers and not staff; staff can still pick any time. Send start as the wall-clock value of a start time. excludeBookingId leaves a booking's own time free, for a move. It reads and writes nothing, so it needs canViewBookings. This route has no customer-facing caller yet: it is the one global booking will use.
+    /// Works out the start times offered for a visit of the given services on the given calendars between from and to (at most 93 days): Scheduling's free times for the visit (its length, and the setup and cleanup that the policy's grouping rule gives), turned into start times by the policy that applies: starts fall on the start interval counted from the hour of the zone (or back to back), the smallest gap packs the schedule (measured to the edges of each free window), and a window with no passing time offers its first and last start. forCustomers true also applies minimum notice and how far ahead, which limit customers and not staff; staff can still pick any time. Send start as the wall-clock value of a start time. excludeBookingId leaves a booking's own time free, for a move. It reads and writes nothing, so it needs canViewBookings. This route has no customer-facing caller yet: it is the one global booking will use. Abilities: when a service lists requiredAbilityIds, each start carries requirements: for every requirement the calendars that are free then (each part of some full assignment with different calendars) and a suggested calendar; the suggestions of a start are all different. The times are those of Scheduling's any-of free times with every rule of the policy applied; a visit at the customer's loses the drive on the tightest of the calendars that can fill the window, and the booking checks it again for the calendars that were chosen. When the candidates that decide the policy have different calendar policies, the times are worked out for each group that shares a policy and a start is offered when any group offers it; setupMinutes and cleanupMinutes of a start are those of its policy. assignments limit a requirement to the calendar the caller names.
     ///
     /// - Remark: HTTP `POST /bookings/start-times`.
     /// - Remark: Generated from `#/paths//bookings/start-times/post(GetBookingStartTimes)`.
@@ -18759,7 +18932,33 @@ public enum Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
-                    /// 1 to 10 calendars the visit needs, all at once
+                    /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/AssignmentsPayload`.
+                    public struct AssignmentsPayloadPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/AssignmentsPayload/value1`.
+                        public var value1: Components.Schemas.BookingAssignmentInput
+                        /// Creates a new `AssignmentsPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - value1:
+                        public init(value1: Components.Schemas.BookingAssignmentInput) {
+                            self.value1 = value1
+                        }
+                        public init(from decoder: any Swift.Decoder) throws {
+                            self.value1 = try .init(from: decoder)
+                        }
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try self.value1.encode(to: encoder)
+                        }
+                    }
+                    /// Only with required abilities: calendars the caller fixes for abilities, as on a booking. The times offered are those where the fixed calendars are free
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/Assignments`.
+                    public typealias AssignmentsPayload = [Operations.GetBookingStartTimes.Input.Body.JsonPayload.AssignmentsPayloadPayload]
+                    /// Only with required abilities: calendars the caller fixes for abilities, as on a booking. The times offered are those where the fixed calendars are free
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/Assignments`.
+                    public var assignments: Operations.GetBookingStartTimes.Input.Body.JsonPayload.AssignmentsPayload?
+                    /// 1 to 10 calendars the visit needs, all at once. Optional when the services require abilities: these calendars are needed as well
                     ///
                     /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/CalendarIds`.
                     public var calendarIds: [Swift.String]?
@@ -18775,6 +18974,10 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/From`.
                     public var from: Foundation.Date?
+                    /// Only with required abilities: the company location, as on a booking
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/LocationId`.
+                    public var locationId: Swift.String?
                     /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/ServicesPayload`.
                     public struct ServicesPayloadPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/ServicesPayload/value1`.
@@ -18793,11 +18996,11 @@ public enum Operations {
                             try self.value1.encode(to: encoder)
                         }
                     }
-                    /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+                    /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup, calendars and required abilities are used
                     ///
                     /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/Services`.
                     public typealias ServicesPayload = [Operations.GetBookingStartTimes.Input.Body.JsonPayload.ServicesPayloadPayload]
-                    /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+                    /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup, calendars and required abilities are used
                     ///
                     /// - Remark: Generated from `#/paths/bookings/start-times/POST/requestBody/json/Services`.
                     public var services: Operations.GetBookingStartTimes.Input.Body.JsonPayload.ServicesPayload?
@@ -18840,30 +19043,36 @@ public enum Operations {
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
-                    ///   - calendarIds: 1 to 10 calendars the visit needs, all at once
+                    ///   - assignments: Only with required abilities: calendars the caller fixes for abilities, as on a booking. The times offered are those where the fixed calendars are free
+                    ///   - calendarIds: 1 to 10 calendars the visit needs, all at once. Optional when the services require abilities: these calendars are needed as well
                     ///   - excludeBookingId: When moving a booking: its id, so its own time is not busy
                     ///   - forCustomers: True: the times a customer is offered (minimum notice and how far ahead apply). False or absent: the times of the start interval for staff, who can still pick any time
                     ///   - from: First instant to look at, with an offset (for example 2027-03-02T00:00:00Z). At most 93 days before To
-                    ///   - services: 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+                    ///   - locationId: Only with required abilities: the company location, as on a booking
+                    ///   - services: 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup, calendars and required abilities are used
                     ///   - timeZone: IANA time zone: the start interval is counted from the hour on its clocks and the days ahead in its calendar days
                     ///   - to: Last instant to look at
                     ///   - travel: For a visit at the customer's: the address, and driveMinutes, the minutes of driving applied to every leg (until a geo service exists, nothing else can tell the drive). Only address and driveMinutes are read. Without driveMinutes a customer is refused with 409 distance_unknown and staff are offered the times with no drive taken out, marked driveUnknown
                     ///   - _where: Where the visit happens: atLocation or atCustomer, as on a booking. Absent: as before, the times at the calendar with no drive taken into account
                     public init(
+                        assignments: Operations.GetBookingStartTimes.Input.Body.JsonPayload.AssignmentsPayload? = nil,
                         calendarIds: [Swift.String]? = nil,
                         excludeBookingId: Swift.String? = nil,
                         forCustomers: Swift.Bool? = nil,
                         from: Foundation.Date? = nil,
+                        locationId: Swift.String? = nil,
                         services: Operations.GetBookingStartTimes.Input.Body.JsonPayload.ServicesPayload? = nil,
                         timeZone: Swift.String? = nil,
                         to: Foundation.Date? = nil,
                         travel: Operations.GetBookingStartTimes.Input.Body.JsonPayload.TravelPayload? = nil,
                         _where: Swift.String? = nil
                     ) {
+                        self.assignments = assignments
                         self.calendarIds = calendarIds
                         self.excludeBookingId = excludeBookingId
                         self.forCustomers = forCustomers
                         self.from = from
+                        self.locationId = locationId
                         self.services = services
                         self.timeZone = timeZone
                         self.to = to
@@ -18871,10 +19080,12 @@ public enum Operations {
                         self._where = _where
                     }
                     public enum CodingKeys: String, CodingKey {
+                        case assignments = "Assignments"
                         case calendarIds = "CalendarIds"
                         case excludeBookingId = "ExcludeBookingId"
                         case forCustomers = "ForCustomers"
                         case from = "From"
+                        case locationId = "LocationId"
                         case services = "Services"
                         case timeZone = "TimeZone"
                         case to = "To"
@@ -18930,6 +19141,73 @@ public enum Operations {
                         public var setupMinutes: Swift.Int?
                         /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload`.
                         public struct StartTimesPayloadPayload: Codable, Hashable, Sendable {
+                            /// Only for services that require abilities: the cleanup after the visit at this start. Absent: as in the answer
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/CleanupMinutes`.
+                            public var cleanupMinutes: Swift.Int?
+                            /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/RequirementsPayload`.
+                            public struct RequirementsPayloadPayload: Codable, Hashable, Sendable {
+                                /// The abilities the requirement stands for. Empty for a calendar the caller named
+                                ///
+                                /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/RequirementsPayload/AbilityIds`.
+                                public var abilityIds: [Swift.String]?
+                                /// The calendars that are free at this start and can fill the requirement together with the others, in the order of preference
+                                ///
+                                /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/RequirementsPayload/CalendarIds`.
+                                public var calendarIds: [Swift.String]?
+                                /// person (one calendar performs the whole visit), ability:{abilityId} or calendar:{calendarId} (a calendar the caller named)
+                                ///
+                                /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/RequirementsPayload/Key`.
+                                public var key: Swift.String?
+                                /// One of calendarIds. The suggestions of the requirements of a start are all different calendars. Send the calendar you pick as an assignment when booking
+                                ///
+                                /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/RequirementsPayload/SuggestedCalendarId`.
+                                public var suggestedCalendarId: Swift.String?
+                                /// The calendar type: person, room, resource, general, or calendar for a calendar the caller named
+                                ///
+                                /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/RequirementsPayload/Type`.
+                                public var _type: Swift.String?
+                                /// Creates a new `RequirementsPayloadPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - abilityIds: The abilities the requirement stands for. Empty for a calendar the caller named
+                                ///   - calendarIds: The calendars that are free at this start and can fill the requirement together with the others, in the order of preference
+                                ///   - key: person (one calendar performs the whole visit), ability:{abilityId} or calendar:{calendarId} (a calendar the caller named)
+                                ///   - suggestedCalendarId: One of calendarIds. The suggestions of the requirements of a start are all different calendars. Send the calendar you pick as an assignment when booking
+                                ///   - _type: The calendar type: person, room, resource, general, or calendar for a calendar the caller named
+                                public init(
+                                    abilityIds: [Swift.String]? = nil,
+                                    calendarIds: [Swift.String]? = nil,
+                                    key: Swift.String? = nil,
+                                    suggestedCalendarId: Swift.String? = nil,
+                                    _type: Swift.String? = nil
+                                ) {
+                                    self.abilityIds = abilityIds
+                                    self.calendarIds = calendarIds
+                                    self.key = key
+                                    self.suggestedCalendarId = suggestedCalendarId
+                                    self._type = _type
+                                }
+                                public enum CodingKeys: String, CodingKey {
+                                    case abilityIds = "AbilityIds"
+                                    case calendarIds = "CalendarIds"
+                                    case key = "Key"
+                                    case suggestedCalendarId = "SuggestedCalendarId"
+                                    case _type = "Type"
+                                }
+                            }
+                            /// Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/Requirements`.
+                            public typealias RequirementsPayload = [Operations.GetBookingStartTimes.Output.Ok.Body.JsonPayload.StartTimesPayloadPayload.RequirementsPayloadPayload]
+                            /// Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/Requirements`.
+                            public var requirements: Operations.GetBookingStartTimes.Output.Ok.Body.JsonPayload.StartTimesPayloadPayload.RequirementsPayload?
+                            /// Only for services that require abilities: the setup before the visit at this start. It follows the policy of the calendar that decides it, so it can differ between starts. Absent: as in the answer
+                            ///
+                            /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/SetupMinutes`.
+                            public var setupMinutes: Swift.Int?
                             /// The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
                             ///
                             /// - Remark: Generated from `#/paths/bookings/start-times/POST/responses/200/content/json/StartTimesPayload/Start`.
@@ -18939,16 +19217,28 @@ public enum Operations {
                             /// Creates a new `StartTimesPayloadPayload`.
                             ///
                             /// - Parameters:
+                            ///   - cleanupMinutes: Only for services that require abilities: the cleanup after the visit at this start. Absent: as in the answer
+                            ///   - requirements: Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+                            ///   - setupMinutes: Only for services that require abilities: the setup before the visit at this start. It follows the policy of the calendar that decides it, so it can differ between starts. Absent: as in the answer
                             ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
                             ///   - startUtc:
                             public init(
+                                cleanupMinutes: Swift.Int? = nil,
+                                requirements: Operations.GetBookingStartTimes.Output.Ok.Body.JsonPayload.StartTimesPayloadPayload.RequirementsPayload? = nil,
+                                setupMinutes: Swift.Int? = nil,
                                 start: Swift.String? = nil,
                                 startUtc: Foundation.Date? = nil
                             ) {
+                                self.cleanupMinutes = cleanupMinutes
+                                self.requirements = requirements
+                                self.setupMinutes = setupMinutes
                                 self.start = start
                                 self.startUtc = startUtc
                             }
                             public enum CodingKeys: String, CodingKey {
+                                case cleanupMinutes = "CleanupMinutes"
+                                case requirements = "Requirements"
+                                case setupMinutes = "SetupMinutes"
                                 case start = "Start"
                                 case startUtc = "StartUtc"
                             }
@@ -21719,7 +22009,7 @@ public enum Operations {
     }
     /// Move a booking
     ///
-    /// Gives a pending or confirmed booking a new start (same length, same calendars). Scheduling is asked first and checks the new time like any change of an item: a collision is a 409 schedule_conflict with the colliding items, and nothing changes. The policy the booking was made under stays as it was. Safe to repeat. Needs canManageBookings.
+    /// Gives a pending or confirmed booking a new start (same length, same calendars; a booking with required abilities keeps each calendar that is free at the new start, gets a free calendar for the others, and takes the calendars named in assignments, so it can move to another person). Scheduling is asked first and checks the new time like any change of an item: a collision is a 409 schedule_conflict with the colliding items, and nothing changes. The policy the booking was made under stays as it was. Safe to repeat. Needs canManageBookings.
     ///
     /// - Remark: HTTP `POST /bookings/{bookingId}/move`.
     /// - Remark: Generated from `#/paths//bookings/{bookingId}/move/post(MoveBooking)`.
@@ -21770,6 +22060,10 @@ public enum Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/bookings/{bookingId}/move/POST/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Only for a booking whose services require abilities: calendars to fix for abilities (move to another person). Every other ability keeps its calendar when that calendar is free at the new start, otherwise Booking chooses a free one. Absent: Booking keeps or chooses
+                    ///
+                    /// - Remark: Generated from `#/paths/bookings/{bookingId}/move/POST/requestBody/json/Assignments`.
+                    public var assignments: [Components.Schemas.BookingAssignmentInput]?
                     /// New wall-clock start as yyyy-MM-ddTHH:mm in timeZone
                     ///
                     /// - Remark: Generated from `#/paths/bookings/{bookingId}/move/POST/requestBody/json/Start`.
@@ -21781,16 +22075,20 @@ public enum Operations {
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
+                    ///   - assignments: Only for a booking whose services require abilities: calendars to fix for abilities (move to another person). Every other ability keeps its calendar when that calendar is free at the new start, otherwise Booking chooses a free one. Absent: Booking keeps or chooses
                     ///   - start: New wall-clock start as yyyy-MM-ddTHH:mm in timeZone
                     ///   - timeZone: IANA time zone of the start. Default: the booking's
                     public init(
+                        assignments: [Components.Schemas.BookingAssignmentInput]? = nil,
                         start: Swift.String? = nil,
                         timeZone: Swift.String? = nil
                     ) {
+                        self.assignments = assignments
                         self.start = start
                         self.timeZone = timeZone
                     }
                     public enum CodingKeys: String, CodingKey {
+                        case assignments = "Assignments"
                         case start = "Start"
                         case timeZone = "TimeZone"
                     }
@@ -23670,7 +23968,7 @@ public enum Operations {
     }
     /// Join or change the waitlist of a booking
     ///
-    /// Puts a pending or confirmed booking on the waitlist because its customer wants an earlier time, or replaces its entry (the time it joined stays). The entry says whether the same person is wanted (the default) or anyone: with anyone, calendarIds names the calendars of the other people who can perform the visit (the catalog is stubbed, so the caller supplies them; at most 5, and only for a booking on exactly one calendar). days, fromTime and toTime limit the days and times of day the customer accepts, in the booking's time zone. Only times earlier than the booking count. The policy that applies to the booking's services must offer the waitlist (policy setting waitlistOffered, default no): 409 waitlist_not_offered otherwise; 409 waitlist_closed when the booking starts sooner than the shortest notice of the policy (waitlistNoticeMinutes). The reply time, the most people offered and the notice of the policy are copied to the entry. Safe to repeat. Needs canManageBookings.
+    /// Puts a pending or confirmed booking on the waitlist because its customer wants an earlier time, or replaces its entry (the time it joined stays). The entry says whether the same person is wanted (the default) or anyone: with anyone, calendarIds names the calendars of the other people who can perform the visit (the catalog is stubbed, so the caller supplies them; at most 5, and only for a booking on exactly one calendar). For a booking whose services require abilities anyone needs no list: the people are worked out from the abilities (calendarIds is ignored), and an opening is listed for every person who is free. days, fromTime and toTime limit the days and times of day the customer accepts, in the booking's time zone. Only times earlier than the booking count. The policy that applies to the booking's services must offer the waitlist (policy setting waitlistOffered, default no): 409 waitlist_not_offered otherwise; 409 waitlist_closed when the booking starts sooner than the shortest notice of the policy (waitlistNoticeMinutes). The reply time, the most people offered and the notice of the policy are copied to the entry. Safe to repeat. Needs canManageBookings.
     ///
     /// - Remark: HTTP `PUT /bookings/{bookingId}/waitlist`.
     /// - Remark: Generated from `#/paths//bookings/{bookingId}/waitlist/put(PutWaitlistEntry)`.
@@ -23725,7 +24023,7 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/PUT/requestBody/json/Anyone`.
                     public var anyone: Swift.Bool?
-                    /// With anyone: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone
+                    /// With anyone, for a booking whose services need no abilities: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone. Ignored for a booking whose services require abilities: the people are worked out from the abilities
                     ///
                     /// - Remark: Generated from `#/paths/bookings/{bookingId}/waitlist/PUT/requestBody/json/CalendarIds`.
                     public var calendarIds: [Swift.String]?
@@ -23745,7 +24043,7 @@ public enum Operations {
                     ///
                     /// - Parameters:
                     ///   - anyone: False or absent: the same person (the calendar of the booking). True: any of calendarIds, or the booking's own calendar. Only for a booking on exactly one calendar
-                    ///   - calendarIds: With anyone: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone
+                    ///   - calendarIds: With anyone, for a booking whose services need no abilities: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone. Ignored for a booking whose services require abilities: the people are worked out from the abilities
                     ///   - days: The days of the week the customer accepts, mon to sun, in the booking's time zone. Absent or empty: any day
                     ///   - fromTime: The earliest start time of day the customer accepts, HH:mm in the booking's time zone. Absent: any
                     ///   - toTime: The latest start time of day the customer accepts, HH:mm. Absent: any

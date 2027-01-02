@@ -2425,6 +2425,10 @@ extension Components {
             public var name: Swift.String?
             /// - Remark: Generated from `#/components/schemas/BookedServiceModel/Price`.
             public var price: Swift.Double?
+            /// The abilities the calendars that perform the service need, as the caller sent them. Empty: none
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookedServiceModel/RequiredAbilityIds`.
+            public var requiredAbilityIds: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/BookedServiceModel/ServiceId`.
             public var serviceId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/BookedServiceModel/SetupMinutes`.
@@ -2439,6 +2443,7 @@ extension Components {
             ///   - lengthMinutes:
             ///   - name:
             ///   - price:
+            ///   - requiredAbilityIds: The abilities the calendars that perform the service need, as the caller sent them. Empty: none
             ///   - serviceId:
             ///   - setupMinutes:
             public init(
@@ -2449,6 +2454,7 @@ extension Components {
                 lengthMinutes: Swift.Int? = nil,
                 name: Swift.String? = nil,
                 price: Swift.Double? = nil,
+                requiredAbilityIds: [Swift.String]? = nil,
                 serviceId: Swift.String? = nil,
                 setupMinutes: Swift.Int? = nil
             ) {
@@ -2459,6 +2465,7 @@ extension Components {
                 self.lengthMinutes = lengthMinutes
                 self.name = name
                 self.price = price
+                self.requiredAbilityIds = requiredAbilityIds
                 self.serviceId = serviceId
                 self.setupMinutes = setupMinutes
             }
@@ -2470,6 +2477,7 @@ extension Components {
                 case lengthMinutes = "LengthMinutes"
                 case name = "Name"
                 case price = "Price"
+                case requiredAbilityIds = "RequiredAbilityIds"
                 case serviceId = "ServiceId"
                 case setupMinutes = "SetupMinutes"
             }
@@ -2495,6 +2503,72 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case accepted = "Accepted"
                 case required = "Required"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingAssignmentInput`.
+        public struct BookingAssignmentInput: Codable, Hashable, Sendable {
+            /// An ability one of the services requires. For a person ability, the calendar performs the whole visit: name it for one person ability and it applies to all of them
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingAssignmentInput/AbilityId`.
+            public var abilityId: Swift.String?
+            /// The calendar that fills it. A calendar that does not have the ability is refused for a customer (409 calendar_lacks_ability) and allowed for staff, with a warning on the booking
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingAssignmentInput/CalendarId`.
+            public var calendarId: Swift.String?
+            /// Creates a new `BookingAssignmentInput`.
+            ///
+            /// - Parameters:
+            ///   - abilityId: An ability one of the services requires. For a person ability, the calendar performs the whole visit: name it for one person ability and it applies to all of them
+            ///   - calendarId: The calendar that fills it. A calendar that does not have the ability is refused for a customer (409 calendar_lacks_ability) and allowed for staff, with a warning on the booking
+            public init(
+                abilityId: Swift.String? = nil,
+                calendarId: Swift.String? = nil
+            ) {
+                self.abilityId = abilityId
+                self.calendarId = calendarId
+            }
+            public enum CodingKeys: String, CodingKey {
+                case abilityId = "AbilityId"
+                case calendarId = "CalendarId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingAssignmentModel`.
+        public struct BookingAssignmentModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingAssignmentModel/AbilityId`.
+            public var abilityId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingAssignmentModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// True when staff chose a calendar that does not have the ability (see the warnings of the booking)
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingAssignmentModel/MissingAbility`.
+            public var missingAbility: Swift.Bool?
+            /// The calendar type of the ability: person, room, resource or general
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingAssignmentModel/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `BookingAssignmentModel`.
+            ///
+            /// - Parameters:
+            ///   - abilityId:
+            ///   - calendarId:
+            ///   - missingAbility: True when staff chose a calendar that does not have the ability (see the warnings of the booking)
+            ///   - _type: The calendar type of the ability: person, room, resource or general
+            public init(
+                abilityId: Swift.String? = nil,
+                calendarId: Swift.String? = nil,
+                missingAbility: Swift.Bool? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.abilityId = abilityId
+                self.calendarId = calendarId
+                self.missingAbility = missingAbility
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case abilityId = "AbilityId"
+                case calendarId = "CalendarId"
+                case missingAbility = "MissingAbility"
+                case _type = "Type"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BookingConflictModel`.
@@ -2607,10 +2681,38 @@ extension Components {
             public var acceptance: Components.Schemas.BookingModel.AcceptancePayload?
             /// - Remark: Generated from `#/components/schemas/BookingModel/Address`.
             public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/AssignmentsPayload`.
+            public struct AssignmentsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingModel/AssignmentsPayload/value1`.
+                public var value1: Components.Schemas.BookingAssignmentModel
+                /// Creates a new `AssignmentsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingAssignmentModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Which calendar fills which required ability. Empty when no service requires an ability
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Assignments`.
+            public typealias AssignmentsPayload = [Components.Schemas.BookingModel.AssignmentsPayloadPayload]
+            /// Which calendar fills which required ability. Empty when no service requires an ability
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Assignments`.
+            public var assignments: Components.Schemas.BookingModel.AssignmentsPayload?
             /// The id of the booking, also the id of its item in Scheduling
             ///
             /// - Remark: Generated from `#/components/schemas/BookingModel/BookingId`.
             public var bookingId: Swift.String?
+            /// Every calendar the booking holds: the calendars named when it was made, and the calendars that fill its abilities
+            ///
             /// - Remark: Generated from `#/components/schemas/BookingModel/CalendarIds`.
             public var calendarIds: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/BookingModel/CleanupMinutes`.
@@ -2661,6 +2763,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/BookingModel/LengthMinutes`.
             public var lengthMinutes: Swift.Int?
+            /// The company location the booking was made for. Absent: none was given
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/LocationId`.
+            public var locationId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/BookingModel/Notes`.
             public var notes: Swift.String?
             /// - Remark: Generated from `#/components/schemas/BookingModel/Policy`.
@@ -2789,6 +2895,32 @@ extension Components {
             public var travel: Components.Schemas.BookingModel.TravelPayload?
             /// - Remark: Generated from `#/components/schemas/BookingModel/TravelCharge`.
             public var travelCharge: Components.Schemas.BookingMoneyModel?
+            /// - Remark: Generated from `#/components/schemas/BookingModel/WarningsPayload`.
+            public struct WarningsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingModel/WarningsPayload/value1`.
+                public var value1: Components.Schemas.BookingWarningModel
+                /// Creates a new `WarningsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingWarningModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Warnings for staff: a calendar without the ability was chosen. Empty otherwise
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Warnings`.
+            public typealias WarningsPayload = [Components.Schemas.BookingModel.WarningsPayloadPayload]
+            /// Warnings for staff: a calendar without the ability was chosen. Empty otherwise
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingModel/Warnings`.
+            public var warnings: Components.Schemas.BookingModel.WarningsPayload?
             /// Where the visit happens: atLocation or atCustomer
             ///
             /// - Remark: Generated from `#/components/schemas/BookingModel/Where`.
@@ -2798,8 +2930,9 @@ extension Components {
             /// - Parameters:
             ///   - acceptance:
             ///   - address:
+            ///   - assignments: Which calendar fills which required ability. Empty when no service requires an ability
             ///   - bookingId: The id of the booking, also the id of its item in Scheduling
-            ///   - calendarIds:
+            ///   - calendarIds: Every calendar the booking holds: the calendars named when it was made, and the calendars that fill its abilities
             ///   - cleanupMinutes:
             ///   - companyId:
             ///   - createdBy:
@@ -2813,6 +2946,7 @@ extension Components {
             ///   - lastUpdatedBy:
             ///   - lastUpdatedDate:
             ///   - lengthMinutes: The total of the lengths of the services
+            ///   - locationId: The company location the booking was made for. Absent: none was given
             ///   - notes:
             ///   - policy:
             ///   - price:
@@ -2831,10 +2965,12 @@ extension Components {
             ///   - title:
             ///   - travel: The address, distance, drive minutes and charge of a visit at the customer's. Absent for a visit at our location
             ///   - travelCharge:
+            ///   - warnings: Warnings for staff: a calendar without the ability was chosen. Empty otherwise
             ///   - _where: Where the visit happens: atLocation or atCustomer
             public init(
                 acceptance: Components.Schemas.BookingModel.AcceptancePayload? = nil,
                 address: Swift.String? = nil,
+                assignments: Components.Schemas.BookingModel.AssignmentsPayload? = nil,
                 bookingId: Swift.String? = nil,
                 calendarIds: [Swift.String]? = nil,
                 cleanupMinutes: Swift.Int? = nil,
@@ -2850,6 +2986,7 @@ extension Components {
                 lastUpdatedBy: Swift.String? = nil,
                 lastUpdatedDate: Foundation.Date? = nil,
                 lengthMinutes: Swift.Int? = nil,
+                locationId: Swift.String? = nil,
                 notes: Swift.String? = nil,
                 policy: Components.Schemas.BookingModel.PolicyPayload? = nil,
                 price: Swift.Double? = nil,
@@ -2868,10 +3005,12 @@ extension Components {
                 title: Swift.String? = nil,
                 travel: Components.Schemas.BookingModel.TravelPayload? = nil,
                 travelCharge: Components.Schemas.BookingMoneyModel? = nil,
+                warnings: Components.Schemas.BookingModel.WarningsPayload? = nil,
                 _where: Swift.String? = nil
             ) {
                 self.acceptance = acceptance
                 self.address = address
+                self.assignments = assignments
                 self.bookingId = bookingId
                 self.calendarIds = calendarIds
                 self.cleanupMinutes = cleanupMinutes
@@ -2887,6 +3026,7 @@ extension Components {
                 self.lastUpdatedBy = lastUpdatedBy
                 self.lastUpdatedDate = lastUpdatedDate
                 self.lengthMinutes = lengthMinutes
+                self.locationId = locationId
                 self.notes = notes
                 self.policy = policy
                 self.price = price
@@ -2905,11 +3045,13 @@ extension Components {
                 self.title = title
                 self.travel = travel
                 self.travelCharge = travelCharge
+                self.warnings = warnings
                 self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
                 case acceptance = "Acceptance"
                 case address = "Address"
+                case assignments = "Assignments"
                 case bookingId = "BookingId"
                 case calendarIds = "CalendarIds"
                 case cleanupMinutes = "CleanupMinutes"
@@ -2925,6 +3067,7 @@ extension Components {
                 case lastUpdatedBy = "LastUpdatedBy"
                 case lastUpdatedDate = "LastUpdatedDate"
                 case lengthMinutes = "LengthMinutes"
+                case locationId = "LocationId"
                 case notes = "Notes"
                 case policy = "Policy"
                 case price = "Price"
@@ -2943,6 +3086,7 @@ extension Components {
                 case title = "Title"
                 case travel = "Travel"
                 case travelCharge = "TravelCharge"
+                case warnings = "Warnings"
                 case _where = "Where"
             }
         }
@@ -3425,6 +3569,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/BookingServiceInput/Price`.
             public var price: Swift.Double?
+            /// Abilities (Scheduling's ability ids, from the service in the catalog) the calendars that perform the service need, up to 50. Booking finds the calendars that have them. Person abilities of all the services are filled by one calendar; every other ability by its own calendar. Absent or empty: the service needs none and the booking works as before
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingServiceInput/RequiredAbilityIds`.
+            public var requiredAbilityIds: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/BookingServiceInput/ServiceId`.
             public var serviceId: Swift.String?
             /// Minutes of setup before the service, 0 to 1440. Default 0
@@ -3440,6 +3588,7 @@ extension Components {
             ///   - lengthMinutes: Minutes the service takes, 1 to 1440. The length of the booking is the total of its services
             ///   - name: The name of the service, 1 to 100 characters
             ///   - price: The price, 0 to 1000000, in the currency of the booking. Deposits and fees are worked out from it. Default 0
+            ///   - requiredAbilityIds: Abilities (Scheduling's ability ids, from the service in the catalog) the calendars that perform the service need, up to 50. Booking finds the calendars that have them. Person abilities of all the services are filled by one calendar; every other ability by its own calendar. Absent or empty: the service needs none and the booking works as before
             ///   - serviceId:
             ///   - setupMinutes: Minutes of setup before the service, 0 to 1440. Default 0
             public init(
@@ -3449,6 +3598,7 @@ extension Components {
                 lengthMinutes: Swift.Int? = nil,
                 name: Swift.String? = nil,
                 price: Swift.Double? = nil,
+                requiredAbilityIds: [Swift.String]? = nil,
                 serviceId: Swift.String? = nil,
                 setupMinutes: Swift.Int? = nil
             ) {
@@ -3458,6 +3608,7 @@ extension Components {
                 self.lengthMinutes = lengthMinutes
                 self.name = name
                 self.price = price
+                self.requiredAbilityIds = requiredAbilityIds
                 self.serviceId = serviceId
                 self.setupMinutes = setupMinutes
             }
@@ -3468,13 +3619,91 @@ extension Components {
                 case lengthMinutes = "LengthMinutes"
                 case name = "Name"
                 case price = "Price"
+                case requiredAbilityIds = "RequiredAbilityIds"
                 case serviceId = "ServiceId"
                 case setupMinutes = "SetupMinutes"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BookingStartTimeRequirementModel`.
+        public struct BookingStartTimeRequirementModel: Codable, Hashable, Sendable {
+            /// The abilities the requirement stands for. Empty for a calendar the caller named
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimeRequirementModel/AbilityIds`.
+            public var abilityIds: [Swift.String]?
+            /// The calendars that are free at this start and can fill the requirement together with the others, in the order of preference
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimeRequirementModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// person (one calendar performs the whole visit), ability:{abilityId} or calendar:{calendarId} (a calendar the caller named)
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimeRequirementModel/Key`.
+            public var key: Swift.String?
+            /// One of calendarIds. The suggestions of the requirements of a start are all different calendars. Send the calendar you pick as an assignment when booking
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimeRequirementModel/SuggestedCalendarId`.
+            public var suggestedCalendarId: Swift.String?
+            /// The calendar type: person, room, resource, general, or calendar for a calendar the caller named
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimeRequirementModel/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `BookingStartTimeRequirementModel`.
+            ///
+            /// - Parameters:
+            ///   - abilityIds: The abilities the requirement stands for. Empty for a calendar the caller named
+            ///   - calendarIds: The calendars that are free at this start and can fill the requirement together with the others, in the order of preference
+            ///   - key: person (one calendar performs the whole visit), ability:{abilityId} or calendar:{calendarId} (a calendar the caller named)
+            ///   - suggestedCalendarId: One of calendarIds. The suggestions of the requirements of a start are all different calendars. Send the calendar you pick as an assignment when booking
+            ///   - _type: The calendar type: person, room, resource, general, or calendar for a calendar the caller named
+            public init(
+                abilityIds: [Swift.String]? = nil,
+                calendarIds: [Swift.String]? = nil,
+                key: Swift.String? = nil,
+                suggestedCalendarId: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.abilityIds = abilityIds
+                self.calendarIds = calendarIds
+                self.key = key
+                self.suggestedCalendarId = suggestedCalendarId
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case abilityIds = "AbilityIds"
+                case calendarIds = "CalendarIds"
+                case key = "Key"
+                case suggestedCalendarId = "SuggestedCalendarId"
+                case _type = "Type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery`.
         public struct BookingStartTimesQuery: Codable, Hashable, Sendable {
-            /// 1 to 10 calendars the visit needs, all at once
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/AssignmentsPayload`.
+            public struct AssignmentsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/AssignmentsPayload/value1`.
+                public var value1: Components.Schemas.BookingAssignmentInput
+                /// Creates a new `AssignmentsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingAssignmentInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Only with required abilities: calendars the caller fixes for abilities, as on a booking. The times offered are those where the fixed calendars are free
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Assignments`.
+            public typealias AssignmentsPayload = [Components.Schemas.BookingStartTimesQuery.AssignmentsPayloadPayload]
+            /// Only with required abilities: calendars the caller fixes for abilities, as on a booking. The times offered are those where the fixed calendars are free
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Assignments`.
+            public var assignments: Components.Schemas.BookingStartTimesQuery.AssignmentsPayload?
+            /// 1 to 10 calendars the visit needs, all at once. Optional when the services require abilities: these calendars are needed as well
             ///
             /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/CalendarIds`.
             public var calendarIds: [Swift.String]?
@@ -3490,6 +3719,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/From`.
             public var from: Foundation.Date?
+            /// Only with required abilities: the company location, as on a booking
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/LocationId`.
+            public var locationId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/ServicesPayload`.
             public struct ServicesPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/ServicesPayload/value1`.
@@ -3508,11 +3741,11 @@ extension Components {
                     try self.value1.encode(to: encoder)
                 }
             }
-            /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+            /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup, calendars and required abilities are used
             ///
             /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Services`.
             public typealias ServicesPayload = [Components.Schemas.BookingStartTimesQuery.ServicesPayloadPayload]
-            /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+            /// 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup, calendars and required abilities are used
             ///
             /// - Remark: Generated from `#/components/schemas/BookingStartTimesQuery/Services`.
             public var services: Components.Schemas.BookingStartTimesQuery.ServicesPayload?
@@ -3555,30 +3788,36 @@ extension Components {
             /// Creates a new `BookingStartTimesQuery`.
             ///
             /// - Parameters:
-            ///   - calendarIds: 1 to 10 calendars the visit needs, all at once
+            ///   - assignments: Only with required abilities: calendars the caller fixes for abilities, as on a booking. The times offered are those where the fixed calendars are free
+            ///   - calendarIds: 1 to 10 calendars the visit needs, all at once. Optional when the services require abilities: these calendars are needed as well
             ///   - excludeBookingId: When moving a booking: its id, so its own time is not busy
             ///   - forCustomers: True: the times a customer is offered (minimum notice and how far ahead apply). False or absent: the times of the start interval for staff, who can still pick any time
             ///   - from: First instant to look at, with an offset (for example 2027-03-02T00:00:00Z). At most 93 days before To
-            ///   - services: 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup and calendars are used
+            ///   - locationId: Only with required abilities: the company location, as on a booking
+            ///   - services: 1 to 50 services of the visit. Only their ids, lengths, setup, cleanup, calendars and required abilities are used
             ///   - timeZone: IANA time zone: the start interval is counted from the hour on its clocks and the days ahead in its calendar days
             ///   - to: Last instant to look at
             ///   - travel: For a visit at the customer's: the address, and driveMinutes, the minutes of driving applied to every leg (until a geo service exists, nothing else can tell the drive). Only address and driveMinutes are read. Without driveMinutes a customer is refused with 409 distance_unknown and staff are offered the times with no drive taken out, marked driveUnknown
             ///   - _where: Where the visit happens: atLocation or atCustomer, as on a booking. Absent: as before, the times at the calendar with no drive taken into account
             public init(
+                assignments: Components.Schemas.BookingStartTimesQuery.AssignmentsPayload? = nil,
                 calendarIds: [Swift.String]? = nil,
                 excludeBookingId: Swift.String? = nil,
                 forCustomers: Swift.Bool? = nil,
                 from: Foundation.Date? = nil,
+                locationId: Swift.String? = nil,
                 services: Components.Schemas.BookingStartTimesQuery.ServicesPayload? = nil,
                 timeZone: Swift.String? = nil,
                 to: Foundation.Date? = nil,
                 travel: Components.Schemas.BookingStartTimesQuery.TravelPayload? = nil,
                 _where: Swift.String? = nil
             ) {
+                self.assignments = assignments
                 self.calendarIds = calendarIds
                 self.excludeBookingId = excludeBookingId
                 self.forCustomers = forCustomers
                 self.from = from
+                self.locationId = locationId
                 self.services = services
                 self.timeZone = timeZone
                 self.to = to
@@ -3586,10 +3825,12 @@ extension Components {
                 self._where = _where
             }
             public enum CodingKeys: String, CodingKey {
+                case assignments = "Assignments"
                 case calendarIds = "CalendarIds"
                 case excludeBookingId = "ExcludeBookingId"
                 case forCustomers = "ForCustomers"
                 case from = "From"
+                case locationId = "LocationId"
                 case services = "Services"
                 case timeZone = "TimeZone"
                 case to = "To"
@@ -3746,6 +3987,43 @@ extension Components {
                 case travelFromItemId = "TravelFromItemId"
                 case travelShort = "TravelShort"
                 case travelToItemId = "TravelToItemId"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BookingWarningModel`.
+        public struct BookingWarningModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BookingWarningModel/AbilityId`.
+            public var abilityId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingWarningModel/CalendarId`.
+            public var calendarId: Swift.String?
+            /// calendar_lacks_ability: the calendar was chosen by staff and does not have the ability
+            ///
+            /// - Remark: Generated from `#/components/schemas/BookingWarningModel/Code`.
+            public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/BookingWarningModel/Message`.
+            public var message: Swift.String?
+            /// Creates a new `BookingWarningModel`.
+            ///
+            /// - Parameters:
+            ///   - abilityId:
+            ///   - calendarId:
+            ///   - code: calendar_lacks_ability: the calendar was chosen by staff and does not have the ability
+            ///   - message:
+            public init(
+                abilityId: Swift.String? = nil,
+                calendarId: Swift.String? = nil,
+                code: Swift.String? = nil,
+                message: Swift.String? = nil
+            ) {
+                self.abilityId = abilityId
+                self.calendarId = calendarId
+                self.code = code
+                self.message = message
+            }
+            public enum CodingKeys: String, CodingKey {
+                case abilityId = "AbilityId"
+                case calendarId = "CalendarId"
+                case code = "Code"
+                case message = "Message"
             }
         }
         /// - Remark: Generated from `#/components/schemas/BulkAttachTagsRequest`.
@@ -9875,11 +10153,46 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Address`.
             public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/AssignmentsPayload`.
+            public struct AssignmentsPayloadPayload: Codable, Hashable, Sendable {
+                /// An ability one of the services requires. For a person ability, the calendar performs the whole visit: name it for one person ability and it applies to all of them
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/AssignmentsPayload/AbilityId`.
+                public var abilityId: Swift.String?
+                /// The calendar that fills it. A calendar that does not have the ability is refused for a customer (409 calendar_lacks_ability) and allowed for staff, with a warning on the booking
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/AssignmentsPayload/CalendarId`.
+                public var calendarId: Swift.String?
+                /// Creates a new `AssignmentsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - abilityId: An ability one of the services requires. For a person ability, the calendar performs the whole visit: name it for one person ability and it applies to all of them
+                ///   - calendarId: The calendar that fills it. A calendar that does not have the ability is refused for a customer (409 calendar_lacks_ability) and allowed for staff, with a warning on the booking
+                public init(
+                    abilityId: Swift.String? = nil,
+                    calendarId: Swift.String? = nil
+                ) {
+                    self.abilityId = abilityId
+                    self.calendarId = calendarId
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case abilityId = "AbilityId"
+                    case calendarId = "CalendarId"
+                }
+            }
+            /// Only with required abilities: calendars the caller fixes for abilities. Booking chooses a free calendar for every other ability and returns the assignments
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Assignments`.
+            public typealias AssignmentsPayload = [Components.Schemas.CreateBookingCommand.AssignmentsPayloadPayload]
+            /// Only with required abilities: calendars the caller fixes for abilities. Booking chooses a free calendar for every other ability and returns the assignments
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Assignments`.
+            public var assignments: Components.Schemas.CreateBookingCommand.AssignmentsPayload?
             /// The id of the booking, which is also the id of its hold and item in Scheduling. Choose it to be able to repeat the request safely. Default: a new id
             ///
             /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/BookingId`.
             public var bookingId: Swift.String?
-            /// 1 to 10 calendars the booking is on
+            /// 1 to 10 calendars the booking is on. Optional when the services require abilities: the calendars named here are held as well, and the calendars that fill the abilities are added to them (at most 10 in all)
             ///
             /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/CalendarIds`.
             public var calendarIds: [Swift.String]?
@@ -9895,6 +10208,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/CustomerName`.
             public var customerName: Swift.String?
+            /// Only with required abilities: the company location the visit is at. Only calendars at this location fill an ability (a calendar with no location does not). Absent: calendars of every location. Kept on the booking
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/LocationId`.
+            public var locationId: Swift.String?
             /// Notes, up to 2000 characters
             ///
             /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/Notes`.
@@ -9925,6 +10242,10 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/Price`.
                 public var price: Swift.Double?
+                /// Abilities (Scheduling's ability ids, from the service in the catalog) the calendars that perform the service need, up to 50. Booking finds the calendars that have them. Person abilities of all the services are filled by one calendar; every other ability by its own calendar. Absent or empty: the service needs none and the booking works as before
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/RequiredAbilityIds`.
+                public var requiredAbilityIds: [Swift.String]?
                 /// - Remark: Generated from `#/components/schemas/CreateBookingCommand/ServicesPayload/ServiceId`.
                 public var serviceId: Swift.String?
                 /// Minutes of setup before the service, 0 to 1440. Default 0
@@ -9940,6 +10261,7 @@ extension Components {
                 ///   - lengthMinutes: Minutes the service takes, 1 to 1440. The length of the booking is the total of its services
                 ///   - name: The name of the service, 1 to 100 characters
                 ///   - price: The price, 0 to 1000000, in the currency of the booking. Deposits and fees are worked out from it. Default 0
+                ///   - requiredAbilityIds: Abilities (Scheduling's ability ids, from the service in the catalog) the calendars that perform the service need, up to 50. Booking finds the calendars that have them. Person abilities of all the services are filled by one calendar; every other ability by its own calendar. Absent or empty: the service needs none and the booking works as before
                 ///   - serviceId:
                 ///   - setupMinutes: Minutes of setup before the service, 0 to 1440. Default 0
                 public init(
@@ -9949,6 +10271,7 @@ extension Components {
                     lengthMinutes: Swift.Int? = nil,
                     name: Swift.String? = nil,
                     price: Swift.Double? = nil,
+                    requiredAbilityIds: [Swift.String]? = nil,
                     serviceId: Swift.String? = nil,
                     setupMinutes: Swift.Int? = nil
                 ) {
@@ -9958,6 +10281,7 @@ extension Components {
                     self.lengthMinutes = lengthMinutes
                     self.name = name
                     self.price = price
+                    self.requiredAbilityIds = requiredAbilityIds
                     self.serviceId = serviceId
                     self.setupMinutes = setupMinutes
                 }
@@ -9968,6 +10292,7 @@ extension Components {
                     case lengthMinutes = "LengthMinutes"
                     case name = "Name"
                     case price = "Price"
+                    case requiredAbilityIds = "RequiredAbilityIds"
                     case serviceId = "ServiceId"
                     case setupMinutes = "SetupMinutes"
                 }
@@ -10139,11 +10464,13 @@ extension Components {
             ///
             /// - Parameters:
             ///   - address: Where the appointment takes place, up to 300 characters
+            ///   - assignments: Only with required abilities: calendars the caller fixes for abilities. Booking chooses a free calendar for every other ability and returns the assignments
             ///   - bookingId: The id of the booking, which is also the id of its hold and item in Scheduling. Choose it to be able to repeat the request safely. Default: a new id
-            ///   - calendarIds: 1 to 10 calendars the booking is on
+            ///   - calendarIds: 1 to 10 calendars the booking is on. Optional when the services require abilities: the calendars named here are held as well, and the calendars that fill the abilities are added to them (at most 10 in all)
             ///   - currency: The currency of the amounts, three capital letters. Optional
             ///   - customerId: The paying customer (a record of the Customers service)
             ///   - customerName: The name of the customer, 1 to 100 characters
+            ///   - locationId: Only with required abilities: the company location the visit is at. Only calendars at this location fill an ability (a calendar with no location does not). Absent: calendars of every location. Kept on the booking
             ///   - notes: Notes, up to 2000 characters
             ///   - services: 1 to 50 services performed as one appointment, in order
             ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone. Must be in the future
@@ -10153,11 +10480,13 @@ extension Components {
             ///   - _where: Where the visit happens: atLocation or atCustomer. Required when the policy allows either; refused with 409 where_not_allowed when the policy does not allow it. Default: the one place the policy allows
             public init(
                 address: Swift.String? = nil,
+                assignments: Components.Schemas.CreateBookingCommand.AssignmentsPayload? = nil,
                 bookingId: Swift.String? = nil,
                 calendarIds: [Swift.String]? = nil,
                 currency: Swift.String? = nil,
                 customerId: Swift.String? = nil,
                 customerName: Swift.String? = nil,
+                locationId: Swift.String? = nil,
                 notes: Swift.String? = nil,
                 services: Components.Schemas.CreateBookingCommand.ServicesPayload? = nil,
                 start: Swift.String? = nil,
@@ -10167,11 +10496,13 @@ extension Components {
                 _where: Swift.String? = nil
             ) {
                 self.address = address
+                self.assignments = assignments
                 self.bookingId = bookingId
                 self.calendarIds = calendarIds
                 self.currency = currency
                 self.customerId = customerId
                 self.customerName = customerName
+                self.locationId = locationId
                 self.notes = notes
                 self.services = services
                 self.start = start
@@ -10182,11 +10513,13 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case address = "Address"
+                case assignments = "Assignments"
                 case bookingId = "BookingId"
                 case calendarIds = "CalendarIds"
                 case currency = "Currency"
                 case customerId = "CustomerId"
                 case customerName = "CustomerName"
+                case locationId = "LocationId"
                 case notes = "Notes"
                 case services = "Services"
                 case start = "Start"
@@ -26010,6 +26343,10 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/MoveBookingCommand`.
         public struct MoveBookingCommand: Codable, Hashable, Sendable {
+            /// Only for a booking whose services require abilities: calendars to fix for abilities (move to another person). Every other ability keeps its calendar when that calendar is free at the new start, otherwise Booking chooses a free one. Absent: Booking keeps or chooses
+            ///
+            /// - Remark: Generated from `#/components/schemas/MoveBookingCommand/Assignments`.
+            public var assignments: [Components.Schemas.BookingAssignmentInput]?
             /// New wall-clock start as yyyy-MM-ddTHH:mm in timeZone
             ///
             /// - Remark: Generated from `#/components/schemas/MoveBookingCommand/Start`.
@@ -26021,16 +26358,20 @@ extension Components {
             /// Creates a new `MoveBookingCommand`.
             ///
             /// - Parameters:
+            ///   - assignments: Only for a booking whose services require abilities: calendars to fix for abilities (move to another person). Every other ability keeps its calendar when that calendar is free at the new start, otherwise Booking chooses a free one. Absent: Booking keeps or chooses
             ///   - start: New wall-clock start as yyyy-MM-ddTHH:mm in timeZone
             ///   - timeZone: IANA time zone of the start. Default: the booking's
             public init(
+                assignments: [Components.Schemas.BookingAssignmentInput]? = nil,
                 start: Swift.String? = nil,
                 timeZone: Swift.String? = nil
             ) {
+                self.assignments = assignments
                 self.start = start
                 self.timeZone = timeZone
             }
             public enum CodingKeys: String, CodingKey {
+                case assignments = "Assignments"
                 case start = "Start"
                 case timeZone = "TimeZone"
             }
@@ -30917,7 +31258,7 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/PutWaitlistEntryCommand/Anyone`.
             public var anyone: Swift.Bool?
-            /// With anyone: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone
+            /// With anyone, for a booking whose services need no abilities: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone. Ignored for a booking whose services require abilities: the people are worked out from the abilities
             ///
             /// - Remark: Generated from `#/components/schemas/PutWaitlistEntryCommand/CalendarIds`.
             public var calendarIds: [Swift.String]?
@@ -30937,7 +31278,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - anyone: False or absent: the same person (the calendar of the booking). True: any of calendarIds, or the booking's own calendar. Only for a booking on exactly one calendar
-            ///   - calendarIds: With anyone: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone
+            ///   - calendarIds: With anyone, for a booking whose services need no abilities: 1 to 5 calendars of other people who can perform the visit. Must be absent or empty without anyone. Ignored for a booking whose services require abilities: the people are worked out from the abilities
             ///   - days: The days of the week the customer accepts, mon to sun, in the booking's time zone. Absent or empty: any day
             ///   - fromTime: The earliest start time of day the customer accepts, HH:mm in the booking's time zone. Absent: any
             ///   - toTime: The latest start time of day the customer accepts, HH:mm. Absent: any
@@ -35715,6 +36056,40 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/StartTimeModel`.
         public struct StartTimeModel: Codable, Hashable, Sendable {
+            /// Only for services that require abilities: the cleanup after the visit at this start. Absent: as in the answer
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimeModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/StartTimeModel/RequirementsPayload`.
+            public struct RequirementsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/StartTimeModel/RequirementsPayload/value1`.
+                public var value1: Components.Schemas.BookingStartTimeRequirementModel
+                /// Creates a new `RequirementsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BookingStartTimeRequirementModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimeModel/Requirements`.
+            public typealias RequirementsPayload = [Components.Schemas.StartTimeModel.RequirementsPayloadPayload]
+            /// Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimeModel/Requirements`.
+            public var requirements: Components.Schemas.StartTimeModel.RequirementsPayload?
+            /// Only for services that require abilities: the setup before the visit at this start. It follows the policy of the calendar that decides it, so it can differ between starts. Absent: as in the answer
+            ///
+            /// - Remark: Generated from `#/components/schemas/StartTimeModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
             /// The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
             ///
             /// - Remark: Generated from `#/components/schemas/StartTimeModel/Start`.
@@ -35724,16 +36099,28 @@ extension Components {
             /// Creates a new `StartTimeModel`.
             ///
             /// - Parameters:
+            ///   - cleanupMinutes: Only for services that require abilities: the cleanup after the visit at this start. Absent: as in the answer
+            ///   - requirements: Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+            ///   - setupMinutes: Only for services that require abilities: the setup before the visit at this start. It follows the policy of the calendar that decides it, so it can differ between starts. Absent: as in the answer
             ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
             ///   - startUtc:
             public init(
+                cleanupMinutes: Swift.Int? = nil,
+                requirements: Components.Schemas.StartTimeModel.RequirementsPayload? = nil,
+                setupMinutes: Swift.Int? = nil,
                 start: Swift.String? = nil,
                 startUtc: Foundation.Date? = nil
             ) {
+                self.cleanupMinutes = cleanupMinutes
+                self.requirements = requirements
+                self.setupMinutes = setupMinutes
                 self.start = start
                 self.startUtc = startUtc
             }
             public enum CodingKeys: String, CodingKey {
+                case cleanupMinutes = "CleanupMinutes"
+                case requirements = "Requirements"
+                case setupMinutes = "SetupMinutes"
                 case start = "Start"
                 case startUtc = "StartUtc"
             }
@@ -35762,6 +36149,73 @@ extension Components {
             public var setupMinutes: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload`.
             public struct StartTimesPayloadPayload: Codable, Hashable, Sendable {
+                /// Only for services that require abilities: the cleanup after the visit at this start. Absent: as in the answer
+                ///
+                /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/CleanupMinutes`.
+                public var cleanupMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/RequirementsPayload`.
+                public struct RequirementsPayloadPayload: Codable, Hashable, Sendable {
+                    /// The abilities the requirement stands for. Empty for a calendar the caller named
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/RequirementsPayload/AbilityIds`.
+                    public var abilityIds: [Swift.String]?
+                    /// The calendars that are free at this start and can fill the requirement together with the others, in the order of preference
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/RequirementsPayload/CalendarIds`.
+                    public var calendarIds: [Swift.String]?
+                    /// person (one calendar performs the whole visit), ability:{abilityId} or calendar:{calendarId} (a calendar the caller named)
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/RequirementsPayload/Key`.
+                    public var key: Swift.String?
+                    /// One of calendarIds. The suggestions of the requirements of a start are all different calendars. Send the calendar you pick as an assignment when booking
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/RequirementsPayload/SuggestedCalendarId`.
+                    public var suggestedCalendarId: Swift.String?
+                    /// The calendar type: person, room, resource, general, or calendar for a calendar the caller named
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/RequirementsPayload/Type`.
+                    public var _type: Swift.String?
+                    /// Creates a new `RequirementsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - abilityIds: The abilities the requirement stands for. Empty for a calendar the caller named
+                    ///   - calendarIds: The calendars that are free at this start and can fill the requirement together with the others, in the order of preference
+                    ///   - key: person (one calendar performs the whole visit), ability:{abilityId} or calendar:{calendarId} (a calendar the caller named)
+                    ///   - suggestedCalendarId: One of calendarIds. The suggestions of the requirements of a start are all different calendars. Send the calendar you pick as an assignment when booking
+                    ///   - _type: The calendar type: person, room, resource, general, or calendar for a calendar the caller named
+                    public init(
+                        abilityIds: [Swift.String]? = nil,
+                        calendarIds: [Swift.String]? = nil,
+                        key: Swift.String? = nil,
+                        suggestedCalendarId: Swift.String? = nil,
+                        _type: Swift.String? = nil
+                    ) {
+                        self.abilityIds = abilityIds
+                        self.calendarIds = calendarIds
+                        self.key = key
+                        self.suggestedCalendarId = suggestedCalendarId
+                        self._type = _type
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case abilityIds = "AbilityIds"
+                        case calendarIds = "CalendarIds"
+                        case key = "Key"
+                        case suggestedCalendarId = "SuggestedCalendarId"
+                        case _type = "Type"
+                    }
+                }
+                /// Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+                ///
+                /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/Requirements`.
+                public typealias RequirementsPayload = [Components.Schemas.StartTimesModel.StartTimesPayloadPayload.RequirementsPayloadPayload]
+                /// Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+                ///
+                /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/Requirements`.
+                public var requirements: Components.Schemas.StartTimesModel.StartTimesPayloadPayload.RequirementsPayload?
+                /// Only for services that require abilities: the setup before the visit at this start. It follows the policy of the calendar that decides it, so it can differ between starts. Absent: as in the answer
+                ///
+                /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/SetupMinutes`.
+                public var setupMinutes: Swift.Int?
                 /// The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
                 ///
                 /// - Remark: Generated from `#/components/schemas/StartTimesModel/StartTimesPayload/Start`.
@@ -35771,16 +36225,28 @@ extension Components {
                 /// Creates a new `StartTimesPayloadPayload`.
                 ///
                 /// - Parameters:
+                ///   - cleanupMinutes: Only for services that require abilities: the cleanup after the visit at this start. Absent: as in the answer
+                ///   - requirements: Only for services that require abilities: what fills each requirement at this start. Absent otherwise
+                ///   - setupMinutes: Only for services that require abilities: the setup before the visit at this start. It follows the policy of the calendar that decides it, so it can differ between starts. Absent: as in the answer
                 ///   - start: The wall-clock start, yyyy-MM-ddTHH:mm, in timeZone: the value to send as start
                 ///   - startUtc:
                 public init(
+                    cleanupMinutes: Swift.Int? = nil,
+                    requirements: Components.Schemas.StartTimesModel.StartTimesPayloadPayload.RequirementsPayload? = nil,
+                    setupMinutes: Swift.Int? = nil,
                     start: Swift.String? = nil,
                     startUtc: Foundation.Date? = nil
                 ) {
+                    self.cleanupMinutes = cleanupMinutes
+                    self.requirements = requirements
+                    self.setupMinutes = setupMinutes
                     self.start = start
                     self.startUtc = startUtc
                 }
                 public enum CodingKeys: String, CodingKey {
+                    case cleanupMinutes = "CleanupMinutes"
+                    case requirements = "Requirements"
+                    case setupMinutes = "SetupMinutes"
                     case start = "Start"
                     case startUtc = "StartUtc"
                 }
