@@ -5760,6 +5760,71 @@ extension Components {
                 case version = "Version"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CatalogPriceLineModel`.
+        public struct CatalogPriceLineModel: Codable, Hashable, Sendable {
+            /// Quantity times unit price, rounded to 4 decimals, half away from zero
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceLineModel/LineTotal`.
+            public var lineTotal: Swift.Double?
+            /// The price group of a group price or of a group promotion
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceLineModel/PriceGroupId`.
+            public var priceGroupId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceLineModel/PromotionName`.
+            public var promotionName: Swift.String?
+            /// Units at this price
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceLineModel/Quantity`.
+            public var quantity: Swift.Double?
+            /// promotion, group, tier or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceLineModel/Source`.
+            public var source: Swift.String?
+            /// The minimum quantity of the tier that was reached (group or tier). Absent for a promotion and the base price
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceLineModel/TierMinQuantity`.
+            public var tierMinQuantity: Swift.Double?
+            /// Price of one unit in the company's currency
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceLineModel/UnitPrice`.
+            public var unitPrice: Swift.Double?
+            /// Creates a new `CatalogPriceLineModel`.
+            ///
+            /// - Parameters:
+            ///   - lineTotal: Quantity times unit price, rounded to 4 decimals, half away from zero
+            ///   - priceGroupId: The price group of a group price or of a group promotion
+            ///   - promotionName:
+            ///   - quantity: Units at this price
+            ///   - source: promotion, group, tier or base
+            ///   - tierMinQuantity: The minimum quantity of the tier that was reached (group or tier). Absent for a promotion and the base price
+            ///   - unitPrice: Price of one unit in the company's currency
+            public init(
+                lineTotal: Swift.Double? = nil,
+                priceGroupId: Swift.String? = nil,
+                promotionName: Swift.String? = nil,
+                quantity: Swift.Double? = nil,
+                source: Swift.String? = nil,
+                tierMinQuantity: Swift.Double? = nil,
+                unitPrice: Swift.Double? = nil
+            ) {
+                self.lineTotal = lineTotal
+                self.priceGroupId = priceGroupId
+                self.promotionName = promotionName
+                self.quantity = quantity
+                self.source = source
+                self.tierMinQuantity = tierMinQuantity
+                self.unitPrice = unitPrice
+            }
+            public enum CodingKeys: String, CodingKey {
+                case lineTotal = "LineTotal"
+                case priceGroupId = "PriceGroupId"
+                case promotionName = "PromotionName"
+                case quantity = "Quantity"
+                case source = "Source"
+                case tierMinQuantity = "TierMinQuantity"
+                case unitPrice = "UnitPrice"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CatalogPriceTierInput`.
         public struct CatalogPriceTierInput: Codable, Hashable, Sendable {
             /// From this quantity every unit costs the unit price. More than 0, up to 4 decimals
@@ -5824,6 +5889,14 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/GroupId`.
             public var groupId: Swift.String?
+            /// At most this many units of one order line are covered. A whole number, not below the minimum, and the minimum plus a whole number of steps. Omitted: no limit
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/MaxQuantity`.
+            public var maxQuantity: Swift.Double?
+            /// The promotion starts to apply at this quantity of an order line. A whole number, 1 or more
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/MinQuantity`.
+            public var minQuantity: Swift.Double?
             /// Up to 100 characters
             ///
             /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/Name`.
@@ -5832,37 +5905,53 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/StartDate`.
             public var startDate: Swift.String?
-            /// 1 to 20 tiers with strictly increasing minimum quantities
+            /// Units are covered in whole steps of this size from the minimum (min 3, step 3: 3, 6, 9 units). A whole number, 1 or more. Omitted: 1
             ///
-            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/Tiers`.
-            public var tiers: [Components.Schemas.CatalogPriceTierInput]?
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/StepQuantity`.
+            public var stepQuantity: Swift.Double?
+            /// Price of one unit that the promotion covers, in the company's currency. 0 or more, up to 4 decimals
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/UnitPrice`.
+            public var unitPrice: Swift.Double?
             /// Creates a new `CatalogPromotionInput`.
             ///
             /// - Parameters:
             ///   - endDate: Last day, inclusive, not before the first day
             ///   - groupId: Only for this price group. Omitted: for every customer
+            ///   - maxQuantity: At most this many units of one order line are covered. A whole number, not below the minimum, and the minimum plus a whole number of steps. Omitted: no limit
+            ///   - minQuantity: The promotion starts to apply at this quantity of an order line. A whole number, 1 or more
             ///   - name: Up to 100 characters
             ///   - startDate: First day, inclusive, a calendar day of the company
-            ///   - tiers: 1 to 20 tiers with strictly increasing minimum quantities
+            ///   - stepQuantity: Units are covered in whole steps of this size from the minimum (min 3, step 3: 3, 6, 9 units). A whole number, 1 or more. Omitted: 1
+            ///   - unitPrice: Price of one unit that the promotion covers, in the company's currency. 0 or more, up to 4 decimals
             public init(
                 endDate: Swift.String? = nil,
                 groupId: Swift.String? = nil,
+                maxQuantity: Swift.Double? = nil,
+                minQuantity: Swift.Double? = nil,
                 name: Swift.String? = nil,
                 startDate: Swift.String? = nil,
-                tiers: [Components.Schemas.CatalogPriceTierInput]? = nil
+                stepQuantity: Swift.Double? = nil,
+                unitPrice: Swift.Double? = nil
             ) {
                 self.endDate = endDate
                 self.groupId = groupId
+                self.maxQuantity = maxQuantity
+                self.minQuantity = minQuantity
                 self.name = name
                 self.startDate = startDate
-                self.tiers = tiers
+                self.stepQuantity = stepQuantity
+                self.unitPrice = unitPrice
             }
             public enum CodingKeys: String, CodingKey {
                 case endDate = "EndDate"
                 case groupId = "GroupId"
+                case maxQuantity = "MaxQuantity"
+                case minQuantity = "MinQuantity"
                 case name = "Name"
                 case startDate = "StartDate"
-                case tiers = "Tiers"
+                case stepQuantity = "StepQuantity"
+                case unitPrice = "UnitPrice"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel`.
@@ -5875,41 +5964,67 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/GroupId`.
             public var groupId: Swift.String?
+            /// At most this many units of one order line are covered. Absent: no limit
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/MaxQuantity`.
+            public var maxQuantity: Swift.Double?
+            /// The promotion starts to apply at this quantity of an order line
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/MinQuantity`.
+            public var minQuantity: Swift.Double?
             /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/Name`.
             public var name: Swift.String?
             /// First day, inclusive, a calendar day of the company
             ///
             /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/StartDate`.
             public var startDate: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/Tiers`.
-            public var tiers: [Components.Schemas.CatalogPriceTierModel]?
+            /// Units are covered in whole steps of this size from the minimum
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/StepQuantity`.
+            public var stepQuantity: Swift.Double?
+            /// Price of one covered unit in the company's currency
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/UnitPrice`.
+            public var unitPrice: Swift.Double?
             /// Creates a new `CatalogPromotionModel`.
             ///
             /// - Parameters:
             ///   - endDate: Last day, inclusive
             ///   - groupId: Only for this price group. Absent: for every customer
+            ///   - maxQuantity: At most this many units of one order line are covered. Absent: no limit
+            ///   - minQuantity: The promotion starts to apply at this quantity of an order line
             ///   - name:
             ///   - startDate: First day, inclusive, a calendar day of the company
-            ///   - tiers:
+            ///   - stepQuantity: Units are covered in whole steps of this size from the minimum
+            ///   - unitPrice: Price of one covered unit in the company's currency
             public init(
                 endDate: Swift.String? = nil,
                 groupId: Swift.String? = nil,
+                maxQuantity: Swift.Double? = nil,
+                minQuantity: Swift.Double? = nil,
                 name: Swift.String? = nil,
                 startDate: Swift.String? = nil,
-                tiers: [Components.Schemas.CatalogPriceTierModel]? = nil
+                stepQuantity: Swift.Double? = nil,
+                unitPrice: Swift.Double? = nil
             ) {
                 self.endDate = endDate
                 self.groupId = groupId
+                self.maxQuantity = maxQuantity
+                self.minQuantity = minQuantity
                 self.name = name
                 self.startDate = startDate
-                self.tiers = tiers
+                self.stepQuantity = stepQuantity
+                self.unitPrice = unitPrice
             }
             public enum CodingKeys: String, CodingKey {
                 case endDate = "EndDate"
                 case groupId = "GroupId"
+                case maxQuantity = "MaxQuantity"
+                case minQuantity = "MinQuantity"
                 case name = "Name"
                 case startDate = "StartDate"
-                case tiers = "Tiers"
+                case stepQuantity = "StepQuantity"
+                case unitPrice = "UnitPrice"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel`.
@@ -5924,77 +6039,126 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/ItemVersion`.
             public var itemVersion: Swift.Int64?
-            /// The price group of a group price or of a group promotion
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/LinesPayload`.
+            public struct LinesPayloadPayload: Codable, Hashable, Sendable {
+                /// Quantity times unit price, rounded to 4 decimals, half away from zero
+                ///
+                /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/LinesPayload/LineTotal`.
+                public var lineTotal: Swift.Double?
+                /// The price group of a group price or of a group promotion
+                ///
+                /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/LinesPayload/PriceGroupId`.
+                public var priceGroupId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/LinesPayload/PromotionName`.
+                public var promotionName: Swift.String?
+                /// Units at this price
+                ///
+                /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/LinesPayload/Quantity`.
+                public var quantity: Swift.Double?
+                /// promotion, group, tier or base
+                ///
+                /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/LinesPayload/Source`.
+                public var source: Swift.String?
+                /// The minimum quantity of the tier that was reached (group or tier). Absent for a promotion and the base price
+                ///
+                /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/LinesPayload/TierMinQuantity`.
+                public var tierMinQuantity: Swift.Double?
+                /// Price of one unit in the company's currency
+                ///
+                /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/LinesPayload/UnitPrice`.
+                public var unitPrice: Swift.Double?
+                /// Creates a new `LinesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - lineTotal: Quantity times unit price, rounded to 4 decimals, half away from zero
+                ///   - priceGroupId: The price group of a group price or of a group promotion
+                ///   - promotionName:
+                ///   - quantity: Units at this price
+                ///   - source: promotion, group, tier or base
+                ///   - tierMinQuantity: The minimum quantity of the tier that was reached (group or tier). Absent for a promotion and the base price
+                ///   - unitPrice: Price of one unit in the company's currency
+                public init(
+                    lineTotal: Swift.Double? = nil,
+                    priceGroupId: Swift.String? = nil,
+                    promotionName: Swift.String? = nil,
+                    quantity: Swift.Double? = nil,
+                    source: Swift.String? = nil,
+                    tierMinQuantity: Swift.Double? = nil,
+                    unitPrice: Swift.Double? = nil
+                ) {
+                    self.lineTotal = lineTotal
+                    self.priceGroupId = priceGroupId
+                    self.promotionName = promotionName
+                    self.quantity = quantity
+                    self.source = source
+                    self.tierMinQuantity = tierMinQuantity
+                    self.unitPrice = unitPrice
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case lineTotal = "LineTotal"
+                    case priceGroupId = "PriceGroupId"
+                    case promotionName = "PromotionName"
+                    case quantity = "Quantity"
+                    case source = "Source"
+                    case tierMinQuantity = "TierMinQuantity"
+                    case unitPrice = "UnitPrice"
+                }
+            }
+            /// The promoted units first (when a promotion applies), then the remaining units at the price they would cost without the promotion, chosen by the total quantity. The quantities add up to the quantity
             ///
-            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/PriceGroupId`.
-            public var priceGroupId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/Lines`.
+            public typealias LinesPayload = [Components.Schemas.CatalogResolvedPriceModel.LinesPayloadPayload]
+            /// The promoted units first (when a promotion applies), then the remaining units at the price they would cost without the promotion, chosen by the total quantity. The quantities add up to the quantity
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/Lines`.
+            public var lines: Components.Schemas.CatalogResolvedPriceModel.LinesPayload?
             /// The counter of the pricing schedule that was used. 0: the item has none
             ///
             /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/PricingVersion`.
             public var pricingVersion: Swift.Int64?
-            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/PromotionName`.
-            public var promotionName: Swift.String?
+            /// The quantity of the whole order line
+            ///
             /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/Quantity`.
             public var quantity: Swift.Double?
-            /// promotion, group, tier or base: the first that applies, in that order (not the lowest price)
+            /// The sum of the line totals, in the company's currency. Round it to the currency's minor unit when it is shown or invoiced
             ///
-            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/Source`.
-            public var source: Swift.String?
-            /// The minimum quantity of the tier that was reached. Absent for the base price
-            ///
-            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/TierMinQuantity`.
-            public var tierMinQuantity: Swift.Double?
-            /// Price of one unit in the company's currency
-            ///
-            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/UnitPrice`.
-            public var unitPrice: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/Total`.
+            public var total: Swift.Double?
             /// Creates a new `CatalogResolvedPriceModel`.
             ///
             /// - Parameters:
             ///   - basePrice: The item's base price, for comparison
             ///   - itemId:
             ///   - itemVersion: The version of the item whose base price was used
-            ///   - priceGroupId: The price group of a group price or of a group promotion
+            ///   - lines: The promoted units first (when a promotion applies), then the remaining units at the price they would cost without the promotion, chosen by the total quantity. The quantities add up to the quantity
             ///   - pricingVersion: The counter of the pricing schedule that was used. 0: the item has none
-            ///   - promotionName:
-            ///   - quantity:
-            ///   - source: promotion, group, tier or base: the first that applies, in that order (not the lowest price)
-            ///   - tierMinQuantity: The minimum quantity of the tier that was reached. Absent for the base price
-            ///   - unitPrice: Price of one unit in the company's currency
+            ///   - quantity: The quantity of the whole order line
+            ///   - total: The sum of the line totals, in the company's currency. Round it to the currency's minor unit when it is shown or invoiced
             public init(
                 basePrice: Swift.Double? = nil,
                 itemId: Swift.String? = nil,
                 itemVersion: Swift.Int64? = nil,
-                priceGroupId: Swift.String? = nil,
+                lines: Components.Schemas.CatalogResolvedPriceModel.LinesPayload? = nil,
                 pricingVersion: Swift.Int64? = nil,
-                promotionName: Swift.String? = nil,
                 quantity: Swift.Double? = nil,
-                source: Swift.String? = nil,
-                tierMinQuantity: Swift.Double? = nil,
-                unitPrice: Swift.Double? = nil
+                total: Swift.Double? = nil
             ) {
                 self.basePrice = basePrice
                 self.itemId = itemId
                 self.itemVersion = itemVersion
-                self.priceGroupId = priceGroupId
+                self.lines = lines
                 self.pricingVersion = pricingVersion
-                self.promotionName = promotionName
                 self.quantity = quantity
-                self.source = source
-                self.tierMinQuantity = tierMinQuantity
-                self.unitPrice = unitPrice
+                self.total = total
             }
             public enum CodingKeys: String, CodingKey {
                 case basePrice = "BasePrice"
                 case itemId = "ItemId"
                 case itemVersion = "ItemVersion"
-                case priceGroupId = "PriceGroupId"
+                case lines = "Lines"
                 case pricingVersion = "PricingVersion"
-                case promotionName = "PromotionName"
                 case quantity = "Quantity"
-                case source = "Source"
-                case tierMinQuantity = "TierMinQuantity"
-                case unitPrice = "UnitPrice"
+                case total = "Total"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CategoryModel`.
@@ -35199,6 +35363,14 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/GroupId`.
                 public var groupId: Swift.String?
+                /// At most this many units of one order line are covered. A whole number, not below the minimum, and the minimum plus a whole number of steps. Omitted: no limit
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/MaxQuantity`.
+                public var maxQuantity: Swift.Double?
+                /// The promotion starts to apply at this quantity of an order line. A whole number, 1 or more
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/MinQuantity`.
+                public var minQuantity: Swift.Double?
                 /// Up to 100 characters
                 ///
                 /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/Name`.
@@ -35207,44 +35379,60 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/StartDate`.
                 public var startDate: Swift.String?
-                /// 1 to 20 tiers with strictly increasing minimum quantities
+                /// Units are covered in whole steps of this size from the minimum (min 3, step 3: 3, 6, 9 units). A whole number, 1 or more. Omitted: 1
                 ///
-                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/Tiers`.
-                public var tiers: [Components.Schemas.CatalogPriceTierInput]?
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/StepQuantity`.
+                public var stepQuantity: Swift.Double?
+                /// Price of one unit that the promotion covers, in the company's currency. 0 or more, up to 4 decimals
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/UnitPrice`.
+                public var unitPrice: Swift.Double?
                 /// Creates a new `PromotionsPayloadPayload`.
                 ///
                 /// - Parameters:
                 ///   - endDate: Last day, inclusive, not before the first day
                 ///   - groupId: Only for this price group. Omitted: for every customer
+                ///   - maxQuantity: At most this many units of one order line are covered. A whole number, not below the minimum, and the minimum plus a whole number of steps. Omitted: no limit
+                ///   - minQuantity: The promotion starts to apply at this quantity of an order line. A whole number, 1 or more
                 ///   - name: Up to 100 characters
                 ///   - startDate: First day, inclusive, a calendar day of the company
-                ///   - tiers: 1 to 20 tiers with strictly increasing minimum quantities
+                ///   - stepQuantity: Units are covered in whole steps of this size from the minimum (min 3, step 3: 3, 6, 9 units). A whole number, 1 or more. Omitted: 1
+                ///   - unitPrice: Price of one unit that the promotion covers, in the company's currency. 0 or more, up to 4 decimals
                 public init(
                     endDate: Swift.String? = nil,
                     groupId: Swift.String? = nil,
+                    maxQuantity: Swift.Double? = nil,
+                    minQuantity: Swift.Double? = nil,
                     name: Swift.String? = nil,
                     startDate: Swift.String? = nil,
-                    tiers: [Components.Schemas.CatalogPriceTierInput]? = nil
+                    stepQuantity: Swift.Double? = nil,
+                    unitPrice: Swift.Double? = nil
                 ) {
                     self.endDate = endDate
                     self.groupId = groupId
+                    self.maxQuantity = maxQuantity
+                    self.minQuantity = minQuantity
                     self.name = name
                     self.startDate = startDate
-                    self.tiers = tiers
+                    self.stepQuantity = stepQuantity
+                    self.unitPrice = unitPrice
                 }
                 public enum CodingKeys: String, CodingKey {
                     case endDate = "EndDate"
                     case groupId = "GroupId"
+                    case maxQuantity = "MaxQuantity"
+                    case minQuantity = "MinQuantity"
                     case name = "Name"
                     case startDate = "StartDate"
-                    case tiers = "Tiers"
+                    case stepQuantity = "StepQuantity"
+                    case unitPrice = "UnitPrice"
                 }
             }
-            /// Up to 20 promotions. Those for the same audience (the same group, or all customers) must not overlap in time
+            /// Up to 20 promotions, each one unit price with a minimum, step and maximum quantity (several levels are several promotions). Those for the same audience (the same group, or all customers) that share a day must have different minimum quantities
             ///
             /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Promotions`.
             public typealias PromotionsPayload = [Components.Schemas.SetCatalogItemPricingCommand.PromotionsPayloadPayload]
-            /// Up to 20 promotions. Those for the same audience (the same group, or all customers) must not overlap in time
+            /// Up to 20 promotions, each one unit price with a minimum, step and maximum quantity (several levels are several promotions). Those for the same audience (the same group, or all customers) that share a day must have different minimum quantities
             ///
             /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Promotions`.
             public var promotions: Components.Schemas.SetCatalogItemPricingCommand.PromotionsPayload?
@@ -35291,7 +35479,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - groups: A tier table per price group: up to 50 groups, each once
-            ///   - promotions: Up to 20 promotions. Those for the same audience (the same group, or all customers) must not overlap in time
+            ///   - promotions: Up to 20 promotions, each one unit price with a minimum, step and maximum quantity (several levels are several promotions). Those for the same audience (the same group, or all customers) that share a day must have different minimum quantities
             ///   - tiers: Tiers for every customer: up to 20, strictly increasing minimum quantities. Below the first tier the item's base price applies
             ///   - version: The version of the schedule that was read: 0 when the item has none. The change is refused (409 pricing_changed) when another change was made since
             public init(
@@ -42641,6 +42829,261 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/Void`.
         public typealias Void = OpenAPIRuntime.OpenAPIObjectContainer
+        /// - Remark: Generated from `#/components/schemas/VoidBillCreditRequest`.
+        public struct VoidBillCreditRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the bill credit
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidBillCreditRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidBillCreditRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the bill credit
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidBillPaymentRequest`.
+        public struct VoidBillPaymentRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the bill payment
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidBillPaymentRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidBillPaymentRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the bill payment
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidBillRequest`.
+        public struct VoidBillRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the bill
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidBillRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidBillRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the bill
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidCheckRequest`.
+        public struct VoidCheckRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the check
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidCheckRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidCheckRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the check
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidCreditMemoRequest`.
+        public struct VoidCreditMemoRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the credit memo
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidCreditMemoRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidCreditMemoRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the credit memo
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidDepositRequest`.
+        public struct VoidDepositRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the deposit
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidDepositRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidDepositRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the deposit
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidEstimateRequest`.
+        public struct VoidEstimateRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the estimate
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidEstimateRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidEstimateRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the estimate
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidExpenseRequest`.
+        public struct VoidExpenseRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the expense
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidExpenseRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidExpenseRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the expense
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidInvoiceRequest`.
+        public struct VoidInvoiceRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the invoice
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidInvoiceRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidInvoiceRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the invoice
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidJournalEntryRequest`.
+        public struct VoidJournalEntryRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the journal entry
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidJournalEntryRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidJournalEntryRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the journal entry
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidPackingSlipRequest`.
+        public struct VoidPackingSlipRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the packing slip
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidPackingSlipRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidPackingSlipRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the packing slip
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidPaymentRequest`.
+        public struct VoidPaymentRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the payment
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidPaymentRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidPaymentRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the payment
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidPurchaseOrderRequest`.
+        public struct VoidPurchaseOrderRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the purchase order
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidPurchaseOrderRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidPurchaseOrderRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the purchase order
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidSalesOrderRequest`.
+        public struct VoidSalesOrderRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the sales order
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidSalesOrderRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidSalesOrderRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the sales order
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/VoidTransferRequest`.
+        public struct VoidTransferRequest: Codable, Hashable, Sendable {
+            /// Reason for voiding the transfer
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoidTransferRequest/VoidReason`.
+            public var voidReason: Swift.String?
+            /// Creates a new `VoidTransferRequest`.
+            ///
+            /// - Parameters:
+            ///   - voidReason: Reason for voiding the transfer
+            public init(voidReason: Swift.String? = nil) {
+                self.voidReason = voidReason
+            }
+            public enum CodingKeys: String, CodingKey {
+                case voidReason = "VoidReason"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel`.
         public struct WaitlistBookingModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/WaitlistBookingModel/BookingId`.

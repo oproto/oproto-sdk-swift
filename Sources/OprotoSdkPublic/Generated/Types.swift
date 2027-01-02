@@ -108,13 +108,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /bill-credits/{id}`.
     /// - Remark: Generated from `#/paths//bill-credits/{id}/patch(PatchBillCredit)`.
     func patchBillCredit(_ input: Operations.PatchBillCredit.Input) async throws -> Operations.PatchBillCredit.Output
-    /// Void bill credit
-    ///
-    /// Voids a bill credit, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /bill-credits/{id}`.
-    /// - Remark: Generated from `#/paths//bill-credits/{id}/delete(VoidBillCredit)`.
-    func voidBillCredit(_ input: Operations.VoidBillCredit.Input) async throws -> Operations.VoidBillCredit.Output
     /// Commit bill credit
     ///
     /// Commits a pending bill credit, creating a ledger transaction and finalizing the document.
@@ -122,6 +115,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /bill-credits/{id}/commit`.
     /// - Remark: Generated from `#/paths//bill-credits/{id}/commit/post(CommitBillCredit)`.
     func commitBillCredit(_ input: Operations.CommitBillCredit.Input) async throws -> Operations.CommitBillCredit.Output
+    /// Void bill credit
+    ///
+    /// Voids a bill credit, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /bill-credits/{id}/void`.
+    /// - Remark: Generated from `#/paths//bill-credits/{id}/void/post(VoidBillCredit)`.
+    func voidBillCredit(_ input: Operations.VoidBillCredit.Input) async throws -> Operations.VoidBillCredit.Output
     /// List bill payments
     ///
     /// Returns a paginated list of bill payments for the specified company.
@@ -150,13 +150,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /bill-payments/{id}`.
     /// - Remark: Generated from `#/paths//bill-payments/{id}/patch(PatchBillPayment)`.
     func patchBillPayment(_ input: Operations.PatchBillPayment.Input) async throws -> Operations.PatchBillPayment.Output
-    /// Void bill payment
-    ///
-    /// Voids a bill payment, reversing all bill applications and preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /bill-payments/{id}`.
-    /// - Remark: Generated from `#/paths//bill-payments/{id}/delete(VoidBillPayment)`.
-    func voidBillPayment(_ input: Operations.VoidBillPayment.Input) async throws -> Operations.VoidBillPayment.Output
     /// Apply bill payment
     ///
     /// Applies a bill payment to one or more bills.
@@ -178,6 +171,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /bill-payments/{id}/unapply`.
     /// - Remark: Generated from `#/paths//bill-payments/{id}/unapply/post(UnapplyBillPayment)`.
     func unapplyBillPayment(_ input: Operations.UnapplyBillPayment.Input) async throws -> Operations.UnapplyBillPayment.Output
+    /// Void bill payment
+    ///
+    /// Voids a bill payment, reversing all bill applications and preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /bill-payments/{id}/void`.
+    /// - Remark: Generated from `#/paths//bill-payments/{id}/void/post(VoidBillPayment)`.
+    func voidBillPayment(_ input: Operations.VoidBillPayment.Input) async throws -> Operations.VoidBillPayment.Output
     /// List bills
     ///
     /// Returns a paginated list of bills for the specified company.
@@ -206,13 +206,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /bills/{id}`.
     /// - Remark: Generated from `#/paths//bills/{id}/patch(PatchBill)`.
     func patchBill(_ input: Operations.PatchBill.Input) async throws -> Operations.PatchBill.Output
-    /// Void bill
-    ///
-    /// Voids a bill, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /bills/{id}`.
-    /// - Remark: Generated from `#/paths//bills/{id}/delete(VoidBill)`.
-    func voidBill(_ input: Operations.VoidBill.Input) async throws -> Operations.VoidBill.Output
     /// Commit bill
     ///
     /// Commits a pending bill, creating a ledger transaction and finalizing the document.
@@ -220,6 +213,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /bills/{id}/commit`.
     /// - Remark: Generated from `#/paths//bills/{id}/commit/post(CommitBill)`.
     func commitBill(_ input: Operations.CommitBill.Input) async throws -> Operations.CommitBill.Output
+    /// Void bill
+    ///
+    /// Voids a bill, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /bills/{id}/void`.
+    /// - Remark: Generated from `#/paths//bills/{id}/void/post(VoidBill)`.
+    func voidBill(_ input: Operations.VoidBill.Input) async throws -> Operations.VoidBill.Output
     /// List booking policies
     ///
     /// Returns the company's current policies, one per target: the company, a calendar, a service, or a calendar and service together. Each carries only the settings it sets; the rest is inherited (see resolve). With calendarId or serviceId, only the policies that name it. Each policy's eTag property is the value for If-Match. Needs canViewBookings.
@@ -451,9 +451,9 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PUT /catalog/items/{itemId}/preferred-vendor`.
     /// - Remark: Generated from `#/paths//catalog/items/{itemId}/preferred-vendor/put(SetPreferredVendor)`.
     func setPreferredVendor(_ input: Operations.SetPreferredVendor.Input) async throws -> Operations.SetPreferredVendor.Output
-    /// Work out the unit price of an item
+    /// Work out the price of an order line
     ///
-    /// Returns the price of one unit for a quantity, a price group and a day. The first that applies wins, in this order (not the lowest price): a promotion active that day (a promotion of the customer's group before one for everybody), the tier table of the customer's price group, the item's tiers, the base price. A tier applies when the quantity reaches its minimum, and then every unit costs its price; a table whose first minimum is above the quantity is skipped. Prices are in the company's currency.
+    /// Returns the price of an order line for a quantity, a price group and a day, as one or two lines (quantity, unit price, source, line total) and their total. The first that applies wins, in this order (not the lowest price): a promotion active that day, the tier table of the customer's price group, the item's tiers, the base price. A tier applies when the quantity reaches its minimum, and then every unit costs its price; a table whose first minimum is above the quantity is skipped. A promotion applies when the quantity reaches its minimum quantity; of the promotions that apply, those of the customer's group go before those for everybody, and the one with the highest minimum quantity reached is used (they never add up). It covers the units in whole steps of its step quantity from its minimum, at most its maximum quantity; the remaining units are a second line at the price they would cost without the promotion, by the total quantity. A fractional quantity covers whole steps only, and the fraction is in the remaining units. Prices are in the company's currency; amounts are rounded to 4 decimals, half away from zero.
     ///
     /// - Remark: HTTP `GET /catalog/items/{itemId}/price`.
     /// - Remark: Generated from `#/paths//catalog/items/{itemId}/price/get(ResolveCatalogItemPrice)`.
@@ -467,7 +467,7 @@ public protocol APIProtocol: Sendable {
     func getCatalogItemPricing(_ input: Operations.GetCatalogItemPricing.Input) async throws -> Operations.GetCatalogItemPricing.Output
     /// Replace the pricing of an item
     ///
-    /// Replaces the whole schedule: tiers for every customer, a tier table per price group, and promotions. Reaching a tier reprices all units. The version in the body must be the one that was read (0 for an item with no schedule), otherwise 409 pricing_changed. Price groups must exist in the company, and an inactive group cannot be newly added. Promotions for the same audience must not overlap. A body that changes nothing writes nothing. There is no history of schedules; the record keeps who changed it last and when.
+    /// Replaces the whole schedule: tiers for every customer, a tier table per price group, and promotions (one unit price with a minimum, step and maximum quantity each). Reaching a tier reprices all units. The version in the body must be the one that was read (0 for an item with no schedule), otherwise 409 pricing_changed. Price groups must exist in the company, and an inactive group cannot be newly added. A promotion is one unit price with a minimum, step and maximum quantity; several levels are several promotions. Promotions for the same audience that share a day must have different minimum quantities. A body that changes nothing writes nothing. There is no history of schedules; the record keeps who changed it last and when.
     ///
     /// - Remark: HTTP `PUT /catalog/items/{itemId}/pricing`.
     /// - Remark: Generated from `#/paths//catalog/items/{itemId}/pricing/put(SetCatalogItemPricing)`.
@@ -577,13 +577,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /checks/{id}`.
     /// - Remark: Generated from `#/paths//checks/{id}/patch(PatchCheck)`.
     func patchCheck(_ input: Operations.PatchCheck.Input) async throws -> Operations.PatchCheck.Output
-    /// Void check
-    ///
-    /// Voids a check, reversing all bill applications and preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /checks/{id}`.
-    /// - Remark: Generated from `#/paths//checks/{id}/delete(VoidCheck)`.
-    func voidCheck(_ input: Operations.VoidCheck.Input) async throws -> Operations.VoidCheck.Output
     /// Apply check
     ///
     /// Applies a check to one or more bills.
@@ -612,6 +605,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /checks/{id}/unapply`.
     /// - Remark: Generated from `#/paths//checks/{id}/unapply/post(UnapplyCheck)`.
     func unapplyCheck(_ input: Operations.UnapplyCheck.Input) async throws -> Operations.UnapplyCheck.Output
+    /// Void check
+    ///
+    /// Voids a check, reversing all bill applications and preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /checks/{id}/void`.
+    /// - Remark: Generated from `#/paths//checks/{id}/void/post(VoidCheck)`.
+    func voidCheck(_ input: Operations.VoidCheck.Input) async throws -> Operations.VoidCheck.Output
     /// List companies
     ///
     /// Lists companies for a tenant with pagination. By default, only active companies are returned.
@@ -948,13 +948,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /credit-memos/{id}`.
     /// - Remark: Generated from `#/paths//credit-memos/{id}/patch(PatchCreditMemo)`.
     func patchCreditMemo(_ input: Operations.PatchCreditMemo.Input) async throws -> Operations.PatchCreditMemo.Output
-    /// Void credit memo
-    ///
-    /// Voids a credit memo, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /credit-memos/{id}`.
-    /// - Remark: Generated from `#/paths//credit-memos/{id}/delete(VoidCreditMemo)`.
-    func voidCreditMemo(_ input: Operations.VoidCreditMemo.Input) async throws -> Operations.VoidCreditMemo.Output
     /// Commit credit memo
     ///
     /// Commits a pending credit memo, creating a ledger transaction (debit Revenue, credit AR) and finalizing the document.
@@ -962,6 +955,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /credit-memos/{id}/commit`.
     /// - Remark: Generated from `#/paths//credit-memos/{id}/commit/post(CommitCreditMemo)`.
     func commitCreditMemo(_ input: Operations.CommitCreditMemo.Input) async throws -> Operations.CommitCreditMemo.Output
+    /// Void credit memo
+    ///
+    /// Voids a credit memo, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /credit-memos/{id}/void`.
+    /// - Remark: Generated from `#/paths//credit-memos/{id}/void/post(VoidCreditMemo)`.
+    func voidCreditMemo(_ input: Operations.VoidCreditMemo.Input) async throws -> Operations.VoidCreditMemo.Output
     /// List customers with pagination and filtering
     ///
     /// - Remark: HTTP `GET /customers`.
@@ -1064,13 +1064,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /deposits/{id}`.
     /// - Remark: Generated from `#/paths//deposits/{id}/patch(PatchDeposit)`.
     func patchDeposit(_ input: Operations.PatchDeposit.Input) async throws -> Operations.PatchDeposit.Output
-    /// Void deposit
-    ///
-    /// Voids a deposit, restoring linked payments to undeposited status and preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /deposits/{id}`.
-    /// - Remark: Generated from `#/paths//deposits/{id}/delete(VoidDeposit)`.
-    func voidDeposit(_ input: Operations.VoidDeposit.Input) async throws -> Operations.VoidDeposit.Output
     /// Commit deposit
     ///
     /// Commits a pending deposit, creating a ledger transaction (debit Bank, credit Undeposited Funds or Income) and finalizing the document.
@@ -1078,6 +1071,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /deposits/{id}/commit`.
     /// - Remark: Generated from `#/paths//deposits/{id}/commit/post(CommitDeposit)`.
     func commitDeposit(_ input: Operations.CommitDeposit.Input) async throws -> Operations.CommitDeposit.Output
+    /// Void deposit
+    ///
+    /// Voids a deposit, restoring linked payments to undeposited status and preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /deposits/{id}/void`.
+    /// - Remark: Generated from `#/paths//deposits/{id}/void/post(VoidDeposit)`.
+    func voidDeposit(_ input: Operations.VoidDeposit.Input) async throws -> Operations.VoidDeposit.Output
     /// List devices
     ///
     /// Retrieves all paired devices for the authenticated tenant with total count.
@@ -1286,13 +1286,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /estimates/{id}`.
     /// - Remark: Generated from `#/paths//estimates/{id}/patch(PatchEstimate)`.
     func patchEstimate(_ input: Operations.PatchEstimate.Input) async throws -> Operations.PatchEstimate.Output
-    /// Void estimate
-    ///
-    /// Voids an estimate, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /estimates/{id}`.
-    /// - Remark: Generated from `#/paths//estimates/{id}/delete(VoidEstimate)`.
-    func voidEstimate(_ input: Operations.VoidEstimate.Input) async throws -> Operations.VoidEstimate.Output
     /// Convert estimate to invoice
     ///
     /// Converts an estimate to an invoice, copying all line items, customer information, and terms.
@@ -1314,6 +1307,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /estimates/{id}/send`.
     /// - Remark: Generated from `#/paths//estimates/{id}/send/post(SendEstimate)`.
     func sendEstimate(_ input: Operations.SendEstimate.Input) async throws -> Operations.SendEstimate.Output
+    /// Void estimate
+    ///
+    /// Voids an estimate, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /estimates/{id}/void`.
+    /// - Remark: Generated from `#/paths//estimates/{id}/void/post(VoidEstimate)`.
+    func voidEstimate(_ input: Operations.VoidEstimate.Input) async throws -> Operations.VoidEstimate.Output
     /// List expenses
     ///
     /// Returns a paginated list of expenses for the specified company.
@@ -1342,13 +1342,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /expenses/{id}`.
     /// - Remark: Generated from `#/paths//expenses/{id}/patch(PatchExpense)`.
     func patchExpense(_ input: Operations.PatchExpense.Input) async throws -> Operations.PatchExpense.Output
-    /// Void expense
-    ///
-    /// Voids an expense, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /expenses/{id}`.
-    /// - Remark: Generated from `#/paths//expenses/{id}/delete(VoidExpense)`.
-    func voidExpense(_ input: Operations.VoidExpense.Input) async throws -> Operations.VoidExpense.Output
     /// Commit expense
     ///
     /// Commits a pending expense, creating a ledger transaction and finalizing the document.
@@ -1356,6 +1349,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /expenses/{id}/commit`.
     /// - Remark: Generated from `#/paths//expenses/{id}/commit/post(CommitExpense)`.
     func commitExpense(_ input: Operations.CommitExpense.Input) async throws -> Operations.CommitExpense.Output
+    /// Void expense
+    ///
+    /// Voids an expense, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /expenses/{id}/void`.
+    /// - Remark: Generated from `#/paths//expenses/{id}/void/post(VoidExpense)`.
+    func voidExpense(_ input: Operations.VoidExpense.Input) async throws -> Operations.VoidExpense.Output
     /// List external access grants
     ///
     /// Lists all external access grants for the tenant.
@@ -1419,13 +1419,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /invoices/{id}`.
     /// - Remark: Generated from `#/paths//invoices/{id}/patch(PatchInvoice)`.
     func patchInvoice(_ input: Operations.PatchInvoice.Input) async throws -> Operations.PatchInvoice.Output
-    /// Void invoice
-    ///
-    /// Voids an invoice, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /invoices/{id}`.
-    /// - Remark: Generated from `#/paths//invoices/{id}/delete(VoidInvoice)`.
-    func voidInvoice(_ input: Operations.VoidInvoice.Input) async throws -> Operations.VoidInvoice.Output
     /// Commit invoice
     ///
     /// Commits a pending invoice, creating a ledger transaction and finalizing the document.
@@ -1433,6 +1426,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /invoices/{id}/commit`.
     /// - Remark: Generated from `#/paths//invoices/{id}/commit/post(CommitInvoice)`.
     func commitInvoice(_ input: Operations.CommitInvoice.Input) async throws -> Operations.CommitInvoice.Output
+    /// Void invoice
+    ///
+    /// Voids an invoice, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /invoices/{id}/void`.
+    /// - Remark: Generated from `#/paths//invoices/{id}/void/post(VoidInvoice)`.
+    func voidInvoice(_ input: Operations.VoidInvoice.Input) async throws -> Operations.VoidInvoice.Output
     /// List journal entries
     ///
     /// Returns a paginated list of journal entries for the specified company.
@@ -1461,13 +1461,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PUT /journal-entries/{id}`.
     /// - Remark: Generated from `#/paths//journal-entries/{id}/put(UpdateJournalEntry)`.
     func updateJournalEntry(_ input: Operations.UpdateJournalEntry.Input) async throws -> Operations.UpdateJournalEntry.Output
-    /// Void journal entry
-    ///
-    /// Voids a journal entry, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /journal-entries/{id}`.
-    /// - Remark: Generated from `#/paths//journal-entries/{id}/delete(VoidJournalEntry)`.
-    func voidJournalEntry(_ input: Operations.VoidJournalEntry.Input) async throws -> Operations.VoidJournalEntry.Output
     /// Commit journal entry
     ///
     /// Commits a pending journal entry, creating a ledger transaction with the specified debit and credit entries.
@@ -1475,6 +1468,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /journal-entries/{id}/commit`.
     /// - Remark: Generated from `#/paths//journal-entries/{id}/commit/post(CommitJournalEntry)`.
     func commitJournalEntry(_ input: Operations.CommitJournalEntry.Input) async throws -> Operations.CommitJournalEntry.Output
+    /// Void journal entry
+    ///
+    /// Voids a journal entry, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /journal-entries/{id}/void`.
+    /// - Remark: Generated from `#/paths//journal-entries/{id}/void/post(VoidJournalEntry)`.
+    func voidJournalEntry(_ input: Operations.VoidJournalEntry.Input) async throws -> Operations.VoidJournalEntry.Output
     /// Create ledger
     ///
     /// Creates a new ledger in the chart of accounts. The company is given by the required companyId query parameter.
@@ -1587,13 +1587,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /packing-slips/{id}`.
     /// - Remark: Generated from `#/paths//packing-slips/{id}/get(GetPackingSlip)`.
     func getPackingSlip(_ input: Operations.GetPackingSlip.Input) async throws -> Operations.GetPackingSlip.Output
-    /// Void packing slip
-    ///
-    /// Voids a packing slip. If shipped, reverses fulfillment quantities on the linked sales order.
-    ///
-    /// - Remark: HTTP `DELETE /packing-slips/{id}`.
-    /// - Remark: Generated from `#/paths//packing-slips/{id}/delete(VoidPackingSlip)`.
-    func voidPackingSlip(_ input: Operations.VoidPackingSlip.Input) async throws -> Operations.VoidPackingSlip.Output
     /// Mark as shipped
     ///
     /// Marks a packing slip as shipped and updates fulfillment quantities on the linked sales order.
@@ -1601,6 +1594,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /packing-slips/{id}/ship`.
     /// - Remark: Generated from `#/paths//packing-slips/{id}/ship/post(ShipPackingSlip)`.
     func shipPackingSlip(_ input: Operations.ShipPackingSlip.Input) async throws -> Operations.ShipPackingSlip.Output
+    /// Void packing slip
+    ///
+    /// Voids a packing slip. If shipped, reverses fulfillment quantities on the linked sales order.
+    ///
+    /// - Remark: HTTP `POST /packing-slips/{id}/void`.
+    /// - Remark: Generated from `#/paths//packing-slips/{id}/void/post(VoidPackingSlip)`.
+    func voidPackingSlip(_ input: Operations.VoidPackingSlip.Input) async throws -> Operations.VoidPackingSlip.Output
     /// List payments
     ///
     /// Returns a paginated list of payments for the specified company.
@@ -1629,13 +1629,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /payments/{id}`.
     /// - Remark: Generated from `#/paths//payments/{id}/patch(PatchPayment)`.
     func patchPayment(_ input: Operations.PatchPayment.Input) async throws -> Operations.PatchPayment.Output
-    /// Void payment
-    ///
-    /// Voids a payment, reversing all invoice applications and preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /payments/{id}`.
-    /// - Remark: Generated from `#/paths//payments/{id}/delete(VoidPayment)`.
-    func voidPayment(_ input: Operations.VoidPayment.Input) async throws -> Operations.VoidPayment.Output
     /// Apply payment
     ///
     /// Applies a payment to one or more invoices.
@@ -1657,6 +1650,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /payments/{id}/unapply`.
     /// - Remark: Generated from `#/paths//payments/{id}/unapply/post(UnapplyPayment)`.
     func unapplyPayment(_ input: Operations.UnapplyPayment.Input) async throws -> Operations.UnapplyPayment.Output
+    /// Void payment
+    ///
+    /// Voids a payment, reversing all invoice applications and preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /payments/{id}/void`.
+    /// - Remark: Generated from `#/paths//payments/{id}/void/post(VoidPayment)`.
+    func voidPayment(_ input: Operations.VoidPayment.Input) async throws -> Operations.VoidPayment.Output
     /// List purchase orders
     ///
     /// Returns a paginated list of purchase orders for the specified company.
@@ -1685,13 +1685,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /purchase-orders/{id}`.
     /// - Remark: Generated from `#/paths//purchase-orders/{id}/patch(PatchPurchaseOrder)`.
     func patchPurchaseOrder(_ input: Operations.PatchPurchaseOrder.Input) async throws -> Operations.PatchPurchaseOrder.Output
-    /// Void purchase order
-    ///
-    /// Voids a purchase order, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /purchase-orders/{id}`.
-    /// - Remark: Generated from `#/paths//purchase-orders/{id}/delete(VoidPurchaseOrder)`.
-    func voidPurchaseOrder(_ input: Operations.VoidPurchaseOrder.Input) async throws -> Operations.VoidPurchaseOrder.Output
     /// Convert purchase order to bill
     ///
     /// Converts a purchase order to a bill, copying line items based on receiving status.
@@ -1713,6 +1706,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /purchase-orders/{id}/send`.
     /// - Remark: Generated from `#/paths//purchase-orders/{id}/send/post(SendPurchaseOrder)`.
     func sendPurchaseOrder(_ input: Operations.SendPurchaseOrder.Input) async throws -> Operations.SendPurchaseOrder.Output
+    /// Void purchase order
+    ///
+    /// Voids a purchase order, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /purchase-orders/{id}/void`.
+    /// - Remark: Generated from `#/paths//purchase-orders/{id}/void/post(VoidPurchaseOrder)`.
+    func voidPurchaseOrder(_ input: Operations.VoidPurchaseOrder.Input) async throws -> Operations.VoidPurchaseOrder.Output
     /// Generate receipt
     ///
     /// Generates a receipt from a committed payment. The payment must be in Committed status.
@@ -1916,13 +1916,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PATCH /sales-orders/{id}`.
     /// - Remark: Generated from `#/paths//sales-orders/{id}/patch(PatchSalesOrder)`.
     func patchSalesOrder(_ input: Operations.PatchSalesOrder.Input) async throws -> Operations.PatchSalesOrder.Output
-    /// Void sales order
-    ///
-    /// Voids a sales order, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /sales-orders/{id}`.
-    /// - Remark: Generated from `#/paths//sales-orders/{id}/delete(VoidSalesOrder)`.
-    func voidSalesOrder(_ input: Operations.VoidSalesOrder.Input) async throws -> Operations.VoidSalesOrder.Output
     /// Convert sales order to invoice
     ///
     /// Converts a sales order to an invoice, copying line items based on fulfillment status.
@@ -1937,6 +1930,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /sales-orders/{id}/fulfillment`.
     /// - Remark: Generated from `#/paths//sales-orders/{id}/fulfillment/post(UpdateSalesOrderFulfillment)`.
     func updateSalesOrderFulfillment(_ input: Operations.UpdateSalesOrderFulfillment.Input) async throws -> Operations.UpdateSalesOrderFulfillment.Output
+    /// Void sales order
+    ///
+    /// Voids a sales order, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /sales-orders/{id}/void`.
+    /// - Remark: Generated from `#/paths//sales-orders/{id}/void/post(VoidSalesOrder)`.
+    func voidSalesOrder(_ input: Operations.VoidSalesOrder.Input) async throws -> Operations.VoidSalesOrder.Output
     /// List abilities
     ///
     /// Returns a page of the company's abilities, ordered by ability id. Needs canViewSchedule.
@@ -2595,13 +2595,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PUT /transfers/{id}`.
     /// - Remark: Generated from `#/paths//transfers/{id}/put(UpdateTransfer)`.
     func updateTransfer(_ input: Operations.UpdateTransfer.Input) async throws -> Operations.UpdateTransfer.Output
-    /// Void transfer
-    ///
-    /// Voids a transfer, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /transfers/{id}`.
-    /// - Remark: Generated from `#/paths//transfers/{id}/delete(VoidTransfer)`.
-    func voidTransfer(_ input: Operations.VoidTransfer.Input) async throws -> Operations.VoidTransfer.Output
     /// Commit transfer
     ///
     /// Commits a pending transfer, creating a ledger transaction that debits the source account and credits the destination account.
@@ -2609,6 +2602,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /transfers/{id}/commit`.
     /// - Remark: Generated from `#/paths//transfers/{id}/commit/post(CommitTransfer)`.
     func commitTransfer(_ input: Operations.CommitTransfer.Input) async throws -> Operations.CommitTransfer.Output
+    /// Void transfer
+    ///
+    /// Voids a transfer, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /transfers/{id}/void`.
+    /// - Remark: Generated from `#/paths//transfers/{id}/void/post(VoidTransfer)`.
+    func voidTransfer(_ input: Operations.VoidTransfer.Input) async throws -> Operations.VoidTransfer.Output
     /// List company trip legs
     ///
     /// Legs assigned to the company and legs driven in its vehicles, newest first. Filters: from and to (ISO 8601 leg start, UTC when no offset is given), status (Pending, Approved, Rejected or Unassigned), vehicleId and userId (the driver, ULIDs). Paging: pageSize (default 25, at most 100; a larger value gives 100) and paginationToken (the PaginationToken of the previous page).
@@ -3295,23 +3295,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void bill credit
-    ///
-    /// Voids a bill credit, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /bill-credits/{id}`.
-    /// - Remark: Generated from `#/paths//bill-credits/{id}/delete(VoidBillCredit)`.
-    public func voidBillCredit(
-        path: Operations.VoidBillCredit.Input.Path,
-        query: Operations.VoidBillCredit.Input.Query = .init(),
-        headers: Operations.VoidBillCredit.Input.Headers = .init()
-    ) async throws -> Operations.VoidBillCredit.Output {
-        try await voidBillCredit(Operations.VoidBillCredit.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Commit bill credit
     ///
     /// Commits a pending bill credit, creating a ledger transaction and finalizing the document.
@@ -3327,6 +3310,25 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Void bill credit
+    ///
+    /// Voids a bill credit, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /bill-credits/{id}/void`.
+    /// - Remark: Generated from `#/paths//bill-credits/{id}/void/post(VoidBillCredit)`.
+    public func voidBillCredit(
+        path: Operations.VoidBillCredit.Input.Path,
+        query: Operations.VoidBillCredit.Input.Query = .init(),
+        headers: Operations.VoidBillCredit.Input.Headers = .init(),
+        body: Operations.VoidBillCredit.Input.Body
+    ) async throws -> Operations.VoidBillCredit.Output {
+        try await voidBillCredit(Operations.VoidBillCredit.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List bill payments
@@ -3393,23 +3395,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void bill payment
-    ///
-    /// Voids a bill payment, reversing all bill applications and preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /bill-payments/{id}`.
-    /// - Remark: Generated from `#/paths//bill-payments/{id}/delete(VoidBillPayment)`.
-    public func voidBillPayment(
-        path: Operations.VoidBillPayment.Input.Path,
-        query: Operations.VoidBillPayment.Input.Query = .init(),
-        headers: Operations.VoidBillPayment.Input.Headers = .init()
-    ) async throws -> Operations.VoidBillPayment.Output {
-        try await voidBillPayment(Operations.VoidBillPayment.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Apply bill payment
     ///
     /// Applies a bill payment to one or more bills.
@@ -3459,6 +3444,25 @@ extension APIProtocol {
         body: Operations.UnapplyBillPayment.Input.Body
     ) async throws -> Operations.UnapplyBillPayment.Output {
         try await unapplyBillPayment(Operations.UnapplyBillPayment.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Void bill payment
+    ///
+    /// Voids a bill payment, reversing all bill applications and preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /bill-payments/{id}/void`.
+    /// - Remark: Generated from `#/paths//bill-payments/{id}/void/post(VoidBillPayment)`.
+    public func voidBillPayment(
+        path: Operations.VoidBillPayment.Input.Path,
+        query: Operations.VoidBillPayment.Input.Query = .init(),
+        headers: Operations.VoidBillPayment.Input.Headers = .init(),
+        body: Operations.VoidBillPayment.Input.Body
+    ) async throws -> Operations.VoidBillPayment.Output {
+        try await voidBillPayment(Operations.VoidBillPayment.Input(
             path: path,
             query: query,
             headers: headers,
@@ -3529,23 +3533,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void bill
-    ///
-    /// Voids a bill, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /bills/{id}`.
-    /// - Remark: Generated from `#/paths//bills/{id}/delete(VoidBill)`.
-    public func voidBill(
-        path: Operations.VoidBill.Input.Path,
-        query: Operations.VoidBill.Input.Query = .init(),
-        headers: Operations.VoidBill.Input.Headers = .init()
-    ) async throws -> Operations.VoidBill.Output {
-        try await voidBill(Operations.VoidBill.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Commit bill
     ///
     /// Commits a pending bill, creating a ledger transaction and finalizing the document.
@@ -3561,6 +3548,25 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Void bill
+    ///
+    /// Voids a bill, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /bills/{id}/void`.
+    /// - Remark: Generated from `#/paths//bills/{id}/void/post(VoidBill)`.
+    public func voidBill(
+        path: Operations.VoidBill.Input.Path,
+        query: Operations.VoidBill.Input.Query = .init(),
+        headers: Operations.VoidBill.Input.Headers = .init(),
+        body: Operations.VoidBill.Input.Body
+    ) async throws -> Operations.VoidBill.Output {
+        try await voidBill(Operations.VoidBill.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List booking policies
@@ -4120,9 +4126,9 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Work out the unit price of an item
+    /// Work out the price of an order line
     ///
-    /// Returns the price of one unit for a quantity, a price group and a day. The first that applies wins, in this order (not the lowest price): a promotion active that day (a promotion of the customer's group before one for everybody), the tier table of the customer's price group, the item's tiers, the base price. A tier applies when the quantity reaches its minimum, and then every unit costs its price; a table whose first minimum is above the quantity is skipped. Prices are in the company's currency.
+    /// Returns the price of an order line for a quantity, a price group and a day, as one or two lines (quantity, unit price, source, line total) and their total. The first that applies wins, in this order (not the lowest price): a promotion active that day, the tier table of the customer's price group, the item's tiers, the base price. A tier applies when the quantity reaches its minimum, and then every unit costs its price; a table whose first minimum is above the quantity is skipped. A promotion applies when the quantity reaches its minimum quantity; of the promotions that apply, those of the customer's group go before those for everybody, and the one with the highest minimum quantity reached is used (they never add up). It covers the units in whole steps of its step quantity from its minimum, at most its maximum quantity; the remaining units are a second line at the price they would cost without the promotion, by the total quantity. A fractional quantity covers whole steps only, and the fraction is in the remaining units. Prices are in the company's currency; amounts are rounded to 4 decimals, half away from zero.
     ///
     /// - Remark: HTTP `GET /catalog/items/{itemId}/price`.
     /// - Remark: Generated from `#/paths//catalog/items/{itemId}/price/get(ResolveCatalogItemPrice)`.
@@ -4156,7 +4162,7 @@ extension APIProtocol {
     }
     /// Replace the pricing of an item
     ///
-    /// Replaces the whole schedule: tiers for every customer, a tier table per price group, and promotions. Reaching a tier reprices all units. The version in the body must be the one that was read (0 for an item with no schedule), otherwise 409 pricing_changed. Price groups must exist in the company, and an inactive group cannot be newly added. Promotions for the same audience must not overlap. A body that changes nothing writes nothing. There is no history of schedules; the record keeps who changed it last and when.
+    /// Replaces the whole schedule: tiers for every customer, a tier table per price group, and promotions (one unit price with a minimum, step and maximum quantity each). Reaching a tier reprices all units. The version in the body must be the one that was read (0 for an item with no schedule), otherwise 409 pricing_changed. Price groups must exist in the company, and an inactive group cannot be newly added. A promotion is one unit price with a minimum, step and maximum quantity; several levels are several promotions. Promotions for the same audience that share a day must have different minimum quantities. A body that changes nothing writes nothing. There is no history of schedules; the record keeps who changed it last and when.
     ///
     /// - Remark: HTTP `PUT /catalog/items/{itemId}/pricing`.
     /// - Remark: Generated from `#/paths//catalog/items/{itemId}/pricing/put(SetCatalogItemPricing)`.
@@ -4428,23 +4434,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void check
-    ///
-    /// Voids a check, reversing all bill applications and preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /checks/{id}`.
-    /// - Remark: Generated from `#/paths//checks/{id}/delete(VoidCheck)`.
-    public func voidCheck(
-        path: Operations.VoidCheck.Input.Path,
-        query: Operations.VoidCheck.Input.Query = .init(),
-        headers: Operations.VoidCheck.Input.Headers = .init()
-    ) async throws -> Operations.VoidCheck.Output {
-        try await voidCheck(Operations.VoidCheck.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Apply check
     ///
     /// Applies a check to one or more bills.
@@ -4511,6 +4500,25 @@ extension APIProtocol {
         body: Operations.UnapplyCheck.Input.Body
     ) async throws -> Operations.UnapplyCheck.Output {
         try await unapplyCheck(Operations.UnapplyCheck.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Void check
+    ///
+    /// Voids a check, reversing all bill applications and preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /checks/{id}/void`.
+    /// - Remark: Generated from `#/paths//checks/{id}/void/post(VoidCheck)`.
+    public func voidCheck(
+        path: Operations.VoidCheck.Input.Path,
+        query: Operations.VoidCheck.Input.Query = .init(),
+        headers: Operations.VoidCheck.Input.Headers = .init(),
+        body: Operations.VoidCheck.Input.Body
+    ) async throws -> Operations.VoidCheck.Output {
+        try await voidCheck(Operations.VoidCheck.Input(
             path: path,
             query: query,
             headers: headers,
@@ -5283,23 +5291,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void credit memo
-    ///
-    /// Voids a credit memo, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /credit-memos/{id}`.
-    /// - Remark: Generated from `#/paths//credit-memos/{id}/delete(VoidCreditMemo)`.
-    public func voidCreditMemo(
-        path: Operations.VoidCreditMemo.Input.Path,
-        query: Operations.VoidCreditMemo.Input.Query = .init(),
-        headers: Operations.VoidCreditMemo.Input.Headers = .init()
-    ) async throws -> Operations.VoidCreditMemo.Output {
-        try await voidCreditMemo(Operations.VoidCreditMemo.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Commit credit memo
     ///
     /// Commits a pending credit memo, creating a ledger transaction (debit Revenue, credit AR) and finalizing the document.
@@ -5315,6 +5306,25 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Void credit memo
+    ///
+    /// Voids a credit memo, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /credit-memos/{id}/void`.
+    /// - Remark: Generated from `#/paths//credit-memos/{id}/void/post(VoidCreditMemo)`.
+    public func voidCreditMemo(
+        path: Operations.VoidCreditMemo.Input.Path,
+        query: Operations.VoidCreditMemo.Input.Query = .init(),
+        headers: Operations.VoidCreditMemo.Input.Headers = .init(),
+        body: Operations.VoidCreditMemo.Input.Body
+    ) async throws -> Operations.VoidCreditMemo.Output {
+        try await voidCreditMemo(Operations.VoidCreditMemo.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List customers with pagination and filtering
@@ -5583,23 +5593,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void deposit
-    ///
-    /// Voids a deposit, restoring linked payments to undeposited status and preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /deposits/{id}`.
-    /// - Remark: Generated from `#/paths//deposits/{id}/delete(VoidDeposit)`.
-    public func voidDeposit(
-        path: Operations.VoidDeposit.Input.Path,
-        query: Operations.VoidDeposit.Input.Query = .init(),
-        headers: Operations.VoidDeposit.Input.Headers = .init()
-    ) async throws -> Operations.VoidDeposit.Output {
-        try await voidDeposit(Operations.VoidDeposit.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Commit deposit
     ///
     /// Commits a pending deposit, creating a ledger transaction (debit Bank, credit Undeposited Funds or Income) and finalizing the document.
@@ -5615,6 +5608,25 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Void deposit
+    ///
+    /// Voids a deposit, restoring linked payments to undeposited status and preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /deposits/{id}/void`.
+    /// - Remark: Generated from `#/paths//deposits/{id}/void/post(VoidDeposit)`.
+    public func voidDeposit(
+        path: Operations.VoidDeposit.Input.Path,
+        query: Operations.VoidDeposit.Input.Query = .init(),
+        headers: Operations.VoidDeposit.Input.Headers = .init(),
+        body: Operations.VoidDeposit.Input.Body
+    ) async throws -> Operations.VoidDeposit.Output {
+        try await voidDeposit(Operations.VoidDeposit.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List devices
@@ -6107,23 +6119,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void estimate
-    ///
-    /// Voids an estimate, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /estimates/{id}`.
-    /// - Remark: Generated from `#/paths//estimates/{id}/delete(VoidEstimate)`.
-    public func voidEstimate(
-        path: Operations.VoidEstimate.Input.Path,
-        query: Operations.VoidEstimate.Input.Query = .init(),
-        headers: Operations.VoidEstimate.Input.Headers = .init()
-    ) async throws -> Operations.VoidEstimate.Output {
-        try await voidEstimate(Operations.VoidEstimate.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Convert estimate to invoice
     ///
     /// Converts an estimate to an invoice, copying all line items, customer information, and terms.
@@ -6171,6 +6166,25 @@ extension APIProtocol {
         body: Operations.SendEstimate.Input.Body
     ) async throws -> Operations.SendEstimate.Output {
         try await sendEstimate(Operations.SendEstimate.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Void estimate
+    ///
+    /// Voids an estimate, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /estimates/{id}/void`.
+    /// - Remark: Generated from `#/paths//estimates/{id}/void/post(VoidEstimate)`.
+    public func voidEstimate(
+        path: Operations.VoidEstimate.Input.Path,
+        query: Operations.VoidEstimate.Input.Query = .init(),
+        headers: Operations.VoidEstimate.Input.Headers = .init(),
+        body: Operations.VoidEstimate.Input.Body
+    ) async throws -> Operations.VoidEstimate.Output {
+        try await voidEstimate(Operations.VoidEstimate.Input(
             path: path,
             query: query,
             headers: headers,
@@ -6241,23 +6255,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void expense
-    ///
-    /// Voids an expense, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /expenses/{id}`.
-    /// - Remark: Generated from `#/paths//expenses/{id}/delete(VoidExpense)`.
-    public func voidExpense(
-        path: Operations.VoidExpense.Input.Path,
-        query: Operations.VoidExpense.Input.Query = .init(),
-        headers: Operations.VoidExpense.Input.Headers = .init()
-    ) async throws -> Operations.VoidExpense.Output {
-        try await voidExpense(Operations.VoidExpense.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Commit expense
     ///
     /// Commits a pending expense, creating a ledger transaction and finalizing the document.
@@ -6273,6 +6270,25 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Void expense
+    ///
+    /// Voids an expense, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /expenses/{id}/void`.
+    /// - Remark: Generated from `#/paths//expenses/{id}/void/post(VoidExpense)`.
+    public func voidExpense(
+        path: Operations.VoidExpense.Input.Path,
+        query: Operations.VoidExpense.Input.Query = .init(),
+        headers: Operations.VoidExpense.Input.Headers = .init(),
+        body: Operations.VoidExpense.Input.Body
+    ) async throws -> Operations.VoidExpense.Output {
+        try await voidExpense(Operations.VoidExpense.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List external access grants
@@ -6416,23 +6432,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void invoice
-    ///
-    /// Voids an invoice, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /invoices/{id}`.
-    /// - Remark: Generated from `#/paths//invoices/{id}/delete(VoidInvoice)`.
-    public func voidInvoice(
-        path: Operations.VoidInvoice.Input.Path,
-        query: Operations.VoidInvoice.Input.Query = .init(),
-        headers: Operations.VoidInvoice.Input.Headers = .init()
-    ) async throws -> Operations.VoidInvoice.Output {
-        try await voidInvoice(Operations.VoidInvoice.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Commit invoice
     ///
     /// Commits a pending invoice, creating a ledger transaction and finalizing the document.
@@ -6448,6 +6447,25 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Void invoice
+    ///
+    /// Voids an invoice, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /invoices/{id}/void`.
+    /// - Remark: Generated from `#/paths//invoices/{id}/void/post(VoidInvoice)`.
+    public func voidInvoice(
+        path: Operations.VoidInvoice.Input.Path,
+        query: Operations.VoidInvoice.Input.Query = .init(),
+        headers: Operations.VoidInvoice.Input.Headers = .init(),
+        body: Operations.VoidInvoice.Input.Body
+    ) async throws -> Operations.VoidInvoice.Output {
+        try await voidInvoice(Operations.VoidInvoice.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List journal entries
@@ -6516,23 +6534,6 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Void journal entry
-    ///
-    /// Voids a journal entry, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /journal-entries/{id}`.
-    /// - Remark: Generated from `#/paths//journal-entries/{id}/delete(VoidJournalEntry)`.
-    public func voidJournalEntry(
-        path: Operations.VoidJournalEntry.Input.Path,
-        query: Operations.VoidJournalEntry.Input.Query = .init(),
-        headers: Operations.VoidJournalEntry.Input.Headers = .init()
-    ) async throws -> Operations.VoidJournalEntry.Output {
-        try await voidJournalEntry(Operations.VoidJournalEntry.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Commit journal entry
     ///
     /// Commits a pending journal entry, creating a ledger transaction with the specified debit and credit entries.
@@ -6548,6 +6549,25 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Void journal entry
+    ///
+    /// Voids a journal entry, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /journal-entries/{id}/void`.
+    /// - Remark: Generated from `#/paths//journal-entries/{id}/void/post(VoidJournalEntry)`.
+    public func voidJournalEntry(
+        path: Operations.VoidJournalEntry.Input.Path,
+        query: Operations.VoidJournalEntry.Input.Query = .init(),
+        headers: Operations.VoidJournalEntry.Input.Headers = .init(),
+        body: Operations.VoidJournalEntry.Input.Body
+    ) async throws -> Operations.VoidJournalEntry.Output {
+        try await voidJournalEntry(Operations.VoidJournalEntry.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// Create ledger
@@ -6794,23 +6814,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void packing slip
-    ///
-    /// Voids a packing slip. If shipped, reverses fulfillment quantities on the linked sales order.
-    ///
-    /// - Remark: HTTP `DELETE /packing-slips/{id}`.
-    /// - Remark: Generated from `#/paths//packing-slips/{id}/delete(VoidPackingSlip)`.
-    public func voidPackingSlip(
-        path: Operations.VoidPackingSlip.Input.Path,
-        query: Operations.VoidPackingSlip.Input.Query = .init(),
-        headers: Operations.VoidPackingSlip.Input.Headers = .init()
-    ) async throws -> Operations.VoidPackingSlip.Output {
-        try await voidPackingSlip(Operations.VoidPackingSlip.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Mark as shipped
     ///
     /// Marks a packing slip as shipped and updates fulfillment quantities on the linked sales order.
@@ -6824,6 +6827,25 @@ extension APIProtocol {
         body: Operations.ShipPackingSlip.Input.Body
     ) async throws -> Operations.ShipPackingSlip.Output {
         try await shipPackingSlip(Operations.ShipPackingSlip.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Void packing slip
+    ///
+    /// Voids a packing slip. If shipped, reverses fulfillment quantities on the linked sales order.
+    ///
+    /// - Remark: HTTP `POST /packing-slips/{id}/void`.
+    /// - Remark: Generated from `#/paths//packing-slips/{id}/void/post(VoidPackingSlip)`.
+    public func voidPackingSlip(
+        path: Operations.VoidPackingSlip.Input.Path,
+        query: Operations.VoidPackingSlip.Input.Query = .init(),
+        headers: Operations.VoidPackingSlip.Input.Headers = .init(),
+        body: Operations.VoidPackingSlip.Input.Body
+    ) async throws -> Operations.VoidPackingSlip.Output {
+        try await voidPackingSlip(Operations.VoidPackingSlip.Input(
             path: path,
             query: query,
             headers: headers,
@@ -6894,23 +6916,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void payment
-    ///
-    /// Voids a payment, reversing all invoice applications and preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /payments/{id}`.
-    /// - Remark: Generated from `#/paths//payments/{id}/delete(VoidPayment)`.
-    public func voidPayment(
-        path: Operations.VoidPayment.Input.Path,
-        query: Operations.VoidPayment.Input.Query = .init(),
-        headers: Operations.VoidPayment.Input.Headers = .init()
-    ) async throws -> Operations.VoidPayment.Output {
-        try await voidPayment(Operations.VoidPayment.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Apply payment
     ///
     /// Applies a payment to one or more invoices.
@@ -6960,6 +6965,25 @@ extension APIProtocol {
         body: Operations.UnapplyPayment.Input.Body
     ) async throws -> Operations.UnapplyPayment.Output {
         try await unapplyPayment(Operations.UnapplyPayment.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Void payment
+    ///
+    /// Voids a payment, reversing all invoice applications and preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /payments/{id}/void`.
+    /// - Remark: Generated from `#/paths//payments/{id}/void/post(VoidPayment)`.
+    public func voidPayment(
+        path: Operations.VoidPayment.Input.Path,
+        query: Operations.VoidPayment.Input.Query = .init(),
+        headers: Operations.VoidPayment.Input.Headers = .init(),
+        body: Operations.VoidPayment.Input.Body
+    ) async throws -> Operations.VoidPayment.Output {
+        try await voidPayment(Operations.VoidPayment.Input(
             path: path,
             query: query,
             headers: headers,
@@ -7030,23 +7054,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void purchase order
-    ///
-    /// Voids a purchase order, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /purchase-orders/{id}`.
-    /// - Remark: Generated from `#/paths//purchase-orders/{id}/delete(VoidPurchaseOrder)`.
-    public func voidPurchaseOrder(
-        path: Operations.VoidPurchaseOrder.Input.Path,
-        query: Operations.VoidPurchaseOrder.Input.Query = .init(),
-        headers: Operations.VoidPurchaseOrder.Input.Headers = .init()
-    ) async throws -> Operations.VoidPurchaseOrder.Output {
-        try await voidPurchaseOrder(Operations.VoidPurchaseOrder.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Convert purchase order to bill
     ///
     /// Converts a purchase order to a bill, copying line items based on receiving status.
@@ -7096,6 +7103,25 @@ extension APIProtocol {
         body: Operations.SendPurchaseOrder.Input.Body
     ) async throws -> Operations.SendPurchaseOrder.Output {
         try await sendPurchaseOrder(Operations.SendPurchaseOrder.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Void purchase order
+    ///
+    /// Voids a purchase order, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /purchase-orders/{id}/void`.
+    /// - Remark: Generated from `#/paths//purchase-orders/{id}/void/post(VoidPurchaseOrder)`.
+    public func voidPurchaseOrder(
+        path: Operations.VoidPurchaseOrder.Input.Path,
+        query: Operations.VoidPurchaseOrder.Input.Query = .init(),
+        headers: Operations.VoidPurchaseOrder.Input.Headers = .init(),
+        body: Operations.VoidPurchaseOrder.Input.Body
+    ) async throws -> Operations.VoidPurchaseOrder.Output {
+        try await voidPurchaseOrder(Operations.VoidPurchaseOrder.Input(
             path: path,
             query: query,
             headers: headers,
@@ -7557,23 +7583,6 @@ extension APIProtocol {
             headers: headers
         ))
     }
-    /// Void sales order
-    ///
-    /// Voids a sales order, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /sales-orders/{id}`.
-    /// - Remark: Generated from `#/paths//sales-orders/{id}/delete(VoidSalesOrder)`.
-    public func voidSalesOrder(
-        path: Operations.VoidSalesOrder.Input.Path,
-        query: Operations.VoidSalesOrder.Input.Query = .init(),
-        headers: Operations.VoidSalesOrder.Input.Headers = .init()
-    ) async throws -> Operations.VoidSalesOrder.Output {
-        try await voidSalesOrder(Operations.VoidSalesOrder.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Convert sales order to invoice
     ///
     /// Converts a sales order to an invoice, copying line items based on fulfillment status.
@@ -7604,6 +7613,25 @@ extension APIProtocol {
         body: Operations.UpdateSalesOrderFulfillment.Input.Body
     ) async throws -> Operations.UpdateSalesOrderFulfillment.Output {
         try await updateSalesOrderFulfillment(Operations.UpdateSalesOrderFulfillment.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Void sales order
+    ///
+    /// Voids a sales order, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /sales-orders/{id}/void`.
+    /// - Remark: Generated from `#/paths//sales-orders/{id}/void/post(VoidSalesOrder)`.
+    public func voidSalesOrder(
+        path: Operations.VoidSalesOrder.Input.Path,
+        query: Operations.VoidSalesOrder.Input.Query = .init(),
+        headers: Operations.VoidSalesOrder.Input.Headers = .init(),
+        body: Operations.VoidSalesOrder.Input.Body
+    ) async throws -> Operations.VoidSalesOrder.Output {
+        try await voidSalesOrder(Operations.VoidSalesOrder.Input(
             path: path,
             query: query,
             headers: headers,
@@ -9134,23 +9162,6 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Void transfer
-    ///
-    /// Voids a transfer, preventing further modifications.
-    ///
-    /// - Remark: HTTP `DELETE /transfers/{id}`.
-    /// - Remark: Generated from `#/paths//transfers/{id}/delete(VoidTransfer)`.
-    public func voidTransfer(
-        path: Operations.VoidTransfer.Input.Path,
-        query: Operations.VoidTransfer.Input.Query = .init(),
-        headers: Operations.VoidTransfer.Input.Headers = .init()
-    ) async throws -> Operations.VoidTransfer.Output {
-        try await voidTransfer(Operations.VoidTransfer.Input(
-            path: path,
-            query: query,
-            headers: headers
-        ))
-    }
     /// Commit transfer
     ///
     /// Commits a pending transfer, creating a ledger transaction that debits the source account and credits the destination account.
@@ -9166,6 +9177,25 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// Void transfer
+    ///
+    /// Voids a transfer, preventing further modifications.
+    ///
+    /// - Remark: HTTP `POST /transfers/{id}/void`.
+    /// - Remark: Generated from `#/paths//transfers/{id}/void/post(VoidTransfer)`.
+    public func voidTransfer(
+        path: Operations.VoidTransfer.Input.Path,
+        query: Operations.VoidTransfer.Input.Query = .init(),
+        headers: Operations.VoidTransfer.Input.Headers = .init(),
+        body: Operations.VoidTransfer.Input.Body
+    ) async throws -> Operations.VoidTransfer.Output {
+        try await voidTransfer(Operations.VoidTransfer.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List company trip legs
