@@ -381,6 +381,118 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /capabilities/{serviceId}`.
     /// - Remark: Generated from `#/paths//capabilities/{serviceId}/get(getServiceCapabilities)`.
     func getServiceCapabilities(_ input: Operations.GetServiceCapabilities.Input) async throws -> Operations.GetServiceCapabilities.Output
+    /// List categories
+    ///
+    /// Returns a page of the company's categories, ordered by category id. The list is flat: build the tree from parentId and order the siblings by sortOrder.
+    ///
+    /// - Remark: HTTP `GET /catalog/categories`.
+    /// - Remark: Generated from `#/paths//catalog/categories/get(ListCategories)`.
+    func listCategories(_ input: Operations.ListCategories.Input) async throws -> Operations.ListCategories.Output
+    /// Create a category
+    ///
+    /// Creates a category of the company given by the companyId query parameter, at the top level or under a parent category of the same company. Categories are at most 10 levels deep.
+    ///
+    /// - Remark: HTTP `POST /catalog/categories`.
+    /// - Remark: Generated from `#/paths//catalog/categories/post(CreateCategory)`.
+    func createCategory(_ input: Operations.CreateCategory.Input) async throws -> Operations.CreateCategory.Output
+    /// Get a category
+    ///
+    /// Returns a category with the number of items assigned to it and of its child categories.
+    ///
+    /// - Remark: HTTP `GET /catalog/categories/{categoryId}`.
+    /// - Remark: Generated from `#/paths//catalog/categories/{categoryId}/get(GetCategory)`.
+    func getCategory(_ input: Operations.GetCategory.Input) async throws -> Operations.GetCategory.Output
+    /// Change, move or reorder a category
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one. parentId null moves the category to the top level. A category cannot move under itself or one of its own subcategories.
+    ///
+    /// - Remark: HTTP `PATCH /catalog/categories/{categoryId}`.
+    /// - Remark: Generated from `#/paths//catalog/categories/{categoryId}/patch(UpdateCategory)`.
+    func updateCategory(_ input: Operations.UpdateCategory.Input) async throws -> Operations.UpdateCategory.Output
+    /// Delete a category
+    ///
+    /// Deletes a category that has no child categories and no items. Otherwise answers 409 category_in_use.
+    ///
+    /// - Remark: HTTP `DELETE /catalog/categories/{categoryId}`.
+    /// - Remark: Generated from `#/paths//catalog/categories/{categoryId}/delete(DeleteCategory)`.
+    func deleteCategory(_ input: Operations.DeleteCategory.Input) async throws -> Operations.DeleteCategory.Output
+    /// List or search items
+    ///
+    /// Returns a page of the company's items in name order, filtered by type, status and category. With categoryId the list reads only that category's items (direct members), in name order, and search narrows it. With search it returns the items whose name or SKU starts with the text (an item without a SKU is found by its name), for an item picker: at most one page, best names first, no pagination token. A page with a filter is filled by reading further, and can still be short; follow the paginationToken until it is absent.
+    ///
+    /// - Remark: HTTP `GET /catalog/items`.
+    /// - Remark: Generated from `#/paths//catalog/items/get(ListCatalogItems)`.
+    func listCatalogItems(_ input: Operations.ListCatalogItems.Input) async throws -> Operations.ListCatalogItems.Output
+    /// Create an item
+    ///
+    /// Creates a product, a service or a non-inventory item of the company given by the companyId query parameter. The SKU is required for a product and optional for a service or a non-inventory item (blank counts as none); when entered it is unique in the company without regard to case (409 sku_exists). A service needs its service section and a product may send its product section; a section of another type is refused. Assembly and bundle are refused until they are built. Creating an item writes version 1.
+    ///
+    /// - Remark: HTTP `POST /catalog/items`.
+    /// - Remark: Generated from `#/paths//catalog/items/post(CreateCatalogItem)`.
+    func createCatalogItem(_ input: Operations.CreateCatalogItem.Input) async throws -> Operations.CreateCatalogItem.Output
+    /// Get an item
+    ///
+    /// Returns the current definition of an item, with its version. markupPercent and marginPercent are derived from the price and the cost.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/get(GetCatalogItem)`.
+    func getCatalogItem(_ input: Operations.GetCatalogItem.Input) async throws -> Operations.GetCatalogItem.Output
+    /// Change, deactivate or discontinue an item
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (sku of a service or non-inventory item, cost, gtin, descriptions, taxCategoryId); a product always keeps a SKU. The type cannot change. Lists, customFields, product and service are replaced as a whole. Set status to inactive or discontinued to deactivate the item; items are never deleted. A patch that changes something writes a new version; one that changes nothing writes none.
+    ///
+    /// - Remark: HTTP `PATCH /catalog/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/patch(UpdateCatalogItem)`.
+    func updateCatalogItem(_ input: Operations.UpdateCatalogItem.Input) async throws -> Operations.UpdateCatalogItem.Output
+    /// Choose the preferred vendor of an item
+    ///
+    /// Makes the named link the item's preferred vendor. The previous preferred link stops being preferred in the same write. Choosing the link that already is preferred changes nothing.
+    ///
+    /// - Remark: HTTP `PUT /catalog/items/{itemId}/preferred-vendor`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/preferred-vendor/put(SetPreferredVendor)`.
+    func setPreferredVendor(_ input: Operations.SetPreferredVendor.Input) async throws -> Operations.SetPreferredVendor.Output
+    /// List the vendors of an item
+    ///
+    /// Returns the vendor links of an item by vendor id and vendor SKU, each with its preferred flag.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/vendors`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/vendors/get(ListVendorItems)`.
+    func listVendorItems(_ input: Operations.ListVendorItems.Input) async throws -> Operations.ListVendorItems.Output
+    /// Link a vendor to an item
+    ///
+    /// Records what a vendor sells the item for: the vendor SKU, cost, currency, vendor unit of measure, pack size, lead time and price breaks. There is one link per item, vendor and vendor SKU (409 vendor_link_exists). With preferred true the link also becomes the item's preferred vendor, in the same write. The vendor id is not checked against the vendors service and the vendor name is kept as sent.
+    ///
+    /// - Remark: HTTP `POST /catalog/items/{itemId}/vendors`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/vendors/post(CreateVendorItem)`.
+    func createVendorItem(_ input: Operations.CreateVendorItem.Input) async throws -> Operations.CreateVendorItem.Output
+    /// Change a vendor link
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (vendorName, currency, vendorUom, packSize, leadTimeDays, externalCatalogRef; breaks takes null or an empty list). The vendor and the vendor SKU cannot change: remove the link and make another. A patch that changes something raises the link's version, which is not a version of the item; one that changes nothing writes nothing. The preferred vendor is set with the preferred-vendor route.
+    ///
+    /// - Remark: HTTP `PATCH /catalog/items/{itemId}/vendors/{vendorId}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/vendors/{vendorId}/patch(UpdateVendorItem)`.
+    func updateVendorItem(_ input: Operations.UpdateVendorItem.Input) async throws -> Operations.UpdateVendorItem.Output
+    /// Remove a vendor link
+    ///
+    /// Removes the link. When it was the item's preferred vendor the item has no preferred vendor afterwards, in the same write.
+    ///
+    /// - Remark: HTTP `DELETE /catalog/items/{itemId}/vendors/{vendorId}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/vendors/{vendorId}/delete(DeleteVendorItem)`.
+    func deleteVendorItem(_ input: Operations.DeleteVendorItem.Input) async throws -> Operations.DeleteVendorItem.Output
+    /// List the versions of an item
+    ///
+    /// Returns the versions of an item, newest first, each as the item was saved: the definition of that version, its version number, and the time and author of the change that made it.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/versions`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/versions/get(ListCatalogItemVersions)`.
+    func listCatalogItemVersions(_ input: Operations.ListCatalogItemVersions.Input) async throws -> Operations.ListCatalogItemVersions.Output
+    /// Get one version of an item
+    ///
+    /// Returns the item as it was in that version. A sale, a booking or a build that stored the item id and a version reads it here.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/versions/{version}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/versions/{version}/get(GetCatalogItemVersion)`.
+    func getCatalogItemVersion(_ input: Operations.GetCatalogItemVersion.Input) async throws -> Operations.GetCatalogItemVersion.Output
     /// List checks
     ///
     /// Returns a paginated list of checks for the specified company.
@@ -3749,6 +3861,284 @@ extension APIProtocol {
     ) async throws -> Operations.GetServiceCapabilities.Output {
         try await getServiceCapabilities(Operations.GetServiceCapabilities.Input(
             path: path,
+            headers: headers
+        ))
+    }
+    /// List categories
+    ///
+    /// Returns a page of the company's categories, ordered by category id. The list is flat: build the tree from parentId and order the siblings by sortOrder.
+    ///
+    /// - Remark: HTTP `GET /catalog/categories`.
+    /// - Remark: Generated from `#/paths//catalog/categories/get(ListCategories)`.
+    public func listCategories(
+        query: Operations.ListCategories.Input.Query,
+        headers: Operations.ListCategories.Input.Headers = .init()
+    ) async throws -> Operations.ListCategories.Output {
+        try await listCategories(Operations.ListCategories.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create a category
+    ///
+    /// Creates a category of the company given by the companyId query parameter, at the top level or under a parent category of the same company. Categories are at most 10 levels deep.
+    ///
+    /// - Remark: HTTP `POST /catalog/categories`.
+    /// - Remark: Generated from `#/paths//catalog/categories/post(CreateCategory)`.
+    public func createCategory(
+        query: Operations.CreateCategory.Input.Query,
+        headers: Operations.CreateCategory.Input.Headers = .init(),
+        body: Operations.CreateCategory.Input.Body
+    ) async throws -> Operations.CreateCategory.Output {
+        try await createCategory(Operations.CreateCategory.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get a category
+    ///
+    /// Returns a category with the number of items assigned to it and of its child categories.
+    ///
+    /// - Remark: HTTP `GET /catalog/categories/{categoryId}`.
+    /// - Remark: Generated from `#/paths//catalog/categories/{categoryId}/get(GetCategory)`.
+    public func getCategory(
+        path: Operations.GetCategory.Input.Path,
+        query: Operations.GetCategory.Input.Query,
+        headers: Operations.GetCategory.Input.Headers = .init()
+    ) async throws -> Operations.GetCategory.Output {
+        try await getCategory(Operations.GetCategory.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Change, move or reorder a category
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one. parentId null moves the category to the top level. A category cannot move under itself or one of its own subcategories.
+    ///
+    /// - Remark: HTTP `PATCH /catalog/categories/{categoryId}`.
+    /// - Remark: Generated from `#/paths//catalog/categories/{categoryId}/patch(UpdateCategory)`.
+    public func updateCategory(
+        path: Operations.UpdateCategory.Input.Path,
+        query: Operations.UpdateCategory.Input.Query,
+        headers: Operations.UpdateCategory.Input.Headers = .init(),
+        body: Operations.UpdateCategory.Input.Body
+    ) async throws -> Operations.UpdateCategory.Output {
+        try await updateCategory(Operations.UpdateCategory.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete a category
+    ///
+    /// Deletes a category that has no child categories and no items. Otherwise answers 409 category_in_use.
+    ///
+    /// - Remark: HTTP `DELETE /catalog/categories/{categoryId}`.
+    /// - Remark: Generated from `#/paths//catalog/categories/{categoryId}/delete(DeleteCategory)`.
+    public func deleteCategory(
+        path: Operations.DeleteCategory.Input.Path,
+        query: Operations.DeleteCategory.Input.Query,
+        headers: Operations.DeleteCategory.Input.Headers = .init()
+    ) async throws -> Operations.DeleteCategory.Output {
+        try await deleteCategory(Operations.DeleteCategory.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List or search items
+    ///
+    /// Returns a page of the company's items in name order, filtered by type, status and category. With categoryId the list reads only that category's items (direct members), in name order, and search narrows it. With search it returns the items whose name or SKU starts with the text (an item without a SKU is found by its name), for an item picker: at most one page, best names first, no pagination token. A page with a filter is filled by reading further, and can still be short; follow the paginationToken until it is absent.
+    ///
+    /// - Remark: HTTP `GET /catalog/items`.
+    /// - Remark: Generated from `#/paths//catalog/items/get(ListCatalogItems)`.
+    public func listCatalogItems(
+        query: Operations.ListCatalogItems.Input.Query,
+        headers: Operations.ListCatalogItems.Input.Headers = .init()
+    ) async throws -> Operations.ListCatalogItems.Output {
+        try await listCatalogItems(Operations.ListCatalogItems.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create an item
+    ///
+    /// Creates a product, a service or a non-inventory item of the company given by the companyId query parameter. The SKU is required for a product and optional for a service or a non-inventory item (blank counts as none); when entered it is unique in the company without regard to case (409 sku_exists). A service needs its service section and a product may send its product section; a section of another type is refused. Assembly and bundle are refused until they are built. Creating an item writes version 1.
+    ///
+    /// - Remark: HTTP `POST /catalog/items`.
+    /// - Remark: Generated from `#/paths//catalog/items/post(CreateCatalogItem)`.
+    public func createCatalogItem(
+        query: Operations.CreateCatalogItem.Input.Query,
+        headers: Operations.CreateCatalogItem.Input.Headers = .init(),
+        body: Operations.CreateCatalogItem.Input.Body
+    ) async throws -> Operations.CreateCatalogItem.Output {
+        try await createCatalogItem(Operations.CreateCatalogItem.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get an item
+    ///
+    /// Returns the current definition of an item, with its version. markupPercent and marginPercent are derived from the price and the cost.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/get(GetCatalogItem)`.
+    public func getCatalogItem(
+        path: Operations.GetCatalogItem.Input.Path,
+        query: Operations.GetCatalogItem.Input.Query,
+        headers: Operations.GetCatalogItem.Input.Headers = .init()
+    ) async throws -> Operations.GetCatalogItem.Output {
+        try await getCatalogItem(Operations.GetCatalogItem.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Change, deactivate or discontinue an item
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (sku of a service or non-inventory item, cost, gtin, descriptions, taxCategoryId); a product always keeps a SKU. The type cannot change. Lists, customFields, product and service are replaced as a whole. Set status to inactive or discontinued to deactivate the item; items are never deleted. A patch that changes something writes a new version; one that changes nothing writes none.
+    ///
+    /// - Remark: HTTP `PATCH /catalog/items/{itemId}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/patch(UpdateCatalogItem)`.
+    public func updateCatalogItem(
+        path: Operations.UpdateCatalogItem.Input.Path,
+        query: Operations.UpdateCatalogItem.Input.Query,
+        headers: Operations.UpdateCatalogItem.Input.Headers = .init(),
+        body: Operations.UpdateCatalogItem.Input.Body
+    ) async throws -> Operations.UpdateCatalogItem.Output {
+        try await updateCatalogItem(Operations.UpdateCatalogItem.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Choose the preferred vendor of an item
+    ///
+    /// Makes the named link the item's preferred vendor. The previous preferred link stops being preferred in the same write. Choosing the link that already is preferred changes nothing.
+    ///
+    /// - Remark: HTTP `PUT /catalog/items/{itemId}/preferred-vendor`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/preferred-vendor/put(SetPreferredVendor)`.
+    public func setPreferredVendor(
+        path: Operations.SetPreferredVendor.Input.Path,
+        query: Operations.SetPreferredVendor.Input.Query,
+        headers: Operations.SetPreferredVendor.Input.Headers = .init(),
+        body: Operations.SetPreferredVendor.Input.Body
+    ) async throws -> Operations.SetPreferredVendor.Output {
+        try await setPreferredVendor(Operations.SetPreferredVendor.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List the vendors of an item
+    ///
+    /// Returns the vendor links of an item by vendor id and vendor SKU, each with its preferred flag.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/vendors`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/vendors/get(ListVendorItems)`.
+    public func listVendorItems(
+        path: Operations.ListVendorItems.Input.Path,
+        query: Operations.ListVendorItems.Input.Query,
+        headers: Operations.ListVendorItems.Input.Headers = .init()
+    ) async throws -> Operations.ListVendorItems.Output {
+        try await listVendorItems(Operations.ListVendorItems.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Link a vendor to an item
+    ///
+    /// Records what a vendor sells the item for: the vendor SKU, cost, currency, vendor unit of measure, pack size, lead time and price breaks. There is one link per item, vendor and vendor SKU (409 vendor_link_exists). With preferred true the link also becomes the item's preferred vendor, in the same write. The vendor id is not checked against the vendors service and the vendor name is kept as sent.
+    ///
+    /// - Remark: HTTP `POST /catalog/items/{itemId}/vendors`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/vendors/post(CreateVendorItem)`.
+    public func createVendorItem(
+        path: Operations.CreateVendorItem.Input.Path,
+        query: Operations.CreateVendorItem.Input.Query,
+        headers: Operations.CreateVendorItem.Input.Headers = .init(),
+        body: Operations.CreateVendorItem.Input.Body
+    ) async throws -> Operations.CreateVendorItem.Output {
+        try await createVendorItem(Operations.CreateVendorItem.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Change a vendor link
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears a nullable one (vendorName, currency, vendorUom, packSize, leadTimeDays, externalCatalogRef; breaks takes null or an empty list). The vendor and the vendor SKU cannot change: remove the link and make another. A patch that changes something raises the link's version, which is not a version of the item; one that changes nothing writes nothing. The preferred vendor is set with the preferred-vendor route.
+    ///
+    /// - Remark: HTTP `PATCH /catalog/items/{itemId}/vendors/{vendorId}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/vendors/{vendorId}/patch(UpdateVendorItem)`.
+    public func updateVendorItem(
+        path: Operations.UpdateVendorItem.Input.Path,
+        query: Operations.UpdateVendorItem.Input.Query,
+        headers: Operations.UpdateVendorItem.Input.Headers = .init(),
+        body: Operations.UpdateVendorItem.Input.Body
+    ) async throws -> Operations.UpdateVendorItem.Output {
+        try await updateVendorItem(Operations.UpdateVendorItem.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Remove a vendor link
+    ///
+    /// Removes the link. When it was the item's preferred vendor the item has no preferred vendor afterwards, in the same write.
+    ///
+    /// - Remark: HTTP `DELETE /catalog/items/{itemId}/vendors/{vendorId}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/vendors/{vendorId}/delete(DeleteVendorItem)`.
+    public func deleteVendorItem(
+        path: Operations.DeleteVendorItem.Input.Path,
+        query: Operations.DeleteVendorItem.Input.Query,
+        headers: Operations.DeleteVendorItem.Input.Headers = .init()
+    ) async throws -> Operations.DeleteVendorItem.Output {
+        try await deleteVendorItem(Operations.DeleteVendorItem.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// List the versions of an item
+    ///
+    /// Returns the versions of an item, newest first, each as the item was saved: the definition of that version, its version number, and the time and author of the change that made it.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/versions`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/versions/get(ListCatalogItemVersions)`.
+    public func listCatalogItemVersions(
+        path: Operations.ListCatalogItemVersions.Input.Path,
+        query: Operations.ListCatalogItemVersions.Input.Query,
+        headers: Operations.ListCatalogItemVersions.Input.Headers = .init()
+    ) async throws -> Operations.ListCatalogItemVersions.Output {
+        try await listCatalogItemVersions(Operations.ListCatalogItemVersions.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Get one version of an item
+    ///
+    /// Returns the item as it was in that version. A sale, a booking or a build that stored the item id and a version reads it here.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/versions/{version}`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/versions/{version}/get(GetCatalogItemVersion)`.
+    public func getCatalogItemVersion(
+        path: Operations.GetCatalogItemVersion.Input.Path,
+        query: Operations.GetCatalogItemVersion.Input.Query,
+        headers: Operations.GetCatalogItemVersion.Input.Headers = .init()
+    ) async throws -> Operations.GetCatalogItemVersion.Output {
+        try await getCatalogItemVersion(Operations.GetCatalogItemVersion.Input(
+            path: path,
+            query: query,
             headers: headers
         ))
     }
