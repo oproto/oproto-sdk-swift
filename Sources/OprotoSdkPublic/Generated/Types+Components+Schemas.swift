@@ -18,6 +18,83 @@ public import struct Foundation.Date
 extension Components {
     /// Types generated from the `#/components/schemas` section of the OpenAPI document.
     public enum Schemas {
+        /// - Remark: Generated from `#/components/schemas/AbilityModel`.
+        public struct AbilityModel: Codable, Hashable, Sendable {
+            /// Permanent. Other services store it
+            ///
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/AbilityId`.
+            public var abilityId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// The value for If-Match: the version in quotes
+            ///
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/ETag`.
+            public var eTag: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/Name`.
+            public var name: Swift.String?
+            /// The type of calendar that can have the ability: person, room, resource or general
+            ///
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/Type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AbilityModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `AbilityModel`.
+            ///
+            /// - Parameters:
+            ///   - abilityId: Permanent. Other services store it
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - eTag: The value for If-Match: the version in quotes
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - name:
+            ///   - _type: The type of calendar that can have the ability: person, room, resource or general
+            ///   - version:
+            public init(
+                abilityId: Swift.String? = nil,
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                eTag: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.abilityId = abilityId
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.eTag = eTag
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.name = name
+                self._type = _type
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case abilityId = "AbilityId"
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case eTag = "ETag"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case name = "Name"
+                case _type = "Type"
+                case version = "Version"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/AcceptWaitlistOpeningCommand`.
         public struct AcceptWaitlistOpeningCommand: Codable, Hashable, Sendable {
             /// The calendar of the opening, as listed. Absent: the booking's own calendar
@@ -3781,6 +3858,10 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CalendarDetailModel`.
         public struct CalendarDetailModel: Codable, Hashable, Sendable {
+            /// The abilities the calendar has: ids of the company's abilities, each of the type of the calendar. Empty: none
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/AbilityIds`.
+            public var abilityIds: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Archived`.
             public var archived: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/CalendarDetailModel/Base`.
@@ -3887,6 +3968,7 @@ extension Components {
             /// Creates a new `CalendarDetailModel`.
             ///
             /// - Parameters:
+            ///   - abilityIds: The abilities the calendar has: ids of the company's abilities, each of the type of the calendar. Empty: none
             ///   - archived:
             ///   - base:
             ///   - calendarId:
@@ -3904,6 +3986,7 @@ extension Components {
             ///   - version:
             ///   - weeklyHours:
             public init(
+                abilityIds: [Swift.String]? = nil,
                 archived: Swift.Bool? = nil,
                 base: Components.Schemas.PlaceModel? = nil,
                 calendarId: Swift.String? = nil,
@@ -3921,6 +4004,7 @@ extension Components {
                 version: Swift.Int64? = nil,
                 weeklyHours: Components.Schemas.WeeklyHoursModel? = nil
             ) {
+                self.abilityIds = abilityIds
                 self.archived = archived
                 self.base = base
                 self.calendarId = calendarId
@@ -3939,6 +4023,7 @@ extension Components {
                 self.weeklyHours = weeklyHours
             }
             public enum CodingKeys: String, CodingKey {
+                case abilityIds = "AbilityIds"
                 case archived = "Archived"
                 case base = "Base"
                 case calendarId = "CalendarId"
@@ -4350,6 +4435,10 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CalendarModel`.
         public struct CalendarModel: Codable, Hashable, Sendable {
+            /// The abilities the calendar has: ids of the company's abilities (see the abilities routes), each of the type of the calendar. Empty: none
+            ///
+            /// - Remark: Generated from `#/components/schemas/CalendarModel/AbilityIds`.
+            public var abilityIds: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/CalendarModel/Archived`.
             public var archived: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/CalendarModel/Base`.
@@ -4409,6 +4498,7 @@ extension Components {
             /// Creates a new `CalendarModel`.
             ///
             /// - Parameters:
+            ///   - abilityIds: The abilities the calendar has: ids of the company's abilities (see the abilities routes), each of the type of the calendar. Empty: none
             ///   - archived:
             ///   - base:
             ///   - calendarId:
@@ -4425,6 +4515,7 @@ extension Components {
             ///   - version:
             ///   - weeklyHours:
             public init(
+                abilityIds: [Swift.String]? = nil,
                 archived: Swift.Bool? = nil,
                 base: Components.Schemas.PlaceModel? = nil,
                 calendarId: Swift.String? = nil,
@@ -4441,6 +4532,7 @@ extension Components {
                 version: Swift.Int64? = nil,
                 weeklyHours: Components.Schemas.CalendarModel.WeeklyHoursPayload? = nil
             ) {
+                self.abilityIds = abilityIds
                 self.archived = archived
                 self.base = base
                 self.calendarId = calendarId
@@ -4458,6 +4550,7 @@ extension Components {
                 self.weeklyHours = weeklyHours
             }
             public enum CodingKeys: String, CodingKey {
+                case abilityIds = "AbilityIds"
                 case archived = "Archived"
                 case base = "Base"
                 case calendarId = "CalendarId"
@@ -9125,6 +9218,31 @@ extension Components {
                 case unitCost = "UnitCost"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CreateAbilityCommand`.
+        public struct CreateAbilityCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateAbilityCommand/Name`.
+            public var name: Swift.String?
+            /// The type of calendar that can have the ability: person, room, resource or general
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateAbilityCommand/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `CreateAbilityCommand`.
+            ///
+            /// - Parameters:
+            ///   - name:
+            ///   - _type: The type of calendar that can have the ability: person, room, resource or general
+            public init(
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.name = name
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case name = "Name"
+                case _type = "Type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CreateAttachmentCommand`.
         public struct CreateAttachmentCommand: Codable, Hashable, Sendable {
             /// Category classification (e.g., 'invoice', 'receipt', 'contract').
@@ -10080,6 +10198,8 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand`.
         public struct CreateCalendarCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/AbilityIds`.
+            public var abilityIds: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/CreateCalendarCommand/Base`.
             public struct BasePayload: Codable, Hashable, Sendable {
                 /// The address the point came from, up to 500 characters
@@ -10246,6 +10366,7 @@ extension Components {
             /// Creates a new `CreateCalendarCommand`.
             ///
             /// - Parameters:
+            ///   - abilityIds:
             ///   - base:
             ///   - color: Colour as #RRGGBB
             ///   - linkedUserId:
@@ -10254,6 +10375,7 @@ extension Components {
             ///   - _type: person, room, resource or general
             ///   - weeklyHours:
             public init(
+                abilityIds: [Swift.String]? = nil,
                 base: Components.Schemas.CreateCalendarCommand.BasePayload? = nil,
                 color: Swift.String? = nil,
                 linkedUserId: Swift.String? = nil,
@@ -10262,6 +10384,7 @@ extension Components {
                 _type: Swift.String? = nil,
                 weeklyHours: Components.Schemas.CreateCalendarCommand.WeeklyHoursPayload? = nil
             ) {
+                self.abilityIds = abilityIds
                 self.base = base
                 self.color = color
                 self.linkedUserId = linkedUserId
@@ -10271,6 +10394,7 @@ extension Components {
                 self.weeklyHours = weeklyHours
             }
             public enum CodingKeys: String, CodingKey {
+                case abilityIds = "AbilityIds"
                 case base = "Base"
                 case color = "Color"
                 case linkedUserId = "LinkedUserId"
@@ -20607,55 +20731,8 @@ extension Components {
                     ///
                     /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Kind`.
                     public var kind: Swift.String?
-                    /// Where the item is, or for hours the base of the calendar. Absent when not known
-                    ///
                     /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place`.
-                    public struct PlacePayload: Codable, Hashable, Sendable {
-                        /// The address the point came from
-                        ///
-                        /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place/Address`.
-                        public var address: Swift.String?
-                        /// A key that names the place for caching
-                        ///
-                        /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place/Key`.
-                        public var key: Swift.String?
-                        /// Latitude in degrees, -90 to 90
-                        ///
-                        /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place/Latitude`.
-                        public var latitude: Swift.Double?
-                        /// Longitude in degrees, -180 to 180
-                        ///
-                        /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place/Longitude`.
-                        public var longitude: Swift.Double?
-                        /// Creates a new `PlacePayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - address: The address the point came from
-                        ///   - key: A key that names the place for caching
-                        ///   - latitude: Latitude in degrees, -90 to 90
-                        ///   - longitude: Longitude in degrees, -180 to 180
-                        public init(
-                            address: Swift.String? = nil,
-                            key: Swift.String? = nil,
-                            latitude: Swift.Double? = nil,
-                            longitude: Swift.Double? = nil
-                        ) {
-                            self.address = address
-                            self.key = key
-                            self.latitude = latitude
-                            self.longitude = longitude
-                        }
-                        public enum CodingKeys: String, CodingKey {
-                            case address = "Address"
-                            case key = "Key"
-                            case latitude = "Latitude"
-                            case longitude = "Longitude"
-                        }
-                    }
-                    /// Where the item is, or for hours the base of the calendar. Absent when not known
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/Place`.
-                    public var place: Components.Schemas.FreeSlotModel.EdgesPayload.StartPayload.PlacePayload?
+                    public var place: Components.Schemas.PlaceModel?
                     /// End edge only: when the next item starts, or when working time ends. UTC, always with a Z
                     ///
                     /// - Remark: Generated from `#/components/schemas/FreeSlotModel/Edges/Start/StartUtc`.
@@ -20667,14 +20744,14 @@ extension Components {
                     ///   - endUtc: Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
                     ///   - itemId: For kind item: the item, or the hold (its id)
                     ///   - kind: item or hours
-                    ///   - place: Where the item is, or for hours the base of the calendar. Absent when not known
+                    ///   - place:
                     ///   - startUtc: End edge only: when the next item starts, or when working time ends. UTC, always with a Z
                     public init(
                         calendarId: Swift.String? = nil,
                         endUtc: Foundation.Date? = nil,
                         itemId: Swift.String? = nil,
                         kind: Swift.String? = nil,
-                        place: Components.Schemas.FreeSlotModel.EdgesPayload.StartPayload.PlacePayload? = nil,
+                        place: Components.Schemas.PlaceModel? = nil,
                         startUtc: Foundation.Date? = nil
                     ) {
                         self.calendarId = calendarId
@@ -26440,6 +26517,49 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case continuationToken = "ContinuationToken"
                 case items = "Items"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfAbilityModel`.
+        public struct PaginatedResponseOfAbilityModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfAbilityModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfAbilityModel/ItemsPayload/value1`.
+                public var value1: Components.Schemas.AbilityModel
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AbilityModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfAbilityModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PaginatedResponseOfAbilityModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfAbilityModel/Items`.
+            public var items: Components.Schemas.PaginatedResponseOfAbilityModel.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfAbilityModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfAbilityModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: Components.Schemas.PaginatedResponseOfAbilityModel.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
             }
         }
         /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfBookingModel`.
@@ -33686,8 +33806,30 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Pending`.
             public var pending: Swift.Bool?
+            /// Where the item happens, when the caller knows it (S24)
+            ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Place`.
-            public var place: Components.Schemas.PlaceModel?
+            public struct PlacePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Place/value1`.
+                public var value1: Components.Schemas.PlaceModel
+                /// Creates a new `PlacePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.PlaceModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Where the item happens, when the caller knows it (S24)
+            ///
+            /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Place`.
+            public var place: Components.Schemas.ScheduleItemModel.PlacePayload?
             /// The repeat rule as of this read when the item repeats; absent when it does not
             ///
             /// - Remark: Generated from `#/components/schemas/ScheduleItemModel/Repeat`.
@@ -33772,7 +33914,7 @@ extension Components {
             ///   - occurrenceVersion: Repeating items: the version of the occurrence as of this read, for If-Match with scope this. Absent when the item does not repeat
             ///   - originalDate:
             ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
-            ///   - place:
+            ///   - place: Where the item happens, when the caller knows it (S24)
             ///   - _repeat: The repeat rule as of this read when the item repeats; absent when it does not
             ///   - setupMinutes:
             ///   - setupOverlap:
@@ -33803,7 +33945,7 @@ extension Components {
                 occurrenceVersion: Swift.Int64? = nil,
                 originalDate: Swift.String? = nil,
                 pending: Swift.Bool? = nil,
-                place: Components.Schemas.PlaceModel? = nil,
+                place: Components.Schemas.ScheduleItemModel.PlacePayload? = nil,
                 _repeat: Components.Schemas.ScheduleItemModel.RepeatPayload? = nil,
                 setupMinutes: Swift.Int? = nil,
                 setupOverlap: Swift.Bool? = nil,
@@ -33974,7 +34116,7 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel`.
         public struct SchedulingConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
+            /// item_changed, group_changed, ability_changed, ability_in_use (a calendar has the ability), schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
             ///
             /// - Remark: Generated from `#/components/schemas/SchedulingConflictModel/Code`.
             public var code: Swift.String?
@@ -34013,7 +34155,7 @@ extension Components {
             /// Creates a new `SchedulingConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
+            ///   - code: item_changed, group_changed, ability_changed, ability_in_use (a calendar has the ability), schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
             ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///   - message:
             ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
@@ -35181,30 +35323,8 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/Kind`.
             public var kind: Swift.String?
-            /// Where the item is, or for hours the base of the calendar. Absent when not known
-            ///
             /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/Place`.
-            public struct PlacePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/Place/value1`.
-                public var value1: Components.Schemas.PlaceModel
-                /// Creates a new `PlacePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.PlaceModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Where the item is, or for hours the base of the calendar. Absent when not known
-            ///
-            /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/Place`.
-            public var place: Components.Schemas.SlotEdgeModel.PlacePayload?
+            public var place: Components.Schemas.PlaceModel?
             /// End edge only: when the next item starts, or when working time ends. UTC, always with a Z
             ///
             /// - Remark: Generated from `#/components/schemas/SlotEdgeModel/StartUtc`.
@@ -35216,14 +35336,14 @@ extension Components {
             ///   - endUtc: Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
             ///   - itemId: For kind item: the item, or the hold (its id)
             ///   - kind: item or hours
-            ///   - place: Where the item is, or for hours the base of the calendar. Absent when not known
+            ///   - place:
             ///   - startUtc: End edge only: when the next item starts, or when working time ends. UTC, always with a Z
             public init(
                 calendarId: Swift.String? = nil,
                 endUtc: Foundation.Date? = nil,
                 itemId: Swift.String? = nil,
                 kind: Swift.String? = nil,
-                place: Components.Schemas.SlotEdgeModel.PlacePayload? = nil,
+                place: Components.Schemas.PlaceModel? = nil,
                 startUtc: Foundation.Date? = nil
             ) {
                 self.calendarId = calendarId
@@ -35290,55 +35410,8 @@ extension Components {
                 ///
                 /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Kind`.
                 public var kind: Swift.String?
-                /// Where the item is, or for hours the base of the calendar. Absent when not known
-                ///
                 /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place`.
-                public struct PlacePayload: Codable, Hashable, Sendable {
-                    /// The address the point came from
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place/Address`.
-                    public var address: Swift.String?
-                    /// A key that names the place for caching
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place/Key`.
-                    public var key: Swift.String?
-                    /// Latitude in degrees, -90 to 90
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place/Latitude`.
-                    public var latitude: Swift.Double?
-                    /// Longitude in degrees, -180 to 180
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place/Longitude`.
-                    public var longitude: Swift.Double?
-                    /// Creates a new `PlacePayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - address: The address the point came from
-                    ///   - key: A key that names the place for caching
-                    ///   - latitude: Latitude in degrees, -90 to 90
-                    ///   - longitude: Longitude in degrees, -180 to 180
-                    public init(
-                        address: Swift.String? = nil,
-                        key: Swift.String? = nil,
-                        latitude: Swift.Double? = nil,
-                        longitude: Swift.Double? = nil
-                    ) {
-                        self.address = address
-                        self.key = key
-                        self.latitude = latitude
-                        self.longitude = longitude
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case address = "Address"
-                        case key = "Key"
-                        case latitude = "Latitude"
-                        case longitude = "Longitude"
-                    }
-                }
-                /// Where the item is, or for hours the base of the calendar. Absent when not known
-                ///
-                /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/Place`.
-                public var place: Components.Schemas.SlotEdgesModel.StartPayload.PlacePayload?
+                public var place: Components.Schemas.PlaceModel?
                 /// End edge only: when the next item starts, or when working time ends. UTC, always with a Z
                 ///
                 /// - Remark: Generated from `#/components/schemas/SlotEdgesModel/Start/StartUtc`.
@@ -35350,14 +35423,14 @@ extension Components {
                 ///   - endUtc: Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
                 ///   - itemId: For kind item: the item, or the hold (its id)
                 ///   - kind: item or hours
-                ///   - place: Where the item is, or for hours the base of the calendar. Absent when not known
+                ///   - place:
                 ///   - startUtc: End edge only: when the next item starts, or when working time ends. UTC, always with a Z
                 public init(
                     calendarId: Swift.String? = nil,
                     endUtc: Foundation.Date? = nil,
                     itemId: Swift.String? = nil,
                     kind: Swift.String? = nil,
-                    place: Components.Schemas.SlotEdgesModel.StartPayload.PlacePayload? = nil,
+                    place: Components.Schemas.PlaceModel? = nil,
                     startUtc: Foundation.Date? = nil
                 ) {
                     self.calendarId = calendarId
@@ -35492,55 +35565,8 @@ extension Components {
                         ///
                         /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Kind`.
                         public var kind: Swift.String?
-                        /// Where the item is, or for hours the base of the calendar. Absent when not known
-                        ///
                         /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place`.
-                        public struct PlacePayload: Codable, Hashable, Sendable {
-                            /// The address the point came from
-                            ///
-                            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place/Address`.
-                            public var address: Swift.String?
-                            /// A key that names the place for caching
-                            ///
-                            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place/Key`.
-                            public var key: Swift.String?
-                            /// Latitude in degrees, -90 to 90
-                            ///
-                            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place/Latitude`.
-                            public var latitude: Swift.Double?
-                            /// Longitude in degrees, -180 to 180
-                            ///
-                            /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place/Longitude`.
-                            public var longitude: Swift.Double?
-                            /// Creates a new `PlacePayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - address: The address the point came from
-                            ///   - key: A key that names the place for caching
-                            ///   - latitude: Latitude in degrees, -90 to 90
-                            ///   - longitude: Longitude in degrees, -180 to 180
-                            public init(
-                                address: Swift.String? = nil,
-                                key: Swift.String? = nil,
-                                latitude: Swift.Double? = nil,
-                                longitude: Swift.Double? = nil
-                            ) {
-                                self.address = address
-                                self.key = key
-                                self.latitude = latitude
-                                self.longitude = longitude
-                            }
-                            public enum CodingKeys: String, CodingKey {
-                                case address = "Address"
-                                case key = "Key"
-                                case latitude = "Latitude"
-                                case longitude = "Longitude"
-                            }
-                        }
-                        /// Where the item is, or for hours the base of the calendar. Absent when not known
-                        ///
-                        /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/Place`.
-                        public var place: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload.StartPayload.PlacePayload?
+                        public var place: Components.Schemas.PlaceModel?
                         /// End edge only: when the next item starts, or when working time ends. UTC, always with a Z
                         ///
                         /// - Remark: Generated from `#/components/schemas/SlotsModel/SlotsPayload/Edges/Start/StartUtc`.
@@ -35552,14 +35578,14 @@ extension Components {
                         ///   - endUtc: Start edge only: when the previous item ends, or when working time starts. UTC, always with a Z
                         ///   - itemId: For kind item: the item, or the hold (its id)
                         ///   - kind: item or hours
-                        ///   - place: Where the item is, or for hours the base of the calendar. Absent when not known
+                        ///   - place:
                         ///   - startUtc: End edge only: when the next item starts, or when working time ends. UTC, always with a Z
                         public init(
                             calendarId: Swift.String? = nil,
                             endUtc: Foundation.Date? = nil,
                             itemId: Swift.String? = nil,
                             kind: Swift.String? = nil,
-                            place: Components.Schemas.SlotsModel.SlotsPayloadPayload.EdgesPayload.StartPayload.PlacePayload? = nil,
+                            place: Components.Schemas.PlaceModel? = nil,
                             startUtc: Foundation.Date? = nil
                         ) {
                             self.calendarId = calendarId
@@ -38344,6 +38370,29 @@ extension Components {
                 case toUnit = "ToUnit"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateAbilityCommand`.
+        public struct UpdateAbilityCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateAbilityCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateAbilityCommand/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `UpdateAbilityCommand`.
+            ///
+            /// - Parameters:
+            ///   - name:
+            ///   - _type:
+            public init(
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.name = name
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case name = "Name"
+                case _type = "Type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateAttachmentApiRequest`.
         public struct UpdateAttachmentApiRequest: Codable, Hashable, Sendable {
             /// New category; omit to keep
@@ -38373,6 +38422,8 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand`.
         public struct UpdateCalendarCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/AbilityIds`.
+            public var abilityIds: [Swift.String]?
             /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Archived`.
             public var archived: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/UpdateCalendarCommand/Base`.
@@ -38428,6 +38479,7 @@ extension Components {
             /// Creates a new `UpdateCalendarCommand`.
             ///
             /// - Parameters:
+            ///   - abilityIds:
             ///   - archived:
             ///   - base:
             ///   - color:
@@ -38437,6 +38489,7 @@ extension Components {
             ///   - _type:
             ///   - weeklyHours:
             public init(
+                abilityIds: [Swift.String]? = nil,
                 archived: Swift.Bool? = nil,
                 base: Components.Schemas.UpdateCalendarCommand.BasePayload? = nil,
                 color: Swift.String? = nil,
@@ -38446,6 +38499,7 @@ extension Components {
                 _type: Swift.String? = nil,
                 weeklyHours: Components.Schemas.UpdateCalendarCommand.WeeklyHoursPayload? = nil
             ) {
+                self.abilityIds = abilityIds
                 self.archived = archived
                 self.base = base
                 self.color = color
@@ -38456,6 +38510,7 @@ extension Components {
                 self.weeklyHours = weeklyHours
             }
             public enum CodingKeys: String, CodingKey {
+                case abilityIds = "AbilityIds"
                 case archived = "Archived"
                 case base = "Base"
                 case color = "Color"

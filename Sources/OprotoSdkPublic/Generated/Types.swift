@@ -1937,6 +1937,41 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /sales-orders/{id}/fulfillment`.
     /// - Remark: Generated from `#/paths//sales-orders/{id}/fulfillment/post(UpdateSalesOrderFulfillment)`.
     func updateSalesOrderFulfillment(_ input: Operations.UpdateSalesOrderFulfillment.Input) async throws -> Operations.UpdateSalesOrderFulfillment.Output
+    /// List abilities
+    ///
+    /// Returns a page of the company's abilities, ordered by ability id. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/abilities`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/get(ListAbilities)`.
+    func listAbilities(_ input: Operations.ListAbilities.Input) async throws -> Operations.ListAbilities.Output
+    /// Create an ability
+    ///
+    /// Creates an ability of the company: a name (1 to 100 characters, need not be unique) and the calendar type it is for (person, room, resource or general). The id is permanent; other services store it. A company can have at most 200 abilities. Needs canManageCalendars. The ETag header is the value for If-Match.
+    ///
+    /// - Remark: HTTP `POST /scheduling/abilities`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/post(CreateAbility)`.
+    func createAbility(_ input: Operations.CreateAbility.Input) async throws -> Operations.CreateAbility.Output
+    /// Get an ability
+    ///
+    /// Returns an ability. The ETag header and the eTag property are the value for If-Match. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/abilities/{abilityId}`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/{abilityId}/get(GetAbility)`.
+    func getAbility(_ input: Operations.GetAbility.Input) async throws -> Operations.GetAbility.Output
+    /// Rename an ability or change its calendar type
+    ///
+    /// JSON Merge Patch: an absent property is unchanged. The type cannot change while a calendar has the ability (409 ability_in_use). Needs canManageCalendars. If-Match is optional: with the ETag of the last read, an ability that changed answers 409 ability_changed; without it the change is applied to the ability as it is now.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/abilities/{abilityId}`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/{abilityId}/patch(UpdateAbility)`.
+    func updateAbility(_ input: Operations.UpdateAbility.Input) async throws -> Operations.UpdateAbility.Output
+    /// Delete an ability
+    ///
+    /// Deletes an ability that no calendar has, an archived calendar included; otherwise it answers 409 ability_in_use and nothing changes. Take the ability off the calendars first. Needs canManageCalendars. If-Match is optional: with the ETag of the last read, an ability that changed answers 409 ability_changed.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/abilities/{abilityId}`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/{abilityId}/delete(DeleteAbility)`.
+    func deleteAbility(_ input: Operations.DeleteAbility.Input) async throws -> Operations.DeleteAbility.Output
     /// Items on calendars in a range
     ///
     /// The items on 1 to 30 calendars (calendarIds, comma separated) whose time, with setup and cleanup, overlaps the range from to to (at most 93 days). from and to are instants with an offset, for example 2027-03-02T00:00:00Z (send a plus sign as %2B). One list per calendar, in the order asked for, each in time order. An item on several calendars is listed under each. Cancelled items are included with their status.
@@ -7573,6 +7608,91 @@ extension APIProtocol {
             query: query,
             headers: headers,
             body: body
+        ))
+    }
+    /// List abilities
+    ///
+    /// Returns a page of the company's abilities, ordered by ability id. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/abilities`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/get(ListAbilities)`.
+    public func listAbilities(
+        query: Operations.ListAbilities.Input.Query,
+        headers: Operations.ListAbilities.Input.Headers = .init()
+    ) async throws -> Operations.ListAbilities.Output {
+        try await listAbilities(Operations.ListAbilities.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create an ability
+    ///
+    /// Creates an ability of the company: a name (1 to 100 characters, need not be unique) and the calendar type it is for (person, room, resource or general). The id is permanent; other services store it. A company can have at most 200 abilities. Needs canManageCalendars. The ETag header is the value for If-Match.
+    ///
+    /// - Remark: HTTP `POST /scheduling/abilities`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/post(CreateAbility)`.
+    public func createAbility(
+        query: Operations.CreateAbility.Input.Query,
+        headers: Operations.CreateAbility.Input.Headers = .init(),
+        body: Operations.CreateAbility.Input.Body
+    ) async throws -> Operations.CreateAbility.Output {
+        try await createAbility(Operations.CreateAbility.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get an ability
+    ///
+    /// Returns an ability. The ETag header and the eTag property are the value for If-Match. Needs canViewSchedule.
+    ///
+    /// - Remark: HTTP `GET /scheduling/abilities/{abilityId}`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/{abilityId}/get(GetAbility)`.
+    public func getAbility(
+        path: Operations.GetAbility.Input.Path,
+        query: Operations.GetAbility.Input.Query,
+        headers: Operations.GetAbility.Input.Headers = .init()
+    ) async throws -> Operations.GetAbility.Output {
+        try await getAbility(Operations.GetAbility.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Rename an ability or change its calendar type
+    ///
+    /// JSON Merge Patch: an absent property is unchanged. The type cannot change while a calendar has the ability (409 ability_in_use). Needs canManageCalendars. If-Match is optional: with the ETag of the last read, an ability that changed answers 409 ability_changed; without it the change is applied to the ability as it is now.
+    ///
+    /// - Remark: HTTP `PATCH /scheduling/abilities/{abilityId}`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/{abilityId}/patch(UpdateAbility)`.
+    public func updateAbility(
+        path: Operations.UpdateAbility.Input.Path,
+        query: Operations.UpdateAbility.Input.Query,
+        headers: Operations.UpdateAbility.Input.Headers = .init(),
+        body: Operations.UpdateAbility.Input.Body
+    ) async throws -> Operations.UpdateAbility.Output {
+        try await updateAbility(Operations.UpdateAbility.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Delete an ability
+    ///
+    /// Deletes an ability that no calendar has, an archived calendar included; otherwise it answers 409 ability_in_use and nothing changes. Take the ability off the calendars first. Needs canManageCalendars. If-Match is optional: with the ETag of the last read, an ability that changed answers 409 ability_changed.
+    ///
+    /// - Remark: HTTP `DELETE /scheduling/abilities/{abilityId}`.
+    /// - Remark: Generated from `#/paths//scheduling/abilities/{abilityId}/delete(DeleteAbility)`.
+    public func deleteAbility(
+        path: Operations.DeleteAbility.Input.Path,
+        query: Operations.DeleteAbility.Input.Query,
+        headers: Operations.DeleteAbility.Input.Headers = .init()
+    ) async throws -> Operations.DeleteAbility.Output {
+        try await deleteAbility(Operations.DeleteAbility.Input(
+            path: path,
+            query: query,
+            headers: headers
         ))
     }
     /// Items on calendars in a range
