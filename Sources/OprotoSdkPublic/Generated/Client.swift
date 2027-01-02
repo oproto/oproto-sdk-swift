@@ -9092,7 +9092,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.CatalogConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -9165,7 +9165,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ItemModel.self,
+                            Components.Schemas.CatalogItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -9335,7 +9335,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ItemModel.self,
+                            Components.Schemas.CatalogItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -9445,7 +9445,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.CatalogConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -9637,7 +9637,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.CatalogConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -10004,7 +10004,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.CatalogConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -10204,7 +10204,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.CatalogConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -10395,7 +10395,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ConflictModel.self,
+                            Components.Schemas.CatalogConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -10644,7 +10644,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.ItemModel.self,
+                            Components.Schemas.CatalogItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -38698,7 +38698,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39042,7 +39042,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39234,7 +39234,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39426,7 +39426,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39594,7 +39594,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39674,7 +39674,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingItemModel.self,
+                            Components.Schemas.ItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39863,7 +39863,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingItemModel.self,
+                            Components.Schemas.ItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -39973,7 +39973,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40175,7 +40175,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40267,7 +40267,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingItemModel.self,
+                            Components.Schemas.ItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40377,7 +40377,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40478,7 +40478,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingItemModel.self,
+                            Components.Schemas.ItemModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
@@ -40588,7 +40588,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.SchedulingConflictModel.self,
+                            Components.Schemas.ConflictModel.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)

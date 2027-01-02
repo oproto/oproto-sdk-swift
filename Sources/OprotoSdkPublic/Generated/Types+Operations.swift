@@ -28065,12 +28065,12 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/catalog/categories/{categoryId}/DELETE/responses/409/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/catalog/categories/{categoryId}/DELETE/responses/409/content/json/value1`.
-                        public var value1: Components.Schemas.ConflictModel
+                        public var value1: Components.Schemas.CatalogConflictModel
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
                         ///   - value1:
-                        public init(value1: Components.Schemas.ConflictModel) {
+                        public init(value1: Components.Schemas.CatalogConflictModel) {
                             self.value1 = value1
                         }
                         public init(from decoder: any Swift.Decoder) throws {
@@ -28296,12 +28296,12 @@ public enum Operations {
                         /// - Remark: Generated from `#/paths/catalog/items/GET/responses/200/content/json/ItemsPayload`.
                         public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
                             /// - Remark: Generated from `#/paths/catalog/items/GET/responses/200/content/json/ItemsPayload/value1`.
-                            public var value1: Components.Schemas.ItemModel
+                            public var value1: Components.Schemas.CatalogItemModel
                             /// Creates a new `ItemsPayloadPayload`.
                             ///
                             /// - Parameters:
                             ///   - value1:
-                            public init(value1: Components.Schemas.ItemModel) {
+                            public init(value1: Components.Schemas.CatalogItemModel) {
                                 self.value1 = value1
                             }
                             public init(from decoder: any Swift.Decoder) throws {
@@ -29848,12 +29848,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.CatalogConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.CatalogConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -30031,12 +30031,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/{itemId}/GET/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/GET/responses/200/content/application\/json`.
-                    case json(Components.Schemas.ItemModel)
+                    case json(Components.Schemas.CatalogItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ItemModel {
+                    public var json: Components.Schemas.CatalogItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -30608,12 +30608,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/{itemId}/PATCH/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/PATCH/responses/200/content/application\/json`.
-                    case json(Components.Schemas.ItemModel)
+                    case json(Components.Schemas.CatalogItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ItemModel {
+                    public var json: Components.Schemas.CatalogItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -30863,12 +30863,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/{itemId}/PATCH/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/PATCH/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.CatalogConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.CatalogConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -31335,12 +31335,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/{itemId}/preferred-vendor/PUT/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/preferred-vendor/PUT/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.CatalogConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.CatalogConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -32550,12 +32550,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/{itemId}/vendors/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/vendors/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.CatalogConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.CatalogConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -33092,12 +33092,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/{itemId}/vendors/{vendorId}/PATCH/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/vendors/{vendorId}/PATCH/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.CatalogConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.CatalogConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -33546,12 +33546,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/{itemId}/vendors/{vendorId}/DELETE/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/vendors/{vendorId}/DELETE/responses/409/content/application\/json`.
-                    case json(Components.Schemas.ConflictModel)
+                    case json(Components.Schemas.CatalogConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ConflictModel {
+                    public var json: Components.Schemas.CatalogConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -33747,12 +33747,12 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/versions/GET/responses/200/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/catalog/items/{itemId}/versions/GET/responses/200/content/json/value1`.
-                        public var value1: Components.Schemas.PaginatedResponseOfItemModel
+                        public var value1: Components.Schemas.PaginatedResponseOfCatalogItemModel
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
                         ///   - value1:
-                        public init(value1: Components.Schemas.PaginatedResponseOfItemModel) {
+                        public init(value1: Components.Schemas.PaginatedResponseOfCatalogItemModel) {
                             self.value1 = value1
                         }
                         public init(from decoder: any Swift.Decoder) throws {
@@ -34157,12 +34157,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/catalog/items/{itemId}/versions/{version}/GET/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/catalog/items/{itemId}/versions/{version}/GET/responses/200/content/application\/json`.
-                    case json(Components.Schemas.ItemModel)
+                    case json(Components.Schemas.CatalogItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.ItemModel {
+                    public var json: Components.Schemas.CatalogItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -121637,12 +121637,12 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/scheduling/calendar-groups/{groupId}/DELETE/responses/409/content/json/value1`.
-                        public var value1: Components.Schemas.SchedulingConflictModel
+                        public var value1: Components.Schemas.ConflictModel
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
                         ///   - value1:
-                        public init(value1: Components.Schemas.SchedulingConflictModel) {
+                        public init(value1: Components.Schemas.ConflictModel) {
                             self.value1 = value1
                         }
                         public init(from decoder: any Swift.Decoder) throws {
@@ -125863,12 +125863,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -126706,12 +126706,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/DELETE/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/DELETE/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -127649,12 +127649,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/confirm/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -128113,12 +128113,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/extend/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/holds/{holdId}/extend/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -128490,12 +128490,12 @@ public enum Operations {
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json`.
                     public struct JsonPayload: Codable, Hashable, Sendable {
                         /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/200/content/json/value1`.
-                        public var value1: Components.Schemas.SchedulingItemModel
+                        public var value1: Components.Schemas.ItemModel
                         /// Creates a new `JsonPayload`.
                         ///
                         /// - Parameters:
                         ///   - value1:
-                        public init(value1: Components.Schemas.SchedulingItemModel) {
+                        public init(value1: Components.Schemas.ItemModel) {
                             self.value1 = value1
                         }
                         public init(from decoder: any Swift.Decoder) throws {
@@ -128710,12 +128710,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -128902,12 +128902,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/GET/responses/200/content/application\/json`.
-                    case json(Components.Schemas.SchedulingItemModel)
+                    case json(Components.Schemas.ItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingItemModel {
+                    public var json: Components.Schemas.ItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -129494,12 +129494,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/200/content/application\/json`.
-                    case json(Components.Schemas.SchedulingItemModel)
+                    case json(Components.Schemas.ItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingItemModel {
+                    public var json: Components.Schemas.ItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -129749,12 +129749,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/PATCH/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -130212,12 +130212,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/DELETE/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -130420,12 +130420,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/200/content/application\/json`.
-                    case json(Components.Schemas.SchedulingItemModel)
+                    case json(Components.Schemas.ItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingItemModel {
+                    public var json: Components.Schemas.ItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -130675,12 +130675,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/cancel/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -130907,12 +130907,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/200/content/application\/json`.
-                    case json(Components.Schemas.SchedulingItemModel)
+                    case json(Components.Schemas.ItemModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingItemModel {
+                    public var json: Components.Schemas.ItemModel {
                         get throws {
                             switch self {
                             case let .json(body):
@@ -131162,12 +131162,12 @@ public enum Operations {
                 /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/409/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/scheduling/items/{itemId}/restore/POST/responses/409/content/application\/json`.
-                    case json(Components.Schemas.SchedulingConflictModel)
+                    case json(Components.Schemas.ConflictModel)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.SchedulingConflictModel {
+                    public var json: Components.Schemas.ConflictModel {
                         get throws {
                             switch self {
                             case let .json(body):

@@ -4562,6 +4562,282 @@ extension Components {
                 case version = "Version"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CatalogConflictModel`.
+        public struct CatalogConflictModel: Codable, Hashable, Sendable {
+            /// sku_exists, category_in_use, item_changed or category_changed
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogConflictModel/Code`.
+            public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogConflictModel/Message`.
+            public var message: Swift.String?
+            /// Creates a new `CatalogConflictModel`.
+            ///
+            /// - Parameters:
+            ///   - code: sku_exists, category_in_use, item_changed or category_changed
+            ///   - message:
+            public init(
+                code: Swift.String? = nil,
+                message: Swift.String? = nil
+            ) {
+                self.code = code
+                self.message = message
+            }
+            public enum CodingKeys: String, CodingKey {
+                case code = "Code"
+                case message = "Message"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogItemModel`.
+        public struct CatalogItemModel: Codable, Hashable, Sendable {
+            /// In the company's currency
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/BasePrice`.
+            public var basePrice: Swift.Double?
+            /// The item's one category, a category of the company. Null: uncategorized
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/CategoryId`.
+            public var categoryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/ClassificationsPayload`.
+            public struct ClassificationsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CatalogItemModel/ClassificationsPayload/value1`.
+                public var value1: Components.Schemas.ClassificationModel
+                /// Creates a new `ClassificationsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ClassificationModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Classifications`.
+            public typealias ClassificationsPayload = [Components.Schemas.CatalogItemModel.ClassificationsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Classifications`.
+            public var classifications: Components.Schemas.CatalogItemModel.ClassificationsPayload?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// In the company's currency. Null: unknown
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Cost`.
+            public var cost: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/CustomFields`.
+            public struct CustomFieldsPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `CustomFieldsPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/CustomFields`.
+            public var customFields: Components.Schemas.CatalogItemModel.CustomFieldsPayload?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Gtin`.
+            public var gtin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/ItemId`.
+            public var itemId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// (price - cost) / price * 100, rounded to 2 decimals. Derived, not stored. Null when the cost is unknown or the price is 0
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/MarginPercent`.
+            public var marginPercent: Swift.Double?
+            /// (price - cost) / cost * 100, rounded to 2 decimals. Derived, not stored. Null when the cost is unknown or 0
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/MarkupPercent`.
+            public var markupPercent: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Product`.
+            public struct ProductPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Product/value1`.
+                public var value1: Components.Schemas.ProductSectionModel
+                /// Creates a new `ProductPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ProductSectionModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Product`.
+            public var product: Components.Schemas.CatalogItemModel.ProductPayload?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Service`.
+            public struct ServicePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Service/value1`.
+                public var value1: Components.Schemas.ServiceSectionModel
+                /// Creates a new `ServicePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ServiceSectionModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Service`.
+            public var service: Components.Schemas.CatalogItemModel.ServicePayload?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/ShortDescription`.
+            public var shortDescription: Swift.String?
+            /// Absent when the item has none. A product always has one. Unique in the company without regard to case
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Sku`.
+            public var sku: Swift.String?
+            /// active, inactive or discontinued
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/TaxCategoryId`.
+            public var taxCategoryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/TaxExempt`.
+            public var taxExempt: Swift.Bool?
+            /// product, service or nonInventory (assembly and bundle are not available yet)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `CatalogItemModel`.
+            ///
+            /// - Parameters:
+            ///   - basePrice: In the company's currency
+            ///   - categoryId: The item's one category, a category of the company. Null: uncategorized
+            ///   - classifications:
+            ///   - companyId:
+            ///   - cost: In the company's currency. Null: unknown
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - customFields:
+            ///   - description:
+            ///   - gtin:
+            ///   - itemId:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - marginPercent: (price - cost) / price * 100, rounded to 2 decimals. Derived, not stored. Null when the cost is unknown or the price is 0
+            ///   - markupPercent: (price - cost) / cost * 100, rounded to 2 decimals. Derived, not stored. Null when the cost is unknown or 0
+            ///   - name:
+            ///   - product:
+            ///   - service:
+            ///   - shortDescription:
+            ///   - sku: Absent when the item has none. A product always has one. Unique in the company without regard to case
+            ///   - status: active, inactive or discontinued
+            ///   - taxCategoryId:
+            ///   - taxExempt:
+            ///   - _type: product, service or nonInventory (assembly and bundle are not available yet)
+            ///   - version:
+            public init(
+                basePrice: Swift.Double? = nil,
+                categoryId: Swift.String? = nil,
+                classifications: Components.Schemas.CatalogItemModel.ClassificationsPayload? = nil,
+                companyId: Swift.String? = nil,
+                cost: Swift.Double? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                customFields: Components.Schemas.CatalogItemModel.CustomFieldsPayload? = nil,
+                description: Swift.String? = nil,
+                gtin: Swift.String? = nil,
+                itemId: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                marginPercent: Swift.Double? = nil,
+                markupPercent: Swift.Double? = nil,
+                name: Swift.String? = nil,
+                product: Components.Schemas.CatalogItemModel.ProductPayload? = nil,
+                service: Components.Schemas.CatalogItemModel.ServicePayload? = nil,
+                shortDescription: Swift.String? = nil,
+                sku: Swift.String? = nil,
+                status: Swift.String? = nil,
+                taxCategoryId: Swift.String? = nil,
+                taxExempt: Swift.Bool? = nil,
+                _type: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.basePrice = basePrice
+                self.categoryId = categoryId
+                self.classifications = classifications
+                self.companyId = companyId
+                self.cost = cost
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.customFields = customFields
+                self.description = description
+                self.gtin = gtin
+                self.itemId = itemId
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.marginPercent = marginPercent
+                self.markupPercent = markupPercent
+                self.name = name
+                self.product = product
+                self.service = service
+                self.shortDescription = shortDescription
+                self.sku = sku
+                self.status = status
+                self.taxCategoryId = taxCategoryId
+                self.taxExempt = taxExempt
+                self._type = _type
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case basePrice = "BasePrice"
+                case categoryId = "CategoryId"
+                case classifications = "Classifications"
+                case companyId = "CompanyId"
+                case cost = "Cost"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case customFields = "CustomFields"
+                case description = "Description"
+                case gtin = "Gtin"
+                case itemId = "ItemId"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case marginPercent = "MarginPercent"
+                case markupPercent = "MarkupPercent"
+                case name = "Name"
+                case product = "Product"
+                case service = "Service"
+                case shortDescription = "ShortDescription"
+                case sku = "Sku"
+                case status = "Status"
+                case taxCategoryId = "TaxCategoryId"
+                case taxExempt = "TaxExempt"
+                case _type = "Type"
+                case version = "Version"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CategoryModel`.
         public struct CategoryModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/CategoryModel/CategoryId`.
@@ -7691,27 +7967,65 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ConflictModel`.
         public struct ConflictModel: Codable, Hashable, Sendable {
-            /// sku_exists, category_in_use, item_changed or category_changed
+            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
             ///
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Code`.
             public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload`.
+            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ConflictModel/ConflictsPayload/value1`.
+                public var value1: Components.Schemas.ItemConflictModel
+                /// Creates a new `ConflictsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ItemConflictModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
+            public typealias ConflictsPayload = [Components.Schemas.ConflictModel.ConflictsPayloadPayload]
+            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/Conflicts`.
+            public var conflicts: Components.Schemas.ConflictModel.ConflictsPayload?
             /// - Remark: Generated from `#/components/schemas/ConflictModel/Message`.
             public var message: Swift.String?
+            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
+            ///
+            /// - Remark: Generated from `#/components/schemas/ConflictModel/TotalConflicts`.
+            public var totalConflicts: Swift.Int?
             /// Creates a new `ConflictModel`.
             ///
             /// - Parameters:
-            ///   - code: sku_exists, category_in_use, item_changed or category_changed
+            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
+            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
             ///   - message:
+            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
             public init(
                 code: Swift.String? = nil,
-                message: Swift.String? = nil
+                conflicts: Components.Schemas.ConflictModel.ConflictsPayload? = nil,
+                message: Swift.String? = nil,
+                totalConflicts: Swift.Int? = nil
             ) {
                 self.code = code
+                self.conflicts = conflicts
                 self.message = message
+                self.totalConflicts = totalConflicts
             }
             public enum CodingKeys: String, CodingKey {
                 case code = "Code"
+                case conflicts = "Conflicts"
                 case message = "Message"
+                case totalConflicts = "TotalConflicts"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ConflictResponse`.
@@ -9262,6 +9576,496 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case calendarIds = "CalendarIds"
                 case name = "Name"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand`.
+        public struct CreateCatalogItemCommand: Codable, Hashable, Sendable {
+            /// In the company's currency, 0 or more, up to 4 decimals. Default 0
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/BasePrice`.
+            public var basePrice: Swift.Double?
+            /// The item's one category, a category of the company. Omitted or null: uncategorized
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/CategoryId`.
+            public var categoryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/ClassificationsPayload`.
+            public struct ClassificationsPayloadPayload: Codable, Hashable, Sendable {
+                /// The code in the scheme
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/ClassificationsPayload/Code`.
+                public var code: Swift.String?
+                /// The scheme, for example UNSPSC
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/ClassificationsPayload/Scheme`.
+                public var scheme: Swift.String?
+                /// Creates a new `ClassificationsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - code: The code in the scheme
+                ///   - scheme: The scheme, for example UNSPSC
+                public init(
+                    code: Swift.String? = nil,
+                    scheme: Swift.String? = nil
+                ) {
+                    self.code = code
+                    self.scheme = scheme
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case code = "Code"
+                    case scheme = "Scheme"
+                }
+            }
+            /// Up to 10 codes
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Classifications`.
+            public typealias ClassificationsPayload = [Components.Schemas.CreateCatalogItemCommand.ClassificationsPayloadPayload]
+            /// Up to 10 codes
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Classifications`.
+            public var classifications: Components.Schemas.CreateCatalogItemCommand.ClassificationsPayload?
+            /// In the company's currency, 0 or more, up to 4 decimals. Omitted or null: unknown
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Cost`.
+            public var cost: Swift.Double?
+            /// Up to 50 pairs; a key is 1 to 50 characters, a value up to 500
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/CustomFields`.
+            public struct CustomFieldsPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `CustomFieldsPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Up to 50 pairs; a key is 1 to 50 characters, a value up to 500
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/CustomFields`.
+            public var customFields: Components.Schemas.CreateCatalogItemCommand.CustomFieldsPayload?
+            /// Rich text, up to 20000 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Description`.
+            public var description: Swift.String?
+            /// GTIN-8, 12, 13 or 14 as digits, with a valid check digit
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Gtin`.
+            public var gtin: Swift.String?
+            /// 1 to 200 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Name`.
+            public var name: Swift.String?
+            /// Only on a product
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product`.
+            public struct ProductPayload: Codable, Hashable, Sendable {
+                /// Base unit of measure, 1 to 20 characters. Default each
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/BaseUom`.
+                public var baseUom: Swift.String?
+                /// locationStock, dropship or thirdParty. Default locationStock
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/DefaultFulfillmentMethod`.
+                public var defaultFulfillmentMethod: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Dimensions`.
+                public struct DimensionsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Dimensions/Height`.
+                    public var height: Swift.Double?
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Dimensions/Length`.
+                    public var length: Swift.Double?
+                    /// mm, cm, m, in or ft
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Dimensions/Unit`.
+                    public var unit: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Dimensions/Width`.
+                    public var width: Swift.Double?
+                    /// Creates a new `DimensionsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - height:
+                    ///   - length:
+                    ///   - unit: mm, cm, m, in or ft
+                    ///   - width:
+                    public init(
+                        height: Swift.Double? = nil,
+                        length: Swift.Double? = nil,
+                        unit: Swift.String? = nil,
+                        width: Swift.Double? = nil
+                    ) {
+                        self.height = height
+                        self.length = length
+                        self.unit = unit
+                        self.width = width
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case height = "Height"
+                        case length = "Length"
+                        case unit = "Unit"
+                        case width = "Width"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Dimensions`.
+                public var dimensions: Components.Schemas.CreateCatalogItemCommand.ProductPayload.DimensionsPayload?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/LotTracked`.
+                public var lotTracked: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/ManufacturerPartNumber`.
+                public var manufacturerPartNumber: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/ReorderPoint`.
+                public var reorderPoint: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/ReorderQuantity`.
+                public var reorderQuantity: Swift.Double?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/SafetyStock`.
+                public var safetyStock: Swift.Double?
+                /// What the identifier is called on screen, up to 50 characters. Only on a serial tracked product
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/SerialLabel`.
+                public var serialLabel: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/SerialTracked`.
+                public var serialTracked: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/UomConversionsPayload`.
+                public struct UomConversionsPayloadPayload: Codable, Hashable, Sendable {
+                    /// Greater than 0, up to 6 decimals
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/UomConversionsPayload/Factor`.
+                    public var factor: Swift.Double?
+                    /// 1 of this unit ...
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/UomConversionsPayload/FromUnit`.
+                    public var fromUnit: Swift.String?
+                    /// ... equals factor of this unit
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/UomConversionsPayload/ToUnit`.
+                    public var toUnit: Swift.String?
+                    /// Creates a new `UomConversionsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - factor: Greater than 0, up to 6 decimals
+                    ///   - fromUnit: 1 of this unit ...
+                    ///   - toUnit: ... equals factor of this unit
+                    public init(
+                        factor: Swift.Double? = nil,
+                        fromUnit: Swift.String? = nil,
+                        toUnit: Swift.String? = nil
+                    ) {
+                        self.factor = factor
+                        self.fromUnit = fromUnit
+                        self.toUnit = toUnit
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case factor = "Factor"
+                        case fromUnit = "FromUnit"
+                        case toUnit = "ToUnit"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/UomConversions`.
+                public typealias UomConversionsPayload = [Components.Schemas.CreateCatalogItemCommand.ProductPayload.UomConversionsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/UomConversions`.
+                public var uomConversions: Components.Schemas.CreateCatalogItemCommand.ProductPayload.UomConversionsPayload?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Weight`.
+                public struct WeightPayload: Codable, Hashable, Sendable {
+                    /// g, kg, oz or lb
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Weight/Unit`.
+                    public var unit: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Weight/Value`.
+                    public var value: Swift.Double?
+                    /// Creates a new `WeightPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - unit: g, kg, oz or lb
+                    ///   - value:
+                    public init(
+                        unit: Swift.String? = nil,
+                        value: Swift.Double? = nil
+                    ) {
+                        self.unit = unit
+                        self.value = value
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case unit = "Unit"
+                        case value = "Value"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product/Weight`.
+                public var weight: Components.Schemas.CreateCatalogItemCommand.ProductPayload.WeightPayload?
+                /// Creates a new `ProductPayload`.
+                ///
+                /// - Parameters:
+                ///   - baseUom: Base unit of measure, 1 to 20 characters. Default each
+                ///   - defaultFulfillmentMethod: locationStock, dropship or thirdParty. Default locationStock
+                ///   - dimensions:
+                ///   - lotTracked:
+                ///   - manufacturerPartNumber:
+                ///   - reorderPoint:
+                ///   - reorderQuantity:
+                ///   - safetyStock:
+                ///   - serialLabel: What the identifier is called on screen, up to 50 characters. Only on a serial tracked product
+                ///   - serialTracked:
+                ///   - uomConversions:
+                ///   - weight:
+                public init(
+                    baseUom: Swift.String? = nil,
+                    defaultFulfillmentMethod: Swift.String? = nil,
+                    dimensions: Components.Schemas.CreateCatalogItemCommand.ProductPayload.DimensionsPayload? = nil,
+                    lotTracked: Swift.Bool? = nil,
+                    manufacturerPartNumber: Swift.String? = nil,
+                    reorderPoint: Swift.Double? = nil,
+                    reorderQuantity: Swift.Double? = nil,
+                    safetyStock: Swift.Double? = nil,
+                    serialLabel: Swift.String? = nil,
+                    serialTracked: Swift.Bool? = nil,
+                    uomConversions: Components.Schemas.CreateCatalogItemCommand.ProductPayload.UomConversionsPayload? = nil,
+                    weight: Components.Schemas.CreateCatalogItemCommand.ProductPayload.WeightPayload? = nil
+                ) {
+                    self.baseUom = baseUom
+                    self.defaultFulfillmentMethod = defaultFulfillmentMethod
+                    self.dimensions = dimensions
+                    self.lotTracked = lotTracked
+                    self.manufacturerPartNumber = manufacturerPartNumber
+                    self.reorderPoint = reorderPoint
+                    self.reorderQuantity = reorderQuantity
+                    self.safetyStock = safetyStock
+                    self.serialLabel = serialLabel
+                    self.serialTracked = serialTracked
+                    self.uomConversions = uomConversions
+                    self.weight = weight
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case baseUom = "BaseUom"
+                    case defaultFulfillmentMethod = "DefaultFulfillmentMethod"
+                    case dimensions = "Dimensions"
+                    case lotTracked = "LotTracked"
+                    case manufacturerPartNumber = "ManufacturerPartNumber"
+                    case reorderPoint = "ReorderPoint"
+                    case reorderQuantity = "ReorderQuantity"
+                    case safetyStock = "SafetyStock"
+                    case serialLabel = "SerialLabel"
+                    case serialTracked = "SerialTracked"
+                    case uomConversions = "UomConversions"
+                    case weight = "Weight"
+                }
+            }
+            /// Only on a product
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Product`.
+            public var product: Components.Schemas.CreateCatalogItemCommand.ProductPayload?
+            /// Required on a service, refused on other types
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service`.
+            public struct ServicePayload: Codable, Hashable, Sendable {
+                /// time (the rate is per time unit) or flat (the base price is the price). Default flat
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/BillingMode`.
+                public var billingMode: Swift.String?
+                /// Whether a booking may group the service with others of the same visit. Default true
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/CanGroup`.
+                public var canGroup: Swift.Bool?
+                /// 0 to 1440. Default 0
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/CleanupMinutes`.
+                public var cleanupMinutes: Swift.Int?
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/ConsumedItemsPayload`.
+                public struct ConsumedItemsPayloadPayload: Codable, Hashable, Sendable {
+                    /// A product or a non-inventory item of the same company
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/ConsumedItemsPayload/ItemId`.
+                    public var itemId: Swift.String?
+                    /// Greater than 0, up to 4 decimals
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/ConsumedItemsPayload/Quantity`.
+                    public var quantity: Swift.Double?
+                    /// Creates a new `ConsumedItemsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - itemId: A product or a non-inventory item of the same company
+                    ///   - quantity: Greater than 0, up to 4 decimals
+                    public init(
+                        itemId: Swift.String? = nil,
+                        quantity: Swift.Double? = nil
+                    ) {
+                        self.itemId = itemId
+                        self.quantity = quantity
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case itemId = "ItemId"
+                        case quantity = "Quantity"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/ConsumedItems`.
+                public typealias ConsumedItemsPayload = [Components.Schemas.CreateCatalogItemCommand.ServicePayload.ConsumedItemsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/ConsumedItems`.
+                public var consumedItems: Components.Schemas.CreateCatalogItemCommand.ServicePayload.ConsumedItemsPayload?
+                /// How long the service takes, 1 to 10080 minutes. Omitted or null: no set duration
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/DurationMinutes`.
+                public var durationMinutes: Swift.Int?
+                /// Price of one time unit. Required when the billing mode is time, and only then
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/Rate`.
+                public var rate: Swift.Double?
+                /// Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/RequiredResourceTypes`.
+                public var requiredResourceTypes: [Swift.String]?
+                /// 0 to 1440. Default 0
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/SetupMinutes`.
+                public var setupMinutes: Swift.Int?
+                /// minute, hour or day. Required when the billing mode is time, and only then
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service/TimeUnit`.
+                public var timeUnit: Swift.String?
+                /// Creates a new `ServicePayload`.
+                ///
+                /// - Parameters:
+                ///   - billingMode: time (the rate is per time unit) or flat (the base price is the price). Default flat
+                ///   - canGroup: Whether a booking may group the service with others of the same visit. Default true
+                ///   - cleanupMinutes: 0 to 1440. Default 0
+                ///   - consumedItems:
+                ///   - durationMinutes: How long the service takes, 1 to 10080 minutes. Omitted or null: no set duration
+                ///   - rate: Price of one time unit. Required when the billing mode is time, and only then
+                ///   - requiredResourceTypes: Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
+                ///   - setupMinutes: 0 to 1440. Default 0
+                ///   - timeUnit: minute, hour or day. Required when the billing mode is time, and only then
+                public init(
+                    billingMode: Swift.String? = nil,
+                    canGroup: Swift.Bool? = nil,
+                    cleanupMinutes: Swift.Int? = nil,
+                    consumedItems: Components.Schemas.CreateCatalogItemCommand.ServicePayload.ConsumedItemsPayload? = nil,
+                    durationMinutes: Swift.Int? = nil,
+                    rate: Swift.Double? = nil,
+                    requiredResourceTypes: [Swift.String]? = nil,
+                    setupMinutes: Swift.Int? = nil,
+                    timeUnit: Swift.String? = nil
+                ) {
+                    self.billingMode = billingMode
+                    self.canGroup = canGroup
+                    self.cleanupMinutes = cleanupMinutes
+                    self.consumedItems = consumedItems
+                    self.durationMinutes = durationMinutes
+                    self.rate = rate
+                    self.requiredResourceTypes = requiredResourceTypes
+                    self.setupMinutes = setupMinutes
+                    self.timeUnit = timeUnit
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case billingMode = "BillingMode"
+                    case canGroup = "CanGroup"
+                    case cleanupMinutes = "CleanupMinutes"
+                    case consumedItems = "ConsumedItems"
+                    case durationMinutes = "DurationMinutes"
+                    case rate = "Rate"
+                    case requiredResourceTypes = "RequiredResourceTypes"
+                    case setupMinutes = "SetupMinutes"
+                    case timeUnit = "TimeUnit"
+                }
+            }
+            /// Required on a service, refused on other types
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Service`.
+            public var service: Components.Schemas.CreateCatalogItemCommand.ServicePayload?
+            /// Up to 500 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/ShortDescription`.
+            public var shortDescription: Swift.String?
+            /// Required for a product, optional for a service or a non-inventory item (blank counts as none). 1 to 50 characters: letters, digits and . _ - / # +. Unique in the company without regard to case
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Sku`.
+            public var sku: Swift.String?
+            /// active, inactive or discontinued. Default active
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Status`.
+            public var status: Swift.String?
+            /// An opaque tax category id, up to 64 characters. Not checked
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/TaxCategoryId`.
+            public var taxCategoryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/TaxExempt`.
+            public var taxExempt: Swift.Bool?
+            /// product, service or nonInventory
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogItemCommand/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `CreateCatalogItemCommand`.
+            ///
+            /// - Parameters:
+            ///   - basePrice: In the company's currency, 0 or more, up to 4 decimals. Default 0
+            ///   - categoryId: The item's one category, a category of the company. Omitted or null: uncategorized
+            ///   - classifications: Up to 10 codes
+            ///   - cost: In the company's currency, 0 or more, up to 4 decimals. Omitted or null: unknown
+            ///   - customFields: Up to 50 pairs; a key is 1 to 50 characters, a value up to 500
+            ///   - description: Rich text, up to 20000 characters
+            ///   - gtin: GTIN-8, 12, 13 or 14 as digits, with a valid check digit
+            ///   - name: 1 to 200 characters
+            ///   - product: Only on a product
+            ///   - service: Required on a service, refused on other types
+            ///   - shortDescription: Up to 500 characters
+            ///   - sku: Required for a product, optional for a service or a non-inventory item (blank counts as none). 1 to 50 characters: letters, digits and . _ - / # +. Unique in the company without regard to case
+            ///   - status: active, inactive or discontinued. Default active
+            ///   - taxCategoryId: An opaque tax category id, up to 64 characters. Not checked
+            ///   - taxExempt:
+            ///   - _type: product, service or nonInventory
+            public init(
+                basePrice: Swift.Double? = nil,
+                categoryId: Swift.String? = nil,
+                classifications: Components.Schemas.CreateCatalogItemCommand.ClassificationsPayload? = nil,
+                cost: Swift.Double? = nil,
+                customFields: Components.Schemas.CreateCatalogItemCommand.CustomFieldsPayload? = nil,
+                description: Swift.String? = nil,
+                gtin: Swift.String? = nil,
+                name: Swift.String? = nil,
+                product: Components.Schemas.CreateCatalogItemCommand.ProductPayload? = nil,
+                service: Components.Schemas.CreateCatalogItemCommand.ServicePayload? = nil,
+                shortDescription: Swift.String? = nil,
+                sku: Swift.String? = nil,
+                status: Swift.String? = nil,
+                taxCategoryId: Swift.String? = nil,
+                taxExempt: Swift.Bool? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.basePrice = basePrice
+                self.categoryId = categoryId
+                self.classifications = classifications
+                self.cost = cost
+                self.customFields = customFields
+                self.description = description
+                self.gtin = gtin
+                self.name = name
+                self.product = product
+                self.service = service
+                self.shortDescription = shortDescription
+                self.sku = sku
+                self.status = status
+                self.taxCategoryId = taxCategoryId
+                self.taxExempt = taxExempt
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case basePrice = "BasePrice"
+                case categoryId = "CategoryId"
+                case classifications = "Classifications"
+                case cost = "Cost"
+                case customFields = "CustomFields"
+                case description = "Description"
+                case gtin = "Gtin"
+                case name = "Name"
+                case product = "Product"
+                case service = "Service"
+                case shortDescription = "ShortDescription"
+                case sku = "Sku"
+                case status = "Status"
+                case taxCategoryId = "TaxCategoryId"
+                case taxExempt = "TaxExempt"
+                case _type = "Type"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateCategoryCommand`.
@@ -11562,492 +12366,201 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/CreateItemCommand`.
         public struct CreateItemCommand: Codable, Hashable, Sendable {
-            /// In the company's currency, 0 or more, up to 4 decimals. Default 0
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Address`.
+            public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/AllowConflicts`.
+            public var allowConflicts: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Customer`.
+            public var customer: Components.Schemas.PartyInput?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/ItemId`.
+            public var itemId: Swift.String?
+            /// appointment, meeting, busy, blocked or class
             ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/BasePrice`.
-            public var basePrice: Swift.Double?
-            /// The item's one category, a category of the company. Omitted or null: uncategorized
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CategoryId`.
-            public var categoryId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/ClassificationsPayload`.
-            public struct ClassificationsPayloadPayload: Codable, Hashable, Sendable {
-                /// The code in the scheme
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/People`.
+            public var people: [Components.Schemas.PartyInput]?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Place`.
+            public var place: Components.Schemas.PlaceInput?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat`.
+            public struct RepeatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends`.
+                public struct EndsPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Count`.
+                    public var count: Swift.Int?
+                    /// For on: the last date an occurrence starts on, yyyy-MM-dd
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Date`.
+                    public var date: Swift.String?
+                    /// never, on or after
+                    ///
+                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends/Type`.
+                    public var _type: Swift.String?
+                    /// Creates a new `EndsPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - count:
+                    ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd
+                    ///   - _type: never, on or after
+                    public init(
+                        count: Swift.Int? = nil,
+                        date: Swift.String? = nil,
+                        _type: Swift.String? = nil
+                    ) {
+                        self.count = count
+                        self.date = date
+                        self._type = _type
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case count = "Count"
+                        case date = "Date"
+                        case _type = "Type"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Ends`.
+                public var ends: Components.Schemas.CreateItemCommand.RepeatPayload.EndsPayload?
+                /// daily, weekly, monthly or yearly
                 ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/ClassificationsPayload/Code`.
-                public var code: Swift.String?
-                /// The scheme, for example UNSPSC
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Every`.
+                public var every: Swift.String?
+                /// Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
                 ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/ClassificationsPayload/Scheme`.
-                public var scheme: Swift.String?
-                /// Creates a new `ClassificationsPayloadPayload`.
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Interval`.
+                public var interval: Swift.Int?
+                /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
+                ///
+                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat/Weekdays`.
+                public var weekdays: [Swift.Int]?
+                /// Creates a new `RepeatPayload`.
                 ///
                 /// - Parameters:
-                ///   - code: The code in the scheme
-                ///   - scheme: The scheme, for example UNSPSC
+                ///   - ends:
+                ///   - every: daily, weekly, monthly or yearly
+                ///   - interval: Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
+                ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
                 public init(
-                    code: Swift.String? = nil,
-                    scheme: Swift.String? = nil
+                    ends: Components.Schemas.CreateItemCommand.RepeatPayload.EndsPayload? = nil,
+                    every: Swift.String? = nil,
+                    interval: Swift.Int? = nil,
+                    weekdays: [Swift.Int]? = nil
                 ) {
-                    self.code = code
-                    self.scheme = scheme
+                    self.ends = ends
+                    self.every = every
+                    self.interval = interval
+                    self.weekdays = weekdays
                 }
                 public enum CodingKeys: String, CodingKey {
-                    case code = "Code"
-                    case scheme = "Scheme"
+                    case ends = "Ends"
+                    case every = "Every"
+                    case interval = "Interval"
+                    case weekdays = "Weekdays"
                 }
             }
-            /// Up to 10 codes
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Repeat`.
+            public var _repeat: Components.Schemas.CreateItemCommand.RepeatPayload?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
             ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Classifications`.
-            public typealias ClassificationsPayload = [Components.Schemas.CreateItemCommand.ClassificationsPayloadPayload]
-            /// Up to 10 codes
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Start`.
+            public var start: Swift.String?
+            /// IANA time zone of the start
             ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Classifications`.
-            public var classifications: Components.Schemas.CreateItemCommand.ClassificationsPayload?
-            /// In the company's currency, 0 or more, up to 4 decimals. Omitted or null: unknown
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Cost`.
-            public var cost: Swift.Double?
-            /// Up to 50 pairs; a key is 1 to 50 characters, a value up to 500
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CustomFields`.
-            public struct CustomFieldsPayload: Codable, Hashable, Sendable {
-                /// A container of undocumented properties.
-                public var additionalProperties: [String: Swift.String]
-                /// Creates a new `CustomFieldsPayload`.
-                ///
-                /// - Parameters:
-                ///   - additionalProperties: A container of undocumented properties.
-                public init(additionalProperties: [String: Swift.String] = .init()) {
-                    self.additionalProperties = additionalProperties
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try encoder.encodeAdditionalProperties(additionalProperties)
-                }
-            }
-            /// Up to 50 pairs; a key is 1 to 50 characters, a value up to 500
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/CustomFields`.
-            public var customFields: Components.Schemas.CreateItemCommand.CustomFieldsPayload?
-            /// Rich text, up to 20000 characters
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Description`.
-            public var description: Swift.String?
-            /// GTIN-8, 12, 13 or 14 as digits, with a valid check digit
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Gtin`.
-            public var gtin: Swift.String?
-            /// 1 to 200 characters
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Name`.
-            public var name: Swift.String?
-            /// Only on a product
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product`.
-            public struct ProductPayload: Codable, Hashable, Sendable {
-                /// Base unit of measure, 1 to 20 characters. Default each
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/BaseUom`.
-                public var baseUom: Swift.String?
-                /// locationStock, dropship or thirdParty. Default locationStock
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/DefaultFulfillmentMethod`.
-                public var defaultFulfillmentMethod: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Dimensions`.
-                public struct DimensionsPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Dimensions/Height`.
-                    public var height: Swift.Double?
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Dimensions/Length`.
-                    public var length: Swift.Double?
-                    /// mm, cm, m, in or ft
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Dimensions/Unit`.
-                    public var unit: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Dimensions/Width`.
-                    public var width: Swift.Double?
-                    /// Creates a new `DimensionsPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - height:
-                    ///   - length:
-                    ///   - unit: mm, cm, m, in or ft
-                    ///   - width:
-                    public init(
-                        height: Swift.Double? = nil,
-                        length: Swift.Double? = nil,
-                        unit: Swift.String? = nil,
-                        width: Swift.Double? = nil
-                    ) {
-                        self.height = height
-                        self.length = length
-                        self.unit = unit
-                        self.width = width
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case height = "Height"
-                        case length = "Length"
-                        case unit = "Unit"
-                        case width = "Width"
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Dimensions`.
-                public var dimensions: Components.Schemas.CreateItemCommand.ProductPayload.DimensionsPayload?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/LotTracked`.
-                public var lotTracked: Swift.Bool?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/ManufacturerPartNumber`.
-                public var manufacturerPartNumber: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/ReorderPoint`.
-                public var reorderPoint: Swift.Double?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/ReorderQuantity`.
-                public var reorderQuantity: Swift.Double?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/SafetyStock`.
-                public var safetyStock: Swift.Double?
-                /// What the identifier is called on screen, up to 50 characters. Only on a serial tracked product
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/SerialLabel`.
-                public var serialLabel: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/SerialTracked`.
-                public var serialTracked: Swift.Bool?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/UomConversionsPayload`.
-                public struct UomConversionsPayloadPayload: Codable, Hashable, Sendable {
-                    /// Greater than 0, up to 6 decimals
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/UomConversionsPayload/Factor`.
-                    public var factor: Swift.Double?
-                    /// 1 of this unit ...
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/UomConversionsPayload/FromUnit`.
-                    public var fromUnit: Swift.String?
-                    /// ... equals factor of this unit
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/UomConversionsPayload/ToUnit`.
-                    public var toUnit: Swift.String?
-                    /// Creates a new `UomConversionsPayloadPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - factor: Greater than 0, up to 6 decimals
-                    ///   - fromUnit: 1 of this unit ...
-                    ///   - toUnit: ... equals factor of this unit
-                    public init(
-                        factor: Swift.Double? = nil,
-                        fromUnit: Swift.String? = nil,
-                        toUnit: Swift.String? = nil
-                    ) {
-                        self.factor = factor
-                        self.fromUnit = fromUnit
-                        self.toUnit = toUnit
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case factor = "Factor"
-                        case fromUnit = "FromUnit"
-                        case toUnit = "ToUnit"
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/UomConversions`.
-                public typealias UomConversionsPayload = [Components.Schemas.CreateItemCommand.ProductPayload.UomConversionsPayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/UomConversions`.
-                public var uomConversions: Components.Schemas.CreateItemCommand.ProductPayload.UomConversionsPayload?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Weight`.
-                public struct WeightPayload: Codable, Hashable, Sendable {
-                    /// g, kg, oz or lb
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Weight/Unit`.
-                    public var unit: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Weight/Value`.
-                    public var value: Swift.Double?
-                    /// Creates a new `WeightPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - unit: g, kg, oz or lb
-                    ///   - value:
-                    public init(
-                        unit: Swift.String? = nil,
-                        value: Swift.Double? = nil
-                    ) {
-                        self.unit = unit
-                        self.value = value
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case unit = "Unit"
-                        case value = "Value"
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product/Weight`.
-                public var weight: Components.Schemas.CreateItemCommand.ProductPayload.WeightPayload?
-                /// Creates a new `ProductPayload`.
-                ///
-                /// - Parameters:
-                ///   - baseUom: Base unit of measure, 1 to 20 characters. Default each
-                ///   - defaultFulfillmentMethod: locationStock, dropship or thirdParty. Default locationStock
-                ///   - dimensions:
-                ///   - lotTracked:
-                ///   - manufacturerPartNumber:
-                ///   - reorderPoint:
-                ///   - reorderQuantity:
-                ///   - safetyStock:
-                ///   - serialLabel: What the identifier is called on screen, up to 50 characters. Only on a serial tracked product
-                ///   - serialTracked:
-                ///   - uomConversions:
-                ///   - weight:
-                public init(
-                    baseUom: Swift.String? = nil,
-                    defaultFulfillmentMethod: Swift.String? = nil,
-                    dimensions: Components.Schemas.CreateItemCommand.ProductPayload.DimensionsPayload? = nil,
-                    lotTracked: Swift.Bool? = nil,
-                    manufacturerPartNumber: Swift.String? = nil,
-                    reorderPoint: Swift.Double? = nil,
-                    reorderQuantity: Swift.Double? = nil,
-                    safetyStock: Swift.Double? = nil,
-                    serialLabel: Swift.String? = nil,
-                    serialTracked: Swift.Bool? = nil,
-                    uomConversions: Components.Schemas.CreateItemCommand.ProductPayload.UomConversionsPayload? = nil,
-                    weight: Components.Schemas.CreateItemCommand.ProductPayload.WeightPayload? = nil
-                ) {
-                    self.baseUom = baseUom
-                    self.defaultFulfillmentMethod = defaultFulfillmentMethod
-                    self.dimensions = dimensions
-                    self.lotTracked = lotTracked
-                    self.manufacturerPartNumber = manufacturerPartNumber
-                    self.reorderPoint = reorderPoint
-                    self.reorderQuantity = reorderQuantity
-                    self.safetyStock = safetyStock
-                    self.serialLabel = serialLabel
-                    self.serialTracked = serialTracked
-                    self.uomConversions = uomConversions
-                    self.weight = weight
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case baseUom = "BaseUom"
-                    case defaultFulfillmentMethod = "DefaultFulfillmentMethod"
-                    case dimensions = "Dimensions"
-                    case lotTracked = "LotTracked"
-                    case manufacturerPartNumber = "ManufacturerPartNumber"
-                    case reorderPoint = "ReorderPoint"
-                    case reorderQuantity = "ReorderQuantity"
-                    case safetyStock = "SafetyStock"
-                    case serialLabel = "SerialLabel"
-                    case serialTracked = "SerialTracked"
-                    case uomConversions = "UomConversions"
-                    case weight = "Weight"
-                }
-            }
-            /// Only on a product
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Product`.
-            public var product: Components.Schemas.CreateItemCommand.ProductPayload?
-            /// Required on a service, refused on other types
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service`.
-            public struct ServicePayload: Codable, Hashable, Sendable {
-                /// time (the rate is per time unit) or flat (the base price is the price). Default flat
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/BillingMode`.
-                public var billingMode: Swift.String?
-                /// Whether a booking may group the service with others of the same visit. Default true
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/CanGroup`.
-                public var canGroup: Swift.Bool?
-                /// 0 to 1440. Default 0
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/CleanupMinutes`.
-                public var cleanupMinutes: Swift.Int?
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/ConsumedItemsPayload`.
-                public struct ConsumedItemsPayloadPayload: Codable, Hashable, Sendable {
-                    /// A product or a non-inventory item of the same company
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/ConsumedItemsPayload/ItemId`.
-                    public var itemId: Swift.String?
-                    /// Greater than 0, up to 4 decimals
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/ConsumedItemsPayload/Quantity`.
-                    public var quantity: Swift.Double?
-                    /// Creates a new `ConsumedItemsPayloadPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - itemId: A product or a non-inventory item of the same company
-                    ///   - quantity: Greater than 0, up to 4 decimals
-                    public init(
-                        itemId: Swift.String? = nil,
-                        quantity: Swift.Double? = nil
-                    ) {
-                        self.itemId = itemId
-                        self.quantity = quantity
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case itemId = "ItemId"
-                        case quantity = "Quantity"
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/ConsumedItems`.
-                public typealias ConsumedItemsPayload = [Components.Schemas.CreateItemCommand.ServicePayload.ConsumedItemsPayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/ConsumedItems`.
-                public var consumedItems: Components.Schemas.CreateItemCommand.ServicePayload.ConsumedItemsPayload?
-                /// How long the service takes, 1 to 10080 minutes. Omitted or null: no set duration
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/DurationMinutes`.
-                public var durationMinutes: Swift.Int?
-                /// Price of one time unit. Required when the billing mode is time, and only then
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/Rate`.
-                public var rate: Swift.Double?
-                /// Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/RequiredResourceTypes`.
-                public var requiredResourceTypes: [Swift.String]?
-                /// 0 to 1440. Default 0
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/SetupMinutes`.
-                public var setupMinutes: Swift.Int?
-                /// minute, hour or day. Required when the billing mode is time, and only then
-                ///
-                /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service/TimeUnit`.
-                public var timeUnit: Swift.String?
-                /// Creates a new `ServicePayload`.
-                ///
-                /// - Parameters:
-                ///   - billingMode: time (the rate is per time unit) or flat (the base price is the price). Default flat
-                ///   - canGroup: Whether a booking may group the service with others of the same visit. Default true
-                ///   - cleanupMinutes: 0 to 1440. Default 0
-                ///   - consumedItems:
-                ///   - durationMinutes: How long the service takes, 1 to 10080 minutes. Omitted or null: no set duration
-                ///   - rate: Price of one time unit. Required when the billing mode is time, and only then
-                ///   - requiredResourceTypes: Up to 10 kinds of resource, 1 to 50 characters each, stored in lower case
-                ///   - setupMinutes: 0 to 1440. Default 0
-                ///   - timeUnit: minute, hour or day. Required when the billing mode is time, and only then
-                public init(
-                    billingMode: Swift.String? = nil,
-                    canGroup: Swift.Bool? = nil,
-                    cleanupMinutes: Swift.Int? = nil,
-                    consumedItems: Components.Schemas.CreateItemCommand.ServicePayload.ConsumedItemsPayload? = nil,
-                    durationMinutes: Swift.Int? = nil,
-                    rate: Swift.Double? = nil,
-                    requiredResourceTypes: [Swift.String]? = nil,
-                    setupMinutes: Swift.Int? = nil,
-                    timeUnit: Swift.String? = nil
-                ) {
-                    self.billingMode = billingMode
-                    self.canGroup = canGroup
-                    self.cleanupMinutes = cleanupMinutes
-                    self.consumedItems = consumedItems
-                    self.durationMinutes = durationMinutes
-                    self.rate = rate
-                    self.requiredResourceTypes = requiredResourceTypes
-                    self.setupMinutes = setupMinutes
-                    self.timeUnit = timeUnit
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case billingMode = "BillingMode"
-                    case canGroup = "CanGroup"
-                    case cleanupMinutes = "CleanupMinutes"
-                    case consumedItems = "ConsumedItems"
-                    case durationMinutes = "DurationMinutes"
-                    case rate = "Rate"
-                    case requiredResourceTypes = "RequiredResourceTypes"
-                    case setupMinutes = "SetupMinutes"
-                    case timeUnit = "TimeUnit"
-                }
-            }
-            /// Required on a service, refused on other types
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Service`.
-            public var service: Components.Schemas.CreateItemCommand.ServicePayload?
-            /// Up to 500 characters
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/ShortDescription`.
-            public var shortDescription: Swift.String?
-            /// Required for a product, optional for a service or a non-inventory item (blank counts as none). 1 to 50 characters: letters, digits and . _ - / # +. Unique in the company without regard to case
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Sku`.
-            public var sku: Swift.String?
-            /// active, inactive or discontinued. Default active
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Status`.
-            public var status: Swift.String?
-            /// An opaque tax category id, up to 64 characters. Not checked
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/TaxCategoryId`.
-            public var taxCategoryId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/TaxExempt`.
-            public var taxExempt: Swift.Bool?
-            /// product, service or nonInventory
-            ///
-            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Type`.
-            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CreateItemCommand/Title`.
+            public var title: Swift.String?
             /// Creates a new `CreateItemCommand`.
             ///
             /// - Parameters:
-            ///   - basePrice: In the company's currency, 0 or more, up to 4 decimals. Default 0
-            ///   - categoryId: The item's one category, a category of the company. Omitted or null: uncategorized
-            ///   - classifications: Up to 10 codes
-            ///   - cost: In the company's currency, 0 or more, up to 4 decimals. Omitted or null: unknown
-            ///   - customFields: Up to 50 pairs; a key is 1 to 50 characters, a value up to 500
-            ///   - description: Rich text, up to 20000 characters
-            ///   - gtin: GTIN-8, 12, 13 or 14 as digits, with a valid check digit
-            ///   - name: 1 to 200 characters
-            ///   - product: Only on a product
-            ///   - service: Required on a service, refused on other types
-            ///   - shortDescription: Up to 500 characters
-            ///   - sku: Required for a product, optional for a service or a non-inventory item (blank counts as none). 1 to 50 characters: letters, digits and . _ - / # +. Unique in the company without regard to case
-            ///   - status: active, inactive or discontinued. Default active
-            ///   - taxCategoryId: An opaque tax category id, up to 64 characters. Not checked
-            ///   - taxExempt:
-            ///   - _type: product, service or nonInventory
+            ///   - address:
+            ///   - allowConflicts:
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - customer:
+            ///   - itemId:
+            ///   - kind: appointment, meeting, busy, blocked or class
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - people:
+            ///   - place:
+            ///   - _repeat:
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
+            ///   - timeZone: IANA time zone of the start
+            ///   - title:
             public init(
-                basePrice: Swift.Double? = nil,
-                categoryId: Swift.String? = nil,
-                classifications: Components.Schemas.CreateItemCommand.ClassificationsPayload? = nil,
-                cost: Swift.Double? = nil,
-                customFields: Components.Schemas.CreateItemCommand.CustomFieldsPayload? = nil,
-                description: Swift.String? = nil,
-                gtin: Swift.String? = nil,
-                name: Swift.String? = nil,
-                product: Components.Schemas.CreateItemCommand.ProductPayload? = nil,
-                service: Components.Schemas.CreateItemCommand.ServicePayload? = nil,
-                shortDescription: Swift.String? = nil,
-                sku: Swift.String? = nil,
-                status: Swift.String? = nil,
-                taxCategoryId: Swift.String? = nil,
-                taxExempt: Swift.Bool? = nil,
-                _type: Swift.String? = nil
+                address: Swift.String? = nil,
+                allowConflicts: Swift.Bool? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                customer: Components.Schemas.PartyInput? = nil,
+                itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                people: [Components.Schemas.PartyInput]? = nil,
+                place: Components.Schemas.PlaceInput? = nil,
+                _repeat: Components.Schemas.CreateItemCommand.RepeatPayload? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
             ) {
-                self.basePrice = basePrice
-                self.categoryId = categoryId
-                self.classifications = classifications
-                self.cost = cost
-                self.customFields = customFields
-                self.description = description
-                self.gtin = gtin
-                self.name = name
-                self.product = product
-                self.service = service
-                self.shortDescription = shortDescription
-                self.sku = sku
-                self.status = status
-                self.taxCategoryId = taxCategoryId
-                self.taxExempt = taxExempt
-                self._type = _type
+                self.address = address
+                self.allowConflicts = allowConflicts
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.customer = customer
+                self.itemId = itemId
+                self.kind = kind
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.people = people
+                self.place = place
+                self._repeat = _repeat
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.timeZone = timeZone
+                self.title = title
             }
             public enum CodingKeys: String, CodingKey {
-                case basePrice = "BasePrice"
-                case categoryId = "CategoryId"
-                case classifications = "Classifications"
-                case cost = "Cost"
-                case customFields = "CustomFields"
-                case description = "Description"
-                case gtin = "Gtin"
-                case name = "Name"
-                case product = "Product"
-                case service = "Service"
-                case shortDescription = "ShortDescription"
-                case sku = "Sku"
-                case status = "Status"
-                case taxCategoryId = "TaxCategoryId"
-                case taxExempt = "TaxExempt"
-                case _type = "Type"
+                case address = "Address"
+                case allowConflicts = "AllowConflicts"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case customer = "Customer"
+                case itemId = "ItemId"
+                case kind = "Kind"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case people = "People"
+                case place = "Place"
+                case _repeat = "Repeat"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case timeZone = "TimeZone"
+                case title = "Title"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateJournalEntryCommand`.
@@ -21370,253 +21883,295 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/ItemModel`.
         public struct ItemModel: Codable, Hashable, Sendable {
-            /// In the company's currency
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Address`.
+            public var address: Swift.String?
+            /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
             ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/BasePrice`.
-            public var basePrice: Swift.Double?
-            /// The item's one category, a category of the company. Null: uncategorized
+            /// - Remark: Generated from `#/components/schemas/ItemModel/BookingId`.
+            public var bookingId: Swift.String?
+            /// The calendars the item is on
             ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CategoryId`.
-            public var categoryId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/ClassificationsPayload`.
-            public struct ClassificationsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ItemModel/ClassificationsPayload/value1`.
-                public var value1: Components.Schemas.ClassificationModel
-                /// Creates a new `ClassificationsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ClassificationModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Classifications`.
-            public typealias ClassificationsPayload = [Components.Schemas.ItemModel.ClassificationsPayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Classifications`.
-            public var classifications: Components.Schemas.ItemModel.ClassificationsPayload?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/ItemModel/CompanyId`.
             public var companyId: Swift.String?
-            /// In the company's currency. Null: unknown
-            ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Cost`.
-            public var cost: Swift.Double?
             /// - Remark: Generated from `#/components/schemas/ItemModel/CreatedBy`.
             public var createdBy: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/CreatedDate`.
             public var createdDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CustomFields`.
-            public struct CustomFieldsPayload: Codable, Hashable, Sendable {
-                /// A container of undocumented properties.
-                public var additionalProperties: [String: Swift.String]
-                /// Creates a new `CustomFieldsPayload`.
-                ///
-                /// - Parameters:
-                ///   - additionalProperties: A container of undocumented properties.
-                public init(additionalProperties: [String: Swift.String] = .init()) {
-                    self.additionalProperties = additionalProperties
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try encoder.encodeAdditionalProperties(additionalProperties)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ItemModel/CustomFields`.
-            public var customFields: Components.Schemas.ItemModel.CustomFieldsPayload?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Description`.
-            public var description: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Gtin`.
-            public var gtin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Customer`.
+            public var customer: Components.Schemas.PartyModel?
+            /// The value for If-Match: the version in quotes
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/ETag`.
+            public var eTag: Swift.String?
+            /// The end of the appointment as an instant (UTC), without setup and cleanup
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/EndUtc`.
+            public var endUtc: Foundation.Date?
             /// - Remark: Generated from `#/components/schemas/ItemModel/ItemId`.
             public var itemId: Swift.String?
+            /// appointment, meeting, busy, blocked or class
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Kind`.
+            public var kind: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/LastUpdatedBy`.
             public var lastUpdatedBy: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/LastUpdatedDate`.
             public var lastUpdatedDate: Foundation.Date?
-            /// (price - cost) / price * 100, rounded to 2 decimals. Derived, not stored. Null when the cost is unknown or the price is 0
+            /// - Remark: Generated from `#/components/schemas/ItemModel/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Notes`.
+            public var notes: Swift.String?
+            /// Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
             ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/MarginPercent`.
-            public var marginPercent: Swift.Double?
-            /// (price - cost) / cost * 100, rounded to 2 decimals. Derived, not stored. Null when the cost is unknown or 0
+            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceETag`.
+            public var occurrenceETag: Swift.String?
+            /// Stable identifier of the occurrence, {itemId}@{originalDate}
             ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/MarkupPercent`.
-            public var markupPercent: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Product`.
-            public struct ProductPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ItemModel/Product/value1`.
-                public var value1: Components.Schemas.ProductSectionModel
-                /// Creates a new `ProductPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ProductSectionModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Product`.
-            public var product: Components.Schemas.ItemModel.ProductPayload?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Service`.
-            public struct ServicePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ItemModel/Service/value1`.
-                public var value1: Components.Schemas.ServiceSectionModel
-                /// Creates a new `ServicePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ServiceSectionModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Service`.
-            public var service: Components.Schemas.ItemModel.ServicePayload?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/ShortDescription`.
-            public var shortDescription: Swift.String?
-            /// Absent when the item has none. A product always has one. Unique in the company without regard to case
+            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceId`.
+            public var occurrenceId: Swift.String?
+            /// Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
             ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Sku`.
-            public var sku: Swift.String?
-            /// active, inactive or discontinued
+            /// - Remark: Generated from `#/components/schemas/ItemModel/OccurrenceVersion`.
+            public var occurrenceVersion: Swift.Int64?
+            /// The local date of the start when the occurrence was created. It does not change when the occurrence moves.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/OriginalDate`.
+            public var originalDate: Swift.String?
+            /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Pending`.
+            public var pending: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/People`.
+            public var people: [Components.Schemas.PartyModel]?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Place`.
+            public var place: Components.Schemas.PlaceModel?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Repeat`.
+            public var _repeat: Components.Schemas.RepeatModel?
+            /// Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/RepeatState`.
+            public var repeatState: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Start`.
+            public var start: Swift.String?
+            /// The start as an instant (UTC)
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/StartUtc`.
+            public var startUtc: Foundation.Date?
+            /// scheduled or cancelled
             ///
             /// - Remark: Generated from `#/components/schemas/ItemModel/Status`.
             public var status: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/TaxCategoryId`.
-            public var taxCategoryId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/ItemModel/TaxExempt`.
-            public var taxExempt: Swift.Bool?
-            /// product, service or nonInventory (assembly and bundle are not available yet)
+            /// IANA time zone of the start
             ///
-            /// - Remark: Generated from `#/components/schemas/ItemModel/Type`.
-            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Title`.
+            public var title: Swift.String?
+            /// Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelAfterMinutes`.
+            public var travelAfterMinutes: Swift.Int?
+            /// Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelBeforeMinutes`.
+            public var travelBeforeMinutes: Swift.Int?
+            /// The item the before leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelFromItemId`.
+            public var travelFromItemId: Swift.String?
+            /// True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelShort`.
+            public var travelShort: Swift.Bool?
+            /// The item the after leg was worked out against: an item id, or base
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/TravelToItemId`.
+            public var travelToItemId: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ItemModel/Version`.
             public var version: Swift.Int64?
+            /// What the save that returned the item has to say. Empty on a read.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ItemModel/Warnings`.
+            public var warnings: [Components.Schemas.ItemWarningModel]?
             /// Creates a new `ItemModel`.
             ///
             /// - Parameters:
-            ///   - basePrice: In the company's currency
-            ///   - categoryId: The item's one category, a category of the company. Null: uncategorized
-            ///   - classifications:
+            ///   - address:
+            ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
+            ///   - calendarIds: The calendars the item is on
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
             ///   - companyId:
-            ///   - cost: In the company's currency. Null: unknown
             ///   - createdBy:
             ///   - createdDate:
-            ///   - customFields:
-            ///   - description:
-            ///   - gtin:
+            ///   - customer:
+            ///   - eTag: The value for If-Match: the version in quotes
+            ///   - endUtc: The end of the appointment as an instant (UTC), without setup and cleanup
             ///   - itemId:
+            ///   - kind: appointment, meeting, busy, blocked or class
             ///   - lastUpdatedBy:
             ///   - lastUpdatedDate:
-            ///   - marginPercent: (price - cost) / price * 100, rounded to 2 decimals. Derived, not stored. Null when the cost is unknown or the price is 0
-            ///   - markupPercent: (price - cost) / cost * 100, rounded to 2 decimals. Derived, not stored. Null when the cost is unknown or 0
-            ///   - name:
-            ///   - product:
-            ///   - service:
-            ///   - shortDescription:
-            ///   - sku: Absent when the item has none. A product always has one. Unique in the company without regard to case
-            ///   - status: active, inactive or discontinued
-            ///   - taxCategoryId:
-            ///   - taxExempt:
-            ///   - _type: product, service or nonInventory (assembly and bundle are not available yet)
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - occurrenceETag: Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
+            ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
+            ///   - occurrenceVersion: Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
+            ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
+            ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
+            ///   - people:
+            ///   - place:
+            ///   - _repeat:
+            ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
+            ///   - startUtc: The start as an instant (UTC)
+            ///   - status: scheduled or cancelled
+            ///   - timeZone: IANA time zone of the start
+            ///   - title:
+            ///   - travelAfterMinutes: Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
+            ///   - travelBeforeMinutes: Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
+            ///   - travelFromItemId: The item the before leg was worked out against: an item id, or base
+            ///   - travelShort: True when the last check found a leg longer than the gap. A warning for display: nothing is refused
+            ///   - travelToItemId: The item the after leg was worked out against: an item id, or base
             ///   - version:
+            ///   - warnings: What the save that returned the item has to say. Empty on a read.
             public init(
-                basePrice: Swift.Double? = nil,
-                categoryId: Swift.String? = nil,
-                classifications: Components.Schemas.ItemModel.ClassificationsPayload? = nil,
+                address: Swift.String? = nil,
+                bookingId: Swift.String? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
                 companyId: Swift.String? = nil,
-                cost: Swift.Double? = nil,
                 createdBy: Swift.String? = nil,
                 createdDate: Foundation.Date? = nil,
-                customFields: Components.Schemas.ItemModel.CustomFieldsPayload? = nil,
-                description: Swift.String? = nil,
-                gtin: Swift.String? = nil,
+                customer: Components.Schemas.PartyModel? = nil,
+                eTag: Swift.String? = nil,
+                endUtc: Foundation.Date? = nil,
                 itemId: Swift.String? = nil,
+                kind: Swift.String? = nil,
                 lastUpdatedBy: Swift.String? = nil,
                 lastUpdatedDate: Foundation.Date? = nil,
-                marginPercent: Swift.Double? = nil,
-                markupPercent: Swift.Double? = nil,
-                name: Swift.String? = nil,
-                product: Components.Schemas.ItemModel.ProductPayload? = nil,
-                service: Components.Schemas.ItemModel.ServicePayload? = nil,
-                shortDescription: Swift.String? = nil,
-                sku: Swift.String? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                occurrenceETag: Swift.String? = nil,
+                occurrenceId: Swift.String? = nil,
+                occurrenceVersion: Swift.Int64? = nil,
+                originalDate: Swift.String? = nil,
+                pending: Swift.Bool? = nil,
+                people: [Components.Schemas.PartyModel]? = nil,
+                place: Components.Schemas.PlaceModel? = nil,
+                _repeat: Components.Schemas.RepeatModel? = nil,
+                repeatState: Swift.String? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                startUtc: Foundation.Date? = nil,
                 status: Swift.String? = nil,
-                taxCategoryId: Swift.String? = nil,
-                taxExempt: Swift.Bool? = nil,
-                _type: Swift.String? = nil,
-                version: Swift.Int64? = nil
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil,
+                travelAfterMinutes: Swift.Int? = nil,
+                travelBeforeMinutes: Swift.Int? = nil,
+                travelFromItemId: Swift.String? = nil,
+                travelShort: Swift.Bool? = nil,
+                travelToItemId: Swift.String? = nil,
+                version: Swift.Int64? = nil,
+                warnings: [Components.Schemas.ItemWarningModel]? = nil
             ) {
-                self.basePrice = basePrice
-                self.categoryId = categoryId
-                self.classifications = classifications
+                self.address = address
+                self.bookingId = bookingId
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
                 self.companyId = companyId
-                self.cost = cost
                 self.createdBy = createdBy
                 self.createdDate = createdDate
-                self.customFields = customFields
-                self.description = description
-                self.gtin = gtin
+                self.customer = customer
+                self.eTag = eTag
+                self.endUtc = endUtc
                 self.itemId = itemId
+                self.kind = kind
                 self.lastUpdatedBy = lastUpdatedBy
                 self.lastUpdatedDate = lastUpdatedDate
-                self.marginPercent = marginPercent
-                self.markupPercent = markupPercent
-                self.name = name
-                self.product = product
-                self.service = service
-                self.shortDescription = shortDescription
-                self.sku = sku
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.occurrenceETag = occurrenceETag
+                self.occurrenceId = occurrenceId
+                self.occurrenceVersion = occurrenceVersion
+                self.originalDate = originalDate
+                self.pending = pending
+                self.people = people
+                self.place = place
+                self._repeat = _repeat
+                self.repeatState = repeatState
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.startUtc = startUtc
                 self.status = status
-                self.taxCategoryId = taxCategoryId
-                self.taxExempt = taxExempt
-                self._type = _type
+                self.timeZone = timeZone
+                self.title = title
+                self.travelAfterMinutes = travelAfterMinutes
+                self.travelBeforeMinutes = travelBeforeMinutes
+                self.travelFromItemId = travelFromItemId
+                self.travelShort = travelShort
+                self.travelToItemId = travelToItemId
                 self.version = version
+                self.warnings = warnings
             }
             public enum CodingKeys: String, CodingKey {
-                case basePrice = "BasePrice"
-                case categoryId = "CategoryId"
-                case classifications = "Classifications"
+                case address = "Address"
+                case bookingId = "BookingId"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
                 case companyId = "CompanyId"
-                case cost = "Cost"
                 case createdBy = "CreatedBy"
                 case createdDate = "CreatedDate"
-                case customFields = "CustomFields"
-                case description = "Description"
-                case gtin = "Gtin"
+                case customer = "Customer"
+                case eTag = "ETag"
+                case endUtc = "EndUtc"
                 case itemId = "ItemId"
+                case kind = "Kind"
                 case lastUpdatedBy = "LastUpdatedBy"
                 case lastUpdatedDate = "LastUpdatedDate"
-                case marginPercent = "MarginPercent"
-                case markupPercent = "MarkupPercent"
-                case name = "Name"
-                case product = "Product"
-                case service = "Service"
-                case shortDescription = "ShortDescription"
-                case sku = "Sku"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case occurrenceETag = "OccurrenceETag"
+                case occurrenceId = "OccurrenceId"
+                case occurrenceVersion = "OccurrenceVersion"
+                case originalDate = "OriginalDate"
+                case pending = "Pending"
+                case people = "People"
+                case place = "Place"
+                case _repeat = "Repeat"
+                case repeatState = "RepeatState"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case startUtc = "StartUtc"
                 case status = "Status"
-                case taxCategoryId = "TaxCategoryId"
-                case taxExempt = "TaxExempt"
-                case _type = "Type"
+                case timeZone = "TimeZone"
+                case title = "Title"
+                case travelAfterMinutes = "TravelAfterMinutes"
+                case travelBeforeMinutes = "TravelBeforeMinutes"
+                case travelFromItemId = "TravelFromItemId"
+                case travelShort = "TravelShort"
+                case travelToItemId = "TravelToItemId"
                 case version = "Version"
+                case warnings = "Warnings"
             }
         }
         /// - Remark: Generated from `#/components/schemas/ItemTravelChargeModel`.
@@ -25557,6 +26112,29 @@ extension Components {
                 case paginationToken = "PaginationToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogItemModel`.
+        public struct PaginatedResponseOfCatalogItemModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogItemModel/Items`.
+            public var items: [Components.Schemas.CatalogItemModel]?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogItemModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfCatalogItemModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: [Components.Schemas.CatalogItemModel]? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCategoryModel`.
         public struct PaginatedResponseOfCategoryModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCategoryModel/ItemsPayload`.
@@ -25812,29 +26390,6 @@ extension Components {
             ///   - paginationToken:
             public init(
                 items: Components.Schemas.PaginatedResponseOfCompanyLegModel.ItemsPayload? = nil,
-                paginationToken: Swift.String? = nil
-            ) {
-                self.items = items
-                self.paginationToken = paginationToken
-            }
-            public enum CodingKeys: String, CodingKey {
-                case items = "Items"
-                case paginationToken = "PaginationToken"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfItemModel`.
-        public struct PaginatedResponseOfItemModel: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfItemModel/Items`.
-            public var items: [Components.Schemas.ItemModel]?
-            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfItemModel/PaginationToken`.
-            public var paginationToken: Swift.String?
-            /// Creates a new `PaginatedResponseOfItemModel`.
-            ///
-            /// - Parameters:
-            ///   - items:
-            ///   - paginationToken:
-            public init(
-                items: [Components.Schemas.ItemModel]? = nil,
                 paginationToken: Swift.String? = nil
             ) {
                 self.items = items
@@ -37187,6 +37742,187 @@ extension Components {
                 case name = "Name"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand`.
+        public struct UpdateCatalogItemCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/BasePrice`.
+            public var basePrice: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/CategoryId`.
+            public var categoryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/ClassificationsPayload`.
+            public struct ClassificationsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/ClassificationsPayload/value1`.
+                public var value1: Components.Schemas.ClassificationInput
+                /// Creates a new `ClassificationsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ClassificationInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Classifications`.
+            public typealias ClassificationsPayload = [Components.Schemas.UpdateCatalogItemCommand.ClassificationsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Classifications`.
+            public var classifications: Components.Schemas.UpdateCatalogItemCommand.ClassificationsPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Cost`.
+            public var cost: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/CustomFields`.
+            public struct CustomFieldsPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `CustomFieldsPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/CustomFields`.
+            public var customFields: Components.Schemas.UpdateCatalogItemCommand.CustomFieldsPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Gtin`.
+            public var gtin: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Product`.
+            public struct ProductPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Product/value1`.
+                public var value1: Components.Schemas.ProductInput
+                /// Creates a new `ProductPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ProductInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Product`.
+            public var product: Components.Schemas.UpdateCatalogItemCommand.ProductPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Service`.
+            public struct ServicePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Service/value1`.
+                public var value1: Components.Schemas.ServiceInput
+                /// Creates a new `ServicePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ServiceInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Service`.
+            public var service: Components.Schemas.UpdateCatalogItemCommand.ServicePayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/ShortDescription`.
+            public var shortDescription: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Sku`.
+            public var sku: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/TaxCategoryId`.
+            public var taxCategoryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/TaxExempt`.
+            public var taxExempt: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogItemCommand/Type`.
+            public var _type: Swift.String?
+            /// Creates a new `UpdateCatalogItemCommand`.
+            ///
+            /// - Parameters:
+            ///   - basePrice:
+            ///   - categoryId:
+            ///   - classifications:
+            ///   - cost:
+            ///   - customFields:
+            ///   - description:
+            ///   - gtin:
+            ///   - name:
+            ///   - product:
+            ///   - service:
+            ///   - shortDescription:
+            ///   - sku:
+            ///   - status:
+            ///   - taxCategoryId:
+            ///   - taxExempt:
+            ///   - _type:
+            public init(
+                basePrice: Swift.Double? = nil,
+                categoryId: Swift.String? = nil,
+                classifications: Components.Schemas.UpdateCatalogItemCommand.ClassificationsPayload? = nil,
+                cost: Swift.Double? = nil,
+                customFields: Components.Schemas.UpdateCatalogItemCommand.CustomFieldsPayload? = nil,
+                description: Swift.String? = nil,
+                gtin: Swift.String? = nil,
+                name: Swift.String? = nil,
+                product: Components.Schemas.UpdateCatalogItemCommand.ProductPayload? = nil,
+                service: Components.Schemas.UpdateCatalogItemCommand.ServicePayload? = nil,
+                shortDescription: Swift.String? = nil,
+                sku: Swift.String? = nil,
+                status: Swift.String? = nil,
+                taxCategoryId: Swift.String? = nil,
+                taxExempt: Swift.Bool? = nil,
+                _type: Swift.String? = nil
+            ) {
+                self.basePrice = basePrice
+                self.categoryId = categoryId
+                self.classifications = classifications
+                self.cost = cost
+                self.customFields = customFields
+                self.description = description
+                self.gtin = gtin
+                self.name = name
+                self.product = product
+                self.service = service
+                self.shortDescription = shortDescription
+                self.sku = sku
+                self.status = status
+                self.taxCategoryId = taxCategoryId
+                self.taxExempt = taxExempt
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case basePrice = "BasePrice"
+                case categoryId = "CategoryId"
+                case classifications = "Classifications"
+                case cost = "Cost"
+                case customFields = "CustomFields"
+                case description = "Description"
+                case gtin = "Gtin"
+                case name = "Name"
+                case product = "Product"
+                case service = "Service"
+                case shortDescription = "ShortDescription"
+                case sku = "Sku"
+                case status = "Status"
+                case taxCategoryId = "TaxCategoryId"
+                case taxExempt = "TaxExempt"
+                case _type = "Type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/UpdateCategoryCommand`.
         public struct UpdateCategoryCommand: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/UpdateCategoryCommand/Description`.
@@ -38215,19 +38951,25 @@ extension Components {
         }
         /// - Remark: Generated from `#/components/schemas/UpdateItemCommand`.
         public struct UpdateItemCommand: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/BasePrice`.
-            public var basePrice: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CategoryId`.
-            public var categoryId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/ClassificationsPayload`.
-            public struct ClassificationsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/ClassificationsPayload/value1`.
-                public var value1: Components.Schemas.ClassificationInput
-                /// Creates a new `ClassificationsPayloadPayload`.
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Address`.
+            public var address: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/AllowConflicts`.
+            public var allowConflicts: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CalendarIds`.
+            public var calendarIds: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CleanupMinutes`.
+            public var cleanupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CleanupOverlap`.
+            public var cleanupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer`.
+            public struct CustomerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer/value1`.
+                public var value1: Components.Schemas.PartyInput
+                /// Creates a new `CustomerPayload`.
                 ///
                 /// - Parameters:
                 ///   - value1:
-                public init(value1: Components.Schemas.ClassificationInput) {
+                public init(value1: Components.Schemas.PartyInput) {
                     self.value1 = value1
                 }
                 public init(from decoder: any Swift.Decoder) throws {
@@ -38237,47 +38979,25 @@ extension Components {
                     try self.value1.encode(to: encoder)
                 }
             }
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Classifications`.
-            public typealias ClassificationsPayload = [Components.Schemas.UpdateItemCommand.ClassificationsPayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Classifications`.
-            public var classifications: Components.Schemas.UpdateItemCommand.ClassificationsPayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Cost`.
-            public var cost: Swift.Double?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CustomFields`.
-            public struct CustomFieldsPayload: Codable, Hashable, Sendable {
-                /// A container of undocumented properties.
-                public var additionalProperties: [String: Swift.String]
-                /// Creates a new `CustomFieldsPayload`.
-                ///
-                /// - Parameters:
-                ///   - additionalProperties: A container of undocumented properties.
-                public init(additionalProperties: [String: Swift.String] = .init()) {
-                    self.additionalProperties = additionalProperties
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try encoder.encodeAdditionalProperties(additionalProperties)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/CustomFields`.
-            public var customFields: Components.Schemas.UpdateItemCommand.CustomFieldsPayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Description`.
-            public var description: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Gtin`.
-            public var gtin: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Product`.
-            public struct ProductPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Product/value1`.
-                public var value1: Components.Schemas.ProductInput
-                /// Creates a new `ProductPayload`.
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Customer`.
+            public var customer: Components.Schemas.UpdateItemCommand.CustomerPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Kind`.
+            public var kind: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/LengthMinutes`.
+            public var lengthMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Notes`.
+            public var notes: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/People`.
+            public var people: [Components.Schemas.PartyInput]?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place`.
+            public struct PlacePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place/value1`.
+                public var value1: Components.Schemas.PlaceInput
+                /// Creates a new `PlacePayload`.
                 ///
                 /// - Parameters:
                 ///   - value1:
-                public init(value1: Components.Schemas.ProductInput) {
+                public init(value1: Components.Schemas.PlaceInput) {
                     self.value1 = value1
                 }
                 public init(from decoder: any Swift.Decoder) throws {
@@ -38287,17 +39007,19 @@ extension Components {
                     try self.value1.encode(to: encoder)
                 }
             }
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Product`.
-            public var product: Components.Schemas.UpdateItemCommand.ProductPayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Service`.
-            public struct ServicePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Service/value1`.
-                public var value1: Components.Schemas.ServiceInput
-                /// Creates a new `ServicePayload`.
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Place`.
+            public var place: Components.Schemas.UpdateItemCommand.PlacePayload?
+            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
+            public struct RepeatPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat/value1`.
+                public var value1: Components.Schemas.RepeatInput
+                /// Creates a new `RepeatPayload`.
                 ///
                 /// - Parameters:
                 ///   - value1:
-                public init(value1: Components.Schemas.ServiceInput) {
+                public init(value1: Components.Schemas.RepeatInput) {
                     self.value1 = value1
                 }
                 public init(from decoder: any Swift.Decoder) throws {
@@ -38307,91 +39029,95 @@ extension Components {
                     try self.value1.encode(to: encoder)
                 }
             }
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Service`.
-            public var service: Components.Schemas.UpdateItemCommand.ServicePayload?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/ShortDescription`.
-            public var shortDescription: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Sku`.
-            public var sku: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Status`.
-            public var status: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/TaxCategoryId`.
-            public var taxCategoryId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/TaxExempt`.
-            public var taxExempt: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Type`.
-            public var _type: Swift.String?
+            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Repeat`.
+            public var _repeat: Components.Schemas.UpdateItemCommand.RepeatPayload?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupMinutes`.
+            public var setupMinutes: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/SetupOverlap`.
+            public var setupOverlap: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Start`.
+            public var start: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/TimeZone`.
+            public var timeZone: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateItemCommand/Title`.
+            public var title: Swift.String?
             /// Creates a new `UpdateItemCommand`.
             ///
             /// - Parameters:
-            ///   - basePrice:
-            ///   - categoryId:
-            ///   - classifications:
-            ///   - cost:
-            ///   - customFields:
-            ///   - description:
-            ///   - gtin:
-            ///   - name:
-            ///   - product:
-            ///   - service:
-            ///   - shortDescription:
-            ///   - sku:
-            ///   - status:
-            ///   - taxCategoryId:
-            ///   - taxExempt:
-            ///   - _type:
+            ///   - address:
+            ///   - allowConflicts:
+            ///   - calendarIds:
+            ///   - cleanupMinutes:
+            ///   - cleanupOverlap:
+            ///   - customer:
+            ///   - kind:
+            ///   - lengthMinutes:
+            ///   - notes:
+            ///   - people:
+            ///   - place:
+            ///   - _repeat: Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
+            ///   - setupMinutes:
+            ///   - setupOverlap:
+            ///   - start:
+            ///   - timeZone:
+            ///   - title:
             public init(
-                basePrice: Swift.Double? = nil,
-                categoryId: Swift.String? = nil,
-                classifications: Components.Schemas.UpdateItemCommand.ClassificationsPayload? = nil,
-                cost: Swift.Double? = nil,
-                customFields: Components.Schemas.UpdateItemCommand.CustomFieldsPayload? = nil,
-                description: Swift.String? = nil,
-                gtin: Swift.String? = nil,
-                name: Swift.String? = nil,
-                product: Components.Schemas.UpdateItemCommand.ProductPayload? = nil,
-                service: Components.Schemas.UpdateItemCommand.ServicePayload? = nil,
-                shortDescription: Swift.String? = nil,
-                sku: Swift.String? = nil,
-                status: Swift.String? = nil,
-                taxCategoryId: Swift.String? = nil,
-                taxExempt: Swift.Bool? = nil,
-                _type: Swift.String? = nil
+                address: Swift.String? = nil,
+                allowConflicts: Swift.Bool? = nil,
+                calendarIds: [Swift.String]? = nil,
+                cleanupMinutes: Swift.Int? = nil,
+                cleanupOverlap: Swift.Bool? = nil,
+                customer: Components.Schemas.UpdateItemCommand.CustomerPayload? = nil,
+                kind: Swift.String? = nil,
+                lengthMinutes: Swift.Int? = nil,
+                notes: Swift.String? = nil,
+                people: [Components.Schemas.PartyInput]? = nil,
+                place: Components.Schemas.UpdateItemCommand.PlacePayload? = nil,
+                _repeat: Components.Schemas.UpdateItemCommand.RepeatPayload? = nil,
+                setupMinutes: Swift.Int? = nil,
+                setupOverlap: Swift.Bool? = nil,
+                start: Swift.String? = nil,
+                timeZone: Swift.String? = nil,
+                title: Swift.String? = nil
             ) {
-                self.basePrice = basePrice
-                self.categoryId = categoryId
-                self.classifications = classifications
-                self.cost = cost
-                self.customFields = customFields
-                self.description = description
-                self.gtin = gtin
-                self.name = name
-                self.product = product
-                self.service = service
-                self.shortDescription = shortDescription
-                self.sku = sku
-                self.status = status
-                self.taxCategoryId = taxCategoryId
-                self.taxExempt = taxExempt
-                self._type = _type
+                self.address = address
+                self.allowConflicts = allowConflicts
+                self.calendarIds = calendarIds
+                self.cleanupMinutes = cleanupMinutes
+                self.cleanupOverlap = cleanupOverlap
+                self.customer = customer
+                self.kind = kind
+                self.lengthMinutes = lengthMinutes
+                self.notes = notes
+                self.people = people
+                self.place = place
+                self._repeat = _repeat
+                self.setupMinutes = setupMinutes
+                self.setupOverlap = setupOverlap
+                self.start = start
+                self.timeZone = timeZone
+                self.title = title
             }
             public enum CodingKeys: String, CodingKey {
-                case basePrice = "BasePrice"
-                case categoryId = "CategoryId"
-                case classifications = "Classifications"
-                case cost = "Cost"
-                case customFields = "CustomFields"
-                case description = "Description"
-                case gtin = "Gtin"
-                case name = "Name"
-                case product = "Product"
-                case service = "Service"
-                case shortDescription = "ShortDescription"
-                case sku = "Sku"
-                case status = "Status"
-                case taxCategoryId = "TaxCategoryId"
-                case taxExempt = "TaxExempt"
-                case _type = "Type"
+                case address = "Address"
+                case allowConflicts = "AllowConflicts"
+                case calendarIds = "CalendarIds"
+                case cleanupMinutes = "CleanupMinutes"
+                case cleanupOverlap = "CleanupOverlap"
+                case customer = "Customer"
+                case kind = "Kind"
+                case lengthMinutes = "LengthMinutes"
+                case notes = "Notes"
+                case people = "People"
+                case place = "Place"
+                case _repeat = "Repeat"
+                case setupMinutes = "SetupMinutes"
+                case setupOverlap = "SetupOverlap"
+                case start = "Start"
+                case timeZone = "TimeZone"
+                case title = "Title"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateJournalEntryCommand`.
@@ -41783,732 +42509,6 @@ extension Components {
                 case mobile = "Mobile"
                 case name = "Name"
                 case phone = "Phone"
-                case title = "Title"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel`.
-        public struct SchedulingConflictModel: Codable, Hashable, Sendable {
-            /// item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Code`.
-            public var code: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/ConflictsPayload`.
-            public struct ConflictsPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/ConflictsPayload/value1`.
-                public var value1: Components.Schemas.ItemConflictModel
-                /// Creates a new `ConflictsPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.ItemConflictModel) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Conflicts`.
-            public typealias ConflictsPayload = [Components.Schemas.SchedulingConflictModel.ConflictsPayloadPayload]
-            /// For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Conflicts`.
-            public var conflicts: Components.Schemas.SchedulingConflictModel.ConflictsPayload?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/Message`.
-            public var message: Swift.String?
-            /// For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ConflictModel/TotalConflicts`.
-            public var totalConflicts: Swift.Int?
-            /// Creates a new `SchedulingConflictModel`.
-            ///
-            /// - Parameters:
-            ///   - code: item_changed, group_changed, schedule_conflict, calendar_busy, series_busy, item_deleted, hold_expired, hold_released, hold_confirmed or managed_by_booking (the item or hold belongs to a booking: change it through the booking)
-            ///   - conflicts: For schedule_conflict: the colliding items, hard conflicts first. Send allowConflicts true (needs canOverrideSchedule) to save anyway.
-            ///   - message:
-            ///   - totalConflicts: For schedule_conflict: how many items collide. A repeating item can collide with more than the 50 listed
-            public init(
-                code: Swift.String? = nil,
-                conflicts: Components.Schemas.SchedulingConflictModel.ConflictsPayload? = nil,
-                message: Swift.String? = nil,
-                totalConflicts: Swift.Int? = nil
-            ) {
-                self.code = code
-                self.conflicts = conflicts
-                self.message = message
-                self.totalConflicts = totalConflicts
-            }
-            public enum CodingKeys: String, CodingKey {
-                case code = "Code"
-                case conflicts = "Conflicts"
-                case message = "Message"
-                case totalConflicts = "TotalConflicts"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand`.
-        public struct SchedulingCreateItemCommand: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Address`.
-            public var address: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/AllowConflicts`.
-            public var allowConflicts: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/CalendarIds`.
-            public var calendarIds: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/CleanupMinutes`.
-            public var cleanupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/CleanupOverlap`.
-            public var cleanupOverlap: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Customer`.
-            public var customer: Components.Schemas.PartyInput?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/ItemId`.
-            public var itemId: Swift.String?
-            /// appointment, meeting, busy, blocked or class
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Kind`.
-            public var kind: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/LengthMinutes`.
-            public var lengthMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/People`.
-            public var people: [Components.Schemas.PartyInput]?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Place`.
-            public var place: Components.Schemas.PlaceInput?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat`.
-            public struct RepeatPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat/Ends`.
-                public struct EndsPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat/Ends/Count`.
-                    public var count: Swift.Int?
-                    /// For on: the last date an occurrence starts on, yyyy-MM-dd
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat/Ends/Date`.
-                    public var date: Swift.String?
-                    /// never, on or after
-                    ///
-                    /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat/Ends/Type`.
-                    public var _type: Swift.String?
-                    /// Creates a new `EndsPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - count:
-                    ///   - date: For on: the last date an occurrence starts on, yyyy-MM-dd
-                    ///   - _type: never, on or after
-                    public init(
-                        count: Swift.Int? = nil,
-                        date: Swift.String? = nil,
-                        _type: Swift.String? = nil
-                    ) {
-                        self.count = count
-                        self.date = date
-                        self._type = _type
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case count = "Count"
-                        case date = "Date"
-                        case _type = "Type"
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat/Ends`.
-                public var ends: Components.Schemas.SchedulingCreateItemCommand.RepeatPayload.EndsPayload?
-                /// daily, weekly, monthly or yearly
-                ///
-                /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat/Every`.
-                public var every: Swift.String?
-                /// Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
-                ///
-                /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat/Interval`.
-                public var interval: Swift.Int?
-                /// Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
-                ///
-                /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat/Weekdays`.
-                public var weekdays: [Swift.Int]?
-                /// Creates a new `RepeatPayload`.
-                ///
-                /// - Parameters:
-                ///   - ends:
-                ///   - every: daily, weekly, monthly or yearly
-                ///   - interval: Repeat every N days, weeks, months or years: 1 to 99, default 1. A weekly repeat counts weeks (Monday to Sunday) from the week of the start
-                ///   - weekdays: Weekly only: weekdays 0 (Sunday) to 6 (Saturday); one is the weekday of the start
-                public init(
-                    ends: Components.Schemas.SchedulingCreateItemCommand.RepeatPayload.EndsPayload? = nil,
-                    every: Swift.String? = nil,
-                    interval: Swift.Int? = nil,
-                    weekdays: [Swift.Int]? = nil
-                ) {
-                    self.ends = ends
-                    self.every = every
-                    self.interval = interval
-                    self.weekdays = weekdays
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case ends = "Ends"
-                    case every = "Every"
-                    case interval = "Interval"
-                    case weekdays = "Weekdays"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Repeat`.
-            public var _repeat: Components.Schemas.SchedulingCreateItemCommand.RepeatPayload?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/SetupMinutes`.
-            public var setupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/SetupOverlap`.
-            public var setupOverlap: Swift.Bool?
-            /// Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Start`.
-            public var start: Swift.String?
-            /// IANA time zone of the start
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/TimeZone`.
-            public var timeZone: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_CreateItemCommand/Title`.
-            public var title: Swift.String?
-            /// Creates a new `SchedulingCreateItemCommand`.
-            ///
-            /// - Parameters:
-            ///   - address:
-            ///   - allowConflicts:
-            ///   - calendarIds:
-            ///   - cleanupMinutes:
-            ///   - cleanupOverlap:
-            ///   - customer:
-            ///   - itemId:
-            ///   - kind: appointment, meeting, busy, blocked or class
-            ///   - lengthMinutes:
-            ///   - notes:
-            ///   - people:
-            ///   - place:
-            ///   - _repeat:
-            ///   - setupMinutes:
-            ///   - setupOverlap:
-            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm, without an offset, in timeZone
-            ///   - timeZone: IANA time zone of the start
-            ///   - title:
-            public init(
-                address: Swift.String? = nil,
-                allowConflicts: Swift.Bool? = nil,
-                calendarIds: [Swift.String]? = nil,
-                cleanupMinutes: Swift.Int? = nil,
-                cleanupOverlap: Swift.Bool? = nil,
-                customer: Components.Schemas.PartyInput? = nil,
-                itemId: Swift.String? = nil,
-                kind: Swift.String? = nil,
-                lengthMinutes: Swift.Int? = nil,
-                notes: Swift.String? = nil,
-                people: [Components.Schemas.PartyInput]? = nil,
-                place: Components.Schemas.PlaceInput? = nil,
-                _repeat: Components.Schemas.SchedulingCreateItemCommand.RepeatPayload? = nil,
-                setupMinutes: Swift.Int? = nil,
-                setupOverlap: Swift.Bool? = nil,
-                start: Swift.String? = nil,
-                timeZone: Swift.String? = nil,
-                title: Swift.String? = nil
-            ) {
-                self.address = address
-                self.allowConflicts = allowConflicts
-                self.calendarIds = calendarIds
-                self.cleanupMinutes = cleanupMinutes
-                self.cleanupOverlap = cleanupOverlap
-                self.customer = customer
-                self.itemId = itemId
-                self.kind = kind
-                self.lengthMinutes = lengthMinutes
-                self.notes = notes
-                self.people = people
-                self.place = place
-                self._repeat = _repeat
-                self.setupMinutes = setupMinutes
-                self.setupOverlap = setupOverlap
-                self.start = start
-                self.timeZone = timeZone
-                self.title = title
-            }
-            public enum CodingKeys: String, CodingKey {
-                case address = "Address"
-                case allowConflicts = "AllowConflicts"
-                case calendarIds = "CalendarIds"
-                case cleanupMinutes = "CleanupMinutes"
-                case cleanupOverlap = "CleanupOverlap"
-                case customer = "Customer"
-                case itemId = "ItemId"
-                case kind = "Kind"
-                case lengthMinutes = "LengthMinutes"
-                case notes = "Notes"
-                case people = "People"
-                case place = "Place"
-                case _repeat = "Repeat"
-                case setupMinutes = "SetupMinutes"
-                case setupOverlap = "SetupOverlap"
-                case start = "Start"
-                case timeZone = "TimeZone"
-                case title = "Title"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel`.
-        public struct SchedulingItemModel: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Address`.
-            public var address: Swift.String?
-            /// The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/BookingId`.
-            public var bookingId: Swift.String?
-            /// The calendars the item is on
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/CalendarIds`.
-            public var calendarIds: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/CleanupMinutes`.
-            public var cleanupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/CleanupOverlap`.
-            public var cleanupOverlap: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/CompanyId`.
-            public var companyId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/CreatedBy`.
-            public var createdBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/CreatedDate`.
-            public var createdDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Customer`.
-            public var customer: Components.Schemas.PartyModel?
-            /// The value for If-Match: the version in quotes
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/ETag`.
-            public var eTag: Swift.String?
-            /// The end of the appointment as an instant (UTC), without setup and cleanup
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/EndUtc`.
-            public var endUtc: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/ItemId`.
-            public var itemId: Swift.String?
-            /// appointment, meeting, busy, blocked or class
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Kind`.
-            public var kind: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/LastUpdatedBy`.
-            public var lastUpdatedBy: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/LastUpdatedDate`.
-            public var lastUpdatedDate: Foundation.Date?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/LengthMinutes`.
-            public var lengthMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Notes`.
-            public var notes: Swift.String?
-            /// Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/OccurrenceETag`.
-            public var occurrenceETag: Swift.String?
-            /// Stable identifier of the occurrence, {itemId}@{originalDate}
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/OccurrenceId`.
-            public var occurrenceId: Swift.String?
-            /// Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/OccurrenceVersion`.
-            public var occurrenceVersion: Swift.Int64?
-            /// The local date of the start when the occurrence was created. It does not change when the occurrence moves.
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/OriginalDate`.
-            public var originalDate: Swift.String?
-            /// True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Pending`.
-            public var pending: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/People`.
-            public var people: [Components.Schemas.PartyModel]?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Place`.
-            public var place: Components.Schemas.PlaceModel?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Repeat`.
-            public var _repeat: Components.Schemas.RepeatModel?
-            /// Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/RepeatState`.
-            public var repeatState: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/SetupMinutes`.
-            public var setupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/SetupOverlap`.
-            public var setupOverlap: Swift.Bool?
-            /// Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Start`.
-            public var start: Swift.String?
-            /// The start as an instant (UTC)
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/StartUtc`.
-            public var startUtc: Foundation.Date?
-            /// scheduled or cancelled
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Status`.
-            public var status: Swift.String?
-            /// IANA time zone of the start
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/TimeZone`.
-            public var timeZone: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Title`.
-            public var title: Swift.String?
-            /// Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/TravelAfterMinutes`.
-            public var travelAfterMinutes: Swift.Int?
-            /// Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/TravelBeforeMinutes`.
-            public var travelBeforeMinutes: Swift.Int?
-            /// The item the before leg was worked out against: an item id, or base
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/TravelFromItemId`.
-            public var travelFromItemId: Swift.String?
-            /// True when the last check found a leg longer than the gap. A warning for display: nothing is refused
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/TravelShort`.
-            public var travelShort: Swift.Bool?
-            /// The item the after leg was worked out against: an item id, or base
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/TravelToItemId`.
-            public var travelToItemId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Version`.
-            public var version: Swift.Int64?
-            /// What the save that returned the item has to say. Empty on a read.
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_ItemModel/Warnings`.
-            public var warnings: [Components.Schemas.ItemWarningModel]?
-            /// Creates a new `SchedulingItemModel`.
-            ///
-            /// - Parameters:
-            ///   - address:
-            ///   - bookingId: The booking that owns the item, when one does; absent otherwise. The booking service sets it. An owned item cannot be moved, cancelled, restored or deleted here (409 managed_by_booking)
-            ///   - calendarIds: The calendars the item is on
-            ///   - cleanupMinutes:
-            ///   - cleanupOverlap:
-            ///   - companyId:
-            ///   - createdBy:
-            ///   - createdDate:
-            ///   - customer:
-            ///   - eTag: The value for If-Match: the version in quotes
-            ///   - endUtc: The end of the appointment as an instant (UTC), without setup and cleanup
-            ///   - itemId:
-            ///   - kind: appointment, meeting, busy, blocked or class
-            ///   - lastUpdatedBy:
-            ///   - lastUpdatedDate:
-            ///   - lengthMinutes:
-            ///   - notes:
-            ///   - occurrenceETag: Repeating items: the occurrence's ETag, the value for If-Match with scope this. eTag is the series' ETag for scope following and all
-            ///   - occurrenceId: Stable identifier of the occurrence, {itemId}@{originalDate}
-            ///   - occurrenceVersion: Repeating items: the version of this occurrence, for If-Match with scope this. Absent when the item does not repeat
-            ///   - originalDate: The local date of the start when the occurrence was created. It does not change when the occurrence moves.
-            ///   - pending: True while the booking is waiting on something (acceptance, a deposit, an agreement). A pending item takes its time like a confirmed one
-            ///   - people:
-            ///   - place:
-            ///   - _repeat:
-            ///   - repeatState: Repeating items: ready, or writing while the occurrences are still being written (the daily job finishes it). Absent when the item does not repeat
-            ///   - setupMinutes:
-            ///   - setupOverlap:
-            ///   - start: Wall-clock start as yyyy-MM-ddTHH:mm in timeZone
-            ///   - startUtc: The start as an instant (UTC)
-            ///   - status: scheduled or cancelled
-            ///   - timeZone: IANA time zone of the start
-            ///   - title:
-            ///   - travelAfterMinutes: Drive time reserved after the item, in minutes, for display: the drive to the next stop, or to base for the last item of the day. Absent when none was recorded
-            ///   - travelBeforeMinutes: Drive time reserved before the item, in minutes, for display: the drive from the previous stop. Absent when none was recorded
-            ///   - travelFromItemId: The item the before leg was worked out against: an item id, or base
-            ///   - travelShort: True when the last check found a leg longer than the gap. A warning for display: nothing is refused
-            ///   - travelToItemId: The item the after leg was worked out against: an item id, or base
-            ///   - version:
-            ///   - warnings: What the save that returned the item has to say. Empty on a read.
-            public init(
-                address: Swift.String? = nil,
-                bookingId: Swift.String? = nil,
-                calendarIds: [Swift.String]? = nil,
-                cleanupMinutes: Swift.Int? = nil,
-                cleanupOverlap: Swift.Bool? = nil,
-                companyId: Swift.String? = nil,
-                createdBy: Swift.String? = nil,
-                createdDate: Foundation.Date? = nil,
-                customer: Components.Schemas.PartyModel? = nil,
-                eTag: Swift.String? = nil,
-                endUtc: Foundation.Date? = nil,
-                itemId: Swift.String? = nil,
-                kind: Swift.String? = nil,
-                lastUpdatedBy: Swift.String? = nil,
-                lastUpdatedDate: Foundation.Date? = nil,
-                lengthMinutes: Swift.Int? = nil,
-                notes: Swift.String? = nil,
-                occurrenceETag: Swift.String? = nil,
-                occurrenceId: Swift.String? = nil,
-                occurrenceVersion: Swift.Int64? = nil,
-                originalDate: Swift.String? = nil,
-                pending: Swift.Bool? = nil,
-                people: [Components.Schemas.PartyModel]? = nil,
-                place: Components.Schemas.PlaceModel? = nil,
-                _repeat: Components.Schemas.RepeatModel? = nil,
-                repeatState: Swift.String? = nil,
-                setupMinutes: Swift.Int? = nil,
-                setupOverlap: Swift.Bool? = nil,
-                start: Swift.String? = nil,
-                startUtc: Foundation.Date? = nil,
-                status: Swift.String? = nil,
-                timeZone: Swift.String? = nil,
-                title: Swift.String? = nil,
-                travelAfterMinutes: Swift.Int? = nil,
-                travelBeforeMinutes: Swift.Int? = nil,
-                travelFromItemId: Swift.String? = nil,
-                travelShort: Swift.Bool? = nil,
-                travelToItemId: Swift.String? = nil,
-                version: Swift.Int64? = nil,
-                warnings: [Components.Schemas.ItemWarningModel]? = nil
-            ) {
-                self.address = address
-                self.bookingId = bookingId
-                self.calendarIds = calendarIds
-                self.cleanupMinutes = cleanupMinutes
-                self.cleanupOverlap = cleanupOverlap
-                self.companyId = companyId
-                self.createdBy = createdBy
-                self.createdDate = createdDate
-                self.customer = customer
-                self.eTag = eTag
-                self.endUtc = endUtc
-                self.itemId = itemId
-                self.kind = kind
-                self.lastUpdatedBy = lastUpdatedBy
-                self.lastUpdatedDate = lastUpdatedDate
-                self.lengthMinutes = lengthMinutes
-                self.notes = notes
-                self.occurrenceETag = occurrenceETag
-                self.occurrenceId = occurrenceId
-                self.occurrenceVersion = occurrenceVersion
-                self.originalDate = originalDate
-                self.pending = pending
-                self.people = people
-                self.place = place
-                self._repeat = _repeat
-                self.repeatState = repeatState
-                self.setupMinutes = setupMinutes
-                self.setupOverlap = setupOverlap
-                self.start = start
-                self.startUtc = startUtc
-                self.status = status
-                self.timeZone = timeZone
-                self.title = title
-                self.travelAfterMinutes = travelAfterMinutes
-                self.travelBeforeMinutes = travelBeforeMinutes
-                self.travelFromItemId = travelFromItemId
-                self.travelShort = travelShort
-                self.travelToItemId = travelToItemId
-                self.version = version
-                self.warnings = warnings
-            }
-            public enum CodingKeys: String, CodingKey {
-                case address = "Address"
-                case bookingId = "BookingId"
-                case calendarIds = "CalendarIds"
-                case cleanupMinutes = "CleanupMinutes"
-                case cleanupOverlap = "CleanupOverlap"
-                case companyId = "CompanyId"
-                case createdBy = "CreatedBy"
-                case createdDate = "CreatedDate"
-                case customer = "Customer"
-                case eTag = "ETag"
-                case endUtc = "EndUtc"
-                case itemId = "ItemId"
-                case kind = "Kind"
-                case lastUpdatedBy = "LastUpdatedBy"
-                case lastUpdatedDate = "LastUpdatedDate"
-                case lengthMinutes = "LengthMinutes"
-                case notes = "Notes"
-                case occurrenceETag = "OccurrenceETag"
-                case occurrenceId = "OccurrenceId"
-                case occurrenceVersion = "OccurrenceVersion"
-                case originalDate = "OriginalDate"
-                case pending = "Pending"
-                case people = "People"
-                case place = "Place"
-                case _repeat = "Repeat"
-                case repeatState = "RepeatState"
-                case setupMinutes = "SetupMinutes"
-                case setupOverlap = "SetupOverlap"
-                case start = "Start"
-                case startUtc = "StartUtc"
-                case status = "Status"
-                case timeZone = "TimeZone"
-                case title = "Title"
-                case travelAfterMinutes = "TravelAfterMinutes"
-                case travelBeforeMinutes = "TravelBeforeMinutes"
-                case travelFromItemId = "TravelFromItemId"
-                case travelShort = "TravelShort"
-                case travelToItemId = "TravelToItemId"
-                case version = "Version"
-                case warnings = "Warnings"
-            }
-        }
-        /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand`.
-        public struct SchedulingUpdateItemCommand: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Address`.
-            public var address: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/AllowConflicts`.
-            public var allowConflicts: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/CalendarIds`.
-            public var calendarIds: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/CleanupMinutes`.
-            public var cleanupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/CleanupOverlap`.
-            public var cleanupOverlap: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Customer`.
-            public struct CustomerPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Customer/value1`.
-                public var value1: Components.Schemas.PartyInput
-                /// Creates a new `CustomerPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.PartyInput) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Customer`.
-            public var customer: Components.Schemas.SchedulingUpdateItemCommand.CustomerPayload?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Kind`.
-            public var kind: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/LengthMinutes`.
-            public var lengthMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Notes`.
-            public var notes: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/People`.
-            public var people: [Components.Schemas.PartyInput]?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Place`.
-            public struct PlacePayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Place/value1`.
-                public var value1: Components.Schemas.PlaceInput
-                /// Creates a new `PlacePayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.PlaceInput) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Place`.
-            public var place: Components.Schemas.SchedulingUpdateItemCommand.PlacePayload?
-            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Repeat`.
-            public struct RepeatPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Repeat/value1`.
-                public var value1: Components.Schemas.RepeatInput
-                /// Creates a new `RepeatPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.RepeatInput) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
-            ///
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Repeat`.
-            public var _repeat: Components.Schemas.SchedulingUpdateItemCommand.RepeatPayload?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/SetupMinutes`.
-            public var setupMinutes: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/SetupOverlap`.
-            public var setupOverlap: Swift.Bool?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Start`.
-            public var start: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/TimeZone`.
-            public var timeZone: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/scheduling_UpdateItemCommand/Title`.
-            public var title: Swift.String?
-            /// Creates a new `SchedulingUpdateItemCommand`.
-            ///
-            /// - Parameters:
-            ///   - address:
-            ///   - allowConflicts:
-            ///   - calendarIds:
-            ///   - cleanupMinutes:
-            ///   - cleanupOverlap:
-            ///   - customer:
-            ///   - kind:
-            ///   - lengthMinutes:
-            ///   - notes:
-            ///   - people:
-            ///   - place:
-            ///   - _repeat: Absent: unchanged. Object: turns the repeat on (item that does not repeat) or replaces the rule (series, scope following or all). null: turns the repeat of a series off, from the occurrence named (following) or after the next occurrence that has not started (all); send it without other fields
-            ///   - setupMinutes:
-            ///   - setupOverlap:
-            ///   - start:
-            ///   - timeZone:
-            ///   - title:
-            public init(
-                address: Swift.String? = nil,
-                allowConflicts: Swift.Bool? = nil,
-                calendarIds: [Swift.String]? = nil,
-                cleanupMinutes: Swift.Int? = nil,
-                cleanupOverlap: Swift.Bool? = nil,
-                customer: Components.Schemas.SchedulingUpdateItemCommand.CustomerPayload? = nil,
-                kind: Swift.String? = nil,
-                lengthMinutes: Swift.Int? = nil,
-                notes: Swift.String? = nil,
-                people: [Components.Schemas.PartyInput]? = nil,
-                place: Components.Schemas.SchedulingUpdateItemCommand.PlacePayload? = nil,
-                _repeat: Components.Schemas.SchedulingUpdateItemCommand.RepeatPayload? = nil,
-                setupMinutes: Swift.Int? = nil,
-                setupOverlap: Swift.Bool? = nil,
-                start: Swift.String? = nil,
-                timeZone: Swift.String? = nil,
-                title: Swift.String? = nil
-            ) {
-                self.address = address
-                self.allowConflicts = allowConflicts
-                self.calendarIds = calendarIds
-                self.cleanupMinutes = cleanupMinutes
-                self.cleanupOverlap = cleanupOverlap
-                self.customer = customer
-                self.kind = kind
-                self.lengthMinutes = lengthMinutes
-                self.notes = notes
-                self.people = people
-                self.place = place
-                self._repeat = _repeat
-                self.setupMinutes = setupMinutes
-                self.setupOverlap = setupOverlap
-                self.start = start
-                self.timeZone = timeZone
-                self.title = title
-            }
-            public enum CodingKeys: String, CodingKey {
-                case address = "Address"
-                case allowConflicts = "AllowConflicts"
-                case calendarIds = "CalendarIds"
-                case cleanupMinutes = "CleanupMinutes"
-                case cleanupOverlap = "CleanupOverlap"
-                case customer = "Customer"
-                case kind = "Kind"
-                case lengthMinutes = "LengthMinutes"
-                case notes = "Notes"
-                case people = "People"
-                case place = "Place"
-                case _repeat = "Repeat"
-                case setupMinutes = "SetupMinutes"
-                case setupOverlap = "SetupOverlap"
-                case start = "Start"
-                case timeZone = "TimeZone"
                 case title = "Title"
             }
         }
