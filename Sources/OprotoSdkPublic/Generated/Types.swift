@@ -451,6 +451,27 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `PUT /catalog/items/{itemId}/preferred-vendor`.
     /// - Remark: Generated from `#/paths//catalog/items/{itemId}/preferred-vendor/put(SetPreferredVendor)`.
     func setPreferredVendor(_ input: Operations.SetPreferredVendor.Input) async throws -> Operations.SetPreferredVendor.Output
+    /// Work out the unit price of an item
+    ///
+    /// Returns the price of one unit for a quantity, a price group and a day. The first that applies wins, in this order (not the lowest price): a promotion active that day (a promotion of the customer's group before one for everybody), the tier table of the customer's price group, the item's tiers, the base price. A tier applies when the quantity reaches its minimum, and then every unit costs its price; a table whose first minimum is above the quantity is skipped. Prices are in the company's currency.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/price`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/price/get(ResolveCatalogItemPrice)`.
+    func resolveCatalogItemPrice(_ input: Operations.ResolveCatalogItemPrice.Input) async throws -> Operations.ResolveCatalogItemPrice.Output
+    /// Get the pricing of an item
+    ///
+    /// Returns the item's quantity tiers, the tier tables of its price groups and its promotions. The base price is on the item. An item that never had a schedule answers an empty one at version 0. Send the version back with the next change.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/pricing`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/pricing/get(GetCatalogItemPricing)`.
+    func getCatalogItemPricing(_ input: Operations.GetCatalogItemPricing.Input) async throws -> Operations.GetCatalogItemPricing.Output
+    /// Replace the pricing of an item
+    ///
+    /// Replaces the whole schedule: tiers for every customer, a tier table per price group, and promotions. Reaching a tier reprices all units. The version in the body must be the one that was read (0 for an item with no schedule), otherwise 409 pricing_changed. Price groups must exist in the company, and an inactive group cannot be newly added. Promotions for the same audience must not overlap. A body that changes nothing writes nothing. There is no history of schedules; the record keeps who changed it last and when.
+    ///
+    /// - Remark: HTTP `PUT /catalog/items/{itemId}/pricing`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/pricing/put(SetCatalogItemPricing)`.
+    func setCatalogItemPricing(_ input: Operations.SetCatalogItemPricing.Input) async throws -> Operations.SetCatalogItemPricing.Output
     /// List the vendors of an item
     ///
     /// Returns the vendor links of an item by vendor id and vendor SKU, each with its preferred flag.
@@ -493,6 +514,34 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /catalog/items/{itemId}/versions/{version}`.
     /// - Remark: Generated from `#/paths//catalog/items/{itemId}/versions/{version}/get(GetCatalogItemVersion)`.
     func getCatalogItemVersion(_ input: Operations.GetCatalogItemVersion.Input) async throws -> Operations.GetCatalogItemVersion.Output
+    /// List the price groups
+    ///
+    /// Returns the price groups of the company by id, active and inactive, each with its status.
+    ///
+    /// - Remark: HTTP `GET /catalog/price-groups`.
+    /// - Remark: Generated from `#/paths//catalog/price-groups/get(ListCatalogPriceGroups)`.
+    func listCatalogPriceGroups(_ input: Operations.ListCatalogPriceGroups.Input) async throws -> Operations.ListCatalogPriceGroups.Output
+    /// Create a price group
+    ///
+    /// Creates an active price group of the company. Names are not unique. Customers are assigned to a group by their own service, by the group's id.
+    ///
+    /// - Remark: HTTP `POST /catalog/price-groups`.
+    /// - Remark: Generated from `#/paths//catalog/price-groups/post(CreateCatalogPriceGroup)`.
+    func createCatalogPriceGroup(_ input: Operations.CreateCatalogPriceGroup.Input) async throws -> Operations.CreateCatalogPriceGroup.Output
+    /// Get a price group
+    ///
+    /// Returns a price group of the company.
+    ///
+    /// - Remark: HTTP `GET /catalog/price-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//catalog/price-groups/{groupId}/get(GetCatalogPriceGroup)`.
+    func getCatalogPriceGroup(_ input: Operations.GetCatalogPriceGroup.Input) async throws -> Operations.GetCatalogPriceGroup.Output
+    /// Change a price group
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears the description. Set status to inactive to retire a group: it stays on the items that already use it but cannot be added to another schedule. A patch that changes nothing writes nothing.
+    ///
+    /// - Remark: HTTP `PATCH /catalog/price-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//catalog/price-groups/{groupId}/patch(UpdateCatalogPriceGroup)`.
+    func updateCatalogPriceGroup(_ input: Operations.UpdateCatalogPriceGroup.Input) async throws -> Operations.UpdateCatalogPriceGroup.Output
     /// List checks
     ///
     /// Returns a paginated list of checks for the specified company.
@@ -4036,6 +4085,59 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Work out the unit price of an item
+    ///
+    /// Returns the price of one unit for a quantity, a price group and a day. The first that applies wins, in this order (not the lowest price): a promotion active that day (a promotion of the customer's group before one for everybody), the tier table of the customer's price group, the item's tiers, the base price. A tier applies when the quantity reaches its minimum, and then every unit costs its price; a table whose first minimum is above the quantity is skipped. Prices are in the company's currency.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/price`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/price/get(ResolveCatalogItemPrice)`.
+    public func resolveCatalogItemPrice(
+        path: Operations.ResolveCatalogItemPrice.Input.Path,
+        query: Operations.ResolveCatalogItemPrice.Input.Query,
+        headers: Operations.ResolveCatalogItemPrice.Input.Headers = .init()
+    ) async throws -> Operations.ResolveCatalogItemPrice.Output {
+        try await resolveCatalogItemPrice(Operations.ResolveCatalogItemPrice.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Get the pricing of an item
+    ///
+    /// Returns the item's quantity tiers, the tier tables of its price groups and its promotions. The base price is on the item. An item that never had a schedule answers an empty one at version 0. Send the version back with the next change.
+    ///
+    /// - Remark: HTTP `GET /catalog/items/{itemId}/pricing`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/pricing/get(GetCatalogItemPricing)`.
+    public func getCatalogItemPricing(
+        path: Operations.GetCatalogItemPricing.Input.Path,
+        query: Operations.GetCatalogItemPricing.Input.Query,
+        headers: Operations.GetCatalogItemPricing.Input.Headers = .init()
+    ) async throws -> Operations.GetCatalogItemPricing.Output {
+        try await getCatalogItemPricing(Operations.GetCatalogItemPricing.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Replace the pricing of an item
+    ///
+    /// Replaces the whole schedule: tiers for every customer, a tier table per price group, and promotions. Reaching a tier reprices all units. The version in the body must be the one that was read (0 for an item with no schedule), otherwise 409 pricing_changed. Price groups must exist in the company, and an inactive group cannot be newly added. Promotions for the same audience must not overlap. A body that changes nothing writes nothing. There is no history of schedules; the record keeps who changed it last and when.
+    ///
+    /// - Remark: HTTP `PUT /catalog/items/{itemId}/pricing`.
+    /// - Remark: Generated from `#/paths//catalog/items/{itemId}/pricing/put(SetCatalogItemPricing)`.
+    public func setCatalogItemPricing(
+        path: Operations.SetCatalogItemPricing.Input.Path,
+        query: Operations.SetCatalogItemPricing.Input.Query,
+        headers: Operations.SetCatalogItemPricing.Input.Headers = .init(),
+        body: Operations.SetCatalogItemPricing.Input.Body
+    ) async throws -> Operations.SetCatalogItemPricing.Output {
+        try await setCatalogItemPricing(Operations.SetCatalogItemPricing.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
     /// List the vendors of an item
     ///
     /// Returns the vendor links of an item by vendor id and vendor SKU, each with its preferred flag.
@@ -4140,6 +4242,74 @@ extension APIProtocol {
             path: path,
             query: query,
             headers: headers
+        ))
+    }
+    /// List the price groups
+    ///
+    /// Returns the price groups of the company by id, active and inactive, each with its status.
+    ///
+    /// - Remark: HTTP `GET /catalog/price-groups`.
+    /// - Remark: Generated from `#/paths//catalog/price-groups/get(ListCatalogPriceGroups)`.
+    public func listCatalogPriceGroups(
+        query: Operations.ListCatalogPriceGroups.Input.Query,
+        headers: Operations.ListCatalogPriceGroups.Input.Headers = .init()
+    ) async throws -> Operations.ListCatalogPriceGroups.Output {
+        try await listCatalogPriceGroups(Operations.ListCatalogPriceGroups.Input(
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Create a price group
+    ///
+    /// Creates an active price group of the company. Names are not unique. Customers are assigned to a group by their own service, by the group's id.
+    ///
+    /// - Remark: HTTP `POST /catalog/price-groups`.
+    /// - Remark: Generated from `#/paths//catalog/price-groups/post(CreateCatalogPriceGroup)`.
+    public func createCatalogPriceGroup(
+        query: Operations.CreateCatalogPriceGroup.Input.Query,
+        headers: Operations.CreateCatalogPriceGroup.Input.Headers = .init(),
+        body: Operations.CreateCatalogPriceGroup.Input.Body
+    ) async throws -> Operations.CreateCatalogPriceGroup.Output {
+        try await createCatalogPriceGroup(Operations.CreateCatalogPriceGroup.Input(
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get a price group
+    ///
+    /// Returns a price group of the company.
+    ///
+    /// - Remark: HTTP `GET /catalog/price-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//catalog/price-groups/{groupId}/get(GetCatalogPriceGroup)`.
+    public func getCatalogPriceGroup(
+        path: Operations.GetCatalogPriceGroup.Input.Path,
+        query: Operations.GetCatalogPriceGroup.Input.Query,
+        headers: Operations.GetCatalogPriceGroup.Input.Headers = .init()
+    ) async throws -> Operations.GetCatalogPriceGroup.Output {
+        try await getCatalogPriceGroup(Operations.GetCatalogPriceGroup.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Change a price group
+    ///
+    /// JSON Merge Patch: an absent property is unchanged, null clears the description. Set status to inactive to retire a group: it stays on the items that already use it but cannot be added to another schedule. A patch that changes nothing writes nothing.
+    ///
+    /// - Remark: HTTP `PATCH /catalog/price-groups/{groupId}`.
+    /// - Remark: Generated from `#/paths//catalog/price-groups/{groupId}/patch(UpdateCatalogPriceGroup)`.
+    public func updateCatalogPriceGroup(
+        path: Operations.UpdateCatalogPriceGroup.Input.Path,
+        query: Operations.UpdateCatalogPriceGroup.Input.Query,
+        headers: Operations.UpdateCatalogPriceGroup.Input.Headers = .init(),
+        body: Operations.UpdateCatalogPriceGroup.Input.Body
+    ) async throws -> Operations.UpdateCatalogPriceGroup.Output {
+        try await updateCatalogPriceGroup(Operations.UpdateCatalogPriceGroup.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// List checks

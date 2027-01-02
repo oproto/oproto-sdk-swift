@@ -4880,6 +4880,78 @@ extension Components {
                 case message = "Message"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingInput`.
+        public struct CatalogGroupPricingInput: Codable, Hashable, Sendable {
+            /// A price group of the company
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingInput/GroupId`.
+            public var groupId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingInput/TiersPayload`.
+            public struct TiersPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingInput/TiersPayload/value1`.
+                public var value1: Components.Schemas.CatalogPriceTierInput
+                /// Creates a new `TiersPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CatalogPriceTierInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// 1 to 20 tiers with strictly increasing minimum quantities
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingInput/Tiers`.
+            public typealias TiersPayload = [Components.Schemas.CatalogGroupPricingInput.TiersPayloadPayload]
+            /// 1 to 20 tiers with strictly increasing minimum quantities
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingInput/Tiers`.
+            public var tiers: Components.Schemas.CatalogGroupPricingInput.TiersPayload?
+            /// Creates a new `CatalogGroupPricingInput`.
+            ///
+            /// - Parameters:
+            ///   - groupId: A price group of the company
+            ///   - tiers: 1 to 20 tiers with strictly increasing minimum quantities
+            public init(
+                groupId: Swift.String? = nil,
+                tiers: Components.Schemas.CatalogGroupPricingInput.TiersPayload? = nil
+            ) {
+                self.groupId = groupId
+                self.tiers = tiers
+            }
+            public enum CodingKeys: String, CodingKey {
+                case groupId = "GroupId"
+                case tiers = "Tiers"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingModel`.
+        public struct CatalogGroupPricingModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingModel/GroupId`.
+            public var groupId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogGroupPricingModel/Tiers`.
+            public var tiers: [Components.Schemas.CatalogPriceTierModel]?
+            /// Creates a new `CatalogGroupPricingModel`.
+            ///
+            /// - Parameters:
+            ///   - groupId:
+            ///   - tiers:
+            public init(
+                groupId: Swift.String? = nil,
+                tiers: [Components.Schemas.CatalogPriceTierModel]? = nil
+            ) {
+                self.groupId = groupId
+                self.tiers = tiers
+            }
+            public enum CodingKeys: String, CodingKey {
+                case groupId = "GroupId"
+                case tiers = "Tiers"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/CatalogItemModel`.
         public struct CatalogItemModel: Codable, Hashable, Sendable {
             /// In the company's currency
@@ -5129,6 +5201,429 @@ extension Components {
                 case taxExempt = "TaxExempt"
                 case _type = "Type"
                 case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel`.
+        public struct CatalogItemPricingModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/GroupsPayload`.
+            public struct GroupsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/GroupsPayload/value1`.
+                public var value1: Components.Schemas.CatalogGroupPricingModel
+                /// Creates a new `GroupsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CatalogGroupPricingModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/Groups`.
+            public typealias GroupsPayload = [Components.Schemas.CatalogItemPricingModel.GroupsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/Groups`.
+            public var groups: Components.Schemas.CatalogItemPricingModel.GroupsPayload?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/ItemId`.
+            public var itemId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/PromotionsPayload`.
+            public struct PromotionsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/PromotionsPayload/value1`.
+                public var value1: Components.Schemas.CatalogPromotionModel
+                /// Creates a new `PromotionsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CatalogPromotionModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/Promotions`.
+            public typealias PromotionsPayload = [Components.Schemas.CatalogItemPricingModel.PromotionsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/Promotions`.
+            public var promotions: Components.Schemas.CatalogItemPricingModel.PromotionsPayload?
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/Tiers`.
+            public var tiers: [Components.Schemas.CatalogPriceTierModel]?
+            /// Counts the changes of the schedule; send it back with the next change. 0: the item has no schedule yet (the dates and authors are then those of the item's creation)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogItemPricingModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `CatalogItemPricingModel`.
+            ///
+            /// - Parameters:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - groups:
+            ///   - itemId:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - promotions:
+            ///   - tiers:
+            ///   - version: Counts the changes of the schedule; send it back with the next change. 0: the item has no schedule yet (the dates and authors are then those of the item's creation)
+            public init(
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                groups: Components.Schemas.CatalogItemPricingModel.GroupsPayload? = nil,
+                itemId: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                promotions: Components.Schemas.CatalogItemPricingModel.PromotionsPayload? = nil,
+                tiers: [Components.Schemas.CatalogPriceTierModel]? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.groups = groups
+                self.itemId = itemId
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.promotions = promotions
+                self.tiers = tiers
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case groups = "Groups"
+                case itemId = "ItemId"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case promotions = "Promotions"
+                case tiers = "Tiers"
+                case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel`.
+        public struct CatalogPriceGroupModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/CompanyId`.
+            public var companyId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/CreatedBy`.
+            public var createdBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/CreatedDate`.
+            public var createdDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/Description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/GroupId`.
+            public var groupId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/LastUpdatedBy`.
+            public var lastUpdatedBy: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/LastUpdatedDate`.
+            public var lastUpdatedDate: Foundation.Date?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/Name`.
+            public var name: Swift.String?
+            /// active or inactive
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/Status`.
+            public var status: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceGroupModel/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `CatalogPriceGroupModel`.
+            ///
+            /// - Parameters:
+            ///   - companyId:
+            ///   - createdBy:
+            ///   - createdDate:
+            ///   - description:
+            ///   - groupId:
+            ///   - lastUpdatedBy:
+            ///   - lastUpdatedDate:
+            ///   - name:
+            ///   - status: active or inactive
+            ///   - version:
+            public init(
+                companyId: Swift.String? = nil,
+                createdBy: Swift.String? = nil,
+                createdDate: Foundation.Date? = nil,
+                description: Swift.String? = nil,
+                groupId: Swift.String? = nil,
+                lastUpdatedBy: Swift.String? = nil,
+                lastUpdatedDate: Foundation.Date? = nil,
+                name: Swift.String? = nil,
+                status: Swift.String? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.companyId = companyId
+                self.createdBy = createdBy
+                self.createdDate = createdDate
+                self.description = description
+                self.groupId = groupId
+                self.lastUpdatedBy = lastUpdatedBy
+                self.lastUpdatedDate = lastUpdatedDate
+                self.name = name
+                self.status = status
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case companyId = "CompanyId"
+                case createdBy = "CreatedBy"
+                case createdDate = "CreatedDate"
+                case description = "Description"
+                case groupId = "GroupId"
+                case lastUpdatedBy = "LastUpdatedBy"
+                case lastUpdatedDate = "LastUpdatedDate"
+                case name = "Name"
+                case status = "Status"
+                case version = "Version"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogPriceTierInput`.
+        public struct CatalogPriceTierInput: Codable, Hashable, Sendable {
+            /// From this quantity every unit costs the unit price. More than 0, up to 4 decimals
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceTierInput/MinQuantity`.
+            public var minQuantity: Swift.Double?
+            /// Price of one unit in the company's currency. 0 or more, up to 4 decimals
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceTierInput/UnitPrice`.
+            public var unitPrice: Swift.Double?
+            /// Creates a new `CatalogPriceTierInput`.
+            ///
+            /// - Parameters:
+            ///   - minQuantity: From this quantity every unit costs the unit price. More than 0, up to 4 decimals
+            ///   - unitPrice: Price of one unit in the company's currency. 0 or more, up to 4 decimals
+            public init(
+                minQuantity: Swift.Double? = nil,
+                unitPrice: Swift.Double? = nil
+            ) {
+                self.minQuantity = minQuantity
+                self.unitPrice = unitPrice
+            }
+            public enum CodingKeys: String, CodingKey {
+                case minQuantity = "MinQuantity"
+                case unitPrice = "UnitPrice"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogPriceTierModel`.
+        public struct CatalogPriceTierModel: Codable, Hashable, Sendable {
+            /// From this quantity every unit costs the unit price
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceTierModel/MinQuantity`.
+            public var minQuantity: Swift.Double?
+            /// Price of one unit in the company's currency
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPriceTierModel/UnitPrice`.
+            public var unitPrice: Swift.Double?
+            /// Creates a new `CatalogPriceTierModel`.
+            ///
+            /// - Parameters:
+            ///   - minQuantity: From this quantity every unit costs the unit price
+            ///   - unitPrice: Price of one unit in the company's currency
+            public init(
+                minQuantity: Swift.Double? = nil,
+                unitPrice: Swift.Double? = nil
+            ) {
+                self.minQuantity = minQuantity
+                self.unitPrice = unitPrice
+            }
+            public enum CodingKeys: String, CodingKey {
+                case minQuantity = "MinQuantity"
+                case unitPrice = "UnitPrice"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput`.
+        public struct CatalogPromotionInput: Codable, Hashable, Sendable {
+            /// Last day, inclusive, not before the first day
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/EndDate`.
+            public var endDate: Swift.String?
+            /// Only for this price group. Omitted: for every customer
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/GroupId`.
+            public var groupId: Swift.String?
+            /// Up to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/Name`.
+            public var name: Swift.String?
+            /// First day, inclusive, a calendar day of the company
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/StartDate`.
+            public var startDate: Swift.String?
+            /// 1 to 20 tiers with strictly increasing minimum quantities
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionInput/Tiers`.
+            public var tiers: [Components.Schemas.CatalogPriceTierInput]?
+            /// Creates a new `CatalogPromotionInput`.
+            ///
+            /// - Parameters:
+            ///   - endDate: Last day, inclusive, not before the first day
+            ///   - groupId: Only for this price group. Omitted: for every customer
+            ///   - name: Up to 100 characters
+            ///   - startDate: First day, inclusive, a calendar day of the company
+            ///   - tiers: 1 to 20 tiers with strictly increasing minimum quantities
+            public init(
+                endDate: Swift.String? = nil,
+                groupId: Swift.String? = nil,
+                name: Swift.String? = nil,
+                startDate: Swift.String? = nil,
+                tiers: [Components.Schemas.CatalogPriceTierInput]? = nil
+            ) {
+                self.endDate = endDate
+                self.groupId = groupId
+                self.name = name
+                self.startDate = startDate
+                self.tiers = tiers
+            }
+            public enum CodingKeys: String, CodingKey {
+                case endDate = "EndDate"
+                case groupId = "GroupId"
+                case name = "Name"
+                case startDate = "StartDate"
+                case tiers = "Tiers"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel`.
+        public struct CatalogPromotionModel: Codable, Hashable, Sendable {
+            /// Last day, inclusive
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/EndDate`.
+            public var endDate: Swift.String?
+            /// Only for this price group. Absent: for every customer
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/GroupId`.
+            public var groupId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/Name`.
+            public var name: Swift.String?
+            /// First day, inclusive, a calendar day of the company
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/StartDate`.
+            public var startDate: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogPromotionModel/Tiers`.
+            public var tiers: [Components.Schemas.CatalogPriceTierModel]?
+            /// Creates a new `CatalogPromotionModel`.
+            ///
+            /// - Parameters:
+            ///   - endDate: Last day, inclusive
+            ///   - groupId: Only for this price group. Absent: for every customer
+            ///   - name:
+            ///   - startDate: First day, inclusive, a calendar day of the company
+            ///   - tiers:
+            public init(
+                endDate: Swift.String? = nil,
+                groupId: Swift.String? = nil,
+                name: Swift.String? = nil,
+                startDate: Swift.String? = nil,
+                tiers: [Components.Schemas.CatalogPriceTierModel]? = nil
+            ) {
+                self.endDate = endDate
+                self.groupId = groupId
+                self.name = name
+                self.startDate = startDate
+                self.tiers = tiers
+            }
+            public enum CodingKeys: String, CodingKey {
+                case endDate = "EndDate"
+                case groupId = "GroupId"
+                case name = "Name"
+                case startDate = "StartDate"
+                case tiers = "Tiers"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel`.
+        public struct CatalogResolvedPriceModel: Codable, Hashable, Sendable {
+            /// The item's base price, for comparison
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/BasePrice`.
+            public var basePrice: Swift.Double?
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/ItemId`.
+            public var itemId: Swift.String?
+            /// The version of the item whose base price was used
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/ItemVersion`.
+            public var itemVersion: Swift.Int64?
+            /// The price group of a group price or of a group promotion
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/PriceGroupId`.
+            public var priceGroupId: Swift.String?
+            /// The counter of the pricing schedule that was used. 0: the item has none
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/PricingVersion`.
+            public var pricingVersion: Swift.Int64?
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/PromotionName`.
+            public var promotionName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/Quantity`.
+            public var quantity: Swift.Double?
+            /// promotion, group, tier or base: the first that applies, in that order (not the lowest price)
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/Source`.
+            public var source: Swift.String?
+            /// The minimum quantity of the tier that was reached. Absent for the base price
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/TierMinQuantity`.
+            public var tierMinQuantity: Swift.Double?
+            /// Price of one unit in the company's currency
+            ///
+            /// - Remark: Generated from `#/components/schemas/CatalogResolvedPriceModel/UnitPrice`.
+            public var unitPrice: Swift.Double?
+            /// Creates a new `CatalogResolvedPriceModel`.
+            ///
+            /// - Parameters:
+            ///   - basePrice: The item's base price, for comparison
+            ///   - itemId:
+            ///   - itemVersion: The version of the item whose base price was used
+            ///   - priceGroupId: The price group of a group price or of a group promotion
+            ///   - pricingVersion: The counter of the pricing schedule that was used. 0: the item has none
+            ///   - promotionName:
+            ///   - quantity:
+            ///   - source: promotion, group, tier or base: the first that applies, in that order (not the lowest price)
+            ///   - tierMinQuantity: The minimum quantity of the tier that was reached. Absent for the base price
+            ///   - unitPrice: Price of one unit in the company's currency
+            public init(
+                basePrice: Swift.Double? = nil,
+                itemId: Swift.String? = nil,
+                itemVersion: Swift.Int64? = nil,
+                priceGroupId: Swift.String? = nil,
+                pricingVersion: Swift.Int64? = nil,
+                promotionName: Swift.String? = nil,
+                quantity: Swift.Double? = nil,
+                source: Swift.String? = nil,
+                tierMinQuantity: Swift.Double? = nil,
+                unitPrice: Swift.Double? = nil
+            ) {
+                self.basePrice = basePrice
+                self.itemId = itemId
+                self.itemVersion = itemVersion
+                self.priceGroupId = priceGroupId
+                self.pricingVersion = pricingVersion
+                self.promotionName = promotionName
+                self.quantity = quantity
+                self.source = source
+                self.tierMinQuantity = tierMinQuantity
+                self.unitPrice = unitPrice
+            }
+            public enum CodingKeys: String, CodingKey {
+                case basePrice = "BasePrice"
+                case itemId = "ItemId"
+                case itemVersion = "ItemVersion"
+                case priceGroupId = "PriceGroupId"
+                case pricingVersion = "PricingVersion"
+                case promotionName = "PromotionName"
+                case quantity = "Quantity"
+                case source = "Source"
+                case tierMinQuantity = "TierMinQuantity"
+                case unitPrice = "UnitPrice"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CategoryModel`.
@@ -10495,6 +10990,33 @@ extension Components {
                 case taxCategoryId = "TaxCategoryId"
                 case taxExempt = "TaxExempt"
                 case _type = "Type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CreateCatalogPriceGroupCommand`.
+        public struct CreateCatalogPriceGroupCommand: Codable, Hashable, Sendable {
+            /// Up to 500 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogPriceGroupCommand/Description`.
+            public var description: Swift.String?
+            /// 1 to 100 characters
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateCatalogPriceGroupCommand/Name`.
+            public var name: Swift.String?
+            /// Creates a new `CreateCatalogPriceGroupCommand`.
+            ///
+            /// - Parameters:
+            ///   - description: Up to 500 characters
+            ///   - name: 1 to 100 characters
+            public init(
+                description: Swift.String? = nil,
+                name: Swift.String? = nil
+            ) {
+                self.description = description
+                self.name = name
+            }
+            public enum CodingKeys: String, CodingKey {
+                case description = "Description"
+                case name = "Name"
             }
         }
         /// - Remark: Generated from `#/components/schemas/CreateCategoryCommand`.
@@ -26072,6 +26594,49 @@ extension Components {
                 case paginationToken = "PaginationToken"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogPriceGroupModel`.
+        public struct PaginatedResponseOfCatalogPriceGroupModel: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogPriceGroupModel/ItemsPayload`.
+            public struct ItemsPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogPriceGroupModel/ItemsPayload/value1`.
+                public var value1: Components.Schemas.CatalogPriceGroupModel
+                /// Creates a new `ItemsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.CatalogPriceGroupModel) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogPriceGroupModel/Items`.
+            public typealias ItemsPayload = [Components.Schemas.PaginatedResponseOfCatalogPriceGroupModel.ItemsPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogPriceGroupModel/Items`.
+            public var items: Components.Schemas.PaginatedResponseOfCatalogPriceGroupModel.ItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCatalogPriceGroupModel/PaginationToken`.
+            public var paginationToken: Swift.String?
+            /// Creates a new `PaginatedResponseOfCatalogPriceGroupModel`.
+            ///
+            /// - Parameters:
+            ///   - items:
+            ///   - paginationToken:
+            public init(
+                items: Components.Schemas.PaginatedResponseOfCatalogPriceGroupModel.ItemsPayload? = nil,
+                paginationToken: Swift.String? = nil
+            ) {
+                self.items = items
+                self.paginationToken = paginationToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case items = "Items"
+                case paginationToken = "PaginationToken"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCategoryModel`.
         public struct PaginatedResponseOfCategoryModel: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/PaginatedResponseOfCategoryModel/ItemsPayload`.
@@ -34082,6 +34647,188 @@ extension Components {
                 case note = "Note"
             }
         }
+        /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand`.
+        public struct SetCatalogItemPricingCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/GroupsPayload`.
+            public struct GroupsPayloadPayload: Codable, Hashable, Sendable {
+                /// A price group of the company
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/GroupsPayload/GroupId`.
+                public var groupId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/GroupsPayload/TiersPayload`.
+                public struct TiersPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/GroupsPayload/TiersPayload/value1`.
+                    public var value1: Components.Schemas.CatalogPriceTierInput
+                    /// Creates a new `TiersPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value1:
+                    public init(value1: Components.Schemas.CatalogPriceTierInput) {
+                        self.value1 = value1
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        self.value1 = try .init(from: decoder)
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try self.value1.encode(to: encoder)
+                    }
+                }
+                /// 1 to 20 tiers with strictly increasing minimum quantities
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/GroupsPayload/Tiers`.
+                public typealias TiersPayload = [Components.Schemas.SetCatalogItemPricingCommand.GroupsPayloadPayload.TiersPayloadPayload]
+                /// 1 to 20 tiers with strictly increasing minimum quantities
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/GroupsPayload/Tiers`.
+                public var tiers: Components.Schemas.SetCatalogItemPricingCommand.GroupsPayloadPayload.TiersPayload?
+                /// Creates a new `GroupsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - groupId: A price group of the company
+                ///   - tiers: 1 to 20 tiers with strictly increasing minimum quantities
+                public init(
+                    groupId: Swift.String? = nil,
+                    tiers: Components.Schemas.SetCatalogItemPricingCommand.GroupsPayloadPayload.TiersPayload? = nil
+                ) {
+                    self.groupId = groupId
+                    self.tiers = tiers
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case groupId = "GroupId"
+                    case tiers = "Tiers"
+                }
+            }
+            /// A tier table per price group: up to 50 groups, each once
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Groups`.
+            public typealias GroupsPayload = [Components.Schemas.SetCatalogItemPricingCommand.GroupsPayloadPayload]
+            /// A tier table per price group: up to 50 groups, each once
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Groups`.
+            public var groups: Components.Schemas.SetCatalogItemPricingCommand.GroupsPayload?
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload`.
+            public struct PromotionsPayloadPayload: Codable, Hashable, Sendable {
+                /// Last day, inclusive, not before the first day
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/EndDate`.
+                public var endDate: Swift.String?
+                /// Only for this price group. Omitted: for every customer
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/GroupId`.
+                public var groupId: Swift.String?
+                /// Up to 100 characters
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/Name`.
+                public var name: Swift.String?
+                /// First day, inclusive, a calendar day of the company
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/StartDate`.
+                public var startDate: Swift.String?
+                /// 1 to 20 tiers with strictly increasing minimum quantities
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/PromotionsPayload/Tiers`.
+                public var tiers: [Components.Schemas.CatalogPriceTierInput]?
+                /// Creates a new `PromotionsPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - endDate: Last day, inclusive, not before the first day
+                ///   - groupId: Only for this price group. Omitted: for every customer
+                ///   - name: Up to 100 characters
+                ///   - startDate: First day, inclusive, a calendar day of the company
+                ///   - tiers: 1 to 20 tiers with strictly increasing minimum quantities
+                public init(
+                    endDate: Swift.String? = nil,
+                    groupId: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    startDate: Swift.String? = nil,
+                    tiers: [Components.Schemas.CatalogPriceTierInput]? = nil
+                ) {
+                    self.endDate = endDate
+                    self.groupId = groupId
+                    self.name = name
+                    self.startDate = startDate
+                    self.tiers = tiers
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case endDate = "EndDate"
+                    case groupId = "GroupId"
+                    case name = "Name"
+                    case startDate = "StartDate"
+                    case tiers = "Tiers"
+                }
+            }
+            /// Up to 20 promotions. Those for the same audience (the same group, or all customers) must not overlap in time
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Promotions`.
+            public typealias PromotionsPayload = [Components.Schemas.SetCatalogItemPricingCommand.PromotionsPayloadPayload]
+            /// Up to 20 promotions. Those for the same audience (the same group, or all customers) must not overlap in time
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Promotions`.
+            public var promotions: Components.Schemas.SetCatalogItemPricingCommand.PromotionsPayload?
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/TiersPayload`.
+            public struct TiersPayloadPayload: Codable, Hashable, Sendable {
+                /// From this quantity every unit costs the unit price. More than 0, up to 4 decimals
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/TiersPayload/MinQuantity`.
+                public var minQuantity: Swift.Double?
+                /// Price of one unit in the company's currency. 0 or more, up to 4 decimals
+                ///
+                /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/TiersPayload/UnitPrice`.
+                public var unitPrice: Swift.Double?
+                /// Creates a new `TiersPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - minQuantity: From this quantity every unit costs the unit price. More than 0, up to 4 decimals
+                ///   - unitPrice: Price of one unit in the company's currency. 0 or more, up to 4 decimals
+                public init(
+                    minQuantity: Swift.Double? = nil,
+                    unitPrice: Swift.Double? = nil
+                ) {
+                    self.minQuantity = minQuantity
+                    self.unitPrice = unitPrice
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case minQuantity = "MinQuantity"
+                    case unitPrice = "UnitPrice"
+                }
+            }
+            /// Tiers for every customer: up to 20, strictly increasing minimum quantities. Below the first tier the item's base price applies
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Tiers`.
+            public typealias TiersPayload = [Components.Schemas.SetCatalogItemPricingCommand.TiersPayloadPayload]
+            /// Tiers for every customer: up to 20, strictly increasing minimum quantities. Below the first tier the item's base price applies
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Tiers`.
+            public var tiers: Components.Schemas.SetCatalogItemPricingCommand.TiersPayload?
+            /// The version of the schedule that was read: 0 when the item has none. The change is refused (409 pricing_changed) when another change was made since
+            ///
+            /// - Remark: Generated from `#/components/schemas/SetCatalogItemPricingCommand/Version`.
+            public var version: Swift.Int64?
+            /// Creates a new `SetCatalogItemPricingCommand`.
+            ///
+            /// - Parameters:
+            ///   - groups: A tier table per price group: up to 50 groups, each once
+            ///   - promotions: Up to 20 promotions. Those for the same audience (the same group, or all customers) must not overlap in time
+            ///   - tiers: Tiers for every customer: up to 20, strictly increasing minimum quantities. Below the first tier the item's base price applies
+            ///   - version: The version of the schedule that was read: 0 when the item has none. The change is refused (409 pricing_changed) when another change was made since
+            public init(
+                groups: Components.Schemas.SetCatalogItemPricingCommand.GroupsPayload? = nil,
+                promotions: Components.Schemas.SetCatalogItemPricingCommand.PromotionsPayload? = nil,
+                tiers: Components.Schemas.SetCatalogItemPricingCommand.TiersPayload? = nil,
+                version: Swift.Int64? = nil
+            ) {
+                self.groups = groups
+                self.promotions = promotions
+                self.tiers = tiers
+                self.version = version
+            }
+            public enum CodingKeys: String, CodingKey {
+                case groups = "Groups"
+                case promotions = "Promotions"
+                case tiers = "Tiers"
+                case version = "Version"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/SetOperatingHoursApiRequest`.
         public struct SetOperatingHoursApiRequest: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/SetOperatingHoursApiRequest/OverridesPayload`.
@@ -38092,6 +38839,37 @@ extension Components {
                 case taxCategoryId = "TaxCategoryId"
                 case taxExempt = "TaxExempt"
                 case _type = "Type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/UpdateCatalogPriceGroupCommand`.
+        public struct UpdateCatalogPriceGroupCommand: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogPriceGroupCommand/Description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogPriceGroupCommand/Name`.
+            public var name: Swift.String?
+            /// active or inactive. An inactive group cannot be added to an item's pricing
+            ///
+            /// - Remark: Generated from `#/components/schemas/UpdateCatalogPriceGroupCommand/Status`.
+            public var status: Swift.String?
+            /// Creates a new `UpdateCatalogPriceGroupCommand`.
+            ///
+            /// - Parameters:
+            ///   - description:
+            ///   - name:
+            ///   - status: active or inactive. An inactive group cannot be added to an item's pricing
+            public init(
+                description: Swift.String? = nil,
+                name: Swift.String? = nil,
+                status: Swift.String? = nil
+            ) {
+                self.description = description
+                self.name = name
+                self.status = status
+            }
+            public enum CodingKeys: String, CodingKey {
+                case description = "Description"
+                case name = "Name"
+                case status = "Status"
             }
         }
         /// - Remark: Generated from `#/components/schemas/UpdateCategoryCommand`.
